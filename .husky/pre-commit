@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 去除打印
+# echo Cleaning log start
+# FILES=$(git diff-index --name-only HEAD | grep '\.tsx$')
+# for FILE in $FILES;
+# do
+#   echo "Cleaning $FILE"
+#   sed -i 's/console.log(.*);*//g' $FILE
+# done
+# git add .
+# echo Cleaning log done
+
+# 格式化
+yarn run lint-staged

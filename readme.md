@@ -1,74 +1,142 @@
 # 项目说明
 
-电动车租赁系统门店端
+Saas 平台-招聘业务线-Crm 服务-App 产品
 
 ---
 
-## 目录
+## 导航
 
-[环境](#1) [启动](#2) [规范](#3) [文档](#4)
+[框架](#1) [目录](#2) [环境](#3) [启动](#4) [规范](#5) [注意](#6) [文档](#7)
 
-## 1. 环境及域名、通用配置{#1}
+## 1. 框架{#1}
 
-| 环境 | 站点域名 |
-| ---- | -------- |
-| dev  | <无>     |
-| sit  | <无>     |
-| uat  | <无>     |
-| prod | <无>     |
+## taro + react + react native + ant-design-rn + webpack + ts + sass
 
-## 环境安装
+---
 
-- **node: version 16.20.2+**
+## 2. 目录{#2}
+
+├── dist 编译结果目录
+├── husky git 钩子配置（配置 git 提交检验规范）
+├── .swc 临时目录，缓存 taro 相关数据，启动项目后生成
+├── .vscode vscode 项目级配置，目前配置了导入项目时自动推荐安装项目必要 vscode 插件
+|
+├── config 项目编译配置目录
+| ├── index.js 默认配置
+| ├── dev.js 开发环境配置
+| └── prod.js 生产环境配置
+|
+├── src 源码目录
+| ├── api 项目接口配置，页面使用接口需在此提前定义
+| ├── assets 静态资源 图片 图标
+| ├── config 业务配置
+| ├── components 公共组件（不区业务组件和 ui 组件）
+| ├── constants 业务常量（包含公共枚举值和公共静态值）
+| ├── store redux
+| ├── styles 公共样式
+| ├── utils 工具函数
+| | ├── hooks 公共 hook 工具
+| | ├── http 请求 http 工具封装
+| | ├── auth token 权限工具
+| | ├── constants 常量
+| | ├── date-util 日期工具函数
+| | ├── is 判断工具函数
+| | ├── tools 其他常用工具函数
+| | ├── storage 本地缓存工具函数
+| | ├── upload 文件上传工具函数
+| | └── validate 正则或校验工具
+| ├── pages 页面文件目录
+| | ├── user 页面所属业务领域（约定式路由一级路由）
+| | | ├── role 页面所属业务模块（约定式路由二级路由）
+| | | | ├── list 页面所属业务功能（约定式路由叶子级路由，最终路由结点）
+| | | | | ├── index.ts 页面逻辑
+| | | | | ├── index.module.scss 页面样式
+| | | | | └── index.config.ts 页面配置
+| |
+| ├── app.ts 项目入口文件
+| ├── app.scss 项目总通用样式
+| └── app.config.ts 项目入口配置
+|
+├── project.config.json 微信小程序项目配置 project.config.json
+├── project.tt.json 抖音小程序项目配置 project.tt.json
+├── project.swan.json 百度小程序项目配置 project.swan.json
+├── project.qq.json QQ 小程序项目配置 project.qq.json
+|
+├── types 全局公共类型
+├── .editorconfig vscode 编辑器文本配置
+├── .env.xxx 环境变量配置（接口请求域名等）
+├── babel.config.js Babel 配置
+├── tsconfig.json TypeScript 配置
+├── .eslintrc.js ESLint 配置
+├── .prettierrc.js prettier 配置
+├── commitlint.config.js git 提交规范 配置
+├── tsconfig.json ts 配置
+└── package.json
+
+---
+
+## 3. 环境{#3}
+
+### 环境变量
+
+| 变量        | 解释              |
+| ----------- | ----------------- |
+| development | 测试环境-测试接口 |
+| staging     | 测试环境-生产接口 |
+| production  | 生产环境-生产接口 |
+
+### 环境依赖
+
+- **node: version 20.0.0+**
 - **yarn: version 1.22.22+**
-- **@tarojs/cli 3.6.8**
+- **@tarojs/cli 4.1.3**
 
-## 技术栈
+### vscode 插件依赖
 
-react + redux + saga + redux-logger + ts + taroify + dayjs + prettier + eslint
-
-## 项目初始化必要配置
-
-- **.env**环境文件内的变量
-- 全局搜索**项目中文名**更改为项目中文名，配置各环境接口域名
-- 全局搜索**project-name**更改为项目工程名
-- 小程序需要配置对应**project.config**文件
-- 全局编译配置根目录**config**文件夹下，修改**index date 字段**
-- 字体文件加载配置在**app.tsx**
-- styles 文件夹下**theme.scss variable.scss**配置好全局主题色和全局颜色变量
+- prettier
+- eslint
+- editorconfig
 
 ---
 
-## 启动服务{#2}
+## 4. 启动{#4}
+
+- 初始化项目
+
+```base
+yarn install
+yarn upgradePeerdeps
+```
 
 - 开发调试
 
 ```base
-yarn run dev:alipay
+yarn run dev:rn
 ```
 
 - 发版(正式版)
 
 ```base
-yarn run build:alipay
+yarn run build:rn
+cd android && ./gradlew assembleRelease
 ```
 
 ---
 
-## 基本规范{#3}
+## 规范{#5}
 
-### 编码规约
+### 编码
 
 - [阿里通用前端文档](https://github.com/alibaba/f2e-spec/blob/main/docs/coding/javascript.zh.md)
 
-### 命名规范
+### 命名
 
 - css 类名统一 **小写+连字符(-)** ,除非必要不允许使用标签选择器（小程序自定义组件不支持标签选择器）
 - 文件名统一 **小写+连字符(-)**
 - pages 目录页面路由层级不超过三层，按**业务模块-具体业务-页面**层级划分，页面内划分模块在页面目录同级新建 components 文件夹
 - 图片命名规范 下划线分割 图片使用 **页面名\_图片名@2x** @后是图片倍数
 
-### 配置和变量规范
+### 配置和变量
 
 - **全局环境变量**(.env) 配置通用编译时静态资
 - **全局编译配置**(config/) 配置 taro 编译配置、本地代理等
@@ -78,12 +146,12 @@ yarn run build:alipay
 - **全局长缓存**(src/utils/storage) 配置本地长缓存，必须先定义再使用，全局统一维护
 - **全局工具/配置/业务常量**(src/constants) 配置通用常量（id、密钥、下拉选项、色值等），原则上页面内不允许出现硬编码（魔法字符串）
 
-### 字体图标和图片规范
+### 字体图标和图片
 
 - 图片超过 50kb 必须使用网络图片
 - 字体图标必须使用 iconfont
 
-### Git 规范
+### Git
 
 #### Git 工作流
 
@@ -94,7 +162,7 @@ yarn run build:alipay
 - commit 格式
 
 ```base
-  <type>(<scope>): <subject>
+  type(scope?): content
 ```
 
 - commit 例子
@@ -125,12 +193,13 @@ git commit --no-verify
 
 ---
 
-## 注意
+## 注意{#6}
 
-- 根目录下的 36b680c934762f08276712709164915d.html 文件，为支付宝小程序跳转到 h5-合同签署完成页面的域名配置所需的文件，勿删。
-- pages/appxxxxx 开头的目录路径不能随意改动
+暂无
 
-## 文档{#4}
+---
+
+## 文档{#7}
 
 - [设计图](https://lanhuapp.com/web/#/item/project/stage?pid=f04f8d49-0e27-4095-8905-16071a49e166&image_id=006b158d-d232-4cc3-98f2-f4729238b64c&tid=80eb586d-58e6-4ec4-b552-4c2d127649f6)
 - [iconfont](https://www.iconfont.cn/manage/index?spm=a313x.home_index.i3.23.1e113a818B3J5U&manage_type=myprojects&projectId=4381539)
