@@ -1,7 +1,7 @@
 import i18next, { ModuleType } from "i18next";
 import { initReactI18next } from "react-i18next";
 import * as RNLocalize from "react-native-localize";
-import storage from "../utils/storage/index";
+import storage from "./storage/index";
 import Taro from "@tarojs/taro";
 
 export const lngKey: any = "lng";

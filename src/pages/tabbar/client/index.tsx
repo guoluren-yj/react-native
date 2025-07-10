@@ -4,7 +4,7 @@ import { View, Text } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 
 const home = () => {
-    return <View>123456789</View>
+    return <View>客户</View>
 }
 
 export default home;

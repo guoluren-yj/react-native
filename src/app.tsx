@@ -1,5 +1,5 @@
 import { PropsWithChildren } from "react";
-import "./i18n";
+import "./utils/i18n";
 import "./app.scss";
 
 const App = (props: PropsWithChildren) => {

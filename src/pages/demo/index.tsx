@@ -13,7 +13,7 @@ import {
   DatePicker,
 } from "@ant-design/react-native";
 import { useTranslation } from "react-i18next";
-import { changeLanguage } from "@/src/i18n";
+import { changeLanguage } from "@/src/utils/i18n";
 // 引用taro
 import Taro from "@tarojs/taro";
 import enUS from "@ant-design/react-native/lib/locale-provider/en_US";
@@ -26,7 +26,7 @@ import svSE from "@ant-design/react-native/lib/locale-provider/sv_SE";
 import zhCN from "@ant-design/react-native/lib/locale-provider/zh_CN";
 
 // 时间管理
-import "@/utils/date-util";
+import "@/src/utils/date-util";
 
 const Col = Row.Item;
 

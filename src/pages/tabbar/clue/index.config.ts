@@ -1,4 +1,4 @@
 export default definePageConfig({
-  navigationBarTitleText: '首页1',
+  navigationBarTitleText: '线索',
   enableShareAppMessage: true,
 });

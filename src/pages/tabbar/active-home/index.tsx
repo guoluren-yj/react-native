@@ -1,9 +1,9 @@
 // 新建一个函数组件
-import React, { useMemo, useState } from "react";
-import { View, Text } from "@tarojs/components";
+import { View } from "@tarojs/components";
 import { Button } from "@ant-design/react-native";
 import Taro from "@tarojs/taro";
 import { useTranslation } from "react-i18next";
+import { changeLanguage } from "@/src/utils/i18n"
 
 const home = () => {
   const { t } = useTranslation();
@@ -12,6 +12,7 @@ const home = () => {
       <Button
         onPress={() => {
           console.log(t("text.a"));
+          changeLanguage("en")
         }}
       >
         点击
