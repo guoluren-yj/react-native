@@ -1,151 +1,136 @@
-React Native Template for Taro
-====
+# 项目说明
 
-## requirement
+电动车租赁系统门店端
 
-0. taro: `@tarojs/cli@^3.5.0`
-1. framework: 'react'
-## quick start
+---
 
-### install react native library
-> install peerDependencies of `@tarojs/taro-rn` `@tarojs/components-rn` and `@tarojs/router-rn`, it will also run `post-install`. please modify and run `upgradePeerdeps` script when you change taro version.
-> 
-> **run this script after project inited.**
+## 目录
 
-`pnpm upgradePeerdeps`
+[环境](#1) [启动](#2) [规范](#3) [文档](#4)
 
-### pod install
-> run this script when you add new react native library or update react native library version.
-> 
-> see [pod-install](https://www.npmjs.com/package/pod-install) for more infomation.
+## 1. 环境及域名、通用配置{#1}
 
-`pnpm podInstall`
+| 环境 | 站点域名 |
+| ---- | -------- |
+| dev  | <无>     |
+| sit  | <无>     |
+| uat  | <无>     |
+| prod | <无>     |
 
-### start ios app
+## 环境安装
 
-`pnpm ios`
+- **node: version 16.20.2+**
+- **yarn: version 1.22.22+**
+- **@tarojs/cli 3.6.8**
 
-### start android app
+## 技术栈
 
-`pnpm android`
+react + redux + saga + redux-logger + ts + taroify + dayjs + prettier + eslint
 
-### start bundler
+## 项目初始化必要配置
 
-`pnpm start`
+- **.env**环境文件内的变量
+- 全局搜索**项目中文名**更改为项目中文名，配置各环境接口域名
+- 全局搜索**project-name**更改为项目工程名
+- 小程序需要配置对应**project.config**文件
+- 全局编译配置根目录**config**文件夹下，修改**index date 字段**
+- 字体文件加载配置在**app.tsx**
+- styles 文件夹下**theme.scss variable.scss**配置好全局主题色和全局颜色变量
 
-### more infomations
+---
 
-0. [development process of taro react native](https://docs.taro.zone/docs/next/react-native)
-1. [github](https://github.com/NervJS/taro)
+## 启动服务{#2}
 
-## release
+- 开发调试
 
-### build ios bundle
-
-`pnpm build:rn --platform ios`
-
-### build Android bundle
-
-`pnpm build:rn --platform android`
-
-### release ios APP
-
-see [publishing-to-app-store](https://reactnative.cn/docs/publishing-to-app-store) for details.
-
-### release android apk
-
-see [signed-apk-android](https://reactnative.cn/docs/signed-apk-android) for details.
-
-## github workflows
-> use github actions to build your apps. this template include basic github action config.
-
-see [.github/workflows](.github/workflows) for details.
-
-### events
-
-we assemble debug and release product for both android and ios when you push or pull request on master branch by default. design your own workflows by modify [.github/workflows](.github/workflows) files.
-
-see [events-that-trigger-workflows](https://docs.github.com/en/actions/reference/events-that-trigger-workflows) 
-### ios
-
-#### configuration
-
-Modify the following configuration items for package and publish your app.
-
-> [.github/workflows/assemble_ios_debug.yml](.github/workflows/assemble_ios_debug.yml)
-> [.github/workflows/assemble_ios_release.yml](.github/workflows/assemble_ios_release.yml)
-
-```yml
-env:
-  APP_ID: com.taro.demo # Application Product Bundle Identifier
-  APP_NAME: Taro Demo # The Display Name of your app
-  VERSION_NUMBER: 1.0.0 # Application version number
-  BUILD_NUMBER: 1.0.0.0 # Application build number, used by release only.
-  TEAM_ID: XXXXXXXXXX # Team ID, is used when upgrading project
-  PROVISIONING_PROFILE_SPECIFIER: Product_profile # Provisioning profile name to use for code signing
-  CODE_SIGN_IDENTITY: iPhone Distribution # Code signing identity type (iPhone Developer, iPhone Distribution)
-  SIGNING_CERTIFICATE_P12_DATA: ${{secrets.RELEASE_SIGNING_CERTIFICATE_P12_DATA}}
-  SIGNING_CERTIFICATE_PASSWORD: ${{secrets.RELEASE_SIGNING_CERTIFICATE_PASSWORD}}
-  PROVISIONING_PROFILE_DATA: ${{secrets.RELEASE_PROVISIONING_PROFILE_DATA}}
-  APP_STORE_CONNECT_USERNAME: ${{secrets.APP_STORE_CONNECT_USERNAME}} # This secret should be set to the Apple ID of your developer account, used by release only.
-  APP_STORE_CONNECT_PASSWORD: ${{secrets.APP_STORE_CONNECT_PASSWORD}} # used by release only.
+```base
+yarn run dev:alipay
 ```
 
-values like ${{secrets.xxxxx}} are manually generated and store in your github encrypted secrets.
+- 发版(正式版)
 
-##### SIGNING_CERTIFICATE_P12_DATA
-
-`cat Certificates.p12 | base64 | pbcopy`
-
-##### SIGNING_CERTIFICATE_PASSWORD
-
-encryption password of your Personal Information Exchange (.p12)
-
-##### PROVISIONING_PROFILE_DATA
-
-`cat profile.mobileprovision | base64 | pbcopy`
-
-##### APP_STORE_CONNECT_PASSWORD
-
-This secret should be set to an application-specific password for your Apple ID account. Follow [these instructions](https://support.apple.com/en-us/HT204397) to create an application-specific password.
-
-#### Read more
-
-1. [deploy an ios app to testflight or the app store using github actions](https://betterprogramming.pub/deploy-an-ios-app-to-testflight-or-the-app-store-using-github-actions-c4d7082b1430)
-2. [encrypted-secrets](https://docs.github.com/en/actions/reference/encrypted-secrets)
-3. [fastlane](https://docs.fastlane.tools/)
-
-### android
-
-#### configuration
-
-Modify the following configuration items for package and publish your app.
-
-> [.github/workflows/assemble_android_debug.yml](.github/workflows/assemble_android_debug.yml)
-> [.github/workflows/assemble_android_release.yml](.github/workflows/assemble_android_release.yml)
-
-```yml
-env:
-  APP_ID: com.taro.demo  # Application Product Bundle Identifier
-  APP_NAME: Taro Demo  # The Display Name of your app
-  APP_ICON: ic_launcher  # The Application icon of your app
-  APP_ROUND_ICON: ic_launcher_round  # The Application round icon of your app
-  APP_ABI_FILTERS: armeabi-v7a, arm64-v8a # App abi filters
-  VERSION_NAME: 1.0.0 # version name
-  VERSION_CODE: 10 # version code
-  KEYSTORE_FILE: debug.keystore # key store file
-  KEYSTORE_PASSWORD: android # key store password
-  KEYSTORE_KEY_ALIAS: androiddebugkey # key store key alias
-  KEYSTORE_KEY_PASSWORD: android # key store key password
+```base
+yarn run build:alipay
 ```
 
-For the security of your app, please regenerate the .keystore file and store the password in your github encrypted secrets.
-#### Read more
+---
 
-1. [app signing](https://developer.android.com/studio/publish/app-signing)
-2. [encrypted-secrets](https://docs.github.com/en/actions/reference/encrypted-secrets)
+## 基本规范{#3}
 
-## links
+### 编码规约
 
-0. [template source code](https://github.com/NervJS/taro-project-templates/tree/v4.0/react-native)
-1. [sample project](https://github.com/wuba/taro-playground)
+- [阿里通用前端文档](https://github.com/alibaba/f2e-spec/blob/main/docs/coding/javascript.zh.md)
+
+### 命名规范
+
+- css 类名统一 **小写+连字符(-)** ,除非必要不允许使用标签选择器（小程序自定义组件不支持标签选择器）
+- 文件名统一 **小写+连字符(-)**
+- pages 目录页面路由层级不超过三层，按**业务模块-具体业务-页面**层级划分，页面内划分模块在页面目录同级新建 components 文件夹
+- 图片命名规范 下划线分割 图片使用 **页面名\_图片名@2x** @后是图片倍数
+
+### 配置和变量规范
+
+- **全局环境变量**(.env) 配置通用编译时静态资
+- **全局编译配置**(config/) 配置 taro 编译配置、本地代理等
+- **全局运行时配置**(src/app.tsx) 配置 客户端运行时
+- **全局样式**(src/app.scss) 配置全局通用样式
+- **接口**(src/api) 配置接口，必须先定义再使用，不允许页面出现域名，域名集中管理在 _.env_，中间公共路径配置在 _src/utilshttp/constants_
+- **全局长缓存**(src/utils/storage) 配置本地长缓存，必须先定义再使用，全局统一维护
+- **全局工具/配置/业务常量**(src/constants) 配置通用常量（id、密钥、下拉选项、色值等），原则上页面内不允许出现硬编码（魔法字符串）
+
+### 字体图标和图片规范
+
+- 图片超过 50kb 必须使用网络图片
+- 字体图标必须使用 iconfont
+
+### Git 规范
+
+#### Git 工作流
+
+- [阿里 AoneFlow](https://juejin.cn/post/6935696994455273503?searchId=202401221235045F8345FF428960D7DF34#heading-1)
+
+#### commit 规范
+
+- commit 格式
+
+```base
+  <type>(<scope>): <subject>
+```
+
+- commit 例子
+
+```base
+  feat(blog): add comment section
+```
+
+- 提交分类(type)
+
+> **build** 变更项目构建或外部依赖（例如 webpack、gulp、npm 等）
+> **chore** 构建过程或辅助工具的变动
+> **ci** 更改持续集成软件的配置文件和 package 中的 **scripts** 命令，例如 scopes: Travis, Circle 等
+> **docs** 文档变更
+> **feat** 新功能
+> **fix** 修补 bug
+> **perf** 改善性能
+> **refactor** 重构（即不是新增功能，也不是修改 bug 的代码变动）
+> **revert** 代码回退
+> **style** 格式（不影响代码运行的变动）
+> **test** 增加测试
+
+- 绕过 commit 校验
+
+```base
+git commit --no-verify
+```
+
+---
+
+## 注意
+
+- 根目录下的 36b680c934762f08276712709164915d.html 文件，为支付宝小程序跳转到 h5-合同签署完成页面的域名配置所需的文件，勿删。
+- pages/appxxxxx 开头的目录路径不能随意改动
+
+## 文档{#4}
+
+- [设计图](https://lanhuapp.com/web/#/item/project/stage?pid=f04f8d49-0e27-4095-8905-16071a49e166&image_id=006b158d-d232-4cc3-98f2-f4729238b64c&tid=80eb586d-58e6-4ec4-b552-4c2d127649f6)
+- [iconfont](https://www.iconfont.cn/manage/index?spm=a313x.home_index.i3.23.1e113a818B3J5U&manage_type=myprojects&projectId=4381539)

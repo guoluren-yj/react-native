@@ -1,7 +1,7 @@
 {
   "miniprogramRoot": "./dist",
   "projectname": "crm",
-  "description": "基于RN创建的taroApp项目",
+  "description": "hr-crm-app",
   "appid": "touristappid",
   "setting": {
     "urlCheck": true,

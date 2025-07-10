@@ -1,10 +1,10 @@
 // 新建一个函数组件
-import React, { useMemo, useState } from "react";
-import { View, Text } from "@tarojs/components";
-import Taro from "@tarojs/taro";
+import React, { useMemo, useState } from 'react';
+import { View, Text } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 
 const home = () => {
-    return <View>客户</View>
-}
+  return <View>客户</View>;
+};
 
 export default home;

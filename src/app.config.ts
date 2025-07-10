@@ -3,7 +3,7 @@ export default defineAppConfig({
     'pages/tabbar/active-home/index',
     'pages/tabbar/clue/index',
     'pages/tabbar/client/index',
-    'pages/tabbar/information/index',
+    'pages/tabbar/information/index'
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -42,7 +42,7 @@ export default defineAppConfig({
         text: '消息',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'
-      },
+      }
     ]
-  },
-})
+  }
+});

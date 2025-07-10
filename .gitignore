@@ -70,3 +70,9 @@ yarn-error.log
 
 ## taro-react-native-release
 !release/** 
+
+dist/
+deploy_versions/
+.temp/
+.rn_temp/
+*.local
