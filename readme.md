@@ -32,6 +32,7 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 | ├── config 业务配置
 | ├── components 公共组件（不区业务组件和 ui 组件）
 | ├── constants 业务常量（包含公共枚举值和公共静态值）
+| ├── locales 多语言翻译文件
 | ├── store redux
 | ├── styles 公共样式、iconfont类
 | ├── utils 工具函数
@@ -40,6 +41,7 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 | | ├── auth token 权限工具
 | | ├── date-util 日期工具函数
 | | ├── sso 单点登录工具函数
+| | ├── i18n 多语言工具函数
 | | ├── system 客户端系统信息工具函数
 | | ├── is 判断工具函数
 | | ├── tools 其他常用工具函数

@@ -11,16 +11,38 @@ export enum StorageKeys {
 }
 
 /** 设置全局本地长缓存 */
-export const setStorage = (key: ToUnion<typeof StorageKeys>, value: any) => {
+export const setStorage = async (
+  key: ToUnion<typeof StorageKeys>,
+  value: Recordable,
+  callback?: (value: Recordable) => void
+) => {
   if (!Object.values(StorageKeys).includes(key as StorageKeys)) {
-    return;
+    return Promise.reject();
   }
-  Taro.setStorageSync(`${EVN_PREFIX}-${key}`, JSON.stringify(value));
+  const res = await Taro.setStorage({
+    key: `${EVN_PREFIX}-${key}`,
+    data: JSON.stringify(value)
+  });
+  if (res.errMsg) {
+    return Promise.reject(res.errMsg);
+  } else {
+    callback?.(value);
+    return Promise.resolve(value);
+  }
 };
 
 /** 获取全局本地长缓存 */
-export const getStorage = (key: ToUnion<typeof StorageKeys>) => {
-  return Taro.getStorageSync(`${EVN_PREFIX}-${key}`) ? JSON.parse(Taro.getStorageSync(`${EVN_PREFIX}-${key}`)) : null;
+export const getStorage = async (key: ToUnion<typeof StorageKeys>, callback?: (value: Recordable) => void) => {
+  const res: any = await Taro.getStorage({
+    key: `${EVN_PREFIX}-${key}`
+  });
+  if (res.errMsg) {
+    return Promise.reject(res.errMsg);
+  } else {
+    const result = res.data ? JSON.parse(res.data) : null;
+    callback?.(result);
+    return Promise.resolve(result);
+  }
 };
 
 /** 删除全局本地长缓存 */
