@@ -10,12 +10,11 @@ import './app.scss';
 initLanguage();
 
 const App = (props: PropsWithChildren) => {
-  // 取后续redux存的多语言文件
-  const currentLocale = {};
   return (
-    <AntdProvider locale={currentLocale}>
-      <Provider store={store}>{props.children}</Provider>
-    </AntdProvider>
+    <Provider store={store}>
+      {/* 多语言包裹 */}
+      <AntdProvider locale={store.getState()?.locale.language}>{props.children}</AntdProvider>
+    </Provider>
   );
 };
 

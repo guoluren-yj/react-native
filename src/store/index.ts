@@ -1,13 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import appReducer, { AppState } from './reducer/app-reducer.ts';
+import LocaleReducer, { LocaleState } from './reducer/locale.ts';
+import UserReducer, { UserState } from './reducer/user.ts';
 
 export interface IStore {
-  app: AppState;
+  user: UserState;
+  locale: LocaleState;
 }
 
 export const store = configureStore({
   reducer: {
-    app: appReducer // 合并多个 Reducer
+    user: UserReducer, // 全局用户信息
+    locale: LocaleReducer // 多语言
   }
 });
