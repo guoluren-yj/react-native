@@ -11,11 +11,11 @@ export enum StorageKeys {
 }
 
 /** 设置全局本地长缓存 */
-export const setStorage = (
+export const setStorage = <T = any>(
   key: ToUnion<typeof StorageKeys>,
-  value: Recordable,
-  callback?: (value: Recordable) => void
-) => {
+  value: T,
+  callback?: (value: T) => void
+): Promise<T> => {
   return new Promise((resolve, reject) => {
     if (!Object.values(StorageKeys).includes(key as StorageKeys)) {
       return reject();
@@ -35,7 +35,7 @@ export const setStorage = (
 };
 
 /** 获取全局本地长缓存 */
-export const getStorage = (key: ToUnion<typeof StorageKeys>, callback?: (value: Recordable) => void) => {
+export const getStorage = <T = any>(key: ToUnion<typeof StorageKeys>, callback?: (value: T) => void): Promise<T> => {
   return new Promise((resolve, reject) => {
     Taro.getStorage({
       key: `${EVN_PREFIX}-${key}`,

@@ -1,0 +1,30 @@
+/*只针对taroify做变量覆盖，不作为项目内全局变量，使用方法：小程序需要在页面根节点加上 样式类名 theme */
+.theme {
+  --black: #000;
+  --white: #fff;
+  --gray-1: #f8f8f8;
+  --gray-2: #f1f1f1;
+  --gray-3: #e6e6e6;
+  --gray-4: #d8d8d8;
+  --gray-5: #ccc;
+  --gray-6: #999;
+  --gray-7: #666;
+  --gray-8: #333;
+  --red: #f33f3f;
+  --blue: #00b6fd;
+  --orange: #ffbf00;
+  --orange-dark: #ff7e00;
+  --orange-light: #fffbe8;
+  --green: #18be6b;
+  --primary-color: var(--blue);
+  --success-color: var(--green);
+  --danger-color: var(--red);
+  --warning-color: var(--orange);
+  --text-color: var(--gray-8);
+  --active-color: var(--gray-2);
+  --background-color: var(--gray-1);
+  --border-color: var(--gray-3);
+  --button-height-small: 56px;
+  --button-height-medium: 84px;
+  --cell-title-font-size-large: 28px;
+}
