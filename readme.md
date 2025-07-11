@@ -10,7 +10,7 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 
 ## 1. 框架{#1}
 
-## taro + react + react native + ant-design-rn + webpack + ts + sass
+## Taro + React + React Native + Ant Design Mobile RN + Redux Toolkit + Webpack + TS + Sass
 
 ---
 
@@ -33,13 +33,14 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 | ├── components 公共组件（不区业务组件和 ui 组件）
 | ├── constants 业务常量（包含公共枚举值和公共静态值）
 | ├── store redux
-| ├── styles 公共样式
+| ├── styles 公共样式、iconfont类
 | ├── utils 工具函数
 | | ├── hooks 公共 hook 工具
 | | ├── http 请求 http 工具封装
 | | ├── auth token 权限工具
-| | ├── constants 常量
 | | ├── date-util 日期工具函数
+| | ├── sso 单点登录工具函数
+| | ├── system 客户端系统信息工具函数
 | | ├── is 判断工具函数
 | | ├── tools 其他常用工具函数
 | | ├── storage 本地缓存工具函数
@@ -195,7 +196,7 @@ git commit --no-verify
 
 ## 注意{#6}
 
-暂无
+- 接口生成工具使用pont [参考文档](https://github.com/alibaba/pont?tab=readme-ov-file)
 
 ---
 

@@ -1,9 +1,10 @@
 {
   "i18n-ally.localesPaths": [
-      "src/utils/locales",
-      "dbaeumer.vscode-eslint",
-      "esbenp.prettier-vscode",
-      "mariusalchimavicius.json-to-ts",
-      "editorconfig.editorconfig"
+    "src/utils/locales",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "mariusalchimavicius.json-to-ts",
+    "editorconfig.editorconfig",
+    "jasonhzq.vscode-pont"
   ]
 }
