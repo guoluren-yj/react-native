@@ -1,31 +1,51 @@
 // 新建一个函数组件
-import { IStore, store } from '@/src/store/index';
-import { setDebug } from '@/src/store/reducer/app-reducer';
-import { changeLanguage } from '@/src/utils/i18n';
-import { Button } from '@ant-design/react-native';
-import { View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
-import { useEffect } from 'react';
+import { Button, Drawer } from '@ant-design/react-native';
+import { ScrollView, View } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Provider, useDispatch, useSelector } from 'react-redux';
+
+import DrawerContent from './components/drawer-content';
+import { Header } from '@/src/components/Header';
 
 const mapStateToProps = (app: any) => ({
   app: app
 });
 
 const Home = () => {
-  const { t } = useTranslation();
+  const drawer: any = useRef();
+
+  const onOpenChange = (isOpen: any) => {
+    console.log('111');
+    if (!isOpen) Taro.showTabBar({ animation: false });
+  };
+
+  useDidShow(() => {
+    console.log('componentDidShow');
+  });
 
   return (
-    <View>
-      <Button
-        onPress={() => {
-          console.log('123', t('pages.client.text'));
-        }}
-      >
-        点击1111
-      </Button>
-    </View>
+    <Drawer
+      sidebar={<DrawerContent />}
+      position='left'
+      open={false}
+      drawerRef={(el: any) => (drawer.current = el)}
+      onOpenChange={onOpenChange}
+      drawerBackgroundColor='#ccc'
+    >
+      <View style={{ flex: 1 }}>
+        <Header title='首页111' />
+        <Button
+          onPress={() => {
+            Taro.hideTabBar({ animation: false });
+            drawer.current && drawer.current?.openDrawer();
+          }}
+        >
+          Open drawer
+        </Button>
+      </View>
+    </Drawer>
   );
 };
 
