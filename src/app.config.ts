@@ -1,5 +1,5 @@
 export default defineAppConfig({
-  pages: ['pages/home/index', 'pages/clue/index', 'pages/client/index', 'pages/information/index'],
+  pages: ['pages/home/index', 'pages/clue/index', 'pages/client/list/index', 'pages/information/index'],
   window: {
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#fff',
@@ -27,7 +27,7 @@ export default defineAppConfig({
         selectedIconPath: './assets/images/tab_job_active@2x.png'
       },
       {
-        pagePath: 'pages/client/index',
+        pagePath: 'pages/client/list/index',
         text: '客户',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'
