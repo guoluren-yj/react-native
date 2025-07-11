@@ -1,9 +1,9 @@
 {
   "extends": "@react-native/typescript-config/tsconfig.json",
   "compilerOptions": {
-    "jsx": "react-jsx", // 或 "react-jsx"（React 17+ 推荐）
     "paths": {
-      "@/src/*": ["./src/*"],
-    }
+      "@/src/*": ["./src/*"]
+    },
+    "types": ["react-native"]
   }
 }

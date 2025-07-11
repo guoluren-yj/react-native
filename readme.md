@@ -1,151 +1,205 @@
-React Native Template for Taro
-====
+# 项目说明
 
-## requirement
+Saas 平台-招聘业务线-Crm 服务-App 产品
 
-0. taro: `@tarojs/cli@^3.5.0`
-1. framework: 'react'
-## quick start
+---
 
-### install react native library
-> install peerDependencies of `@tarojs/taro-rn` `@tarojs/components-rn` and `@tarojs/router-rn`, it will also run `post-install`. please modify and run `upgradePeerdeps` script when you change taro version.
-> 
-> **run this script after project inited.**
+## 导航
 
-`pnpm upgradePeerdeps`
+[框架](#1) [目录](#2) [环境](#3) [启动](#4) [规范](#5) [注意](#6) [文档](#7)
 
-### pod install
-> run this script when you add new react native library or update react native library version.
-> 
-> see [pod-install](https://www.npmjs.com/package/pod-install) for more infomation.
+## 1. 框架{#1}
 
-`pnpm podInstall`
+## taro + react + react native + ant-design-rn + webpack + ts + sass
 
-### start ios app
+---
 
-`pnpm ios`
+## 2. 目录{#2}
 
-### start android app
+├── dist 编译结果目录
+├── husky git 钩子配置（配置 git 提交检验规范）
+├── .swc 临时目录，缓存 taro 相关数据，启动项目后生成
+├── .vscode vscode 项目级配置，目前配置了导入项目时自动推荐安装项目必要 vscode 插件
+|
+├── config 项目编译配置目录
+| ├── index.js 默认配置
+| ├── dev.js 开发环境配置
+| └── prod.js 生产环境配置
+|
+├── src 源码目录
+| ├── api 项目接口配置，页面使用接口需在此提前定义
+| ├── assets 静态资源 图片 图标
+| ├── config 业务配置
+| ├── components 公共组件（不区业务组件和 ui 组件）
+| ├── constants 业务常量（包含公共枚举值和公共静态值）
+| ├── store redux
+| ├── styles 公共样式
+| ├── utils 工具函数
+| | ├── hooks 公共 hook 工具
+| | ├── http 请求 http 工具封装
+| | ├── auth token 权限工具
+| | ├── constants 常量
+| | ├── date-util 日期工具函数
+| | ├── is 判断工具函数
+| | ├── tools 其他常用工具函数
+| | ├── storage 本地缓存工具函数
+| | ├── upload 文件上传工具函数
+| | └── validate 正则或校验工具
+| ├── pages 页面文件目录
+| | ├── user 页面所属业务领域（约定式路由一级路由）
+| | | ├── role 页面所属业务模块（约定式路由二级路由）
+| | | | ├── list 页面所属业务功能（约定式路由叶子级路由，最终路由结点）
+| | | | | ├── index.ts 页面逻辑
+| | | | | ├── index.module.scss 页面样式
+| | | | | └── index.config.ts 页面配置
+| |
+| ├── app.ts 项目入口文件
+| ├── app.scss 项目总通用样式
+| └── app.config.ts 项目入口配置
+|
+├── project.config.json 微信小程序项目配置 project.config.json
+├── project.tt.json 抖音小程序项目配置 project.tt.json
+├── project.swan.json 百度小程序项目配置 project.swan.json
+├── project.qq.json QQ 小程序项目配置 project.qq.json
+|
+├── types 全局公共类型
+├── .editorconfig vscode 编辑器文本配置
+├── .env.xxx 环境变量配置（接口请求域名等）
+├── babel.config.js Babel 配置
+├── tsconfig.json TypeScript 配置
+├── .eslintrc.js ESLint 配置
+├── .prettierrc.js prettier 配置
+├── commitlint.config.js git 提交规范 配置
+├── tsconfig.json ts 配置
+└── package.json
 
-`pnpm android`
+---
 
-### start bundler
+## 3. 环境{#3}
 
-`pnpm start`
+### 环境变量
 
-### more infomations
+| 变量        | 解释              |
+| ----------- | ----------------- |
+| development | 测试环境-测试接口 |
+| staging     | 测试环境-生产接口 |
+| production  | 生产环境-生产接口 |
 
-0. [development process of taro react native](https://docs.taro.zone/docs/next/react-native)
-1. [github](https://github.com/NervJS/taro)
+### 环境依赖
 
-## release
+- **node: version 20.0.0+**
+- **yarn: version 1.22.22+**
+- **@tarojs/cli 4.1.3**
 
-### build ios bundle
+### vscode 插件依赖
 
-`pnpm build:rn --platform ios`
+- prettier
+- eslint
+- editorconfig
 
-### build Android bundle
+---
 
-`pnpm build:rn --platform android`
+## 4. 启动{#4}
 
-### release ios APP
+- 初始化项目
 
-see [publishing-to-app-store](https://reactnative.cn/docs/publishing-to-app-store) for details.
-
-### release android apk
-
-see [signed-apk-android](https://reactnative.cn/docs/signed-apk-android) for details.
-
-## github workflows
-> use github actions to build your apps. this template include basic github action config.
-
-see [.github/workflows](.github/workflows) for details.
-
-### events
-
-we assemble debug and release product for both android and ios when you push or pull request on master branch by default. design your own workflows by modify [.github/workflows](.github/workflows) files.
-
-see [events-that-trigger-workflows](https://docs.github.com/en/actions/reference/events-that-trigger-workflows) 
-### ios
-
-#### configuration
-
-Modify the following configuration items for package and publish your app.
-
-> [.github/workflows/assemble_ios_debug.yml](.github/workflows/assemble_ios_debug.yml)
-> [.github/workflows/assemble_ios_release.yml](.github/workflows/assemble_ios_release.yml)
-
-```yml
-env:
-  APP_ID: com.taro.demo # Application Product Bundle Identifier
-  APP_NAME: Taro Demo # The Display Name of your app
-  VERSION_NUMBER: 1.0.0 # Application version number
-  BUILD_NUMBER: 1.0.0.0 # Application build number, used by release only.
-  TEAM_ID: XXXXXXXXXX # Team ID, is used when upgrading project
-  PROVISIONING_PROFILE_SPECIFIER: Product_profile # Provisioning profile name to use for code signing
-  CODE_SIGN_IDENTITY: iPhone Distribution # Code signing identity type (iPhone Developer, iPhone Distribution)
-  SIGNING_CERTIFICATE_P12_DATA: ${{secrets.RELEASE_SIGNING_CERTIFICATE_P12_DATA}}
-  SIGNING_CERTIFICATE_PASSWORD: ${{secrets.RELEASE_SIGNING_CERTIFICATE_PASSWORD}}
-  PROVISIONING_PROFILE_DATA: ${{secrets.RELEASE_PROVISIONING_PROFILE_DATA}}
-  APP_STORE_CONNECT_USERNAME: ${{secrets.APP_STORE_CONNECT_USERNAME}} # This secret should be set to the Apple ID of your developer account, used by release only.
-  APP_STORE_CONNECT_PASSWORD: ${{secrets.APP_STORE_CONNECT_PASSWORD}} # used by release only.
+```base
+yarn install
+yarn upgradePeerdeps
 ```
 
-values like ${{secrets.xxxxx}} are manually generated and store in your github encrypted secrets.
+- 开发调试
 
-##### SIGNING_CERTIFICATE_P12_DATA
-
-`cat Certificates.p12 | base64 | pbcopy`
-
-##### SIGNING_CERTIFICATE_PASSWORD
-
-encryption password of your Personal Information Exchange (.p12)
-
-##### PROVISIONING_PROFILE_DATA
-
-`cat profile.mobileprovision | base64 | pbcopy`
-
-##### APP_STORE_CONNECT_PASSWORD
-
-This secret should be set to an application-specific password for your Apple ID account. Follow [these instructions](https://support.apple.com/en-us/HT204397) to create an application-specific password.
-
-#### Read more
-
-1. [deploy an ios app to testflight or the app store using github actions](https://betterprogramming.pub/deploy-an-ios-app-to-testflight-or-the-app-store-using-github-actions-c4d7082b1430)
-2. [encrypted-secrets](https://docs.github.com/en/actions/reference/encrypted-secrets)
-3. [fastlane](https://docs.fastlane.tools/)
-
-### android
-
-#### configuration
-
-Modify the following configuration items for package and publish your app.
-
-> [.github/workflows/assemble_android_debug.yml](.github/workflows/assemble_android_debug.yml)
-> [.github/workflows/assemble_android_release.yml](.github/workflows/assemble_android_release.yml)
-
-```yml
-env:
-  APP_ID: com.taro.demo  # Application Product Bundle Identifier
-  APP_NAME: Taro Demo  # The Display Name of your app
-  APP_ICON: ic_launcher  # The Application icon of your app
-  APP_ROUND_ICON: ic_launcher_round  # The Application round icon of your app
-  APP_ABI_FILTERS: armeabi-v7a, arm64-v8a # App abi filters
-  VERSION_NAME: 1.0.0 # version name
-  VERSION_CODE: 10 # version code
-  KEYSTORE_FILE: debug.keystore # key store file
-  KEYSTORE_PASSWORD: android # key store password
-  KEYSTORE_KEY_ALIAS: androiddebugkey # key store key alias
-  KEYSTORE_KEY_PASSWORD: android # key store key password
+```base
+yarn run dev:rn
 ```
 
-For the security of your app, please regenerate the .keystore file and store the password in your github encrypted secrets.
-#### Read more
+- 发版(正式版)
 
-1. [app signing](https://developer.android.com/studio/publish/app-signing)
-2. [encrypted-secrets](https://docs.github.com/en/actions/reference/encrypted-secrets)
+```base
+yarn run build:rn
+cd android && ./gradlew assembleRelease
+```
 
-## links
+---
 
-0. [template source code](https://github.com/NervJS/taro-project-templates/tree/v4.0/react-native)
-1. [sample project](https://github.com/wuba/taro-playground)
+## 规范{#5}
+
+### 编码
+
+- [阿里通用前端文档](https://github.com/alibaba/f2e-spec/blob/main/docs/coding/javascript.zh.md)
+
+### 命名
+
+- css 类名统一 **小写+连字符(-)** ,除非必要不允许使用标签选择器（小程序自定义组件不支持标签选择器）
+- 文件名统一 **小写+连字符(-)**
+- pages 目录页面路由层级不超过三层，按**业务模块-具体业务-页面**层级划分，页面内划分模块在页面目录同级新建 components 文件夹
+- 图片命名规范 下划线分割 图片使用 **页面名\_图片名@2x** @后是图片倍数
+
+### 配置和变量
+
+- **全局环境变量**(.env) 配置通用编译时静态资
+- **全局编译配置**(config/) 配置 taro 编译配置、本地代理等
+- **全局运行时配置**(src/app.tsx) 配置 客户端运行时
+- **全局样式**(src/app.scss) 配置全局通用样式
+- **接口**(src/api) 配置接口，必须先定义再使用，不允许页面出现域名，域名集中管理在 _.env_，中间公共路径配置在 _src/utilshttp/constants_
+- **全局长缓存**(src/utils/storage) 配置本地长缓存，必须先定义再使用，全局统一维护
+- **全局工具/配置/业务常量**(src/constants) 配置通用常量（id、密钥、下拉选项、色值等），原则上页面内不允许出现硬编码（魔法字符串）
+
+### 字体图标和图片
+
+- 图片超过 50kb 必须使用网络图片
+- 字体图标必须使用 iconfont
+
+### Git
+
+#### Git 工作流
+
+- [阿里 AoneFlow](https://juejin.cn/post/6935696994455273503?searchId=202401221235045F8345FF428960D7DF34#heading-1)
+
+#### commit 规范
+
+- commit 格式
+
+```base
+  type(scope?): content
+```
+
+- commit 例子
+
+```base
+  feat(blog): add comment section
+```
+
+- 提交分类(type)
+
+> **build** 变更项目构建或外部依赖（例如 webpack、gulp、npm 等）
+> **chore** 构建过程或辅助工具的变动
+> **ci** 更改持续集成软件的配置文件和 package 中的 **scripts** 命令，例如 scopes: Travis, Circle 等
+> **docs** 文档变更
+> **feat** 新功能
+> **fix** 修补 bug
+> **perf** 改善性能
+> **refactor** 重构（即不是新增功能，也不是修改 bug 的代码变动）
+> **revert** 代码回退
+> **style** 格式（不影响代码运行的变动）
+> **test** 增加测试
+
+- 绕过 commit 校验
+
+```base
+git commit --no-verify
+```
+
+---
+
+## 注意{#6}
+
+暂无
+
+---
+
+## 文档{#7}
+
+- [设计图](https://lanhuapp.com/web/#/item/project/stage?pid=f04f8d49-0e27-4095-8905-16071a49e166&image_id=006b158d-d232-4cc3-98f2-f4729238b64c&tid=80eb586d-58e6-4ec4-b552-4c2d127649f6)
+- [iconfont](https://www.iconfont.cn/manage/index?spm=a313x.home_index.i3.23.1e113a818B3J5U&manage_type=myprojects&projectId=4381539)
