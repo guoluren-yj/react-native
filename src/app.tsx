@@ -12,8 +12,10 @@ initLanguage();
 const App = (props: PropsWithChildren) => {
   return (
     <Provider store={store}>
-      {/* 多语言包裹 */}
-      <AntdProvider locale={store.getState()?.locale.language}>{props.children}</AntdProvider>
+      {/* 多语言、主题配置 */}
+      <AntdProvider locale={store.getState()?.locale.language} theme={{}}>
+        {props.children}
+      </AntdProvider>
     </Provider>
   );
 };
