@@ -9,21 +9,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import DrawerContent from './components/drawer-content';
 import { Header } from '@/src/components/Header';
 
+import useModel from './model';
+
 const mapStateToProps = (app: any) => ({
   app: app
 });
 
 const Home = () => {
-  const drawer: any = useRef();
-
-  const onOpenChange = (isOpen: any) => {
-    console.log('111');
-    if (!isOpen) Taro.showTabBar({ animation: false });
-  };
-
-  useDidShow(() => {
-    console.log('componentDidShow');
-  });
+  const { drawer, onOpenChange } = useModel();
 
   return (
     <Drawer
