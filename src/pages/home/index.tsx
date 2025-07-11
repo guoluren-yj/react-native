@@ -4,7 +4,7 @@ import { ScrollView, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Provider, useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import DrawerContent from './components/drawer-content';
 import { Header } from '@/src/components/Header';
