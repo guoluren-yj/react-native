@@ -1,15 +1,17 @@
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 
-// // 扩展 dayjs 功能
-dayjs.extend(utc);
-dayjs.extend(timezone);
-dayjs.extend(customParseFormat);
-
 const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
 const DATE_FORMAT = 'YYYY-MM-DD';
+
+/** 初始化时间工具 */
+export const initDateUtil = () => {
+  dayjs.extend(utc);
+  dayjs.extend(timezone);
+  dayjs.extend(customParseFormat);
+};
 
 /** 是否是有效时间格式 */
 const isValidDate = (date?: any) => {
@@ -37,13 +39,8 @@ export const formatToDate = (date?: dayjs.ConfigType, format = DATE_FORMAT): str
   }
   return dayjs(date).format(format);
 };
-/**
- *
- *
- * @param {dayjs.ConfigType} [date]
- * @param {*} [format=DATE_FORMAT]
- * @return {*}  {string}
- */
+
+/** 格式化为开始或结束时间 */
 export const formatToStartOrEnd = (date: dayjs.ConfigType, formatType: 'startOf' | 'endOf'): string => {
   if (!isValidDate(date)) {
     return '';

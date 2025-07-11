@@ -1,0 +1,300 @@
+// ================================= component =========================================
+
+.page-container {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+// ================================= margin =========================================
+
+.mt-0 {
+  margin-top: $gap-0;
+}
+
+.mt-10 {
+  margin-top: $gap-10;
+}
+
+.mt-20 {
+  margin-top: $gap-20;
+}
+
+.mt-16 {
+  margin-top: $gap-16;
+}
+
+.mt-24 {
+  margin-top: $gap-24;
+}
+
+.mt-32 {
+  margin-top: $gap-32;
+}
+
+.mr-10 {
+  margin-right: $gap-10;
+}
+
+.mr-12 {
+  margin-right: $gap-12;
+}
+
+.mr-16 {
+  margin-right: $gap-16;
+}
+
+.mb-10 {
+  margin-bottom: $gap-10;
+}
+
+.mb-12 {
+  margin-bottom: $gap-12;
+}
+
+.mb-16 {
+  margin-bottom: $gap-16;
+}
+
+.mb-20 {
+  margin-bottom: $gap-20;
+}
+
+.mb-24 {
+  margin-bottom: $gap-24;
+}
+
+.mb-28 {
+  margin-bottom: $gap-28;
+}
+
+.mb-32 {
+  margin-bottom: $gap-32;
+}
+
+.mb-48 {
+  margin-bottom: $gap-48;
+}
+
+.mx-0 {
+  margin-left: $gap-0;
+  margin-right: $gap-0;
+}
+
+.mx-32 {
+  margin-left: $gap-32;
+  margin-right: $gap-32;
+}
+
+.m-32 {
+  margin: $gap-32;
+}
+
+// ================================= border =========================================
+
+.rounded-16 {
+  border-radius: $radius-16;
+}
+
+.border-outline {
+  border: 1px solid $color-gray-3;
+}
+
+// ================================= padding =========================================
+.pt-32 {
+  padding-top: $gap-32;
+}
+
+.pl-24 {
+  padding-left: $gap-24;
+}
+
+.pl-32 {
+  padding-left: $gap-32;
+}
+
+.px-10 {
+  padding-left: $gap-10;
+  padding-right: $gap-10;
+}
+
+.px-20 {
+  padding-left: $gap-20;
+  padding-right: $gap-20;
+}
+
+.px-32 {
+  padding-left: $gap-32;
+  padding-right: $gap-32;
+}
+
+.p-16 {
+  padding: $gap-16;
+}
+
+// ================================= display =========================================
+.block {
+  display: block;
+}
+
+// ================================= flex =========================================
+.flex {
+  display: flex;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+.justify-start {
+  justify-content: start;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.flex-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+// ================================= line =========================================
+.line-top {
+  @include border(top, 1px, solid, $color-gray-3);
+}
+
+.line-bottom {
+  @include border(bottom, 1px, solid, $color-gray-3);
+}
+
+// ================================= text layout =========================================
+
+.text-center {
+  text-align: center;
+}
+
+.leading-20 {
+  line-height: $leading-20;
+}
+
+.leading-24 {
+  line-height: $leading-24;
+}
+
+.leading-28 {
+  line-height: $leading-28;
+}
+
+.leading-32 {
+  line-height: $leading-32;
+}
+
+.leading-36 {
+  line-height: $leading-36;
+}
+
+// ================================= font weight =========================================
+.font-normal {
+  font-weight: $font-normal;
+}
+
+.font-bold {
+  font-weight: $font-bold;
+}
+
+// ================================= text color =========================================
+.text-blue {
+  color: $color-blue;
+}
+
+.text-green {
+  color: $color-green;
+}
+
+.text-red {
+  color: $color-red;
+}
+
+.text-yellow {
+  color: $color-yellow;
+}
+
+.text-orange {
+  color: $color-orange;
+}
+
+.text-tip {
+  color: $color-gray-5;
+}
+
+.text-arrow {
+  color: $color-gray-4;
+}
+
+// ================================= font size =========================================
+.fs-20 {
+  font-size: $text-20;
+}
+
+.fs-24 {
+  font-size: $text-24;
+}
+
+.fs-28 {
+  font-size: $text-28;
+}
+
+.fs-32 {
+  font-size: $text-32;
+}
+
+.fs-36 {
+  font-size: $text-36;
+}
+
+// ================================= background =========================================
+.bg-gray {
+  background-color: $color-bg;
+}
+
+.bg-white {
+  background-color: $color-white;
+}
+
+.bg-transparent {
+  background-color: transparent;
+}
+
+// ================================= shadow =========================================
+.shadow {
+  /* 阴影相关属性 */
+  // shadowOffset: {width: 0, height: 5},
+  // shadowOpacity: 0.5,
+  // shadowRadius: 5,
+  // shadowColor: Color.CMHeaderBgColor,
+  /* android 灰色阴影 */
+  elevation: 4;
+}

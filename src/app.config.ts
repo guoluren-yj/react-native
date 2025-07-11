@@ -1,5 +1,11 @@
 export default defineAppConfig({
-  pages: ['pages/home/index', 'pages/clue/index', 'pages/client/list/index', 'pages/information/index'],
+  pages: [
+    'pages/home/index',
+    'pages/clue/list/index',
+    'pages/clue/detail/index',
+    'pages/client/list/index',
+    'pages/information/index'
+  ],
   window: {
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#fff',
@@ -21,7 +27,7 @@ export default defineAppConfig({
         selectedIconPath: './assets/images/tab_job_active@2x.png'
       },
       {
-        pagePath: 'pages/clue/index',
+        pagePath: 'pages/clue/list/index',
         text: '线索',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'

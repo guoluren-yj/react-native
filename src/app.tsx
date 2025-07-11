@@ -1,6 +1,8 @@
 import { store } from '@/src/store';
+import { initDateUtil } from '@/src/utils/date-util';
 import { initLanguage } from '@/src/utils/i18n';
 import { Provider as AntdProvider } from '@ant-design/react-native';
+import { useLaunch } from '@tarojs/taro';
 import { PropsWithChildren } from 'react';
 import { Provider } from 'react-redux';
 
@@ -8,8 +10,30 @@ import './app.scss';
 
 // 初始化i18next配置
 initLanguage();
+// 初始化时间工具
+initDateUtil();
 
 const App = (props: PropsWithChildren) => {
+  /** 初始化App配置 */
+  const initAppConfig = () => {};
+
+  /** 初始化全局字典 */
+  const initDictionary = () => {};
+
+  /** 初始化用户信息 */
+  const initUserInfo = () => {};
+
+  /** 初始化用户App配置 */
+  const initUserAppConfig = () => {};
+
+  /** 初始化更新程序 */
+  const initUpdateProgram = () => {};
+
+  /** 应用启动 */
+  useLaunch(() => {
+    console.info('<==== app launched ====>');
+  });
+
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}

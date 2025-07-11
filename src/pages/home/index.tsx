@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import DrawerContent from './components/drawer-content';
-import { Header } from '@/src/components/Header';
 
 import useModel from './model';
 
@@ -28,7 +27,6 @@ const Home = () => {
       drawerBackgroundColor='#ccc'
     >
       <View style={{ flex: 1 }}>
-        <Header title='首页111' />
         <Button
           onPress={() => {
             Taro.hideTabBar({ animation: false });

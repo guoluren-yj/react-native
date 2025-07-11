@@ -35,6 +35,7 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 | ├── locales 多语言翻译文件
 | ├── store redux
 | ├── styles 公共样式、iconfont类
+| ├── theme 主题变量（全局样式、ui库主题切换）
 | ├── utils 工具函数
 | | ├── hooks 公共 hook 工具
 | | ├── http 请求 http 工具封装
@@ -111,18 +112,30 @@ yarn install
 yarn upgradePeerdeps
 ```
 
-- 开发调试
+- 真机开发调试
 
 ```base
 yarn run dev:rn
+壳app连接服务(调试菜单内设置)
+```
+
+- 模拟器开发调试
+
+```base
+yarn run android
+新开启的终端内 输入i 开启ios调试 输入a 开启android调试
 ```
 
 - 发版(正式版)
 
 ```base
+以安卓为例
 yarn run build:rn
 cd android && ./gradlew assembleRelease
+输出的apk安装包位于 android/app/build/outputs/apk/release/xxx.apk
 ```
+
+详细操作请参考Taro官网文档 React Native 端开发流程[Taro官网](https://docs.taro.zone/docs/react-native)
 
 ---
 
@@ -134,10 +147,13 @@ cd android && ./gradlew assembleRelease
 
 ### 命名
 
-- css 类名统一 **小写+连字符(-)** ,除非必要不允许使用标签选择器（小程序自定义组件不支持标签选择器）
-- 文件名统一 **小写+连字符(-)**
-- pages 目录页面路由层级不超过三层，按**业务模块-具体业务-页面**层级划分，页面内划分模块在页面目录同级新建 components 文件夹
-- 图片命名规范 下划线分割 图片使用 **页面名\_图片名@2x** @后是图片倍数
+- css 类名： 使用BEM标准 [参考文档](https://juejin.cn/post/7373946076761964581?searchId=20250712012113060EB0EB4C72A71242F1)
+- 文件名和目录名：统一 **小写+连字符(-)**
+  **注意**(pages 目录页面路由层级最大三层，按 **业务模块-具体业务-页面** 层级划分，页面内划分模块在页面目录同级新建 components 文件夹，跨页面公用组件直接提取到 src/components)
+- 图片名：下划线分割，格式为 **页面名\_图片名@2x** @后是图片倍数
+- 常量名：示例 PKS_EBICYCLE_FAULT_ENABLE
+- 枚举名：大驼峰 示例 ColorVariable
+- Ts类型名：大驼峰 示例 ApiResponse 主要使用type定义类型
 
 ### 配置和变量
 
@@ -152,7 +168,7 @@ cd android && ./gradlew assembleRelease
 ### 字体图标和图片
 
 - 图片超过 50kb 必须使用网络图片
-- 字体图标必须使用 iconfont
+- 字体图标必须使用 iconfont 不允许使用图片
 
 ### Git
 
@@ -199,10 +215,11 @@ git commit --no-verify
 ## 注意{#6}
 
 - 接口生成工具使用pont [参考文档](https://github.com/alibaba/pont?tab=readme-ov-file)
+- 开发React Native 注意事项 [参考文档](https://docs.taro.zone/docs/react-native-remind)
 
 ---
 
 ## 文档{#7}
 
-- [设计图](https://lanhuapp.com/web/#/item/project/stage?pid=f04f8d49-0e27-4095-8905-16071a49e166&image_id=006b158d-d232-4cc3-98f2-f4729238b64c&tid=80eb586d-58e6-4ec4-b552-4c2d127649f6)
+- [设计图](https://lanhuapp.com/web/#/item/project/detailDetach?pid=a5ac6dff-b0b5-47fd-a2a4-28dd2a970171&image_id=4116c6be-262a-4c7b-990b-133c4661f620&tid=80eb586d-58e6-4ec4-b552-4c2d127649f6&project_id=a5ac6dff-b0b5-47fd-a2a4-28dd2a970171&fromEditor=true&type=image)
 - [iconfont](https://www.iconfont.cn/manage/index?spm=a313x.home_index.i3.23.1e113a818B3J5U&manage_type=myprojects&projectId=4381539)

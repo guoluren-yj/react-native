@@ -2,8 +2,8 @@
 // 基础颜色
 $color-blue: #00b6fd;
 $color-green: #18be6b;
-$color-orange: #ffbf00;
-$color-orange-dark: #ff7e00;
+$color-yellow: #ffbf00;
+$color-orange: #ff7e00;
 $color-red: #f33f3f;
 $color-black: #000;
 $color-white: #fff;
@@ -11,46 +11,61 @@ $color-gray-light: #f8f8f8;
 $color-gray: #ccc;
 $color-gray-dark: #333;
 
-// 文字颜色
-$color-text: #000;
-$color-text-1: #333;
-$color-text-2: #666;
-$color-text-3: #999;
-$color-text-4: #ccc;
+// 灰阶色
+$color-gray-1: #f7f7f7;
+$color-gray-2: #f3f7fb;
+$color-gray-3: #ebebeb;
+$color-gray-4: #dfdfe3;
+$color-gray-5: #a4a6af;
+$color-gray-6: #919191;
+$color-gray-7: #757575;
+$color-gray-8: #222222;
 
-// 边框颜色
+// 功能色
 $color-border: #e6e6e6;
-$color-border1: #f1f1f1;
-
-// 背景颜色
-$color-bg: #fff;
-$color-bg1: #000;
-$color-bg2: #f8f8f8;
-$color-bg3: rgba(0, 0, 0, 0.5);
+$color-border-1: #f1f1f1;
+$color-bg: #f8f8f8;
 
 // 圆角
-$radius-xl: 32px;
-$radius-lg: 24px;
-$radius-md: 16px;
-$radius-base: 8px;
-$radius-sm: 4px;
+$radius-4: 4px;
+$radius-8: 8px;
+$radius-16: 16px;
+$radius-24: 24px;
+$radius-32: 32px;
 $radius-full: 9999px;
 
 // 字体大小
-$text-xs: 24px;
-$text-sm: 28px;
-$text-base: 32px;
-$text-lg: 36px;
+$text-20: 20px;
+$text-24: 24px;
+$text-28: 28px;
+$text-32: 32px;
+$text-36: 36px;
 
 // 字体粗细
 $font-normal: 400;
 $font-bold: 700;
 
+// 行高
+$leading-20: 20px;
+$leading-24: 24px;
+$leading-28: 28px;
+$leading-32: 32px;
+$leading-36: 36px;
+
 // 间距
-$gap-none: 0px;
-$gap-xxs: 10px;
-$gap-xs: 20px;
-$gap-sm: 30px;
-$gap-md: 60px;
-$gap-lg: 80px;
-$gap-xl: 100px;
+$gap-0: 0px;
+$gap-6: 6px;
+$gap-10: 10px;
+$gap-12: 12px;
+$gap-16: 16px;
+$gap-20: 20px;
+$gap-24: 24px;
+$gap-28: 28px;
+$gap-32: 32px;
+$gap-36: 36px;
+$gap-40: 40px;
+$gap-48: 48px;
+$gap-56: 56px;
+$gap-60: 60px;
+$gap-80: 80px;
+$gap-100: 100px;

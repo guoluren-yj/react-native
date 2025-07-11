@@ -11,7 +11,7 @@ module.exports = {
   endOfLine: 'lf', // 保持各平台换行符统一为lf
   importOrder: [
     '<THIRD_PARTY_MODULES>',
-    '^@/(utils|config|constants)/(.*)$',
+    '^@/(utils|config|constants|locales|theme)/(.*)$',
     '^@/store/(.*)$',
     '^@/api/(.*)$',
     '/components/(.*)$',
