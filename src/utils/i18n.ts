@@ -1,6 +1,8 @@
 import { ModuleType, changeLanguage as i18ChangeLanguage, use as i18Use } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import enUS from '../locales/en-US.ts';
+import zhCN from '../locales/zh-CN.ts';
 import { StorageKeys, getStorage, setStorage } from './storage';
 import { getSystemLanguage } from './system';
 
@@ -35,10 +37,10 @@ export const initLanguage = () => {
       // 资源文件
       resources: {
         en: {
-          translation: require('../locales/en-US.json')
+          translation: enUS
         },
         zh: {
-          translation: require('../locales/zh-CN.json')
+          translation: zhCN
         }
       },
       react: {

@@ -1,6 +1,6 @@
 // 新建一个函数组件
+import { IStore, store } from '@/src/store/index';
 import { setDebug } from '@/src/store/reducer/app-reducer';
-import { IStore, store } from '@/src/store/store';
 import { changeLanguage } from '@/src/utils/i18n';
 import { Button } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
@@ -8,8 +8,6 @@ import Taro from '@tarojs/taro';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Provider, useDispatch, useSelector } from 'react-redux';
-
-import Children from './children';
 
 const mapStateToProps = (app: any) => ({
   app: app
@@ -19,17 +17,15 @@ const Home = () => {
   const { t } = useTranslation();
 
   return (
-    <Provider store={store}>
+    <View>
       <Button
         onPress={() => {
-          console.log(t('text.a'));
-          changeLanguage('en');
+          console.log('123', t('pages.client.text'));
         }}
       >
-        点击
+        点击1111
       </Button>
-      <Children></Children>
-    </Provider>
+    </View>
   );
 };
 

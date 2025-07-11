@@ -1,10 +1,5 @@
 export default defineAppConfig({
-  pages: [
-    'pages/tabbar/active-home/index',
-    'pages/tabbar/clue/index',
-    'pages/tabbar/client/index',
-    'pages/tabbar/information/index'
-  ],
+  pages: ['pages/home/index', 'pages/clue/index', 'pages/client/index', 'pages/information/index'],
   window: {
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#fff',
@@ -20,25 +15,25 @@ export default defineAppConfig({
     custom: false,
     list: [
       {
-        pagePath: 'pages/tabbar/active-home/index',
+        pagePath: 'pages/home/index',
         text: '首页',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'
       },
       {
-        pagePath: 'pages/tabbar/clue/index',
+        pagePath: 'pages/clue/index',
         text: '线索',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'
       },
       {
-        pagePath: 'pages/tabbar/client/index',
+        pagePath: 'pages/client/index',
         text: '客户',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'
       },
       {
-        pagePath: 'pages/tabbar/information/index',
+        pagePath: 'pages/information/index',
         text: '消息',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'
