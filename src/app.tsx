@@ -1,6 +1,5 @@
+import '@/src/utils/i18n';
 import { PropsWithChildren } from 'react';
-
-import './utils/i18n';
 
 import './app.scss';
 
