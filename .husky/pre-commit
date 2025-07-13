@@ -2,15 +2,20 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 # 去除打印
-# echo Cleaning log start
-# FILES=$(git diff-index --name-only HEAD | grep '\.tsx$')
-# for FILE in $FILES;
-# do
-#   echo "Cleaning $FILE"
-#   sed -i 's/console.log(.*);*//g' $FILE
-# done
-# git add .
-# echo Cleaning log done
+echo 清除console开始
+FILES=$(git diff-index --name-only --diff-filter=d HEAD)
+if echo "$FILES" | grep -q "\.tsx$"; then
+  TSX_FILES=$(echo "$FILES" | grep "\.tsx$")
+  for FILE in $TSX_FILES; do
+    sed -i 's/console\.log\([^)]*\);//g' "$FILE"
+  done
+  git add .
+else
+  echo "没有console清除"
+fi
+echo 清除console结束
 
 # 格式化
+echo lint和prettier格式化开始
 yarn run lint-staged
+echo lint和prettier格式化结束
