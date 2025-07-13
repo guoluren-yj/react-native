@@ -27,12 +27,6 @@ export enum CustomServiceKeys {
   Recruit = 'Recruit'
 }
 
-/** 配置 pickService 可选择的服务 */
-export enum ServiceUrl {
-  Base = '/hrTrading/commonNew',
-  Server = '/perkins-member-server'
-}
-
 /** 业务 code */
 export const BUSINESS_CODE: Recordable<number> = {
   SUCCESS: 0,

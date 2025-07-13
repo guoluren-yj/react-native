@@ -1,7 +1,8 @@
-const brandPrimary = '#108ee9';
+const brandPrimary = '#FFA716';
 const brandPrimaryTap = '#1284d6';
 
-export default {
+/** 默认主题 */
+const defaultTheme = {
   // 支付宝钱包默认主题
   // https://github.com/ant-design/ant-design-mobile/wiki/设计变量表及命名规范
 
@@ -20,7 +21,7 @@ export default {
   color_icon_base: '#cccccc', // 许多小图标的背景，比如一些小圆点，加减号
 
   // 背景色
-  fill_body: '#f5f5f9', // 页面背景
+  fill_body: '#fbfbfb', // 页面背景
   fill_base: '#ffffff', // 组件默认背景
   fill_tap: '#dddddd', // 组件默认背景 _ 按下
   fill_disabled: '#dddddd', // 通用失效背景
@@ -171,4 +172,9 @@ export default {
   modal_zindex: 999,
   tooltip_zindex: 999,
   switch_inner_zindex: -1
+};
+
+/** 合并主题 */
+export const mergeTheme = {
+  ...defaultTheme
 };

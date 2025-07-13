@@ -14,4 +14,19 @@
       font-size: 34px;
     }
   }
+
+  &__total {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    height: 80px;
+  }
+
+  &__list-item {
+    padding: 24px 32px;
+    min-height: 280px;
+    line-height: 40px;
+  }
 }

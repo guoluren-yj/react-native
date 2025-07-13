@@ -1,24 +1,17 @@
 import Taro from '@tarojs/taro';
 
-import { CustomService, SERVICE_DOMAIN, ServiceUrl } from './constants';
+import { CustomService, CustomServiceKeys, SERVICE_DOMAIN } from './constants';
 import { getCurrentPageUrl } from './utils';
 
-// 计算url地址
-export const getBaseUrl = (url?: string, opts?: Recordable) => {
-  let BASE_URL = '';
+/** 组合完整服务前段url地址(host + 服务名) */
+export const getBaseUrl = (url?: string, opts?: Recordable & { customService?: CustomServiceKeys }) => {
+  let baseUrl = '';
   if (opts?.customService) {
-    if (opts.customService === true) {
-      BASE_URL = '';
-    } else {
-      const key = opts.customService + (['development', 'staging'].includes(process.env.TARO_APP_ENV) ? 'Pre' : '');
-      BASE_URL = `${CustomService[key]}`;
-    }
-  } else if (opts?.pickService) {
-    BASE_URL = SERVICE_DOMAIN + ServiceUrl[opts.pickService];
+    baseUrl = SERVICE_DOMAIN + CustomService[opts.customService];
   } else {
-    BASE_URL = SERVICE_DOMAIN + ServiceUrl.Base;
+    baseUrl = SERVICE_DOMAIN + CustomService.Roster;
   }
-  return BASE_URL;
+  return baseUrl;
 };
 
 /**

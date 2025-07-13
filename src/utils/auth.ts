@@ -1,4 +1,4 @@
-import { StorageKeys, getStorage, setStorage } from '@/src/utils/storage';
+import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 
 /** 本地token */
 const localToken = process.env.TARO_APP_ENV === 'development' ? '' : '';

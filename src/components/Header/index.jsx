@@ -1,5 +1,4 @@
-import { getWindowInfo, px } from '@/src/utils';
-import { isPlatformMini, pxNum } from '@/src/utils/util';
+import { getWindowInfo, px } from '@/utils';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, {
   getMenuButtonBoundingClientRect,
@@ -8,6 +7,8 @@ import Taro, {
   useDidShow
 } from '@tarojs/taro';
 import { createContext, useEffect, useContext as useReactContext } from 'react';
+
+import { isPlatformMini, pxNum } from '@/utils/util';
 
 import backWhite from './images/back-white.png';
 import back from './images/back.png';

@@ -1,3 +1,5 @@
+import { mergeTheme } from '@/theme';
+
 export default defineAppConfig({
   pages: [
     'pages/home/index',
@@ -10,7 +12,8 @@ export default defineAppConfig({
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#fff',
     navigationBarTitleText: 'WeChat',
-    navigationBarTextStyle: 'black'
+    navigationBarTextStyle: 'black',
+    backgroundColor: mergeTheme.fill_body
   },
   /** tabBar配置 */
   tabBar: {

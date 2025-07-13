@@ -25,7 +25,7 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
     plugins: [],
     defineConstants: {},
     alias: {
-      '@/src': path.resolve(__dirname, '..', 'src')
+      '@': path.resolve(__dirname, '..', 'src')
     },
     copy: {
       patterns: [],

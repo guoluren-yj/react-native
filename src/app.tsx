@@ -1,10 +1,12 @@
-import { store } from '@/src/store';
-import { initDateUtil } from '@/src/utils/date-util';
-import { initLanguage } from '@/src/utils/i18n';
+import { store } from '@/store';
+import { defaultTheme } from '@/theme';
 import { Provider as AntdProvider } from '@ant-design/react-native';
 import { useLaunch } from '@tarojs/taro';
 import { PropsWithChildren } from 'react';
 import { Provider } from 'react-redux';
+
+import { initDateUtil } from '@/utils/date-util';
+import { initLanguage } from '@/utils/i18n';
 
 import './app.scss';
 
@@ -37,7 +39,7 @@ const App = (props: PropsWithChildren) => {
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
-      <AntdProvider locale={store.getState()?.locale.language} theme={{}}>
+      <AntdProvider locale={store.getState()?.locale.language} theme={defaultTheme}>
         {props.children}
       </AntdProvider>
     </Provider>

@@ -1,6 +1,6 @@
-import theme from '@/src/theme';
-import { getCid, getToken, setCid, setToken } from '@/src/utils/auth';
 import Taro from '@tarojs/taro';
+
+import { getCid, getToken, setCid, setToken } from '@/utils/auth';
 
 import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, MAIN_MIME } from './constants';
 import { getBaseUrl, goLogin, putLog } from './helper';
@@ -86,7 +86,6 @@ export const fetchApi = <T>(
                 content: '登录已失效请重新登录',
                 showCancel: false,
                 confirmText: '去登录',
-                confirmColor: theme.brand_primary,
                 success() {
                   goLogin();
                 }
