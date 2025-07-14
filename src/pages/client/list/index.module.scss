@@ -1,0 +1,36 @@
+.page {
+  &__header {
+    padding: 0 28px 0 32px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    background-color: $color-white;
+
+    &-title {
+      color: $color-black;
+      font-weight: 700;
+      font-size: 34px;
+    }
+  }
+
+  &__total {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    height: 80px;
+  }
+
+  &__list-item {
+    padding: 24px 32px;
+    margin: 10px 20px;
+    background-color: $color-white;
+    min-height: 280px;
+    line-height: 40px;
+    /* android 灰色阴影 */
+    elevation: 0.5;
+  }
+}

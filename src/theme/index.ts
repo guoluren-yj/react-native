@@ -18,7 +18,7 @@ const defaultTheme = {
   color_text_caption: '#888888', // 辅助描述
   color_text_paragraph: '#333333', // 段落
   color_link: brandPrimary, // 链接
-  color_icon_base: '#cccccc', // 许多小图标的背景，比如一些小圆点，加减号
+  color_icon_base: '#5c5c5c', // 许多小图标的背景，比如一些小圆点，加减号
 
   // 背景色
   fill_body: '#fbfbfb', // 页面背景
