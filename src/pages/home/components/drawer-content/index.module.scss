@@ -4,9 +4,55 @@
     background-color: rgba(0, 0, 0, 0.5);
 
     &-left-box {
+      padding-top: 150px;
       width: 80%;
       flex: 1;
-      background-color: white;
+      background-color: #1269fb;
+    }
+  }
+
+  &__top {
+    margin-bottom: 40px;
+    &-image {
+      width: 120px;
+      height: 120px;
+      background: #ffffff;
+      border-radius: 60px;
+      margin-left: 32px;
+      margin-right: 24px;
+    }
+
+    &-title {
+      font-weight: 500;
+      font-size: 32px;
+      color: #ffffff;
+    }
+
+    &-des {
+      margin-top: 12px;
+      font-weight: 400;
+      font-size: 24px;
+      color: #ffffff;
+    }
+  }
+
+  &__item {
+    flex: 1;
+    height: 96px;
+    margin: 0 32px;
+    padding: 0 32px;
+
+    &-selected {
+      background: #2e77fb;
+      border-radius: 16px;
+    }
+    &-title {
+      margin-left: 20px;
+      font-size: 32px;
+      color: $color-white;
+    }
+    &-icon {
+      margin-left: auto;
     }
   }
 }

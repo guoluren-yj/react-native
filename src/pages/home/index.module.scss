@@ -1,0 +1,64 @@
+.page {
+  background-color: white;
+  &__header {
+    padding: 0 28px 0 32px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 88px;
+    background-color: $color-white;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+    &-image {
+      width: 72px;
+      height: 72px;
+      &-bg {
+        background-color: red;
+      }
+    }
+
+    &-title {
+      color: $color-black;
+      font-weight: 700;
+      font-size: 34px;
+    }
+  }
+  &__tab {
+    padding: 22px 32px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    &-tab-item {
+      margin-right: 80px;
+      align-items: center;
+
+      &-title {
+        font-weight: 500;
+        font-size: 32px;
+
+        &-selected {
+          color: #2660ff;
+        }
+        &-unselected {
+          color: #000;
+        }
+      }
+
+      &-line {
+        width: 40px;
+        height: 8px;
+        border-radius: 4px;
+        margin-top: 8px;
+
+        &-selected {
+          background-color: #2660ff;
+        }
+        &-unselected {
+          background-color: '';
+        }
+      }
+    }
+  }
+}
