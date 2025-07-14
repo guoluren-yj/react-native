@@ -1,0 +1,103 @@
+import { Button, Icon } from '@ant-design/react-native';
+import { Text, View } from '@tarojs/components';
+
+import styles from './index.module.scss';
+
+export default () => {
+  return (
+    <View
+      className='flex flex-col'
+      onClick={() => {
+        console.log('点击了客户列表');
+      }}
+    >
+      <View
+        className={`${styles['page__list-item']} rounded-16`}
+        style={{
+          borderBottomWidth: 1,
+          borderColor: '#e8e8e8'
+        }}
+      >
+        <View className='flex flex-row justify-between mb-10'>
+          <View className='font-bold fs-32 text-line-1'>上海术语科技有限公司</View>
+          <View>
+            <Text>初步意向</Text>
+          </View>
+        </View>
+        <View className='flex flex-row justify-between mb-10'>
+          <View className='flex flex-row justify-between mb-10'>
+            <Text>最后跟进：</Text>
+            <Text>2023.12.12</Text>
+          </View>
+          <View className='mb-10'>
+            <Text>已启动</Text>
+          </View>
+        </View>
+        <View className='flex flex-row justify-between mb-10'>
+          <View className='flex flex-row justify-between mb-10'>
+            <Text>客户星级：</Text>
+            <Text className='text-yellow'>☆☆☆☆☆</Text>
+          </View>
+          <View className='flex flex-row justify-between mb-10'>
+            <Text>归属：</Text>
+            <Text>杨景</Text>
+          </View>
+        </View>
+
+        <View className='flex flex-row justify-between align-center'>
+          <Button
+            styles={{
+              ghostRawText: {
+                color: '#333'
+              },
+              ghostRaw: {
+                borderColor: '#fff'
+              }
+            }}
+            size='small'
+            type='ghost'
+          >
+            <View className='flex flex-row'>
+              <Icon name='edit' size={18} />
+              <Text className='ml-10'>跟进</Text>
+            </View>
+          </Button>
+          <Button
+            styles={{
+              ghostRawText: {
+                color: '#333'
+              },
+              ghostRaw: {
+                borderColor: '#fff'
+              }
+            }}
+            size='small'
+            type='ghost'
+          >
+            <View className='flex flex-row'>
+              <Icon name='folder-add' size={18} />
+              <Text className='ml-10'>任务</Text>
+            </View>
+          </Button>
+          <Button
+            styles={{
+              ghostRawText: {
+                color: '#333'
+              },
+              ghostRaw: {
+                borderColor: '#fff'
+              }
+            }}
+            size='small'
+            type='ghost'
+          >
+            <View className='flex flex-row'>
+              <Icon name='phone' size={18} />
+              <Text className='ml-10'>电话</Text>
+            </View>
+          </Button>
+        </View>
+      </View>
+    </View>
+  );
+};
