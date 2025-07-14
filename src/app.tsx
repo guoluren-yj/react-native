@@ -1,5 +1,5 @@
 import { store } from '@/store';
-import { defaultTheme } from '@/theme';
+import { mergeTheme } from '@/theme';
 import { Provider as AntdProvider } from '@ant-design/react-native';
 import { useLaunch } from '@tarojs/taro';
 import { PropsWithChildren } from 'react';
@@ -39,7 +39,7 @@ const App = (props: PropsWithChildren) => {
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
-      <AntdProvider locale={store.getState()?.locale.language} theme={defaultTheme}>
+      <AntdProvider locale={store.getState()?.locale.language} theme={mergeTheme}>
         {props.children}
       </AntdProvider>
     </Provider>
