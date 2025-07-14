@@ -6,7 +6,8 @@ export default defineAppConfig({
     'pages/home/index',
     'pages/clue/list/index',
     'pages/clue/detail/index',
-    'pages/information/index'
+    'pages/client/list/index',
+    'pages/information/list/index'
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -42,7 +43,7 @@ export default defineAppConfig({
         selectedIconPath: './assets/images/tab_job_active@2x.png'
       },
       {
-        pagePath: 'pages/information/index',
+        pagePath: 'pages/information/list/index',
         text: '消息',
         iconPath: './assets/images/tab_job@2x.png',
         selectedIconPath: './assets/images/tab_job_active@2x.png'
