@@ -6,7 +6,8 @@ export default defineAppConfig({
     'pages/home/index',
     'pages/clue/list/index',
     'pages/clue/detail/index',
-    'pages/information/list/index'
+    'pages/information/list/index',
+    'pages/client/search/index'
   ],
   window: {
     backgroundTextStyle: 'light',
