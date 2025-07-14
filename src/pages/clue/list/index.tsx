@@ -2,9 +2,13 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 
+import usePageModel from './model';
+
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const { statusBarHeight } = usePageModel();
+
   return (
     <View
       className={styles['page']}
@@ -14,6 +18,7 @@ const Page: React.FC = () => {
         });
       }}
     >
+      <View style={{ paddingTop: statusBarHeight }}></View>
       <View className={styles['page__header']}>
         <Icon name='search' />
         <View className={styles['page__header-title']}>线索管理</View>
