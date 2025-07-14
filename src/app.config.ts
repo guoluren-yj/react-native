@@ -1,8 +1,9 @@
 import { mergeTheme } from '@/theme';
 
 export default defineAppConfig({
+  /** 入口页面 */
+  entryPagePath: 'pages/client/list/index',
   pages: [
-    'pages/client/list/index',
     'pages/home/index',
     'pages/clue/list/index',
     'pages/clue/detail/index',

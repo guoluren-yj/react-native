@@ -210,6 +210,33 @@
   @include border(bottom, 1px, solid, $color-gray-3);
 }
 
+// ================================= text  =========================================
+.text-title {
+  font-size: $text-32;
+  font-weight: $font-bold;
+  color: $color-gray-8;
+}
+
+.text-subtitle {
+  font-size: $text-24;
+  color: $color-gray-7;
+}
+
+.text-content {
+  font-size: $text-28;
+  color: $color-gray-5;
+}
+
+.text-placeholder {
+  font-size: $text-32;
+  color: $color-gray-3;
+}
+
+.text-tip {
+  font-size: $text-28;
+  color: $color-gray-6;
+}
+
 // ================================= text layout =========================================
 
 .text-center {
@@ -272,14 +299,6 @@
 
 .text-white {
   color: $color-white;
-}
-
-.text-line-1 {
-  color: $color-text-1;
-}
-
-.text-line-2 {
-  color: $color-text-2;
 }
 
 // ================================= font size =========================================
