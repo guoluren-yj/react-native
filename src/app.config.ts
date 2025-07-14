@@ -8,8 +8,9 @@ export default defineAppConfig({
     'pages/clue/list/index',
     'pages/clue/list-filter/index',
     'pages/clue/detail/index',
+    'pages/information/list/index',
     'pages/client/list/index',
-    'pages/information/list/index'
+    'pages/client/search/index'
   ],
   window: {
     backgroundTextStyle: 'light',
