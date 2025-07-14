@@ -1,4 +1,3 @@
-// 新建一个函数组件
 import { View } from '@tarojs/components';
 
 import styles from './index.module.scss';
