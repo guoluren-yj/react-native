@@ -1,7 +1,7 @@
 import { store } from '@/store';
 import { mergeTheme } from '@/theme';
 import { Provider as AntdProvider } from '@ant-design/react-native';
-import { useLaunch } from '@tarojs/taro';
+import Taro, { useLaunch } from '@tarojs/taro';
 import { PropsWithChildren } from 'react';
 import { Provider } from 'react-redux';
 

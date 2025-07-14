@@ -109,7 +109,7 @@
 }
 
 .border-outline {
-  border: 1px solid $color-gray-3;
+  border: 1px solid $color-border;
 }
 
 // ================================= padding =========================================
@@ -208,11 +208,38 @@
 
 // ================================= line =========================================
 .line-top {
-  @include border(top, 1px, solid, $color-gray-3);
+  @include border(top, 1px, solid, $color-border);
 }
 
 .line-bottom {
-  @include border(bottom, 1px, solid, $color-gray-3);
+  @include border(bottom, 1px, solid, $color-border);
+}
+
+// ================================= text  =========================================
+.text-title {
+  font-size: $text-32;
+  font-weight: $font-bold;
+  color: $color-gray-10;
+}
+
+.text-subtitle {
+  font-size: $text-24;
+  color: $color-gray-8;
+}
+
+.text-content {
+  font-size: $text-28;
+  color: $color-gray-8;
+}
+
+.text-placeholder {
+  font-size: $text-32;
+  color: $color-gray-4;
+}
+
+.text-tip {
+  font-size: $text-28;
+  color: $color-gray-6;
 }
 
 // ================================= text layout =========================================
@@ -259,10 +286,6 @@
   color: $color-green;
 }
 
-.text-red {
-  color: $color-red;
-}
-
 .text-yellow {
   color: $color-yellow;
 }
@@ -271,20 +294,16 @@
   color: $color-orange;
 }
 
-.text-tip {
-  color: $color-gray-5;
+.text-red {
+  color: $color-red;
 }
 
-.text-arrow {
-  color: $color-gray-4;
+.text-black {
+  color: $color-black;
 }
 
-.text-line-1 {
-  color: $color-text-1;
-}
-
-.text-line-2 {
-  color: $color-text-2;
+.text-white {
+  color: $color-white;
 }
 
 // ================================= font size =========================================
