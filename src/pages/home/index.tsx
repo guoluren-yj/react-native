@@ -2,7 +2,7 @@
 import { Button, Drawer } from '@ant-design/react-native';
 import { ScrollView, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -10,33 +10,28 @@ import DrawerContent from './components/drawer-content';
 
 import useModel from './model';
 
+import styles from './index.module.scss';
+
 const mapStateToProps = (app: any) => ({
   app: app
 });
 
 const Home = () => {
   const { drawer, onOpenChange } = useModel();
+  const [visible, setVisible] = useState<boolean>(false);
 
   return (
-    <Drawer
-      sidebar={<DrawerContent />}
-      position='left'
-      open={false}
-      drawerRef={(el: any) => (drawer.current = el)}
-      onOpenChange={onOpenChange}
-      drawerBackgroundColor='#ccc'
-    >
-      <View style={{ flex: 1 }}>
-        <Button
-          onPress={() => {
-            Taro.hideTabBar({ animation: false });
-            drawer.current && drawer.current?.openDrawer();
-          }}
-        >
-          Open drawer
-        </Button>
+    <View>
+      <View
+        style={{ marginTop: 100 }}
+        onClick={() => {
+          setVisible(true);
+        }}
+      >
+        打开
       </View>
-    </Drawer>
+      <DrawerContent visible={visible} onClose={() => setVisible(false)} />
+    </View>
   );
 };
 
