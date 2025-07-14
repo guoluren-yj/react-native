@@ -242,10 +242,6 @@
   color: $color-green;
 }
 
-.text-red {
-  color: $color-red;
-}
-
 .text-yellow {
   color: $color-yellow;
 }
@@ -254,12 +250,16 @@
   color: $color-orange;
 }
 
-.text-tip {
-  color: $color-gray-5;
+.text-red {
+  color: $color-red;
 }
 
-.text-arrow {
-  color: $color-gray-4;
+.text-black {
+  color: $color-black;
+}
+
+.text-white {
+  color: $color-white;
 }
 
 // ================================= font size =========================================
