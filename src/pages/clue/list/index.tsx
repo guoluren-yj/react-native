@@ -22,9 +22,9 @@ const Page: React.FC = () => {
       <View className={styles['page__header']}>
         <Icon name='search' />
         <View className={styles['page__header-title']}>线索管理</View>
-        <View>
-          <Icon name='filter' />
+        <View className='flex flex-row'>
           筛选
+          <Icon name='filter' />
         </View>
       </View>
 
@@ -39,21 +39,17 @@ const Page: React.FC = () => {
       <View className='flex flex-col bg-white'>
         <View className={styles['page__list-item']}>
           <View className='flex flex-row justify-between mb-10'>
-            <View className='font-bold fs-32'>上海术语科技有限公司</View>
+            <View className='text-title'>上海术语科技有限公司</View>
             <View>初步意向</View>
           </View>
           <View className='mb-10'>联系人姓名：李晓红</View>
-          <View className='flex flex-row justify-between mb-20'>
+          <View className='flex flex-row justify-between mb-20 border-outline'>
             <View>手机号码：18666323369</View>
             <View>归属：张思德</View>
           </View>
           <View className='flex flex-row justify-between px-10'>
             <View>客户名称</View>
             <View className='text-black'>深圳封神科技有限公司深圳封神科技有限公司深圳封神科技有限公司</View>
-          </View>
-          <View>
-            <View>1</View>
-            <Text className='iconfont'>&#xe667;</Text>
           </View>
           <View className='flex flex-row justify-between align-center'>
             <Button
