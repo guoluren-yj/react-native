@@ -6,6 +6,7 @@ export default defineAppConfig({
   pages: [
     'pages/home/index',
     'pages/clue/list/index',
+    'pages/clue/list-filter/index',
     'pages/clue/detail/index',
     'pages/client/list/index',
     'pages/information/list/index'
