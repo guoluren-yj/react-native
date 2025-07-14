@@ -4,31 +4,29 @@ export const colorVariable = {
   colorBrand3: '#a1c3ff',
   colorBrand4: '#78a5ff',
   colorBrand5: '#4f84ff',
-  colorBrand6: '#2660ff',
+  colorBrand6: '#2660ff', // 主品牌色
   colorBrand7: '#1643d9',
   colorBrand8: '#092bb3',
   colorBrand9: '#00178c',
   colorBrand10: '#000e66',
-  colorGray1: '#fff',
-  colorGray2: '#fafafa',
+  colorGray1: '#ffffff',
+  colorGray2: '#fbfbfb', // 表单背景色
   colorGray3: '#f5f5f5',
-  colorGray4: '#f0f0f0',
-  colorGray5: '#d9d9d9',
-  colorGray6: '#bfbfbf',
-  colorGray7: '#8c8c8c',
-  colorGray8: '#595959',
-  colorGray9: '#434343',
-  colorGray10: '#262626',
-  colorGray11: '#1f1f1f',
-  colorGray12: '#141414',
-  colorGray13: '#000',
-  colorBlue: '#2660ff',
+  colorGray4: '#e8e8e8', // 分割线颜色
+  colorGray5: '#dedede', // 线框颜色
+  colorGray6: '#cccccc', // 禁用、弱化
+  colorGray7: '#b4b4b4',
+  colorGray8: '#999999', // 三级字段（辅助描述）
+  colorGray9: '#858585',
+  colorGray10: '#666666', // 二级字段（正文）
+  colorGray11: '#434343',
+  colorGray12: '#333333', // 一级字段（标题）
+  colorGray13: '#000000', // 特级字段
+  colorBlue: '#35c3ff',
   colorGreen: '#18be6b',
-  colorYellow: '#ffbf00',
-  colorOrange: '#ff7e00',
+  colorYellow: '#ffd24a',
+  colorOrange: '#ffa716',
   colorRed: '#f33f3f',
-  colorBlack: '#000',
-  colorWhite: '#fff',
-  colorBorder: '#e6e6e6',
-  colorBg: '#f8f8f8'
+  colorBlack: '#000000',
+  colorWhite: '#ffffff'
 };

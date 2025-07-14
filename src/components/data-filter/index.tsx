@@ -5,9 +5,15 @@ import usePageModel from './model';
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
-  const { statusBarHeight } = usePageModel();
+  const { schema } = usePageModel();
 
-  return <View className={styles['component']}>111</View>;
+  return (
+    <View className={styles['component']}>
+      {Object.keys(schema).map((key) => {
+        return <div></div>;
+      })}
+    </View>
+  );
 };
 
 export default Page;

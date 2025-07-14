@@ -4,9 +4,9 @@ export default defineAppConfig({
   /** 入口页面 */
   entryPagePath: 'pages/client/list/index',
   pages: [
+    'pages/clue/list-filter/index',
     'pages/home/index',
     'pages/clue/list/index',
-    'pages/clue/list-filter/index',
     'pages/clue/detail/index',
     'pages/information/list/index',
     'pages/client/list/index',

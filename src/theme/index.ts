@@ -1,7 +1,7 @@
 import { colorVariable } from '../styles/variable';
 
-const brandPrimary = colorVariable.colorBlue;
-const brandPrimaryTap = colorVariable.colorBrand3;
+const brandPrimary = colorVariable.colorBrand6;
+const brandPrimaryTap = colorVariable.colorBrand1;
 
 /** 默认主题 */
 const defaultTheme = {
