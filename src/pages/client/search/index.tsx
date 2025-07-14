@@ -2,6 +2,7 @@ import { mergeTheme } from '@/theme';
 import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
+import { useEffect } from 'react';
 import { ScrollView } from 'react-native';
 
 import CardClient from '../components/card-client';
@@ -11,16 +12,47 @@ import useModel from './model';
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
-  const { value, border, setValue, list, setList, setBorder, isHistory, setIsHistory, historyData, setHistoryData } =
-    useModel();
+  const {
+    value,
+    border,
+    setValue,
+    list,
+    setList,
+    setBorder,
+    isHistory,
+    setIsHistory,
+    historyData,
+    setHistoryData,
+    activeIndex,
+    setActiveIndex
+  } = useModel();
+
+  useEffect(() => {
+    setActiveIndex(1);
+  }, [setActiveIndex]);
 
   const tabs2 = [{ title: '线索' }, { title: '客户' }];
 
-  const renderContent = (tab: any, index: any) => {
+  const renderClientContent = () => {
     return (
-      <ScrollView key={index} style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - 110 }}>
-        {list?.map((item, idx: number) => {
-          return <CardClient key={idx} />;
+      <ScrollView
+        key={activeIndex}
+        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - 110 }}
+      >
+        {list?.client?.map((item: any, idx: number) => {
+          return <CardClient key={idx} search />;
+        })}
+      </ScrollView>
+    );
+  };
+  const renderClueContent = () => {
+    return (
+      <ScrollView
+        key={activeIndex}
+        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - 110 }}
+      >
+        {list?.clue?.map((item: any, idx: number) => {
+          return <CardClient key={idx} search />;
         })}
       </ScrollView>
     );
@@ -176,16 +208,28 @@ const Page: React.FC = () => {
         </View>
       ) : (
         <View style={{ width: '100%' }}>
-          <Tabs
-            tabs={tabs2}
-            initialPage={0}
-            swipeable={false}
-            tabBarPosition='top'
-            tabBarUnderlineStyle={{ backgroundColor: '#2660FF' }}
-            tabBarActiveTextColor='#2660FF'
-          >
-            {tabs2.map((tab, index) => renderContent(tab, index))}
-          </Tabs>
+          <View style={{ width: '30%' }} className='ml-24'>
+            <Tabs
+              tabs={tabs2}
+              swipeable={false}
+              animated={false}
+              tabBarPosition='top'
+              tabBarUnderlineStyle={{ backgroundColor: '#2660FF', height: 4, borderRadius: 3, width: '50%' }}
+              tabBarActiveTextColor='#2660FF'
+              styles={{
+                topTabBarSplitLine: {
+                  borderBottomWidth: 0
+                }
+              }}
+              onChange={(tabData, index) => {
+                setActiveIndex(index);
+              }}
+            />
+          </View>
+          {/* 线索 */}
+          {activeIndex === 0 ? renderClueContent() : null}
+          {/* 客户 */}
+          {activeIndex === 1 ? renderClientContent() : null}
         </View>
       )}
     </View>
