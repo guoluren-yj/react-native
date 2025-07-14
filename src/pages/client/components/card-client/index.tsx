@@ -3,7 +3,7 @@ import { Text, View } from '@tarojs/components';
 
 import styles from './index.module.scss';
 
-export default () => {
+export default (props: { search: Boolean }) => {
   return (
     <View
       className='flex flex-col'
@@ -44,59 +44,61 @@ export default () => {
           </View>
         </View>
 
-        <View className='flex flex-row justify-between align-center'>
-          <Button
-            styles={{
-              ghostRawText: {
-                color: '#333'
-              },
-              ghostRaw: {
-                borderColor: '#fff'
-              }
-            }}
-            size='small'
-            type='ghost'
-          >
-            <View className='flex flex-row'>
-              <Icon name='edit' size={18} />
-              <Text className='ml-10'>跟进</Text>
-            </View>
-          </Button>
-          <Button
-            styles={{
-              ghostRawText: {
-                color: '#333'
-              },
-              ghostRaw: {
-                borderColor: '#fff'
-              }
-            }}
-            size='small'
-            type='ghost'
-          >
-            <View className='flex flex-row'>
-              <Icon name='folder-add' size={18} />
-              <Text className='ml-10'>任务</Text>
-            </View>
-          </Button>
-          <Button
-            styles={{
-              ghostRawText: {
-                color: '#333'
-              },
-              ghostRaw: {
-                borderColor: '#fff'
-              }
-            }}
-            size='small'
-            type='ghost'
-          >
-            <View className='flex flex-row'>
-              <Icon name='phone' size={18} />
-              <Text className='ml-10'>电话</Text>
-            </View>
-          </Button>
-        </View>
+        {!props.search ? (
+          <View className='flex flex-row justify-between align-center'>
+            <Button
+              styles={{
+                ghostRawText: {
+                  color: '#333'
+                },
+                ghostRaw: {
+                  borderColor: '#fff'
+                }
+              }}
+              size='small'
+              type='ghost'
+            >
+              <View className='flex flex-row'>
+                <Icon name='edit' size={18} />
+                <Text className='ml-10'>跟进</Text>
+              </View>
+            </Button>
+            <Button
+              styles={{
+                ghostRawText: {
+                  color: '#333'
+                },
+                ghostRaw: {
+                  borderColor: '#fff'
+                }
+              }}
+              size='small'
+              type='ghost'
+            >
+              <View className='flex flex-row'>
+                <Icon name='folder-add' size={18} />
+                <Text className='ml-10'>任务</Text>
+              </View>
+            </Button>
+            <Button
+              styles={{
+                ghostRawText: {
+                  color: '#333'
+                },
+                ghostRaw: {
+                  borderColor: '#fff'
+                }
+              }}
+              size='small'
+              type='ghost'
+            >
+              <View className='flex flex-row'>
+                <Icon name='phone' size={18} />
+                <Text className='ml-10'>电话</Text>
+              </View>
+            </Button>
+          </View>
+        ) : null}
       </View>
     </View>
   );
