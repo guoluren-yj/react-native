@@ -39,9 +39,13 @@ const Page: React.FC = () => {
             <View>初步意向</View>
           </View>
           <View className='mb-10'>联系人姓名：李晓红</View>
-          <View className='flex flex-row justify-between'>
+          <View className='flex flex-row justify-between mb-20'>
             <View>手机号码：18666323369</View>
             <View>归属：张思德</View>
+          </View>
+          <View className='flex flex-row justify-between px-10'>
+            <View>客户名称</View>
+            <View className='text-black'>深圳封神科技有限公司深圳封神科技有限公司深圳封神科技有限公司</View>
           </View>
           <View className='flex flex-row justify-between align-center'>
             <Button
