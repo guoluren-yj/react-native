@@ -2,10 +2,10 @@ import { mergeTheme } from '@/theme';
 
 export default defineAppConfig({
   pages: [
+    'pages/client/list/index',
     'pages/home/index',
     'pages/clue/list/index',
     'pages/clue/detail/index',
-    'pages/client/list/index',
     'pages/information/index'
   ],
   window: {

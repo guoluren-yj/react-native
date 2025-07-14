@@ -44,6 +44,18 @@
   margin-right: $gap-16;
 }
 
+.ml-10 {
+  margin-left: $gap-10;
+}
+
+.ml-12 {
+  margin-left: $gap-12;
+}
+
+.ml-16 {
+  margin-left: $gap-16;
+}
+
 .mb-10 {
   margin-bottom: $gap-10;
 }
@@ -260,6 +272,14 @@
 
 .text-arrow {
   color: $color-gray-4;
+}
+
+.text-line-1 {
+  color: $color-text-1;
+}
+
+.text-line-2 {
+  color: $color-text-2;
 }
 
 // ================================= font size =========================================
