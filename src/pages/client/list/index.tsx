@@ -5,7 +5,7 @@ import Taro from '@tarojs/taro';
 import { useEffect } from 'react';
 import 'react-native';
 
-import { pxTransformNumber } from '@/utils/pxTransform';
+import { pxTransformNumber } from '@/utils/tools';
 
 import CardClient from '../components/card-client';
 

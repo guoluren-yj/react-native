@@ -5,7 +5,8 @@ import { ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 
-import { iconFize, pxTransformNumber } from '@/utils/pxTransform';
+import { iconFize } from '@/utils/const';
+import { pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 

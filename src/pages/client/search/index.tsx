@@ -5,7 +5,8 @@ import Taro from '@tarojs/taro';
 import { useEffect } from 'react';
 import { ScrollView } from 'react-native';
 
-import { iconFize, pxTransformNumber } from '@/utils/pxTransform';
+import { iconFize } from '@/utils/const';
+import { pxTransformNumber } from '@/utils/tools';
 
 import CardClient from '../components/card-client';
 

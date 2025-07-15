@@ -3,6 +3,7 @@ import { View } from '@tarojs/components';
 import React from 'react';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
+import '@/utils/tools';
 
 import styles from './index.module.scss';
 
