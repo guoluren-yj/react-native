@@ -10,7 +10,7 @@ const Page: React.FC = () => {
   const {} = usePageModel();
 
   return (
-    <View className={styles['page']}>
+    <View className={`${styles['page']} line-top`}>
       <DataFilter></DataFilter>
     </View>
   );

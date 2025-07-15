@@ -29,8 +29,6 @@ const Page: React.FC<ComponentProps> = (props) => {
           <Tag
             className={`${styles['tag-item']}`}
             key={item.value}
-            color='primary'
-            shape='rounded'
             selected={value.includes(item.value)}
             onChange={(selected: boolean) => {
               setValue((prev) => {
