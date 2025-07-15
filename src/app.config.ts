@@ -4,14 +4,18 @@ export default defineAppConfig({
   /** 入口页面 */
   entryPagePath: 'pages/client/list/index',
   pages: [
-    'pages/home/list/index',
     'pages/client/list/index',
+    'pages/home/list/index',
     'pages/clue/list-filter/index',
     'pages/clue/list/index',
     'pages/clue/detail/index',
     'pages/information/list/index',
     'pages/client/search/index',
-    'pages/client/detail/index'
+    'pages/client/detail/index',
+    'pages/client/detail/secondlevel/mission-log-detail/index',
+    'pages/client/detail/secondlevel/contact-detail/index',
+    'pages/client/detail/secondlevel/invoice-detail/index',
+    'pages/client/detail/secondlevel/contract-detail/index'
   ],
   window: {
     backgroundTextStyle: 'light',

@@ -22,7 +22,6 @@ const Page: React.FC = () => {
         <View className={styles['page__header']}>
           <View
             onClick={() => {
-              console.log(123);
               Taro.navigateTo({
                 url: `/pages/client/search/index`
               });

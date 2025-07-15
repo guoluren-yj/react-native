@@ -1,11 +1,20 @@
-import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
-import { Image, ScrollView, Text, View } from '@tarojs/components';
+import { Icon } from '@ant-design/react-native';
+import { Text, View } from '@tarojs/components';
+import { StyleSheet } from 'react-native';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
+
+const stylesSt = StyleSheet.create({
+  textDefault: {
+    marginTop: pxTransformNumber(8),
+    fontSize: pxTransformNumber(22),
+    color: mergeTheme.colorGray10
+  }
+});
 
 export default () => {
   return (
@@ -26,13 +35,7 @@ export default () => {
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
-          <Text
-            style={{
-              marginTop: pxTransformNumber(8),
-              fontSize: pxTransformNumber(28),
-              color: mergeTheme.colorGray10
-            }}
-          >
+          <Text className='text-content' style={stylesSt.textDefault}>
             写新跟进
           </Text>
         </View>
@@ -40,13 +43,7 @@ export default () => {
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
-          <Text
-            style={{
-              marginTop: pxTransformNumber(8),
-              fontSize: pxTransformNumber(28),
-              color: mergeTheme.colorGray10
-            }}
-          >
+          <Text className='text-content' style={stylesSt.textDefault}>
             新建任务
           </Text>
         </View>
@@ -54,13 +51,7 @@ export default () => {
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
-          <Text
-            style={{
-              marginTop: pxTransformNumber(8),
-              fontSize: pxTransformNumber(28),
-              color: mergeTheme.colorGray10
-            }}
-          >
+          <Text className='text-content' style={stylesSt.textDefault}>
             变更阶段
           </Text>
         </View>
@@ -68,13 +59,7 @@ export default () => {
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
-          <Text
-            style={{
-              marginTop: pxTransformNumber(8),
-              fontSize: pxTransformNumber(28),
-              color: mergeTheme.colorGray10
-            }}
-          >
+          <Text className='text-content' style={stylesSt.textDefault}>
             更多操作
           </Text>
         </View>
