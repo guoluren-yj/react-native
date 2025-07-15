@@ -8,4 +8,8 @@ declare module '@ant-design/react-native' {
   interface TagProps {
     className?: string;
   }
+
+  interface FormItemProps {
+    className?: string;
+  }
 }
