@@ -7,32 +7,37 @@
       padding-top: 150px;
       width: 80%;
       flex: 1;
-      background-color: #1269fb;
+      background-color: #fff;
     }
   }
 
   &__top {
     margin-bottom: 40px;
-    &-image {
+    &-image-box {
       width: 120px;
       height: 120px;
-      background: #ffffff;
       border-radius: 60px;
       margin-left: 32px;
       margin-right: 24px;
     }
 
+    &-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 60px;
+    }
+
     &-title {
-      font-weight: 500;
+      font-weight: bold;
       font-size: 32px;
-      color: #ffffff;
+      color: #333;
     }
 
     &-des {
       margin-top: 12px;
-      font-weight: 400;
+      font-weight: bold;
       font-size: 24px;
-      color: #ffffff;
+      color: #666;
     }
   }
 
@@ -42,14 +47,19 @@
     margin: 0 32px;
     padding: 0 32px;
 
+    &-image {
+      width: 32px;
+      height: 32px;
+    }
+
     &-selected {
-      background: #2e77fb;
+      background: #f0f6ff;
       border-radius: 16px;
     }
     &-title {
       margin-left: 20px;
       font-size: 32px;
-      color: $color-white;
+      color: #333333;
     }
     &-icon {
       margin-left: auto;

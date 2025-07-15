@@ -1,0 +1,100 @@
+// 新建一个函数组件
+import { Button, Drawer, Icon, Tabs } from '@ant-design/react-native';
+import { Image, ScrollView, Text, View } from '@tarojs/components';
+import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Platform } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+
+import useWindowInfo from '@/utils/hooks/use-window-info';
+
+import CalendarView from '../list/components/calender';
+import DrawerContent from '../list/components/drawer-content';
+import DragButton from './components/drag-button';
+import Empty from './components/empty';
+
+import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
+import EmptyIcon from '@/assets/images/home_empty.png';
+
+import styles from './index.module.scss';
+
+const mapStateToProps = (app: any) => ({
+  app: app
+});
+
+const tabs = [{ title: '任务日历' }];
+
+const ThemeColor = '#2660FF';
+
+const Home = () => {
+  const { statusBarHeight } = useWindowInfo();
+
+  const TopHeight =
+    Platform.OS === 'ios' ? statusBarHeight - Number(pxTransform(15)) : statusBarHeight - Number(pxTransform(55));
+
+  const [visible, setVisible] = useState<boolean>(false);
+  const [selectedTab, setSelectedTab] = useState<number>(0);
+
+  const TopView = () => {
+    return (
+      <View className={`${styles['page__header']} line-bottom`} style={{ marginTop: TopHeight }}>
+        <View className={`${styles['page__header-image']}`} onClick={() => setVisible(true)}>
+          <Image className={`${styles['page__header-image']}`} src={HomeCompanyIcon} />
+        </View>
+        <View className={styles['page__header-title']}>这是公司名称</View>
+        <View className={styles['page__header-image']} />
+      </View>
+    );
+  };
+
+  const TabView = () => {
+    return (
+      <View className={styles['page__top']}>
+        <View className={styles['page__tab']}>
+          {tabs.map((item, index) => (
+            <View className={styles['page__tab-tab-item']} key={index} onClick={() => setSelectedTab(index)}>
+              <Text
+                className={
+                  selectedTab === index
+                    ? styles['page__tab-tab-item-title-selected']
+                    : styles['page__tab-tab-item-title-unselected']
+                }
+              >
+                {item.title}
+              </Text>
+              <View
+                className={`${styles['page__tab-tab-item-line']} ${
+                  selectedTab === index
+                    ? styles['page__tab-tab-item-line-selected']
+                    : styles['page__tab-tab-item-line-unselected']
+                }`}
+              />
+            </View>
+          ))}
+        </View>
+        <View className={styles['page__top-add']}>
+          <Icon name='plus' color={ThemeColor} />
+          <Text className={styles['page__top-add-title']} style={{ color: ThemeColor }}>
+            任务
+          </Text>
+        </View>
+      </View>
+    );
+  };
+
+  return (
+    <View style={{ position: 'relative', height: '100vh' }}>
+      <ScrollView className={styles['page']} scrollY style={{ height: '100%' }}>
+        <TopView />
+        <TabView />
+        <CalendarView />
+        <Empty src={EmptyIcon} title='今天还没有安排日程哦' />
+      </ScrollView>
+      <DrawerContent visible={visible} onClose={() => setVisible(false)} />
+      <DragButton />
+    </View>
+  );
+};
+
+export default Home;
