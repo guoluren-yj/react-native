@@ -1,0 +1,44 @@
+.calender {
+  background-color: #ffffff;
+  &__change {
+    &-title {
+      font-weight: bold;
+      font-size: 28px;
+      color: #333333;
+    }
+    &-bt-box {
+      padding: 30px;
+    }
+
+    &-right {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin-left: auto;
+      margin-right: 32px;
+
+      &-title {
+        font-weight: bold;
+        font-size: 28px;
+        color: #262626;
+        margin-right: 10px;
+      }
+    }
+  }
+  &__week {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+  }
+  &-change-bt {
+    padding: 10px;
+    justify-content: center;
+
+    &-up {
+      width: 48px;
+      height: 48px;
+      align-self: center;
+    }
+  }
+}

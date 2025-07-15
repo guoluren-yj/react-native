@@ -1,5 +1,6 @@
 .page {
-  background-color: white;
+  background-color: #fbfbfb;
+
   &__header {
     padding: 0 28px 0 32px;
     display: flex;
@@ -8,19 +9,16 @@
     align-items: center;
     height: 88px;
     background-color: $color-white;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 
     &-image {
       width: 72px;
       height: 72px;
-      &-bg {
-        background-color: red;
-      }
+      border-radius: 36px;
     }
 
     &-title {
       color: $color-black;
-      font-weight: 700;
+      font-weight: bold;
       font-size: 34px;
     }
   }
@@ -35,13 +33,16 @@
       align-items: center;
 
       &-title {
-        font-weight: 500;
-        font-size: 32px;
-
         &-selected {
+          font-weight: bold;
+          font-size: 32px;
+
           color: #2660ff;
         }
         &-unselected {
+          font-weight: bold;
+          font-size: 32px;
+
           color: #000;
         }
       }
@@ -58,6 +59,25 @@
         &-unselected {
           background-color: '';
         }
+      }
+    }
+  }
+
+  &__top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-right: 32px;
+
+    &-add {
+      margin-left: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      &-title {
+        font-weight: bold;
+        font-size: 28px;
+        margin-left: 10px;
       }
     }
   }

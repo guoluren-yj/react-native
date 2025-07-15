@@ -112,6 +112,31 @@ yarn install
 yarn upgradePeerdeps
 ```
 
+- 0.73.1 ios 真机报错
+
+```
+https://github.com/facebook/react-native/issues/42112
+
+手动修改node_modules/react-native/scripts/react-native-xcode.sh
+
+注释
+IP=$(ifconfig | grep -E "([0-9]{1,3}\.){3}[0-9]{1,3}" | grep -v 127.0.0.1 | head -1 | awk '{ print $2 }')
+  # for num in 0 1 2 3 4 5 6 7 8; do
+  #   IP=$(ipconfig getifaddr en${num})
+  #   if [ ! -z "$IP" ]; then
+  #     break
+  #   fi
+  # done
+
+添加
+
+err_report() {
+    echo "Error on line $1"
+}
+
+trap 'err_report $LINENO' ERR
+```
+
 - 真机开发调试
 
 ```base
