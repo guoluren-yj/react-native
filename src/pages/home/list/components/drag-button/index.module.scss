@@ -1,0 +1,13 @@
+.drag-button {
+  position: absolute;
+  right: 10px;
+  bottom: 100px;
+  width: 120px;
+  height: 120px;
+  z-index: 9999;
+
+  &-image {
+    width: 120px;
+    height: 120px;
+  }
+}
