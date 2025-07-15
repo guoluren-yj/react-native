@@ -23,7 +23,7 @@ export default defineAppConfig({
   /** tabBar配置 */
   tabBar: {
     color: '#969799',
-    selectedColor: '#2660FF',
+    selectedColor: mergeTheme.colorBrand6,
     backgroundColor: '#fff',
     borderStyle: 'white',
     custom: false,

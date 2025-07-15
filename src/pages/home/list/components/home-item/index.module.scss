@@ -1,0 +1,22 @@
+.home-item {
+  padding: 24px 0;
+
+  &__top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    &-right {
+      margin-left: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      &-doc {
+        width: 16px;
+        height: 16px;
+        border-radius: 8px;
+      }
+    }
+  }
+}

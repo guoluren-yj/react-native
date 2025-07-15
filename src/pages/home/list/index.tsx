@@ -1,4 +1,5 @@
 // 新建一个函数组件
+import { mergeTheme } from '@/theme';
 import { Button, Drawer, Icon, Tabs } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
@@ -13,6 +14,7 @@ import CalendarView from '../list/components/calender';
 import DrawerContent from '../list/components/drawer-content';
 import DragButton from './components/drag-button';
 import Empty from './components/empty';
+import HomeItem from './components/home-item';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 import EmptyIcon from '@/assets/images/home_empty.png';
@@ -25,7 +27,7 @@ const mapStateToProps = (app: any) => ({
 
 const tabs = [{ title: '任务日历' }];
 
-const ThemeColor = '#2660FF';
+const ThemeColor = mergeTheme.colorBrand6;
 
 const Home = () => {
   const { statusBarHeight } = useWindowInfo();
@@ -38,12 +40,12 @@ const Home = () => {
 
   const TopView = () => {
     return (
-      <View className={`${styles['page__header']} line-bottom`} style={{ marginTop: TopHeight }}>
-        <View className={`${styles['page__header-image']}`} onClick={() => setVisible(true)}>
-          <Image className={`${styles['page__header-image']}`} src={HomeCompanyIcon} />
+      <View className={`${styles['page-box__header']} line-bottom`} style={{ marginTop: TopHeight }}>
+        <View className={`${styles['page-box__header-image']}`} onClick={() => setVisible(true)}>
+          <Image className={`${styles['page-box__header-image']}`} src={HomeCompanyIcon} />
         </View>
-        <View className={styles['page__header-title']}>这是公司名称</View>
-        <View className={styles['page__header-image']} />
+        <View className={styles['page-box__header-title']}>这是公司名称</View>
+        <View className={styles['page-box__header-image']} />
       </View>
     );
   };
@@ -84,11 +86,25 @@ const Home = () => {
   };
 
   return (
-    <View style={{ position: 'relative', height: '100vh' }}>
-      <ScrollView className={styles['page']} scrollY style={{ height: '100%' }}>
-        <TopView />
+    <View className={styles['page-box']}>
+      <TopView />
+      <ScrollView
+        className={styles['page']}
+        style={{
+          marginTop: Number(pxTransform(88)) + TopHeight
+        }}
+      >
         <TabView />
         <CalendarView />
+        <View className={styles['page__list']}>
+          <HomeItem />
+          <HomeItem />
+          <HomeItem />
+          <HomeItem /> <HomeItem />
+          <HomeItem /> <HomeItem />
+          <HomeItem /> <HomeItem />
+          <HomeItem />
+        </View>
         <Empty src={EmptyIcon} title='今天还没有安排日程哦' />
       </ScrollView>
       <DrawerContent visible={visible} onClose={() => setVisible(false)} />
