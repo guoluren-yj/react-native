@@ -5,7 +5,7 @@ import Taro from '@tarojs/taro';
 import { useEffect } from 'react';
 import { ScrollView } from 'react-native';
 
-import { iconFize } from '@/utils/const';
+import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
 import CardClient from '../components/card-client';
@@ -169,7 +169,7 @@ const Page: React.FC = () => {
                 });
               }}
             >
-              <Icon name='delete' size={iconFize} />
+              <Icon name='delete' size={iconSize} />
               <Text>清空</Text>
             </View>
           </View>

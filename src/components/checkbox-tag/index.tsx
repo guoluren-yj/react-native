@@ -1,9 +1,10 @@
+import { mergeTheme } from '@/theme';
 import { Tag } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import React from 'react';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
-import '@/utils/tools';
+import { pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
@@ -28,8 +29,21 @@ const Page: React.FC<ComponentProps> = (props) => {
       {options?.map((item) => {
         return (
           <Tag
-            className={`${styles['componen__tag']}`}
-            style={{ marginRight: 20, marginBottom: 20 }}
+            className={`${styles['component__tag']}`}
+            styles={{
+              text: {
+                color: mergeTheme.colorGray1
+              },
+              wrap: {
+                width: pxTransformNumber(216),
+                height: pxTransformNumber(74),
+                borderColor: mergeTheme.colorGray5
+              },
+              activeWrap: {
+                borderColor: mergeTheme.colorBrand1,
+                backgroundColor: mergeTheme.colorBrand1
+              }
+            }}
             key={item.value}
             selected={value.includes(item.value)}
             onChange={(selected: boolean) => {

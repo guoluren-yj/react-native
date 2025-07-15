@@ -1,6 +1,7 @@
 .component {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
 
   &__tag {
     margin: 0 20px 20px 0;

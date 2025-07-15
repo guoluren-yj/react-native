@@ -23,6 +23,14 @@ const Page: React.FC = () => {
         {
           label: '选项2',
           value: 2
+        },
+        {
+          label: '选项3',
+          value: 3
+        },
+        {
+          label: '选项4',
+          value: 4
         }
       ],
       'x-validator': [],
@@ -125,8 +133,10 @@ const Page: React.FC = () => {
 
     return (
       <Form.Item label={schemaRow.title} name={schemaRow.name} key={schemaRow.name} noStyle>
-        <Text className='text-subtitle mb-20'>{schemaRow.title}</Text>
-        <View>{formComponent}</View>
+        <Text className='text-subtitle mb-20 px-32'>{schemaRow.title}</Text>
+        <View className={`${['Checkbox.Tag'].includes(schemaRow['x-component']) ? 'pl-32' : 'px-32'}`}>
+          {formComponent}
+        </View>
       </Form.Item>
     );
   };
