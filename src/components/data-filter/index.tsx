@@ -1,12 +1,23 @@
-import { Checkbox, Form } from '@ant-design/react-native';
+import { Button, Form } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
+import { pxTransformNumber } from '@/utils/tools';
+
 import CheckboxTag from '@/components/checkbox-tag';
+import DatePickerRange from '@/components/date-picker-range';
+import SelectTag from '@/components/select-tag';
 
 import styles from './index.module.scss';
 
-const Page: React.FC = () => {
+type ComponentProps = {
+  onChange?: (value: any) => void;
+};
+
+const Component: React.FC<ComponentProps> = (props) => {
+  const { onChange } = props;
+
   const [form] = Form.useForm();
 
   const [schema, setSchema] = useState<any>({
@@ -76,26 +87,42 @@ const Page: React.FC = () => {
       name: 'status'
     },
     belonger: {
+      type: 'void',
       title: '归属人员',
       'x-decorator': 'FormItem',
-      'x-component': 'Select',
-      'x-validator': [],
-      'x-component-props': {},
-      'x-decorator-props': {},
-      'x-designable-id': 'xfzg88gu46e',
-      'x-index': 3,
-      name: 'belonger'
-    },
-    department: {
-      title: '归属人部门',
-      'x-decorator': 'FormItem',
-      'x-component': 'Select',
-      'x-validator': [],
-      'x-component-props': {},
-      'x-decorator-props': {},
-      'x-designable-id': 'un2g0q9c3s3',
-      'x-index': 4,
-      name: 'department'
+      'x-component': 'FormGrid',
+      name: 'belonger',
+      properties: {
+        belongerPersonnel: {
+          title: '指定人员 ',
+          'x-decorator': 'FormItem',
+          'x-component': 'Pick',
+          'x-validator': [],
+          'x-component-props': {
+            placeholder: '请选择指定人员',
+            selectMode: 'jump',
+            selectPayload: {
+              jumpPage: '',
+              jumpQuery: ''
+            }
+          },
+          'x-decorator-props': {},
+          'x-designable-id': 'xfzg88gu46e',
+          'x-index': 3,
+          name: 'belongerPersonnel'
+        },
+        belongerDepartment: {
+          title: '指定部门',
+          'x-decorator': 'FormItem',
+          'x-component': 'Pick',
+          'x-validator': [],
+          'x-component-props': { placeholder: '请选择指定部门', selectMode: 'treeModal' },
+          'x-decorator-props': {},
+          'x-designable-id': 'un2g0q9c3s3',
+          'x-index': 4,
+          name: 'belongerDepartment'
+        }
+      }
     },
     follow: {
       type: 'string[]',
@@ -111,33 +138,69 @@ const Page: React.FC = () => {
     }
   });
 
-  const renderFormItem = (schemaRow: any) => {
+  useLoad(() => {
+    form.setFieldValue('belongerPersonnel', [
+      { label: '张三1', value: 'zhangsan1' },
+      { label: '张三2', value: 'zhangsan2' },
+      { label: '张三3', value: 'zhangsan3' },
+      { label: '张三4', value: 'zhangsan4' }
+    ]);
+  });
+
+  /** 提交 */
+  const handleSubmit = async () => {
+    try {
+      const res = await form.validateFields();
+      if (res) {
+        onChange?.(res);
+      }
+    } catch (error) {
+      console.info(error);
+    }
+  };
+
+  const renderFormItem = (schemaRow: any, parentSchema?: any) => {
     let formComponent = null;
     switch (schemaRow['x-component']) {
-      case 'Checkbox.Tag':
-        formComponent = (
-          <CheckboxTag
-            // value={form.getFieldValue(schemaRow.name)}
-            options={schemaRow.enum}
-            // onChange={(value) => {
-            //   form.setFieldValue(schemaRow.name, value);
-            // }}
-          />
-        );
+      case 'FormGrid':
+        formComponent = Object.keys(schemaRow.properties).map((key) => {
+          return renderFormItem(schemaRow.properties[key], schemaRow);
+        });
         break;
-      case 'Select':
-        // formComponent = <Select options={schemaRow.enum} />;
-
+      case 'Checkbox.Tag':
+        formComponent = <CheckboxTag options={schemaRow.enum} />;
+        break;
+      case 'Pick':
+        formComponent = <SelectTag title={schemaRow.title} {...schemaRow['x-component-props']} />;
+        break;
+      case 'DatePicker.RangePicker':
+        formComponent = <DatePickerRange />;
         break;
     }
 
     return (
-      <Form.Item label={schemaRow.title} name={schemaRow.name} key={schemaRow.name} noStyle>
-        <Text className='text-subtitle mb-20 px-32'>{schemaRow.title}</Text>
-        <View className={`${['Checkbox.Tag'].includes(schemaRow['x-component']) ? 'pl-32' : 'px-32'}`}>
-          {formComponent}
-        </View>
-      </Form.Item>
+      <View
+        className={`${schemaRow?.['x-component'] === 'FormGrid' ? '' : ['Checkbox.Tag'].includes(schemaRow['x-component']) ? 'mb-28' : 'mb-40'}`}
+        key={schemaRow.name}
+      >
+        {!!schemaRow.title && parentSchema?.['x-component'] !== 'FormGrid' && (
+          <Text className='text-subtitle mb-20 px-32'>{schemaRow.title}</Text>
+        )}
+        {schemaRow?.['x-component'] === 'FormGrid' ? (
+          formComponent
+        ) : (
+          <View
+            style={{
+              paddingLeft: pxTransformNumber(32),
+              paddingRight: ['Checkbox.Tag'].includes(schemaRow['x-component']) ? 0 : pxTransformNumber(32)
+            }}
+          >
+            <Form.Item label={schemaRow.title} name={schemaRow.name} key={schemaRow.name} noStyle>
+              {formComponent}
+            </Form.Item>
+          </View>
+        )}
+      </View>
     );
   };
 
@@ -148,8 +211,23 @@ const Page: React.FC = () => {
           return renderFormItem(schema[key]);
         })}
       </Form>
+
+      <View className={`${styles['component__action']} line-top`}>
+        <Button className='flex-1' style={{ borderRadius: 999, height: pxTransformNumber(80) }} onPress={() => {}}>
+          重置
+        </Button>
+        <View style={{ width: pxTransformNumber(24) }}></View>
+        <Button
+          className='flex-1'
+          style={{ borderRadius: 999, height: pxTransformNumber(80) }}
+          type='primary'
+          onPress={handleSubmit}
+        >
+          确定
+        </Button>
+      </View>
     </View>
   );
 };
 
-export default Page;
+export default Component;

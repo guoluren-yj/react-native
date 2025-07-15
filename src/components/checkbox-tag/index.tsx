@@ -1,5 +1,5 @@
 import { mergeTheme } from '@/theme';
-import { Tag } from '@ant-design/react-native';
+import { Icon, Tag } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import React from 'react';
 
@@ -12,12 +12,11 @@ type ComponentProps = {
   value?: string[];
   defaultValue?: string[];
   options: { label: string; value: string }[];
-  column?: number;
   onChange?: (value: string[]) => void;
 };
 
-const Page: React.FC<ComponentProps> = (props) => {
-  const { options, column = 3, onChange } = props;
+const Component: React.FC<ComponentProps> = (props) => {
+  const { options, onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -28,38 +27,50 @@ const Page: React.FC<ComponentProps> = (props) => {
     <View className={styles['component']}>
       {options?.map((item) => {
         return (
-          <Tag
-            className={`${styles['component__tag']}`}
-            styles={{
-              text: {
-                color: mergeTheme.colorGray1
-              },
-              wrap: {
-                width: pxTransformNumber(216),
-                height: pxTransformNumber(74),
-                borderColor: mergeTheme.colorGray5
-              },
-              activeWrap: {
-                borderColor: mergeTheme.colorBrand1,
-                backgroundColor: mergeTheme.colorBrand1
-              }
-            }}
-            key={item.value}
-            selected={value.includes(item.value)}
-            onChange={(selected: boolean) => {
-              setValue((prev) => {
-                const newValue = selected ? [...prev, item.value] : prev.filter((v) => v !== item.value);
-                onChange?.([...newValue]);
-                return newValue;
-              });
-            }}
-          >
-            {item.label}
-          </Tag>
+          <View className={styles['component__wrapper']} key={item.value}>
+            <Tag
+              styles={{
+                text: {
+                  color: mergeTheme.colorGray12,
+                  fontSize: pxTransformNumber(28)
+                },
+                wrap: {
+                  width: pxTransformNumber(216),
+                  height: pxTransformNumber(74),
+                  borderColor: mergeTheme.colorGray5,
+                  borderRadius: pxTransformNumber(8)
+                },
+                activeWrap: {
+                  borderColor: mergeTheme.colorBrand1,
+                  backgroundColor: mergeTheme.colorBrand1
+                }
+              }}
+              selected={value.includes(item.value)}
+              onChange={(selected: boolean) => {
+                setValue((prev) => {
+                  const newValue = selected ? [...prev, item.value] : prev.filter((v) => v !== item.value);
+                  onChange?.([...newValue]);
+                  return newValue;
+                });
+              }}
+            >
+              {item.label}
+            </Tag>
+            {value.includes(item.value) && (
+              <View className={styles['component__corner-mark']}>
+                <View className={styles['component__corner-mark--bg']}></View>
+                <Icon
+                  className={styles['component__corner-mark--icon']}
+                  style={{ fontSize: pxTransformNumber(14) }}
+                  name='check'
+                />
+              </View>
+            )}
+          </View>
         );
       })}
     </View>
   );
 };
 
-export default Page;
+export default Component;
