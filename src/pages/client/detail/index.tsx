@@ -1,10 +1,10 @@
-import { colorVariable } from '@/styles/variable';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 
+import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -52,12 +52,12 @@ const Page: React.FC = () => {
               });
             }}
           >
-            <Icon name='left' color={colorVariable.colorGray2} size={iconSize} />
+            <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
           <View className={`${styles['page__header-title']}`}>深圳木为科技有限公司</View>
           <View className='flex flex-row'>
             <Text className='text-line-1 fs-28 mr-10'></Text>
-            <Icon name='edit' color={colorVariable.colorGray2} />
+            <Icon name='edit' color={mergeTheme.colorGray2} />
           </View>
         </View>
 
@@ -94,7 +94,7 @@ const Page: React.FC = () => {
             marginLeft: pxTransformNumber(109)
           }}
           tabBarActiveTextColor='#2660FF'
-          tabBarBackgroundColor={colorVariable.colorGray2}
+          tabBarBackgroundColor={mergeTheme.colorGray2}
           styles={{
             topTabBarSplitLine: {
               borderBottomWidth: 0

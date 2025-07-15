@@ -1,7 +1,7 @@
-import { colorVariable } from '@/styles/variable';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 
+import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -24,13 +24,13 @@ export default () => {
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={colorVariable.colorGray10} size={iconSize} />
+            <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{
               marginTop: pxTransformNumber(8),
               fontSize: pxTransformNumber(28),
-              color: colorVariable.colorGray10
+              color: mergeTheme.colorGray10
             }}
           >
             写新跟进
@@ -38,13 +38,13 @@ export default () => {
         </View>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='plus' color={colorVariable.colorGray10} size={iconSize} />
+            <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{
               marginTop: pxTransformNumber(8),
               fontSize: pxTransformNumber(28),
-              color: colorVariable.colorGray10
+              color: mergeTheme.colorGray10
             }}
           >
             新建任务
@@ -52,13 +52,13 @@ export default () => {
         </View>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='reload' color={colorVariable.colorGray10} size={iconSize} />
+            <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{
               marginTop: pxTransformNumber(8),
               fontSize: pxTransformNumber(28),
-              color: colorVariable.colorGray10
+              color: mergeTheme.colorGray10
             }}
           >
             变更阶段
@@ -66,13 +66,13 @@ export default () => {
         </View>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='ellipsis' color={colorVariable.colorGray10} size={iconSize} />
+            <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{
               marginTop: pxTransformNumber(8),
               fontSize: pxTransformNumber(28),
-              color: colorVariable.colorGray10
+              color: mergeTheme.colorGray10
             }}
           >
             更多操作
