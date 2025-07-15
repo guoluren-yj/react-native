@@ -5,7 +5,8 @@ import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 
-import { iconFize, pxTransformNumber } from '@/utils/pxTransform';
+import { iconFize } from '@/utils/const';
+import { pxTransformNumber } from '@/utils/tools';
 
 import ActionBar from './components/actionBar';
 import FollowUpRecord from './components/followUpRecord';
