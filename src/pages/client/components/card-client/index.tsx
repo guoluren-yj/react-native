@@ -64,6 +64,23 @@ export default (props: { search?: Boolean }) => {
               type='ghost'
             >
               <View className='flex flex-row'>
+                <Icon name='plus' size={18} />
+                <Text className='ml-10'>客户</Text>
+              </View>
+            </Button>
+            <Button
+              styles={{
+                ghostRawText: {
+                  color: '#333'
+                },
+                ghostRaw: {
+                  borderColor: '#fff'
+                }
+              }}
+              size='small'
+              type='ghost'
+            >
+              <View className='flex flex-row'>
                 <Icon name='edit' size={18} />
                 <Text className='ml-10'>跟进</Text>
               </View>

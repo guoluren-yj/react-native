@@ -5,13 +5,23 @@ export default defineAppConfig({
   entryPagePath: 'pages/client/list/index',
   pages: [
     'pages/clue/list/index',
-    'pages/home/list/index',
     'pages/client/list/index',
+    'pages/home/list/index',
     'pages/clue/list-filter/index',
     'pages/clue/detail/index',
     'pages/information/list/index',
+    'pages/information/detail/index',
     'pages/client/search/index',
-    'pages/client/detail/index'
+    'pages/client/detail/index',
+    'pages/client/detail/secondlevel/mission-log-detail/index',
+    'pages/client/detail/secondlevel/contact-detail/index',
+    'pages/client/detail/secondlevel/invoice-detail/index',
+    'pages/client/detail/secondlevel/contract-detail/index',
+    'pages/mine/change-company/index',
+    'pages/mine/account-manger/index',
+    'pages/mine/edit-phone/index',
+    'pages/mine/logoff-account/index',
+    'pages/mine/version/index'
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -23,7 +33,7 @@ export default defineAppConfig({
   /** tabBar配置 */
   tabBar: {
     color: '#969799',
-    selectedColor: '#2660FF',
+    selectedColor: mergeTheme.colorBrand6,
     backgroundColor: '#fff',
     borderStyle: 'white',
     custom: false,

@@ -1,0 +1,27 @@
+.page {
+  background-color: white;
+  flex: 1;
+
+  &-top {
+    margin-left: 32px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+  }
+
+  &-bottom {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 120px;
+
+    &-title-box {
+      padding-bottom: 32px;
+      margin-bottom: 16px;
+      &-title {
+        font-weight: bold;
+        font-size: 24px;
+        color: #999999;
+      }
+    }
+  }
+}

@@ -73,7 +73,7 @@ const Page: React.FC = () => {
             });
           }}
         >
-          <Icon name='left' color={mergeTheme.color_icon_base} size={24} />
+          <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
         </View>
         {/* 输入框 */}
         <Input
@@ -85,7 +85,9 @@ const Page: React.FC = () => {
             }
           }}
           placeholder='搜索词'
-          prefix={<Icon name='search' color={border.color ? border.color : mergeTheme.color_icon_base} size={24} />}
+          prefix={
+            <Icon name='search' color={border.color ? border.color : mergeTheme.color_icon_base} size={iconSize} />
+          }
           suffix={
             value ? (
               <View
@@ -99,7 +101,7 @@ const Page: React.FC = () => {
                   });
                 }}
               >
-                <Icon name='close' color='#fff' size={16} />
+                <Icon name='close' color='#fff' size={pxTransformNumber(28)} />
               </View>
             ) : null
           }
