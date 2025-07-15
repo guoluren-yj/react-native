@@ -1,2 +1,6 @@
 .component {
+  &__form {
+    padding: $gap-32;
+    background-color: $color-white;
+  }
 }

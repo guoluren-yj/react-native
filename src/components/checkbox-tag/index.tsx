@@ -23,11 +23,12 @@ const Page: React.FC<ComponentProps> = (props) => {
   });
 
   return (
-    <View className={styles['tag-list']}>
+    <View className={styles['component']}>
       {options?.map((item) => {
         return (
           <Tag
-            className={`${styles['tag-item']}`}
+            className={`${styles['componen__tag']}`}
+            style={{ marginRight: 20, marginBottom: 20 }}
             key={item.value}
             selected={value.includes(item.value)}
             onChange={(selected: boolean) => {
