@@ -2,7 +2,8 @@ import { colorVariable } from '@/styles/variable';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 
-import { iconFize, pxTransformNumber } from '@/utils/pxTransform';
+import { iconSize } from '@/utils/const';
+import { pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
@@ -23,7 +24,7 @@ export default () => {
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={colorVariable.colorGray10} size={iconFize} />
+            <Icon name='edit' color={colorVariable.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{
@@ -37,7 +38,7 @@ export default () => {
         </View>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='plus' color={colorVariable.colorGray10} size={iconFize} />
+            <Icon name='plus' color={colorVariable.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{
@@ -51,7 +52,7 @@ export default () => {
         </View>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='reload' color={colorVariable.colorGray10} size={iconFize} />
+            <Icon name='reload' color={colorVariable.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{
@@ -65,7 +66,7 @@ export default () => {
         </View>
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='ellipsis' color={colorVariable.colorGray10} size={iconFize} />
+            <Icon name='ellipsis' color={colorVariable.colorGray10} size={iconSize} />
           </View>
           <Text
             style={{

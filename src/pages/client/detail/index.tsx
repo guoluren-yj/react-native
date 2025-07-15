@@ -5,7 +5,7 @@ import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 
-import { iconFize } from '@/utils/const';
+import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
 import ActionBar from './components/actionBar';
@@ -52,7 +52,7 @@ const Page: React.FC = () => {
               });
             }}
           >
-            <Icon name='left' color={colorVariable.colorGray2} size={iconFize} />
+            <Icon name='left' color={colorVariable.colorGray2} size={iconSize} />
           </View>
           <View className={`${styles['page__header-title']}`}>深圳木为科技有限公司</View>
           <View className='flex flex-row'>
