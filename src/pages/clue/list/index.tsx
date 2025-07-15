@@ -1,13 +1,13 @@
 import { Button, Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { pxTransform } from '@tarojs/taro';
+import Taro from '@tarojs/taro';
 
-import usePageModel from './model';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
-  const { statusBarHeight } = usePageModel();
+  const { statusBarHeight } = useWindowInfo();
 
   return (
     <View

@@ -1,3 +1,4 @@
+// 注意不要直接引入此处的变量到组件中，应该引入 src/theme/mergeTheme 在页面中使用
 export const colorVariable = {
   colorBrand1: '#f0f6ff',
   colorBrand2: '#c9dfff',
