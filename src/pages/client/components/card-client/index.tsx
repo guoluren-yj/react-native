@@ -65,7 +65,7 @@ export default (props: { search?: Boolean }) => {
             >
               <View className='flex flex-row'>
                 <Icon name='plus' size={18} />
-                <Text className='ml-10'>添加</Text>
+                <Text className='ml-10'>客户</Text>
               </View>
             </Button>
             <Button
