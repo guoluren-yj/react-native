@@ -1,14 +1,19 @@
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 
 import styles from './index.module.scss';
 
-export default (props: { search: Boolean }) => {
+export default (props: { search?: Boolean }) => {
   return (
     <View
       className='flex flex-col'
       onClick={() => {
         console.log('点击了客户列表');
+
+        Taro.navigateTo({
+          url: `/pages/client/detail/index`
+        });
       }}
     >
       <View

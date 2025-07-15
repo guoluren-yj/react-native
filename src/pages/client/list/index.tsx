@@ -5,6 +5,8 @@ import Taro from '@tarojs/taro';
 import { useEffect } from 'react';
 import 'react-native';
 
+import { pxTransformNumber } from '@/utils/pxTransform';
+
 import CardClient from '../components/card-client';
 
 import styles from './index.module.scss';
@@ -44,7 +46,9 @@ const Page: React.FC = () => {
         </View>
       </View>
 
-      <ScrollView style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - 165 }}>
+      <ScrollView
+        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(300) }}
+      >
         {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]?.map((item, idx: number) => {
           return <CardClient key={idx} />;
         })}

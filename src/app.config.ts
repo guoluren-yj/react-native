@@ -4,13 +4,14 @@ export default defineAppConfig({
   /** 入口页面 */
   entryPagePath: 'pages/client/list/index',
   pages: [
+    'pages/client/list/index',
     'pages/clue/list-filter/index',
     'pages/home/index',
     'pages/clue/list/index',
     'pages/clue/detail/index',
     'pages/information/list/index',
-    'pages/client/list/index',
-    'pages/client/search/index'
+    'pages/client/search/index',
+    'pages/client/detail/index'
   ],
   window: {
     backgroundTextStyle: 'light',

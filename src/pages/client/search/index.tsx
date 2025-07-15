@@ -5,6 +5,8 @@ import Taro from '@tarojs/taro';
 import { useEffect } from 'react';
 import { ScrollView } from 'react-native';
 
+import { iconFize, pxTransformNumber } from '@/utils/pxTransform';
+
 import CardClient from '../components/card-client';
 
 import useModel from './model';
@@ -37,7 +39,7 @@ const Page: React.FC = () => {
     return (
       <ScrollView
         key={activeIndex}
-        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - 110 }}
+        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
         {list?.client?.map((item: any, idx: number) => {
           return <CardClient key={idx} search />;
@@ -45,11 +47,12 @@ const Page: React.FC = () => {
       </ScrollView>
     );
   };
+
   const renderClueContent = () => {
     return (
       <ScrollView
         key={activeIndex}
-        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - 110 }}
+        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
         {list?.clue?.map((item: any, idx: number) => {
           return <CardClient key={idx} search />;
@@ -64,7 +67,6 @@ const Page: React.FC = () => {
         {/* 返回箭头 */}
         <View
           onClick={() => {
-            console.log(123);
             Taro.navigateBack({
               delta: 1
             });
@@ -166,7 +168,7 @@ const Page: React.FC = () => {
                 });
               }}
             >
-              <Icon name='delete' size={20} />
+              <Icon name='delete' size={iconFize} />
               <Text>清空</Text>
             </View>
           </View>
@@ -195,14 +197,14 @@ const Page: React.FC = () => {
                   }, 3000);
                 }}
               >
-                <Text style={{ color: '#999', fontSize: 16 }} className='ps-16'>
+                <Text style={{ color: '#999', fontSize: pxTransformNumber(32) }} className='ps-16'>
                   {item}
                 </Text>
               </View>
             ))
           ) : (
             <View className='px-24 py-24'>
-              <Text style={{ color: '#ccc', fontSize: 16 }}>暂无历史搜索</Text>
+              <Text style={{ color: '#ccc', fontSize: pxTransformNumber(32) }}>暂无历史搜索</Text>
             </View>
           )}
         </View>
@@ -214,7 +216,13 @@ const Page: React.FC = () => {
               swipeable={false}
               animated={false}
               tabBarPosition='top'
-              tabBarUnderlineStyle={{ backgroundColor: '#2660FF', height: 4, borderRadius: 3, width: '50%' }}
+              tabBarUnderlineStyle={{
+                backgroundColor: '#2660FF',
+                height: pxTransformNumber(8),
+                borderRadius: pxTransformNumber(6),
+                width: pxTransformNumber(40),
+                marginLeft: pxTransformNumber(35)
+              }}
               tabBarActiveTextColor='#2660FF'
               styles={{
                 topTabBarSplitLine: {
