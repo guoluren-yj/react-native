@@ -1,3 +1,4 @@
 export default definePageConfig({
-  navigationBarTitleText: '选择公司'
+  navigationBarTitleText: '选择公司',
+  disableScroll: true
 });

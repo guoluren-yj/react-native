@@ -1,6 +1,8 @@
+import { mergeTheme } from '@/theme';
 import { Icon } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
+import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from 'react-native';
@@ -17,22 +19,26 @@ const itemArr = [
   {
     title: '切换公司',
     icon: ChangeIcon,
-    id: 0
+    id: 0,
+    url: 'pages/mine/change-company/index'
   },
   {
     title: '版本更新',
     icon: VersionIcon,
-    id: 1
+    id: 1,
+    url: 'pages/mine/version/index'
   },
   {
     title: '账号管理',
     icon: AccountIcon,
-    id: 2
+    id: 2,
+    url: 'pages/mine/account-manger/index'
   },
   {
     title: '退出登录',
     icon: ExitIcon,
-    id: 3
+    id: 3,
+    url: null
   }
 ];
 type DrawerModalProps = {
@@ -49,7 +55,31 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
     return (
       <View
         className={`flex flex-row items-center ${styles['modal__item']} ${selectedItem.id === item.id ? `${styles['modal__item-selected']}` : ''}`}
-        onClick={() => setSelectedItem(item)}
+        onClick={() => {
+          setSelectedItem(item);
+          onClose();
+          if (item.url) {
+            Taro.navigateTo({
+              url: item.url
+            });
+            return;
+          }
+          if (item.id === 3) {
+            Taro.showModal({
+              title: '确定要退出登录？',
+              content: '',
+              confirmColor: mergeTheme.colorBrand6,
+              success: function (res) {
+                if (res.confirm) {
+                  console.log('用户点击确定');
+                } else if (res.cancel) {
+                  console.log('用户点击取消');
+                }
+              }
+            });
+            return;
+          }
+        }}
         key={item.id}
       >
         <View className='flex flex-row'>
