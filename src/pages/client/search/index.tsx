@@ -1,0 +1,248 @@
+import { mergeTheme } from '@/theme';
+import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
+import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
+import { useEffect } from 'react';
+import { ScrollView } from 'react-native';
+
+import { iconFize } from '@/utils/const';
+import { pxTransformNumber } from '@/utils/tools';
+
+import CardClient from '../components/card-client';
+
+import useModel from './model';
+
+import styles from './index.module.scss';
+
+const Page: React.FC = () => {
+  const {
+    value,
+    border,
+    setValue,
+    list,
+    setList,
+    setBorder,
+    isHistory,
+    setIsHistory,
+    historyData,
+    setHistoryData,
+    activeIndex,
+    setActiveIndex
+  } = useModel();
+
+  useEffect(() => {
+    setActiveIndex(1);
+  }, [setActiveIndex]);
+
+  const tabs2 = [{ title: '线索' }, { title: '客户' }];
+
+  const renderClientContent = () => {
+    return (
+      <ScrollView
+        key={activeIndex}
+        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
+      >
+        {list?.client?.map((item: any, idx: number) => {
+          return <CardClient key={idx} search />;
+        })}
+      </ScrollView>
+    );
+  };
+
+  const renderClueContent = () => {
+    return (
+      <ScrollView
+        key={activeIndex}
+        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
+      >
+        {list?.clue?.map((item: any, idx: number) => {
+          return <CardClient key={idx} search />;
+        })}
+      </ScrollView>
+    );
+  };
+
+  return (
+    <View className={`${styles['page']} flex justify-between items-center`}>
+      <View className={`${styles['page__header']} flex flex-row justify-between`}>
+        {/* 返回箭头 */}
+        <View
+          onClick={() => {
+            Taro.navigateBack({
+              delta: 1
+            });
+          }}
+        >
+          <Icon name='left' color={mergeTheme.color_icon_base} size={24} />
+        </View>
+        {/* 输入框 */}
+        <Input
+          value={value}
+          styles={{
+            prefix: { paddingLeft: 5 },
+            clearIcon: {
+              marginRight: 10
+            }
+          }}
+          placeholder='搜索词'
+          prefix={<Icon name='search' color={border.color ? border.color : mergeTheme.color_icon_base} size={24} />}
+          suffix={
+            value ? (
+              <View
+                style={{ backgroundColor: '#999999', borderRadius: 50, padding: 2, marginRight: 8 }}
+                onClick={() => {
+                  setValue('');
+                  setBorder({
+                    borderWidth: 1,
+                    borderColor: '#e8e8e8',
+                    color: '#999999'
+                  });
+                }}
+              >
+                <Icon name='close' color='#fff' size={16} />
+              </View>
+            ) : null
+          }
+          selectionColor={border?.color}
+          style={{
+            maxWidth: '95%',
+            backgroundColor: value ? '#fff' : '#fff',
+            borderRadius: mergeTheme.radius_md,
+            ...border
+          }}
+          inputStyle={{
+            color: border.color
+          }}
+          onSubmitEditing={() => {
+            console.log(value);
+            setIsHistory(false);
+            Taro.showLoading({
+              title: '加载中',
+              mask: true
+            });
+
+            setTimeout(() => {
+              Taro.hideLoading();
+            }, 3000);
+          }}
+          onChangeText={(val) => {
+            setValue(val);
+          }}
+          onFocus={() => {
+            setBorder({
+              borderWidth: 1,
+              borderColor: '#2660FF',
+              color: '#1679FF'
+            });
+          }}
+          onBlur={() => {
+            if (!value) {
+              setBorder({
+                borderWidth: 1,
+                borderColor: '#e8e8e8',
+                color: '#ccc'
+              });
+            }
+          }}
+        />
+      </View>
+
+      {isHistory ? (
+        <View className='page-container px-32'>
+          <View className='flex flex-row justify-between items-center mt-10 mb-10'>
+            <Text className='fs-28'>历史搜索</Text>
+            <View
+              className='flex flex-row items-center'
+              onClick={() => {
+                Taro.showModal({
+                  title: '提示',
+                  content: '确认清空历史记录？',
+                  confirmColor: '#2660FF',
+                  success: function (res) {
+                    if (res.confirm) {
+                      setHistoryData([]);
+                      console.log('用户点击确定');
+                    } else if (res.cancel) {
+                      console.log('用户点击取消');
+                    }
+                  }
+                });
+              }}
+            >
+              <Icon name='delete' size={iconFize} />
+              <Text>清空</Text>
+            </View>
+          </View>
+          {historyData && historyData.length > 0 ? (
+            historyData.map((item: string, idx: number) => (
+              <View
+                key={idx}
+                style={{
+                  borderBottomWidth: 1,
+                  borderColor: '#e8e8e8'
+                }}
+                onClick={() => {
+                  setValue(item);
+                  setIsHistory(false);
+                  setBorder({
+                    borderWidth: 1,
+                    borderColor: '#2660FF',
+                    color: '#1679FF'
+                  });
+                  Taro.showLoading({
+                    title: '加载中',
+                    mask: true
+                  });
+                  setTimeout(() => {
+                    Taro.hideLoading();
+                  }, 3000);
+                }}
+              >
+                <Text style={{ color: '#999', fontSize: pxTransformNumber(32) }} className='ps-16'>
+                  {item}
+                </Text>
+              </View>
+            ))
+          ) : (
+            <View className='px-24 py-24'>
+              <Text style={{ color: '#ccc', fontSize: pxTransformNumber(32) }}>暂无历史搜索</Text>
+            </View>
+          )}
+        </View>
+      ) : (
+        <View style={{ width: '100%' }}>
+          <View style={{ width: '30%' }} className='ml-24'>
+            <Tabs
+              tabs={tabs2}
+              swipeable={false}
+              animated={false}
+              tabBarPosition='top'
+              tabBarUnderlineStyle={{
+                backgroundColor: '#2660FF',
+                height: pxTransformNumber(8),
+                borderRadius: pxTransformNumber(6),
+                width: pxTransformNumber(40),
+                marginLeft: pxTransformNumber(35)
+              }}
+              tabBarActiveTextColor='#2660FF'
+              styles={{
+                topTabBarSplitLine: {
+                  borderBottomWidth: 0
+                }
+              }}
+              onChange={(tabData, index) => {
+                setActiveIndex(index);
+              }}
+            />
+          </View>
+          {/* 线索 */}
+          {activeIndex === 0 ? renderClueContent() : null}
+          {/* 客户 */}
+          {activeIndex === 1 ? renderClientContent() : null}
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default Page;

@@ -1,0 +1,38 @@
+import Taro from '@tarojs/taro';
+
+/** 转换为number类型 */
+export const pxTransformNumber = (num: number) => {
+  return Number(Taro.pxTransform(num));
+};
+
+/** 通过value获取通用字典文案 */
+export const getTextByDict = (
+  options: any[],
+  value: string | number | boolean,
+  opts?: {
+    keyAlias?: string;
+    valueAlias?: string;
+  }
+) => {
+  if (!(value != null && options?.length)) {
+    return '';
+  }
+  const target = options.find((item) => `${item[opts?.keyAlias ? opts.keyAlias : 'dataKey']}` === value);
+  return target?.dataValue ?? '';
+};
+
+/** 通过value获取树字典文案 */
+export const getTextByDictTree = (
+  options: API.Common.DictTreeRes,
+  parentId: string,
+  childId: string,
+  opts?: { isShowParent?: boolean; gapText?: string }
+) => {
+  if (!(parentId && childId && options?.length)) {
+    return '';
+  }
+  const parent = options.find((item) => `${item.dataKey}` === `${parentId}`);
+  const child = parent?.items?.find((item) => `${item.dataKey}` === `${childId}`);
+  const gap = opts?.isShowParent ? opts?.gapText || ' - ' : '';
+  return `${opts?.isShowParent ? parent?.dataValue : ''}${gap}${child?.dataValue || ''}`;
+};

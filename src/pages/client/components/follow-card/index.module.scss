@@ -1,0 +1,9 @@
+.page {
+  &__list-item {
+    padding: 24px 32px;
+    margin: 5px 0;
+    background-color: $color-white;
+    min-height: 200px;
+    line-height: 40px;
+  }
+}

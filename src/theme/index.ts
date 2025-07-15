@@ -1,5 +1,7 @@
-const brandPrimary = '#FFA716';
-const brandPrimaryTap = '#1284d6';
+import { colorVariable } from '../styles/variable';
+
+const brandPrimary = colorVariable.colorBrand6;
+const brandPrimaryTap = colorVariable.colorBrand1;
 
 /** 默认主题 */
 const defaultTheme = {
@@ -176,5 +178,6 @@ const defaultTheme = {
 
 /** 合并主题 */
 export const mergeTheme = {
-  ...defaultTheme
+  ...defaultTheme,
+  ...colorVariable
 };

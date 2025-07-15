@@ -1,6 +1,6 @@
-import { Button, Icon } from '@ant-design/react-native';
+import { Button, Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { pxTransform } from '@tarojs/taro';
 
 import usePageModel from './model';
 
@@ -12,19 +12,24 @@ const Page: React.FC = () => {
   return (
     <View
       className={styles['page']}
+      style={{ paddingTop: statusBarHeight }}
       onClick={() => {
         Taro.navigateTo({
           url: `/pages/clue/detail/index`
         });
       }}
     >
-      <View style={{ paddingTop: statusBarHeight }}></View>
       <View className={styles['page__header']}>
         <Icon name='search' />
         <View className={styles['page__header-title']}>线索管理</View>
-        <View>
-          <Icon name='filter' />
+        <View
+          className='flex flex-row'
+          onClick={() => {
+            Taro.navigateTo({ url: '/pages/clue/list-filter/index' });
+          }}
+        >
           筛选
+          <Icon name='filter' />
         </View>
       </View>
 
@@ -39,64 +44,65 @@ const Page: React.FC = () => {
       <View className='flex flex-col bg-white'>
         <View className={styles['page__list-item']}>
           <View className='flex flex-row justify-between mb-10'>
-            <View className='font-bold fs-32'>上海术语科技有限公司</View>
-            <View>初步意向</View>
+            <View className='text-title'>上海术语科技有限公司</View>
+            <View className='text-content'>初步意向</View>
           </View>
-          <View className='mb-10'>联系人姓名：李晓红</View>
+          <View className='text-content mb-10'>联系人姓名：李晓红</View>
           <View className='flex flex-row justify-between mb-20'>
-            <View>手机号码：18666323369</View>
-            <View>归属：张思德</View>
-          </View>
-          <View className='flex flex-row justify-between px-10'>
-            <View>客户名称</View>
-            <View className='text-black'>深圳封神科技有限公司深圳封神科技有限公司深圳封神科技有限公司</View>
-          </View>
-          <View>
-            <View>1</View>
-            <Text className='iconfont'>&#xe667;</Text>
+            <View className='text-content'>手机号码：18666323369</View>
+            <View className='text-content'>归属：张思德</View>
           </View>
           <View className='flex flex-row justify-between align-center'>
             <Button
               styles={{
                 ghostRawText: {
+                  fontSize: 14,
                   color: '#333'
                 },
                 ghostRaw: {
                   borderColor: '#fff'
                 }
               }}
-              size='small'
               type='ghost'
             >
-              跟进
+              <View className='flex flex-row align-center'>
+                <Icon className='mr-10' name='plus-circle' />
+                跟进
+              </View>
             </Button>
             <Button
               styles={{
                 ghostRawText: {
+                  fontSize: 14,
                   color: '#333'
                 },
                 ghostRaw: {
                   borderColor: '#fff'
                 }
               }}
-              size='small'
               type='ghost'
             >
-              任务
+              <View className='flex flex-row align-center'>
+                <Icon className='mr-10' name='plus-circle' />
+                任务
+              </View>
             </Button>
             <Button
               styles={{
                 ghostRawText: {
+                  fontSize: 14,
                   color: '#333'
                 },
                 ghostRaw: {
                   borderColor: '#fff'
                 }
               }}
-              size='small'
               type='ghost'
             >
-              电话
+              <View className='flex flex-row align-center'>
+                <Icon className='mr-10' name='plus-circle' />
+                电话
+              </View>
             </Button>
           </View>
         </View>

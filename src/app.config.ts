@@ -5,10 +5,13 @@ export default defineAppConfig({
   entryPagePath: 'pages/client/list/index',
   pages: [
     'pages/home/list/index',
+    'pages/client/list/index',
+    'pages/clue/list-filter/index',
     'pages/clue/list/index',
     'pages/clue/detail/index',
-    'pages/client/list/index',
-    'pages/information/list/index'
+    'pages/information/list/index',
+    'pages/client/search/index',
+    'pages/client/detail/index'
   ],
   window: {
     backgroundTextStyle: 'light',
