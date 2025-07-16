@@ -1,3 +1,49 @@
-.page-wrapper {
-  color: blue;
+.page {
+  &__header {
+    padding: 0 28px 0 32px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    background-color: transparent;
+
+    &-title {
+      color: $color-white;
+      font-weight: 700;
+      font-size: 34px;
+    }
+  }
+
+  &__total {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+  }
+
+  &__info-card {
+    background-color: #fff;
+    border-radius: 8px;
+    margin: 24px;
+    padding: 16px;
+  }
+  &__info-row {
+    flex-direction: row;
+    margin-bottom: 8px;
+  }
+  &__info-label {
+    color: '#999';
+    width: 90px;
+    font-size: 28px;
+  }
+  &__info-value {
+    color: '#333';
+    font-size: 28px;
+    flex: 1;
+  }
+
+  &__footer {
+  }
 }
