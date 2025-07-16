@@ -75,7 +75,7 @@ const Home = () => {
 
   const redirectToLogin = () => {
     Taro.redirectTo({
-      url: '/pages/mine/login/index'
+      url: '/pages/user/account/login/index'
     });
   };
 

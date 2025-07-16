@@ -39,7 +39,7 @@ export const goLogin = (jump = '', skipRegister = false) => {
   let path = getCurrentPageUrl();
   if (!path?.includes('login')) {
     Taro.reLaunch({
-      url: `/pages/account/login/login?${jump ? 'jump=' + encodeURIComponent(jump) : ''}&register=${skipRegister ? '1' : '0'}`
+      url: `/pages/user/account/login/index?${jump ? 'jump=' + encodeURIComponent(jump) : ''}&register=${skipRegister ? '1' : '0'}`
     });
   }
 };
