@@ -1,11 +1,12 @@
 import { mergeTheme } from '@/theme';
 import { Icon } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
-import { pxTransform } from '@tarojs/taro';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from 'react-native';
+
+import { StorageKeys, removeStorage } from '@/utils/storage';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 import AccountIcon from '@/assets/images/info_account.png';
@@ -71,7 +72,10 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
               confirmColor: mergeTheme.colorBrand6,
               success: function (res) {
                 if (res.confirm) {
-                  console.log('用户点击确定');
+                  removeStorage(StorageKeys.Token);
+                  Taro.redirectTo({
+                    url: '/pages/mine/login/index'
+                  });
                 } else if (res.cancel) {
                   console.log('用户点击取消');
                 }

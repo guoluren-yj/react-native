@@ -3,7 +3,33 @@
   flex-direction: row;
   flex-wrap: wrap;
 
-  &__tag {
+  &__wrapper {
     margin: 0 20px 20px 0;
+  }
+
+  &__corner-mark {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    &--bg {
+      width: 0;
+      height: 0;
+      background-color: transparent;
+      border-left-width: 38px;
+      border-right-width: 0;
+      border-bottom-width: 31px;
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-bottom-color: $color-brand-6;
+    }
+
+    &--icon {
+      position: absolute;
+      bottom: 2;
+      right: 2;
+      color: $color-white;
+      font-size: 16 px;
+    }
   }
 }
