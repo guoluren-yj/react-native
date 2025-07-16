@@ -4,7 +4,7 @@ import { Image, ScrollView, Text, View } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
 import { useState } from 'react';
 
-import { VERSION } from '@/constants/constants';
+import { VERSION } from '@/constants/application';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 

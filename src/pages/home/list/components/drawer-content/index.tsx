@@ -21,19 +21,19 @@ const itemArr = [
     title: '切换公司',
     icon: ChangeIcon,
     id: 0,
-    url: 'pages/mine/change-company/index'
+    url: 'pages/user/company/change/index'
   },
   {
     title: '版本更新',
     icon: VersionIcon,
     id: 1,
-    url: 'pages/mine/version/index'
+    url: 'pages/common/application-version/index'
   },
   {
     title: '账号管理',
     icon: AccountIcon,
     id: 2,
-    url: 'pages/mine/account-manger/index'
+    url: 'pages/user/account/manger/index'
   },
   {
     title: '退出登录',
@@ -74,7 +74,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
                 if (res.confirm) {
                   removeStorage(StorageKeys.Token);
                   Taro.redirectTo({
-                    url: '/pages/mine/login/index'
+                    url: '/pages/user/account/login/index'
                   });
                 } else if (res.cancel) {
                   console.log('用户点击取消');

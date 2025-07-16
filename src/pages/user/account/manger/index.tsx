@@ -10,7 +10,7 @@ const AccountManger = () => {
       <View
         onClick={() => {
           Taro.navigateTo({
-            url: '/pages/mine/edit-phone/index'
+            url: '/pages/user/account/edit-phone/index'
           });
         }}
       >
@@ -28,7 +28,7 @@ const AccountManger = () => {
         style={{ marginTop: pxTransform(28), paddingTop: pxTransform(26) }}
         onClick={() => {
           Taro.navigateTo({
-            url: '/pages/mine/logoff-account/index'
+            url: '/pages/user/account/close/index'
           });
         }}
       >
