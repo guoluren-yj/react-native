@@ -16,11 +16,11 @@ export const UserSlice = createSlice({
     }
   } as UserState,
   reducers: {
-    setLoading: (state, action: PayloadAction<{ loading: boolean; name?: string }>) => {
-      const { loading, name } = action.payload;
+    setLoading: (state, action: PayloadAction<{ show: boolean; name?: string }>) => {
+      const { show, name } = action.payload;
       state.loading = {
         name: name ?? 'loading',
-        show: loading
+        show: show
       };
     }
   }
