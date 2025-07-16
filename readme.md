@@ -27,7 +27,7 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 | └── prod.js 生产环境配置
 |
 ├── src 源码目录
-| ├── api 项目接口配置，页面使用接口需在此提前定义
+| ├── services 项目接口配置，页面使用接口需在此提前定义
 | ├── assets 静态资源 图片 图标
 | ├── config 业务配置
 | ├── components 公共组件（不区业务组件和 ui 组件）
@@ -36,16 +36,17 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 | ├── store redux
 | ├── styles 公共样式、iconfont类
 | ├── theme 主题变量（全局样式、ui库主题切换）
-| ├── utils 工具函数
-| | ├── hooks 公共 hook 工具
-| | ├── http 请求 http 工具封装
+| ├── utils 工具（通用函数、常量等，不包含业务逻辑）
+| | ├── hooks 工具hook函数
+| | ├── http 请求工具函数
 | | ├── auth token 权限工具
+| | ├── const 工具常量
 | | ├── date-util 日期工具函数
 | | ├── sso 单点登录工具函数
 | | ├── i18n 多语言工具函数
 | | ├── system 客户端系统信息工具函数
 | | ├── is 判断工具函数
-| | ├── tools 其他常用工具函数
+| | ├── tools 常用工具函数
 | | ├── storage 本地缓存工具函数
 | | ├── upload 文件上传工具函数
 | | └── validate 正则或校验工具

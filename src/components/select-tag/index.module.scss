@@ -18,14 +18,21 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    padding: 0 24px;
+    padding-left: 24px;
     height: 100%;
-    overflow: hidden;
   }
 
   &__placeholder {
     padding: 0 24px;
     height: 100%;
     line-height: 88px;
+  }
+
+  &__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 40px;
   }
 }
