@@ -1,0 +1,56 @@
+.modal {
+  &__content {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__center {
+    background-color: #fff;
+    border-radius: 16px;
+    width: 90%;
+    align-items: center;
+    padding-top: 32px;
+
+    &-des {
+      font-weight: bold;
+      font-size: 28px;
+      color: #333333;
+      line-height: 44px;
+      margin: 24px 32px 0px 32px;
+    }
+
+    &-bottom {
+      width: 100%;
+      margin-top: 68px;
+
+      &-line {
+        width: 1px;
+        height: 100%;
+        background-color: #e5e5e5;
+      }
+
+      &-title {
+        flex: 1;
+        text-align: center;
+        min-height: 99px;
+        line-height: 99px;
+      }
+    }
+  }
+
+  &__toast {
+    position: absolute;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 16px;
+    padding: 12px 24px;
+
+    &-title {
+      font-weight: bold;
+      font-size: 30px;
+      color: #ffffff;
+    }
+  }
+}

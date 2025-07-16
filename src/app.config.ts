@@ -21,7 +21,9 @@ export default defineAppConfig({
     'pages/mine/account-manger/index',
     'pages/mine/edit-phone/index',
     'pages/mine/logoff-account/index',
-    'pages/mine/version/index'
+    'pages/mine/version/index',
+    'pages/mine/login/index',
+    'pages/common/web/index'
   ],
   window: {
     backgroundTextStyle: 'light',

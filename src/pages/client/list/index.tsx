@@ -1,17 +1,27 @@
 import { mergeTheme } from '@/theme';
 import { Button, Icon } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
-import { useEffect } from 'react';
+import Taro, { useDidShow } from '@tarojs/taro';
+import { useEffect, useState } from 'react';
 import 'react-native';
 
 import { pxTransformNumber } from '@/utils/tools';
 
 import CardClient from '../components/card-client';
+import ModalPopup from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const [showModal, setShowModal] = useState(false);
+
+  useDidShow(() => {
+    console.log('didShow');
+    setTimeout(() => {
+      setShowModal(true);
+    }, 0);
+  });
+
   useEffect(() => {
     console.log(Taro.getSystemInfoSync().windowHeight);
   }, []);

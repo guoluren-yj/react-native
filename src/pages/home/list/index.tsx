@@ -9,9 +9,11 @@ import { Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 import useWindowInfo from '@/utils/hooks/use-window-info';
+import { StorageKeys, getStorage } from '@/utils/storage';
 
 import CalendarView from '../list/components/calender';
 import DrawerContent from '../list/components/drawer-content';
+import Agreement from './components/agreement';
 import DragButton from './components/drag-button';
 import Empty from './components/empty';
 import HomeItem from './components/home-item';
@@ -36,7 +38,46 @@ const Home = () => {
     Platform.OS === 'ios' ? statusBarHeight - Number(pxTransform(15)) : statusBarHeight - Number(pxTransform(55));
 
   const [visible, setVisible] = useState<boolean>(false);
+  const [visibleAgreement, setVisibleAgreement] = useState<boolean>(false);
   const [selectedTab, setSelectedTab] = useState<number>(0);
+  const loginShowRef = useRef<boolean>(false);
+
+  useDidShow(() => {
+    checkLogin();
+  });
+
+  const checkLogin = async () => {
+    try {
+      await getStorage(StorageKeys.AppFirst);
+      try {
+        await getStorage(StorageKeys.Token);
+      } catch {
+        if (loginShowRef.current) {
+          return;
+        }
+        loginShowRef.current = true;
+        Taro.showModal({
+          title: '账号未登录请登录!',
+          content: '',
+          confirmColor: mergeTheme.colorBrand6,
+          showCancel: false,
+          success: function (res) {
+            if (res.confirm) {
+              redirectToLogin();
+            }
+          }
+        });
+      }
+    } catch {
+      setVisibleAgreement(true);
+    }
+  };
+
+  const redirectToLogin = () => {
+    Taro.redirectTo({
+      url: '/pages/mine/login/index'
+    });
+  };
 
   const TopView = () => {
     return (
@@ -109,6 +150,15 @@ const Home = () => {
       </ScrollView>
       <DrawerContent visible={visible} onClose={() => setVisible(false)} />
       <DragButton />
+      <Agreement
+        visible={visibleAgreement}
+        onSuccess={(isSuccess: boolean) => {
+          setVisibleAgreement(false);
+          if (isSuccess) {
+            redirectToLogin();
+          }
+        }}
+      />
     </View>
   );
 };
