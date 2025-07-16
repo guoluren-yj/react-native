@@ -23,7 +23,7 @@ export default defineAppConfig({
     'pages/mine/logoff-account/index',
     'pages/mine/version/index',
     'pages/mine/login/index',
-    'pages/common/web/index'
+    'pages/common/webview/index'
   ],
   window: {
     backgroundTextStyle: 'light',

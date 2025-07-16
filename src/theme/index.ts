@@ -1,5 +1,3 @@
-import { pxTransformNumber } from '@/utils/tools';
-
 import { colorVariable } from '../styles/variable';
 
 /**
@@ -38,11 +36,11 @@ const defaultTheme = {
   border_color_thin: colorVariable.colorGray4, // 更细的
 
   // button
-  button_height: pxTransformNumber(80),
-  button_font_size: pxTransformNumber(28),
+  button_height: 40,
+  button_font_size: 14,
 
-  button_height_sm: pxTransformNumber(48),
-  button_font_size_sm: pxTransformNumber(24),
+  button_height_sm: 24,
+  button_font_size_sm: 12,
 
   primary_button_fill: colorVariable.colorBrand6,
   primary_button_fill_tap: colorVariable.colorBrand1,
@@ -53,7 +51,7 @@ const defaultTheme = {
   warning_button_fill: colorVariable.colorOrange,
   warning_button_fill_tap: colorVariable.colorYellow,
 
-  link_button_font_size: pxTransformNumber(28)
+  link_button_font_size: 14
 };
 
 /** 合并主题 */

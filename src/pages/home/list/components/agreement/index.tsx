@@ -1,5 +1,5 @@
 import { mergeTheme } from '@/theme';
-import { Image, Text, View } from '@tarojs/components';
+import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { BackHandler, Modal, Platform } from 'react-native';
@@ -7,6 +7,17 @@ import { BackHandler, Modal, Platform } from 'react-native';
 import { StorageKeys, setStorage } from '@/utils/storage';
 
 import styles from './index.module.scss';
+
+const WebViewUrl = {
+  Service: {
+    url: 'https://www.baidu.com',
+    title: '服务协议'
+  },
+  Privacy: {
+    url: 'https://www.pgyer.com',
+    title: '隐私政策'
+  }
+};
 
 type TProps = {
   visible: boolean;
@@ -25,9 +36,9 @@ const Agreement = (props: TProps) => {
     );
   };
 
-  const goWeb = (url: string) => {
+  const goWeb = (site: 'Service' | 'Privacy') => {
     Taro.navigateTo({
-      url: `/pages/common/web/index?url=${url}`
+      url: `/pages/common/webview/index?title=${WebViewUrl[site].title}url=${WebViewUrl[site].url}`
     });
   };
 
@@ -93,4 +104,5 @@ const Agreement = (props: TProps) => {
     </Modal>
   );
 };
+
 export default Agreement;
