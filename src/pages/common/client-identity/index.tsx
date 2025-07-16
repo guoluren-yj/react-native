@@ -17,7 +17,6 @@ import styles from './index.module.scss';
 type listType = {
   dataKey: string;
   dataValue: string;
-  disabled?: boolean;
   [key: string]: any;
 };
 
@@ -42,150 +41,20 @@ const Page: React.FC = () => {
     // 接口数据
     const objList = [
       {
-        dataKey: '1',
-        dataValue: '测试',
-        phone: '15907224947',
-        role: '角色',
-        a: 'xxxx'
+        label: '选项1',
+        value: '1'
       },
       {
-        dataKey: '2',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试',
-        disabled: true
+        label: '选项2',
+        value: '2'
       },
       {
-        dataKey: '3',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
+        label: '选项1',
+        value: '3'
       },
       {
-        dataKey: '4',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '5',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '6',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '7',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '8',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '9',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '10',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '11',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '12',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '13',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '14',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '15',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '16',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '17',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '18',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '19',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '20',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '21',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '22',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '23',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试333'
-      },
-      {
-        dataKey: '24',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试123'
+        label: '选项2',
+        value: '4'
       }
     ];
     // 转为dataKey
@@ -198,11 +67,6 @@ const Page: React.FC = () => {
     });
     setList(paramsData);
   }, [selectClientIdentityData]);
-
-  // 查找当前数据是否选中
-  const getCheck = (data: listType) => {
-    return selectData.find((item: listType) => item.dataKey === data.dataKey);
-  };
 
   const goBack = () => {
     // 回到上一级
@@ -227,34 +91,48 @@ const Page: React.FC = () => {
         </View>
       </View>
       {/* 内容区 */}
-
-      <View className={`${styles['page__content__container']}`}>
+      <View className={`${styles['page__container']} flex`}>
+        <View className='flex flex-row mb-20'>
+          <Text className='text-tip'>当前所属公司：</Text>
+          <Text className='text-subtitle flex-1'>
+            武汉乐了么东方神话公司中环世纪远古时代…武汉乐了么东方神话公司中环世纪远古时代…
+          </Text>
+        </View>
+        <View className='flex flex-row mb-20'>
+          <Text className='text-tip'>服务客户身份：</Text>
+          <Text className='text-subtitle flex-1'>
+            武汉乐了么东方神话公司中环世纪远古时代…武汉乐了么东方神话公司中环世纪远古时代…
+          </Text>
+        </View>
+        <View className='flex flex-row mb-20'>
+          <Text className='text-tip'>请选择客户的实际身份（可多选），不在本公司服务范围则无法成为客户。</Text>
+        </View>
+      </View>
+      <View className={`${styles['page__content-title']} flex`}>
+        <Text className='text-title'>客户身份（可多选）</Text>
+      </View>
+      <View className={` ${styles['page__content']} flex`}>
         <CheckboxTag
-          value={['1', '2']}
-          options={[
-            {
-              label: '选项1',
-              value: '1'
-            },
-            {
-              label: '选项2',
-              value: '2'
-            },
-            {
-              label: '选项1',
-              value: '3'
-            },
-            {
-              label: '选项2',
-              value: '4'
-            }
-          ]}
+          value={selectData.map((item: listType) => item.dataKey)}
+          onChange={(val) => {
+            const obj = list
+              .filter((item: listType) => val.includes(item.value))
+              ?.map((item: listType) => {
+                return {
+                  dataKey: item.value,
+                  dataValue: item.label
+                };
+              });
+            setSelectData(obj);
+          }}
+          options={list.map((item: listType) => {
+            return { label: item.label, value: item.value };
+          })}
         />
       </View>
 
       <FooterBtn
         onConfirm={() => {
-          console.log(selectData);
           setData('selectValue', selectData);
           goBack();
         }}
