@@ -1,10 +1,5 @@
 .page {
   height: 100%;
-  &__tag {
-    padding: 1px 12px;
-    border-radius: 10px;
-    border: 2px solid $color-green;
-  }
   &__header {
     padding: 0 28px 0 32px;
     display: flex;
@@ -21,40 +16,15 @@
     }
   }
 
+  &__container {
+    padding: 28px 32px;
+  }
+
   &__content {
-    width: 100%;
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    z-index: 100;
-    background-color: $color-white;
-
-    &__header {
-      height: 100px;
-      padding: 0 40px;
-      &__confirm {
-        color: $color-brand-6;
-        padding: 20px 40px;
-      }
-      &__cancel {
-        color: $color-brand-6;
-        padding: 20px 40px;
-      }
-    }
-    &__container {
-      &__item {
-        width: 100%;
-        padding: 20px 40px;
-        &__active-item {
-          background-color: #eff6ff;
-          color: $color-brand-6;
-        }
-
-        &__disabled {
-          color: $color-gray-8;
-          background-color: $color-gray-6;
-        }
-      }
-    }
+    padding: 28px 0;
+    margin-left: 32px;
+  }
+  &__content-title {
+    padding: 0px 32px;
   }
 }
