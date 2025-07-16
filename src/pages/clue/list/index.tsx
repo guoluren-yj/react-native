@@ -35,7 +35,12 @@ const Page: React.FC = () => {
 
       <View className={styles['page__total']}>
         <View>共3923条</View>
-        <View className='flex flex-row'>
+        <View
+          className='flex flex-row'
+          onClick={() => {
+            Taro.navigateTo({ url: '/pages/clue/add/index' });
+          }}
+        >
           <Icon name='plus-circle' />
           线索
         </View>

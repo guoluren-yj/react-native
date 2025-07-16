@@ -51,7 +51,10 @@ const defaultTheme = {
   warning_button_fill: colorVariable.colorOrange,
   warning_button_fill_tap: colorVariable.colorYellow,
 
-  link_button_font_size: 14
+  link_button_font_size: 14,
+
+  // 字体尺寸
+  font_size_heading: 16
 };
 
 /** 合并主题 */

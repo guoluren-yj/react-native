@@ -1,3 +1,4 @@
+import { mergeTheme } from '@/theme';
 import { Button, Form } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
@@ -8,6 +9,7 @@ import { pxTransformNumber } from '@/utils/tools';
 
 import CheckboxTag from '@/components/checkbox-tag';
 import DatePickerRange from '@/components/date-picker-range';
+import InputDuplicate from '@/components/input-duplicate';
 import SelectTag from '@/components/select-tag';
 
 import styles from './index.module.scss';
@@ -17,6 +19,9 @@ type ComponentProps = {
   schema: any;
   onChange?: (value: any) => void;
 };
+
+/** 不需要表单样式的组件 */
+const noStyleComponents = ['Input.Duplicate'];
 
 const Component: React.FC<ComponentProps> = (props) => {
   const { schema, onChange } = props;
@@ -57,8 +62,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       case 'Checkbox.Tag':
         formComponent = <CheckboxTag options={schemaRow.enum} />;
         break;
-      case 'Pick':
-        formComponent = <SelectTag title={schemaRow.title} {...schemaRow['x-component-props']} />;
+      case 'Select':
+        formComponent = <SelectTag componentProps={schemaRow['x-component-props']} />;
+        break;
+      case 'Input.Duplicate':
+        formComponent = <InputDuplicate componentProps={schemaRow['x-component-props']} />;
         break;
       case 'DatePicker.RangePicker':
         formComponent = <DatePickerRange />;
@@ -66,23 +74,20 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     return (
-      <View
-        className={`${schemaRow?.['x-component'] === 'FormGrid' ? '' : ['Checkbox.Tag'].includes(schemaRow['x-component']) ? 'mb-28' : 'mb-40'}`}
-        key={schemaRow.name}
-      >
-        {!!schemaRow.title && parentSchema?.['x-component'] !== 'FormGrid' && (
-          <Text className='text-subtitle mb-20 px-32'>{schemaRow.title}</Text>
+      <View key={schemaRow.name}>
+        {!!schemaRow.title && schemaRow?.['x-component'] === 'FormGrid' && (
+          <View className={`${styles['component__block-title']} text-tip px-32`}>{schemaRow.title}</View>
         )}
         {schemaRow?.['x-component'] === 'FormGrid' ? (
           formComponent
         ) : (
-          <View
-            style={{
-              paddingLeft: pxTransformNumber(32),
-              paddingRight: ['Checkbox.Tag'].includes(schemaRow['x-component']) ? 0 : pxTransformNumber(32)
-            }}
-          >
-            <Form.Item label={schemaRow.title} name={schemaRow.name} key={schemaRow.name} noStyle>
+          <View className={noStyleComponents.includes(schemaRow?.['x-component']) ? 'line-bottom' : ''}>
+            <Form.Item
+              label={schemaRow.title}
+              name={schemaRow.name}
+              key={schemaRow.name}
+              noStyle={noStyleComponents.includes(schemaRow?.['x-component'])}
+            >
               {formComponent}
             </Form.Item>
           </View>
@@ -93,7 +98,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={`${styles['component']}`}>
-      <Form className={`${styles['component__form']}`} form={form}>
+      <Form className={`${styles['component__form']}`} layout='horizontal' form={form}>
         {Object.keys(schema).map((key) => {
           return renderFormItem(schema[key]);
         })}
@@ -101,7 +106,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
       <View className={`${styles['component__action']} line-top`}>
         <Button className='flex-1' style={{ borderRadius: 999 }} onPress={() => {}}>
-          重置
+          取消
         </Button>
         <View style={{ width: pxTransformNumber(24) }}></View>
         <Button className='flex-1' style={{ borderRadius: 999 }} type='primary' onPress={handleSubmit}>
