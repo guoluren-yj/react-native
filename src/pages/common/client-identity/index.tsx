@@ -7,7 +7,7 @@ import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
-import { getData, resetData, selectPageDataType } from '@/utils/transform';
+import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
 import CheckboxTag from '@/components/checkbox-tag';
 import FooterBtn from '@/components/footer-btn';
@@ -23,7 +23,7 @@ type listType = {
 
 const Page: React.FC = () => {
   const [value, setValue] = useState<string>('');
-  const [selectClientIdentityData, setSelectClientIdentityData] = useState<selectPageDataType | null>(null);
+  const [selectClientIdentityData, setSelectClientIdentityData] = useState<SelectPageDataType | null>(null);
   const [selectData, setSelectData] = useState<listType[]>([]);
   const [list, setList] = useState<listType[]>([]);
 
@@ -255,6 +255,8 @@ const Page: React.FC = () => {
       <FooterBtn
         onConfirm={() => {
           console.log(selectData);
+          setData('selectValue', selectData);
+          goBack();
         }}
         onCancel={() => {
           goBack();

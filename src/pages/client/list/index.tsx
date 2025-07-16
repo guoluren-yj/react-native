@@ -51,7 +51,6 @@ const Page: React.FC = () => {
               //   dataKey: 'aaa',
               //   dataValue: 'bbb',
               //   defaultValue: [
-              //     { dataKey: '1', dataValue: '测试' },
               //     { dataKey: '5', dataValue: '测试' },
               //     { dataKey: '8', dataValue: '测试' }
               //   ]
@@ -69,11 +68,11 @@ const Page: React.FC = () => {
               //   mode: 'multiple',
               //   dataKey: 'aaa',
               //   dataValue: 'bbb',
-              //   defaultValue: [
-              //     { dataKey: '1', dataValue: '测试' },
-              //     { dataKey: '5', dataValue: '测试' },
-              //     { dataKey: '8', dataValue: '测试' }
-              //   ]
+              //   // defaultValue: [
+              //   //   { dataKey: '1', dataValue: '测试' },
+              //   //   { dataKey: '5', dataValue: '测试' },
+              //   //   { dataKey: '8', dataValue: '测试' }
+              //   // ]
               // });
               // Taro.navigateTo({
               //   url: `/pages/common/select-personnel/index`

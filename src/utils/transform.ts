@@ -1,4 +1,4 @@
-export type selectPageDataType = {
+export type SelectPageDataType = {
   title: string; // 页面标题
   url: string;
   method: 'GET' | 'POST';
@@ -10,28 +10,35 @@ export type selectPageDataType = {
   [key: string]: any;
 } | null;
 
-type transferDataType = {
+type SelectValueType = {
+  dataKey: string;
+  dataValue: string;
+};
+
+type TransferDataType = {
   selectResult: any;
-  selectPageData: selectPageDataType;
+  selectPageData: SelectPageDataType;
+  selectValue: SelectValueType | null;
 };
 
-type keys = 'selectResult' | 'selectPageData';
+type Keys = keyof TransferDataType;
 
-const transferData: transferDataType = {
+const transferData: TransferDataType = {
   selectResult: null,
-  selectPageData: null
+  selectPageData: null,
+  selectValue: null
 };
 
-export const setData = (key: keys, data: any) => {
+export const setData = (key: Keys, data: any) => {
   if (transferData.hasOwnProperty(key)) {
     transferData[key] = data;
   }
 };
 
-export const getData = (key: keys) => {
+export const getData = (key: Keys) => {
   return transferData[key];
 };
 
-export const resetData = (key: keys) => {
+export const resetData = (key: Keys) => {
   transferData[key] = null;
 };
