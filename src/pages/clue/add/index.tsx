@@ -1,6 +1,6 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { useLoad, usePullDownRefresh } from '@tarojs/taro';
+import { options, useLoad, usePullDownRefresh } from '@tarojs/taro';
 import React, { useState } from 'react';
 
 import SchemaForm from '@/components/schema-form';
@@ -31,12 +31,7 @@ const Page: React.FC = () => {
               reqParams: {}
             }
           },
-          'x-validator': [
-            [
-              { required: true, message: '请输入客户名称' },
-              { required: true, message: '请输入客户名称' }
-            ]
-          ],
+          'x-validator': [[{ required: true, message: '请输入客户名称' }]],
           'x-index': 0
         },
         source: {
@@ -49,32 +44,30 @@ const Page: React.FC = () => {
           'x-component-props': {
             placeholder: '请选择指定人员',
             payload: {
-              selectMode: 'jump',
-              selectConfig: {
-                url: ''
-              }
+              noStyle: true,
+              selectMode: 'modal',
+              options: [
+                {
+                  dataValue: '选项1',
+                  dataKey: 1
+                },
+                {
+                  dataValue: '选项2',
+                  dataKey: 2
+                },
+                {
+                  dataValue: '选项3',
+                  dataKey: 3
+                },
+                {
+                  dataValue: '选项4',
+                  dataKey: 4
+                }
+              ]
             }
           },
           'x-validator': [],
-          'x-index': 0,
-          enum: [
-            {
-              label: '选项1',
-              value: 1
-            },
-            {
-              label: '选项2',
-              value: 2
-            },
-            {
-              label: '选项3',
-              value: 3
-            },
-            {
-              label: '选项4',
-              value: 4
-            }
-          ]
+          'x-index': 1
         }
       }
     }

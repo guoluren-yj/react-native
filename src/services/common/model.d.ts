@@ -1,6 +1,11 @@
 declare namespace API {
   namespace Common {
     /** 通用字典每项 */
+    type DictItemSerialization = {
+      label: string;
+      value: string;
+    };
+    /** 通用字典每项 */
     type DictItem = {
       dataKey: string;
       dataValue: string;
