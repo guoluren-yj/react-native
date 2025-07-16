@@ -3,7 +3,7 @@ import { Text, View } from '@tarojs/components';
 import { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
-import DataFilter from '@/components/data-filter';
+import DataFilter from '@/components/schema-filter';
 
 import styles from './index.module.scss';
 
