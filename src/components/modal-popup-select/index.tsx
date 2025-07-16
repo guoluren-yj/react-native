@@ -31,14 +31,14 @@ import styles from './index.module.scss';
 //   />
 // )}
 
-interface listType {
+type listType = {
   dataKey: string;
   dataValue: string;
   disabled?: boolean;
   [key: string]: any;
-}
+};
 
-interface Props {
+type Props = {
   // 取消事件
   onCancel: () => void;
   // 确认事件
@@ -53,10 +53,10 @@ interface Props {
   defaultSelectData?: string[] | string;
   // 顶部标题
   headerText?: string;
-}
+};
 
 const ModalPopup = (props: Props) => {
-  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'sigle', defaultSelectData, headerText } = props;
+  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'sigle', defaultSelectData, headerText = '标题' } = props;
 
   const [selectData, setSelectData] = useState<listType[]>([]);
 
@@ -136,7 +136,7 @@ const ModalPopup = (props: Props) => {
           >
             取消
           </View>
-          <View className='text-content fs-32'>{headerText || '标题'}</View>
+          <View className='text-content fs-32'>{headerText}</View>
           <View
             className={`${styles['page__content__header__confirm']} fs-28`}
             style={{ opacity: mode === 'multiple' ? 1 : 0 }}
