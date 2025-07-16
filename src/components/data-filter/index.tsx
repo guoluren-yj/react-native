@@ -1,8 +1,9 @@
 import { Button, Form } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { useLoad } from '@tarojs/taro';
+import Taro, { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
+import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 
 import CheckboxTag from '@/components/checkbox-tag';
@@ -12,139 +13,25 @@ import SelectTag from '@/components/select-tag';
 import styles from './index.module.scss';
 
 type ComponentProps = {
+  defaultValue?: Recordable;
+  schema: any;
   onChange?: (value: any) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { onChange } = props;
+  const { schema, onChange } = props;
 
   const [form] = Form.useForm();
 
-  const [schema, setSchema] = useState<any>({
-    classify: {
-      type: 'Array<string | number>',
-      title: '线索分类',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox.Tag',
-      enum: [
-        {
-          label: '选项1',
-          value: 1
-        },
-        {
-          label: '选项2',
-          value: 2
-        },
-        {
-          label: '选项3',
-          value: 3
-        },
-        {
-          label: '选项4',
-          value: 4
-        }
-      ],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'classify'
-    },
-    source: {
-      type: 'Array<string | number>',
-      title: '线索来源',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox.Tag',
-      enum: [
-        {
-          label: '选项1',
-          value: 1
-        },
-        {
-          label: '选项2',
-          value: 2
-        }
-      ],
-      'x-validator': [],
-      'x-index': 1,
-      name: 'source'
-    },
-    status: {
-      type: 'Array<string | number>',
-      title: '线索状态',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox.Tag',
-      enum: [
-        {
-          label: '选项1',
-          value: 1
-        },
-        {
-          label: '选项2',
-          value: 2
-        }
-      ],
-      'x-validator': [],
-      'x-index': 2,
-      name: 'status'
-    },
-    belonger: {
-      type: 'void',
-      title: '归属人员',
-      'x-decorator': 'FormItem',
-      'x-component': 'FormGrid',
-      name: 'belonger',
-      properties: {
-        belongerPersonnel: {
-          title: '指定人员 ',
-          'x-decorator': 'FormItem',
-          'x-component': 'Pick',
-          'x-validator': [],
-          'x-component-props': {
-            placeholder: '请选择指定人员',
-            selectMode: 'jump',
-            selectPayload: {
-              jumpPage: '',
-              jumpQuery: ''
-            }
-          },
-          'x-decorator-props': {},
-          'x-designable-id': 'xfzg88gu46e',
-          'x-index': 3,
-          name: 'belongerPersonnel'
-        },
-        belongerDepartment: {
-          title: '指定部门',
-          'x-decorator': 'FormItem',
-          'x-component': 'Pick',
-          'x-validator': [],
-          'x-component-props': { placeholder: '请选择指定部门', selectMode: 'treeModal' },
-          'x-decorator-props': {},
-          'x-designable-id': 'un2g0q9c3s3',
-          'x-index': 4,
-          name: 'belongerDepartment'
-        }
-      }
-    },
-    follow: {
-      type: 'string[]',
-      title: '最后跟进时间',
-      'x-decorator': 'FormItem',
-      'x-component': 'DatePicker.RangePicker',
-      'x-validator': [],
-      'x-component-props': {},
-      'x-decorator-props': {},
-      'x-designable-id': 'fgsesqrmapl',
-      'x-index': 5,
-      name: 'follow'
-    }
+  const [value, setValue] = usePropsValue({
+    // value: props.value,
+    defaultValue: props.defaultValue || {}
   });
 
   useLoad(() => {
-    form.setFieldValue('belongerPersonnel', [
-      { label: '张三1', value: 'zhangsan1' },
-      { label: '张三2', value: 'zhangsan2' },
-      { label: '张三3', value: 'zhangsan3' },
-      { label: '张三4', value: 'zhangsan4' }
-    ]);
+    if (value) {
+      form.setFieldsValue(value);
+    }
   });
 
   /** 提交 */
@@ -213,16 +100,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       </Form>
 
       <View className={`${styles['component__action']} line-top`}>
-        <Button className='flex-1' style={{ borderRadius: 999, height: pxTransformNumber(80) }} onPress={() => {}}>
+        <Button className='flex-1' style={{ borderRadius: 999 }} onPress={() => {}}>
           重置
         </Button>
         <View style={{ width: pxTransformNumber(24) }}></View>
-        <Button
-          className='flex-1'
-          style={{ borderRadius: 999, height: pxTransformNumber(80) }}
-          type='primary'
-          onPress={handleSubmit}
-        >
+        <Button className='flex-1' style={{ borderRadius: 999 }} type='primary' onPress={handleSubmit}>
           确定
         </Button>
       </View>
