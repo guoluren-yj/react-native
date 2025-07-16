@@ -1,9 +1,9 @@
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
-import { Image, Picker, ScrollView, Text, View } from '@tarojs/components';
+import { Image, Picker, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { Audio } from 'expo-av';
 import { useEffect, useState } from 'react';
-import { StatusBar } from 'react-native';
+import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
@@ -24,6 +24,7 @@ import styles from './index.module.scss';
 
 const Page: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
+  const [refreshing, setRefreshing] = useState(false);
 
   const tabs = [
     { title: '跟进记录', index: '1' },
@@ -64,6 +65,14 @@ const Page: React.FC = () => {
     console.log('123', Taro.pxTransform(10));
     // a();
   }, []);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000);
+  };
 
   return (
     <View className={`${styles['page']} page-container`}>
@@ -137,7 +146,11 @@ const Page: React.FC = () => {
       </View>
 
       {/* tab内容区 */}
-      <ScrollView key={activeIndex} style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}>
+      <ScrollView
+        key={activeIndex}
+        style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+      >
         <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
           {/* 跟进记录 */}
           {activeIndex === '1' && <FollowUpRecord />}
