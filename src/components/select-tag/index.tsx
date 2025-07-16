@@ -1,6 +1,6 @@
 import { mergeTheme } from '@/theme';
 import { Icon, Tag } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React from 'react';
 
@@ -46,7 +46,8 @@ const Component: React.FC<ComponentProps> = (props) => {
       {value?.length === 0 ? (
         <View className={`${styles['component__placeholder']} text-placeholder`}>{placeholder}</View>
       ) : (
-        <View
+        <ScrollView
+          scrollX
           className={styles['component__value']}
           onClick={() => {
             if (selectMode === 'jump' && selectPayload.jumpPage) {
@@ -60,34 +61,40 @@ const Component: React.FC<ComponentProps> = (props) => {
             return (
               <View className='mr-10' key={item.value}>
                 <Tag
+                  small
                   styles={{
-                    text: {
+                    normalText: {
                       color: mergeTheme.colorGray12,
                       fontSize: pxTransformNumber(28)
                     },
-                    wrap: {
-                      maxWidth: pxTransformNumber(300),
+                    wrapSmall: {
                       height: pxTransformNumber(64),
                       borderColor: mergeTheme.colorGray5,
                       borderRadius: pxTransformNumber(8),
-                      paddingRight: pxTransformNumber(16)
+                      paddingLeft: pxTransformNumber(20),
+                      paddingRight: pxTransformNumber(0)
                     }
-                  }}
-                  onChange={() => {
-                    setValue((prev) => {
-                      const newValue = prev.filter((v) => v.value !== item.value);
-                      onChange?.([...newValue]);
-                      return newValue;
-                    });
                   }}
                 >
                   <Text className='text-subtitle'>{item.label} </Text>
-                  <Icon className='ml-20 fs-20' name='close' />
+                  <View
+                    className={styles['component__icon']}
+                    onClick={() => {
+                      setValue((prev) => {
+                        const newValue = prev.filter((v) => v.value !== item.value);
+                        onChange?.([...newValue]);
+                        return newValue;
+                      });
+                    }}
+                  >
+                    <Icon className='ml-20 fs-20' name='close' />
+                  </View>
                 </Tag>
               </View>
             );
           })}
-        </View>
+          <View style={{ width: pxTransformNumber(24) }}></View>
+        </ScrollView>
       )}
     </View>
   );

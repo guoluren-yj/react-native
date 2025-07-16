@@ -1,5 +1,5 @@
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
-import { Image, ScrollView, Text, View } from '@tarojs/components';
+import { Image, Picker, ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { Audio } from 'expo-av';
 import { useEffect, useState } from 'react';

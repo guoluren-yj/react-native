@@ -11,11 +11,11 @@ export const colorVariable = {
   colorBrand9: '#00178c',
   colorBrand10: '#000e66',
   colorGray1: '#ffffff',
-  colorGray2: '#fbfbfb', // 表单背景色
+  colorGray2: '#fbfbfb', // 背景色
   colorGray3: '#f5f5f5',
   colorGray4: '#e8e8e8', // 分割线颜色
   colorGray5: '#dedede', // 线框颜色
-  colorGray6: '#cccccc', // 禁用、弱化
+  colorGray6: '#cccccc', // 禁用、弱化、placeholder
   colorGray7: '#b4b4b4',
   colorGray8: '#999999', // 三级字段（辅助描述）
   colorGray9: '#858585',
@@ -24,10 +24,10 @@ export const colorVariable = {
   colorGray12: '#333333', // 一级字段（标题）
   colorGray13: '#000000', // 特级字段
   colorBlue: '#35c3ff',
-  colorGreen: '#18be6b',
+  colorGreen: '#18be6b', // success
   colorYellow: '#ffd24a',
-  colorOrange: '#ffa716',
-  colorRed: '#f33f3f',
+  colorOrange: '#ffa716', // warning
+  colorRed: '#f33f3f', // error
   colorBlack: '#000000',
   colorWhite: '#ffffff'
 };

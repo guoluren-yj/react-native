@@ -30,7 +30,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           <View className={styles['component__wrapper']} key={item.value}>
             <Tag
               styles={{
-                text: {
+                normalText: {
                   color: mergeTheme.colorGray12,
                   fontSize: pxTransformNumber(28)
                 },
