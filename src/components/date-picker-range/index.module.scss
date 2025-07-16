@@ -1,0 +1,50 @@
+.component {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 24px;
+  border: 1px solid $color-gray-5;
+  border-radius: $radius-12;
+  height: 88px;
+
+  &__value {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__value-text {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  &__value-gap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 20px;
+    height: 100%;
+  }
+
+  &__placeholder {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  &__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 100%;
+  }
+}

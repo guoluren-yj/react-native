@@ -12,4 +12,8 @@ declare module '@ant-design/react-native' {
   interface FormItemProps {
     className?: string;
   }
+
+  interface ButtonProps {
+    className?: string;
+  }
 }
