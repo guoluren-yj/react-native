@@ -2,11 +2,11 @@ import { WebView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 
-interface UrlMap {
+type UrlMap = {
   Service: any;
   Privacy: any;
   [key: string]: any;
-}
+};
 
 const WebViewUrl: UrlMap = {
   Service: {
