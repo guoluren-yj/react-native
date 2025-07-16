@@ -4,8 +4,8 @@ export default defineAppConfig({
   /** 入口页面 */
   entryPagePath: 'pages/client/list/index',
   pages: [
-    'pages/clue/list/index',
     'pages/client/list/index',
+    'pages/clue/list/index',
     'pages/home/list/index',
     'pages/clue/list-filter/index',
     'pages/clue/detail/index',
@@ -23,7 +23,8 @@ export default defineAppConfig({
     'pages/mine/logoff-account/index',
     'pages/mine/version/index',
     'pages/mine/login/index',
-    'pages/common/web/index'
+    'pages/common/web/index',
+    'pages/common/select-page/index'
   ],
   window: {
     backgroundTextStyle: 'light',

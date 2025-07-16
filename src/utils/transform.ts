@@ -1,5 +1,14 @@
+type selectPageDataType = {
+  url: string;
+  method: 'GET' | 'POST';
+  params: any;
+  searchKey: string;
+  [key: string]: any;
+} | null;
+
 const transferData: any = {
-  selectResult: null
+  selectResult: null,
+  selectPageData: null as selectPageDataType
 };
 
 export const setData = (key: string, data: any) => {

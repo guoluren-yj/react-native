@@ -5,10 +5,10 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import 'react-native';
 
+import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
 import CardClient from '../components/card-client';
-import ModalPopup from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
 
@@ -32,12 +32,15 @@ const Page: React.FC = () => {
         <View className={styles['page__header']}>
           <View
             onClick={() => {
+              // Taro.navigateTo({
+              //   url: `/pages/client/search/index`
+              // });
               Taro.navigateTo({
-                url: `/pages/client/search/index`
+                url: `/pages/common/select-page/index`
               });
             }}
           >
-            <Icon name='search' color={mergeTheme.color_icon_base} size={20} />
+            <Icon name='search' color={mergeTheme.color_icon_base} size={iconSize} />
           </View>
           <View className={styles['page__header-title']}>客户</View>
           <View className='flex flex-row'>
