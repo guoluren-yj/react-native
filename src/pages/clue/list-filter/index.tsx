@@ -3,7 +3,7 @@ import { Text, View } from '@tarojs/components';
 import { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
-import DataFilter from '@/components/data-filter';
+import SchemaFilter from '@/components/schema-filter';
 
 import styles from './index.module.scss';
 
@@ -84,14 +84,15 @@ const Page: React.FC = () => {
         belongerPersonnel: {
           title: '指定人员 ',
           'x-decorator': 'FormItem',
-          'x-component': 'Pick',
+          'x-component': 'Select',
           'x-validator': [],
           'x-component-props': {
             placeholder: '请选择指定人员',
-            selectMode: 'jump',
-            selectPayload: {
-              jumpPage: '',
-              jumpQuery: ''
+            payload: {
+              selectMode: 'jump',
+              selectConfig: {
+                url: ''
+              }
             }
           },
           'x-decorator-props': {},
@@ -102,7 +103,7 @@ const Page: React.FC = () => {
         belongerDepartment: {
           title: '指定部门',
           'x-decorator': 'FormItem',
-          'x-component': 'Pick',
+          'x-component': 'Select',
           'x-validator': [],
           'x-component-props': { placeholder: '请选择指定部门', selectMode: 'treeModal' },
           'x-decorator-props': {},
@@ -128,7 +129,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <DataFilter schema={schema}></DataFilter>
+      <SchemaFilter schema={schema}></SchemaFilter>
     </View>
   );
 };

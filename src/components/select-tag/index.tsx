@@ -1,27 +1,33 @@
 import { mergeTheme } from '@/theme';
 import { Icon, Tag } from '@ant-design/react-native';
+import type { TagProps } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React from 'react';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
-import { getData, resetData } from '@/utils/transform';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import styles from './index.module.scss';
 
 type ComponentProps = {
-  title?: string;
-  placeholder?: string;
-  selectMode?: 'modal' | 'treeModal' | 'jump';
-  selectPayload?: any;
+  componentProps?: TagProps & {
+    payload: {
+      title?: string;
+      placeholder?: string;
+      selectMode?: 'modal' | 'treeModal' | 'jump';
+      selectConfig?: Recordable & { url: string };
+    };
+  };
   value?: { label: string; value: string }[];
   defaultValue?: { label: string; value: string }[];
   onChange?: (value: { label: string; value: string }[]) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { title = '', placeholder = '', selectMode = 'modal', selectPayload = {}, onChange } = props;
+  const { componentProps, onChange } = props;
+  const { title = '', placeholder = '', selectMode = 'modal', selectConfig } = componentProps?.payload ?? {};
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -50,9 +56,10 @@ const Component: React.FC<ComponentProps> = (props) => {
           scrollX
           className={styles['component__value']}
           onClick={() => {
-            if (selectMode === 'jump' && selectPayload.jumpPage) {
+            if (selectMode === 'jump' && selectConfig?.url) {
+              setData('selectPageData', selectConfig.params);
               Taro.navigateTo({
-                url: `${selectPayload.jumpPage}?${selectPayload.jumpQuery || ''}`
+                url: selectConfig.url
               });
             }
           }}
@@ -74,6 +81,10 @@ const Component: React.FC<ComponentProps> = (props) => {
                       paddingLeft: pxTransformNumber(20),
                       paddingRight: pxTransformNumber(0)
                     }
+                  }}
+                  {...{
+                    ...componentProps,
+                    payload: null
                   }}
                 >
                   <Text className='text-subtitle'>{item.label} </Text>
