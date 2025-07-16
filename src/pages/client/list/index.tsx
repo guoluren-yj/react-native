@@ -4,24 +4,28 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView } from 'react-native';
+import { Provider, shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
+import { IStore } from '@/store/index';
+import { setShowModal } from '@/store/reducer/modal-popup';
+
 import CardClient from '../components/card-client';
+import ModalPopupSelect from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
 
-const Page: React.FC = () => {
-  const [showModal, setShowModal] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
+const mapStateToProps = ({ user }: IStore) => ({
+  user: user
+});
 
-  useDidShow(() => {
-    setTimeout(() => {
-      setShowModal(true);
-    }, 0);
-  });
+const Page: React.FC = () => {
+  const [refreshing, setRefreshing] = useState(false);
+  const { user } = useSelector(mapStateToProps, shallowEqual);
+  const dispatch = useDispatch();
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -78,24 +82,50 @@ const Page: React.FC = () => {
               //   url: `/pages/common/select-personnel/index`
               // });
 
+              // setData('selectPageData', {
+              //   title: '选择联系人',
+              //   url: `/pages/client/search/index`,
+              //   method: 'GET',
+              //   params: { a: 'xxx' },
+              //   searchKey: 'searchKey',
+              //   mode: 'multiple',
+              //   dataKey: 'aaa',
+              //   dataValue: 'bbb',
+              //   defaultValue: [
+              //     { dataKey: '1', dataValue: '测试' },
+              //     { dataKey: '5', dataValue: '测试' },
+              //     { dataKey: '8', dataValue: '测试' }
+              //   ]
+              // });
+              // Taro.navigateTo({
+              //   url: `/pages/common/client-identity/index`
+              // });
+
               setData('selectPageData', {
-                title: '选择联系人',
-                url: `/pages/client/search/index`,
-                method: 'GET',
-                params: { a: 'xxx' },
-                searchKey: 'searchKey',
+                list: [
+                  { dataKey: '1', dataValue: '初步意见', disabled: true },
+                  { dataKey: '2', dataValue: '初步意见' },
+                  { dataKey: '3', dataValue: '初步意见' },
+                  { dataKey: '4', dataValue: '初步意见' },
+                  { dataKey: '5', dataValue: '初步意见' },
+                  { dataKey: '6', dataValue: '初步意见' },
+                  { dataKey: '7', dataValue: '初步意见' },
+                  { dataKey: '8', dataValue: '初步意见' },
+                  { dataKey: '9', dataValue: '初步意见' }
+                ],
+                // 展示顶部左侧取消按钮  --默认展示底部
+                isHeaderCancel: false,
                 mode: 'multiple',
-                dataKey: 'aaa',
-                dataValue: 'bbb',
-                defaultValue: [
-                  { dataKey: '1', dataValue: '测试' },
-                  { dataKey: '5', dataValue: '测试' },
-                  { dataKey: '8', dataValue: '测试' }
-                ]
+                defaultSelectData: ['1'],
+                // 顶部标题
+                headerText: '测试'
               });
-              Taro.navigateTo({
-                url: `/pages/common/client-identity/index`
-              });
+
+              dispatch(
+                setShowModal({
+                  show: true
+                })
+              );
             }}
           >
             <Icon name='search' color={mergeTheme.color_icon_base} size={iconSize} />
@@ -129,6 +159,27 @@ const Page: React.FC = () => {
           return <CardClient key={idx} />;
         })}
       </ScrollView>
+
+      {/* 全局弹框选择 */}
+      {/* {user.loading?.show && (
+        <ModalPopupSelect
+          list={[
+            { dataKey: '1', dataValue: '初步意见', disabled: true },
+            { dataKey: '2', dataValue: '初步意见' },
+            { dataKey: '3', dataValue: '初步意见' },
+            { dataKey: '4', dataValue: '初步意见' },
+            { dataKey: '5', dataValue: '初步意见' },
+            { dataKey: '6', dataValue: '初步意见' },
+            { dataKey: '7', dataValue: '初步意见' },
+            { dataKey: '8', dataValue: '初步意见' },
+            { dataKey: '9', dataValue: '初步意见' }
+          ]}
+          onConfirm={(data) => {
+            console.log(data, 11111111);
+          }}
+          onCancel={() => {}}
+        />
+      )} */}
     </View>
   );
 };

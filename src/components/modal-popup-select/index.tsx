@@ -1,66 +1,23 @@
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { Provider, shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { pxTransformNumber } from '@/utils/tools';
+import { SelectPageDataType, getData, listType, resetData, setData } from '@/utils/transform';
+
+import { setShowModal } from '@/store/reducer/modal-popup';
 
 import styles from './index.module.scss';
 
-// 使用实例
+const ModalPopup = () => {
+  const { list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '标题' } = getData('selectPageData');
 
-// {showModal && (
-//   <ModalPopup
-//     headerText='变更当前状态为'
-//     list={[
-//       { dataKey: '1', dataValue: '初步意见' },
-//       { dataKey: '2', dataValue: '初步意见' },
-//       { dataKey: '3', dataValue: '初步意见' },
-//       { dataKey: '4', dataValue: '初步意见' },
-//       { dataKey: '5', dataValue: '初步意见' },
-//       { dataKey: '6', dataValue: '初步意见' },
-//       { dataKey: '7', dataValue: '初步意见' },
-//       { dataKey: '8', dataValue: '初步意见' },
-//       { dataKey: '9', dataValue: '初步意见' }
-//     ]}
-//     defaultSelectData={['1',  '3']}
-//     onConfirm={(data) => {
-//       console.log(data);
-//     }}
-//     mode='multiple'
-//     onCancel={() => setShowModal(false)}
-//   />
-// )}
-
-type listType = {
-  dataKey: string;
-  dataValue: string;
-  disabled?: boolean;
-  [key: string]: any;
-};
-
-type Props = {
-  // 取消事件
-  onCancel: () => void;
-  // 确认事件
-  onConfirm: (data: listType[]) => void;
-  // 数据源
-  list: listType[];
-  // 展示顶部左侧取消按钮  --默认展示底部
-  isHeaderCancel?: boolean;
-  // 单选还是多选  -- 默认单选
-  mode?: 'single' | 'multiple';
-  // 默认选中数据  -- dataKey[]
-  defaultSelectData?: string[] | string;
-  // 顶部标题
-  headerText?: string;
-};
-
-const ModalPopup = (props: Props) => {
-  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '标题' } = props;
-
+  const dispatch = useDispatch();
   const [selectData, setSelectData] = useState<listType[]>([]);
 
   useEffect(() => {
+    console.log(getData('selectPageData'));
     // 隐藏tabbar
     Taro.hideTabBar({
       animation: true
@@ -97,6 +54,23 @@ const ModalPopup = (props: Props) => {
       setSelectData(defaultSelectDataObj);
     }
   }, [defaultSelectData, list, mode]);
+
+  const onConfirm = (data: any) => {
+    setData('selectValue', data);
+    dispatch(
+      setShowModal({
+        show: false
+      })
+    );
+  };
+
+  const onCancel = () => {
+    dispatch(
+      setShowModal({
+        show: false
+      })
+    );
+  };
 
   // 查找当前数据是否选中
   const getCheck = (data: listType) => {
