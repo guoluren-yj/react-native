@@ -10,30 +10,16 @@ export type selectPageDataType = {
   [key: string]: any;
 } | null;
 
-export type selectPersonnelDataType = {
-  title: string; // 页面标题
-  url: string;
-  method: 'GET' | 'POST';
-  params: any; // 初始参数
-  searchKey: string; // 页面内搜索key
-  mode: 'single' | 'multiple';
-  dataKey: string; // 每个接口数据不一样，需要自定义转换参数  -- 每个接口数据的key
-  dataValue: string; // 每个接口数据不一样，需要自定义转换参数  -- 每个接口数据的value
-  [key: string]: any;
-} | null;
-
 type transferDataType = {
   selectResult: any;
   selectPageData: selectPageDataType;
-  selectPersonnelData: selectPersonnelDataType;
 };
 
-type keys = 'selectResult' | 'selectPageData' | 'selectPersonnelData';
+type keys = 'selectResult' | 'selectPageData';
 
 const transferData: transferDataType = {
   selectResult: null,
-  selectPageData: null,
-  selectPersonnelData: null
+  selectPageData: null
 };
 
 export const setData = (key: keys, data: any) => {

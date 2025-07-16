@@ -48,14 +48,14 @@ const Page: React.FC = () => {
   };
   useLoad(() => {
     // 页面数据
-    setSelectPersonnelData(getData('selectPersonnelData'));
+    setSelectPersonnelData(getData('selectPageData'));
 
     // 默认勾选
-    console.log(getData('selectPersonnelData')?.defaultValue);
-    setSelectData(getData('selectPersonnelData')?.defaultValue || []);
+    console.log(getData('selectPageData')?.defaultValue);
+    setSelectData(getData('selectPageData')?.defaultValue || []);
 
     // 清空
-    resetData('selectPersonnelData');
+    resetData('selectPageData');
   });
 
   useEffect(() => {

@@ -25,7 +25,9 @@ export default defineAppConfig({
     'pages/user/account/login/index',
     'pages/common/webview/index',
     'pages/common/select-page/index',
-    'pages/common/select-personnel/index'
+    'pages/common/select-personnel/index',
+    'pages/common/client-identity/index',
+    'pages/client/list-filter/index'
   ],
   window: {
     backgroundTextStyle: 'light',
