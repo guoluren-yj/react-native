@@ -2,43 +2,60 @@ import { mergeTheme } from '@/theme';
 import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { useEffect } from 'react';
-import { ScrollView } from 'react-native';
+import { useEffect, useState } from 'react';
+import { RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
 import CardClient from '../components/card-client';
 
-import useModel from './model';
-
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
-  const {
-    value,
-    border,
-    setValue,
-    list,
-    setList,
-    setBorder,
-    isHistory,
-    setIsHistory,
-    historyData,
-    setHistoryData,
-    activeIndex,
-    setActiveIndex
-  } = useModel();
-
+  const [refreshing, setRefreshing] = useState(false);
+  const [value, setValue] = useState<string>('');
+  const [list, setList] = useState<any>({
+    client: [1, 2, 3, 5, 5, 5, 5, 5, 5],
+    clue: [1, 2, 3, 5, 5, 5, 5, 5, 5]
+  });
+  const [isHistory, setIsHistory] = useState(true);
+  const [activeIndex, setActiveIndex] = useState<number | undefined>(undefined);
+  const [historyData, setHistoryData] = useState<string[]>([
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '哈哈哈',
+    '嘿嘿嘿'
+  ]);
+  const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
+    borderWidth: 1,
+    borderColor: '#e8e8e8'
+  });
   useEffect(() => {
     setActiveIndex(1);
   }, [setActiveIndex]);
 
   const tabs2 = [{ title: '线索' }, { title: '客户' }];
 
+  const onRefresh = async () => {
+    setRefreshing(true);
+
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000);
+  };
+
   const renderClientContent = () => {
     return (
       <ScrollView
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         key={activeIndex}
         style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
@@ -52,6 +69,7 @@ const Page: React.FC = () => {
   const renderClueContent = () => {
     return (
       <ScrollView
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         key={activeIndex}
         style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
@@ -67,6 +85,7 @@ const Page: React.FC = () => {
       <View className={`${styles['page__header']} flex flex-row justify-between`}>
         {/* 返回箭头 */}
         <View
+          className='mr-10'
           onClick={() => {
             Taro.navigateBack({
               delta: 1
@@ -79,9 +98,9 @@ const Page: React.FC = () => {
         <Input
           value={value}
           styles={{
-            prefix: { paddingLeft: 5 },
+            prefix: { paddingLeft: pxTransformNumber(10) },
             clearIcon: {
-              marginRight: 10
+              marginRight: pxTransformNumber(20)
             }
           }}
           placeholder='搜索词'
@@ -91,13 +110,18 @@ const Page: React.FC = () => {
           suffix={
             value ? (
               <View
-                style={{ backgroundColor: '#999999', borderRadius: 50, padding: 2, marginRight: 8 }}
+                style={{
+                  backgroundColor: mergeTheme.color_text_caption,
+                  borderRadius: 50,
+                  padding: pxTransformNumber(4),
+                  marginRight: pxTransformNumber(16)
+                }}
                 onClick={() => {
                   setValue('');
                   setBorder({
                     borderWidth: 1,
-                    borderColor: '#e8e8e8',
-                    color: '#999999'
+                    borderColor: mergeTheme.border_color_thin,
+                    color: mergeTheme.color_text_caption
                   });
                 }}
               >
@@ -108,8 +132,8 @@ const Page: React.FC = () => {
           selectionColor={border?.color}
           style={{
             maxWidth: '95%',
-            backgroundColor: value ? '#fff' : '#fff',
-            borderRadius: mergeTheme.radius_md,
+            backgroundColor: mergeTheme.fill_base,
+            borderRadius: pxTransformNumber(10),
             ...border
           }}
           inputStyle={{
@@ -132,17 +156,17 @@ const Page: React.FC = () => {
           }}
           onFocus={() => {
             setBorder({
-              borderWidth: 1,
-              borderColor: '#2660FF',
-              color: '#1679FF'
+              borderWidth: pxTransformNumber(2),
+              borderColor: mergeTheme.color_link,
+              color: mergeTheme.color_link
             });
           }}
           onBlur={() => {
             if (!value) {
               setBorder({
-                borderWidth: 1,
-                borderColor: '#e8e8e8',
-                color: '#ccc'
+                borderWidth: pxTransformNumber(2),
+                borderColor: mergeTheme.border_color_thin,
+                color: mergeTheme.color_text_placeholder
               });
             }
           }}

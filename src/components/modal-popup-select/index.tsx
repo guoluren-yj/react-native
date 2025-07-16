@@ -48,7 +48,7 @@ type Props = {
   // 展示顶部左侧取消按钮  --默认展示底部
   isHeaderCancel?: boolean;
   // 单选还是多选  -- 默认单选
-  mode?: 'sigle' | 'multiple';
+  mode?: 'single' | 'multiple';
   // 默认选中数据  -- dataKey[]
   defaultSelectData?: string[] | string;
   // 顶部标题
@@ -56,7 +56,7 @@ type Props = {
 };
 
 const ModalPopup = (props: Props) => {
-  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'sigle', defaultSelectData, headerText = '标题' } = props;
+  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '标题' } = props;
 
   const [selectData, setSelectData] = useState<listType[]>([]);
 
@@ -85,7 +85,7 @@ const ModalPopup = (props: Props) => {
         };
       });
       setSelectData(defaultSelectDataObj);
-    } else if (typeof defaultSelectData === 'string' && mode === 'sigle') {
+    } else if (typeof defaultSelectData === 'string' && mode === 'single') {
       const defaultSelectDataObj: any = [defaultSelectData].map((dataKey: string) => {
         const obj = list.find((item: listType) => item.dataKey === dataKey);
         return {
@@ -106,7 +106,7 @@ const ModalPopup = (props: Props) => {
   // 点击item
   const handleClickItem = (data: listType) => {
     // 单选
-    if (mode === 'sigle') {
+    if (mode === 'single') {
       setSelectData([data]);
       // 如果是单选直接返回数据
       onConfirm?.([data]);
