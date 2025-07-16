@@ -13,17 +13,20 @@ import ModalPopupSelect from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
 
-type ValueType = API.Common.DictItemSerialization[];
+type ValueType = Recordable[];
 
 type ComponentProps = {
+  textAlign?: 'left' | 'right';
+  noStyle?: boolean;
+  options?: ValueType;
   componentProps?: TagProps & {
+    placeholder?: string;
     payload: {
-      noStyle?: boolean;
+      fieldName?: { keyName: string; valueName: string };
       title?: string;
       placeholder?: string;
       selectMode?: 'modal' | 'treeModal' | 'jump';
       selectConfig?: Recordable & { url: string };
-      options?: API.Common.DictItem[];
     };
   };
   value?: ValueType;
@@ -32,15 +35,13 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { componentProps, onChange } = props;
+  const { options = [], noStyle = false, textAlign = 'left', componentProps, onChange } = props;
+  const { placeholder = '' } = componentProps ?? {};
   const {
-    noStyle = false,
     title = '',
-    placeholder = '',
     selectMode = 'modal',
     selectConfig,
-
-    options = []
+    fieldName = { keyName: 'dataValue', valueName: 'dataKey' }
   } = componentProps?.payload ?? {};
 
   const [value, setValue] = usePropsValue({
@@ -79,12 +80,16 @@ const Component: React.FC<ComponentProps> = (props) => {
         </Text>
       )}
       {value?.length === 0 ? (
-        <View className={`${styles['component__placeholder']} text-placeholder`}>{placeholder}</View>
+        <View
+          className={`${styles['component__placeholder']} text-placeholder ${textAlign === 'right' ? styles['component__placeholder--right'] : ''}`}
+        >
+          {placeholder}
+        </View>
       ) : (
         <ScrollView scrollX className={styles['component__value']}>
-          {value.map((item) => {
+          {value?.map((item) => {
             return (
-              <View className='mr-10' key={item.value}>
+              <View className='mr-10' key={item[fieldName.valueName]}>
                 <Tag
                   small
                   styles={{
@@ -105,12 +110,13 @@ const Component: React.FC<ComponentProps> = (props) => {
                     payload: null
                   }}
                 >
-                  <Text className='text-subtitle'>{item.label} </Text>
+                  <Text className='text-subtitle'>{item[fieldName.keyName]} </Text>
                   <View
                     className={styles['component__icon']}
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.stopPropagation?.();
                       setValue((prev) => {
-                        const newValue = prev.filter((v) => v.value !== item.value);
+                        const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
                         onChange?.([...newValue]);
                         return newValue;
                       });
@@ -130,7 +136,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         <ModalPopupSelect
           list={options}
           onConfirm={(data) => {
-            console.log(data, 11111111);
+            onChange?.([...data]);
             setModalVisible(null);
           }}
           onCancel={() => {

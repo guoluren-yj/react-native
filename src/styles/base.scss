@@ -206,6 +206,10 @@
   display: flex;
 }
 
+.flex-1 {
+  flex: 1;
+}
+
 .flex-row {
   flex-direction: row;
 }
@@ -218,12 +222,16 @@
   flex-direction: column;
 }
 
-.flex-1 {
-  flex: 1;
+.justify-start {
+  justify-content: start;
 }
 
 .justify-center {
   justify-content: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
 }
 
 .justify-between {
@@ -234,10 +242,6 @@
   justify-content: space-around;
 }
 
-.justify-start {
-  justify-content: start;
-}
-
 .items-center {
   align-items: center;
 }
@@ -246,15 +250,15 @@
   align-items: flex-start;
 }
 
+.items-end {
+  align-items: flex-end;
+}
+
 .flex-right {
   flex: 1;
   display: flex;
   justify-content: flex-end;
   align-items: center;
-}
-
-.overflow-hidden {
-  overflow: hidden;
 }
 
 // ================================= Line =========================================
@@ -274,7 +278,7 @@
 }
 
 .text-subtitle {
-  font-size: $text-28;
+  font-size: $text-32;
   color: $color-gray-12;
 }
 
@@ -289,7 +293,7 @@
 }
 
 .text-placeholder {
-  font-size: $text-28;
+  font-size: $text-32;
   color: $color-gray-6;
 }
 
