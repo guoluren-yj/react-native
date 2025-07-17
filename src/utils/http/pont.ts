@@ -6,13 +6,17 @@ export default class MyGenerator extends CodeGenerator {
     const paramsCode = inter.getParamsCode('Params');
 
     return `
+      import fetchApi from 'src/utils/http/index';
+
       export ${paramsCode}
 
       export type Response = ${inter.responseType}
 
       export const init: Response;
 
-      export function request(${requestParams}): Promise<Response>;
+      export function request(${requestParams}): Promise<Response> {
+        return fetchApi("${inter.method.toUpperCase()}", getUrl("${inter.path}", ${inter.getBodyParamsCode() ? 'bodyParams' : 'params'})
+      };
     `;
   }
 

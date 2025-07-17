@@ -1,7 +1,8 @@
 {
-  "originUrl": "http://192.168.101.229:18081/v3/api-docs",
+  "originUrl": "http://116.62.125.249:18080/v3/api-docs",
   "templatePath": "./src/utils/http/pont",
-  "outDir": "./src/api",
+  "outDir": "./src/services",
+  "fetchMethodPath": "./src/utils/http/index",
   "mocks": {
     "enable": false
   },

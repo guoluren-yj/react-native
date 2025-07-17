@@ -1,0 +1,43 @@
+.page {
+  &__tab {
+    background-color: #fbfbfb;
+    z-index: 9999;
+    padding: 42px 32px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    &-tab-item {
+      align-items: center;
+      width: 150px;
+      &-title {
+        &-selected {
+          font-weight: bold;
+          font-size: 32px;
+
+          color: #2660ff;
+        }
+        &-unselected {
+          font-weight: bold;
+          font-size: 32px;
+
+          color: #000;
+        }
+      }
+
+      &-line {
+        width: 40px;
+        height: 8px;
+        border-radius: 4px;
+        margin-top: 8px;
+
+        &-selected {
+          background-color: #2660ff;
+        }
+        &-unselected {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+}

@@ -2,18 +2,19 @@ import Taro from '@tarojs/taro';
 
 import { getCid, getToken, setCid, setToken } from '@/utils/auth';
 
-import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, MAIN_MIME } from './constants';
-import { getBaseUrl, goLogin, putLog } from './helper';
-import interceptors from './interceptors';
-import { RequestMethods } from './types';
+import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, HttpMethods, MAIN_MIME } from './constants';
+import { getUrl, goLogin, putLog } from './helper';
+import { FetchOpts } from './type';
 
-interceptors.forEach((interceptorItem) => Taro.addInterceptor(interceptorItem));
+// import interceptors from './interceptors';
+
+// interceptors.forEach((interceptorItem) => Taro.addInterceptor(interceptorItem));
 
 export const fetchApi = <T>(
-  method: RequestMethods,
+  method: ToUnion<typeof HttpMethods>,
   url: string,
   data?: any,
-  opts?: Recordable
+  opts?: FetchOpts
 ): Promise<API.ApiResponse<T>> => {
   // 处理header
   const token = getToken();
@@ -30,12 +31,12 @@ export const fetchApi = <T>(
   }
 
   // 获取服务url
-  const BASE_URL = getBaseUrl(url, opts);
+  const Full_URL = getUrl(url, opts);
 
   // 发出请求
   return new Promise((resolve, reject) => {
     Taro.request({
-      url: BASE_URL + url,
+      url: Full_URL,
       method,
       credentials: 'include',
       header: { ...headers, ...opts?.customHeaders },
@@ -113,7 +114,7 @@ export const fetchApi = <T>(
       fail: (err) => {
         // 请求发送错误
         const title = err.errMsg || BUSINESS_MESSAGE[BUSINESS_CODE.UNKNOWN_ERROR];
-        putLog('error', 'request', title);
+        putLog('error', 'request', `接口地址：${Full_URL}, 错误信息：${title}`);
         return reject({
           result: BUSINESS_CODE.UNKNOWN_ERROR,
           detail: BUSINESS_MESSAGE[BUSINESS_CODE.UNKNOWN_ERROR]

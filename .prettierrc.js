@@ -13,7 +13,7 @@ module.exports = {
     '<THIRD_PARTY_MODULES>',
     '^@/(utils|config|constants|locales|theme)/(.*)$',
     '^@/store/(.*)$',
-    '^@/api/(.*)$',
+    '^@/services/(.*)$',
     '/components/(.*)$',
     '^[./](?!.*\.(scss|sass|gif|png|jpg|jpeg|webp|svg|psd|bmp|tif)$)',
     '\.(gif|png|jpg|jpeg|webp|svg|psd|bmp|tif)$',

@@ -60,6 +60,18 @@
   margin-right: $gap-16;
 }
 
+.mr-24 {
+  margin-right: $gap-24;
+}
+
+.ml-6 {
+  margin-left: $gap-6;
+}
+
+.ml-8 {
+  margin-left: $gap-8;
+}
+
 .ml-10 {
   margin-left: $gap-10;
 }
@@ -287,6 +299,16 @@
   color: $color-gray-10;
 }
 
+.text-form-label {
+  font-size: $text-32;
+  color: $color-gray-10;
+}
+
+.text-btn {
+  font-size: $text-28;
+  color: $color-gray-12;
+}
+
 .text-tip {
   font-size: $text-28;
   color: $color-gray-8;
@@ -364,6 +386,10 @@
 
 .text-white {
   color: $color-white;
+}
+
+.text-gray-6 {
+  color: $color-gray-6;
 }
 
 // ================================= Font Size =========================================

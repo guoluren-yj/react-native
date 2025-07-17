@@ -1,9 +1,12 @@
 import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 
 /** 本地token */
-const localToken = process.env.TARO_APP_ENV === 'development' ? '' : '';
+const localToken =
+  process.env.TARO_APP_ENV === 'development'
+    ? '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo'
+    : '';
 /** 本地cid */
-const localCid = process.env.TARO_APP_ENV === 'development' ? '' : '';
+const localCid = process.env.TARO_APP_ENV === 'development' ? '288572' : '';
 
 let TOKEN_CODE = '';
 let CID_CODE = '';
