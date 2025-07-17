@@ -5,7 +5,7 @@ import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 import useWindowInfo from '@/utils/hooks/use-window-info';
@@ -127,40 +127,61 @@ const Home = () => {
   };
 
   return (
-    <View className={styles['page-box']}>
-      <TopView />
-      <ScrollView
-        className={styles['page']}
-        style={{
-          marginTop: Number(pxTransform(88)) + TopHeight
-        }}
-      >
-        <TabView />
-        <CalendarView />
-        <View className={styles['page__list']}>
-          <HomeItem />
-          <HomeItem />
-          <HomeItem />
-          <HomeItem /> <HomeItem />
-          <HomeItem /> <HomeItem />
-          <HomeItem /> <HomeItem />
-          <HomeItem />
+    <View style={pageStyles.container}>
+      <View style={pageStyles.mainContainer}>
+        <View className={styles['page-box']}>
+          <TopView />
+          <ScrollView
+            className={styles['page']}
+            style={{
+              marginTop: Number(pxTransform(88)) + TopHeight
+            }}
+          >
+            <TabView />
+            <CalendarView />
+            <View className={styles['page__list']}>
+              <HomeItem />
+              <HomeItem />
+              <HomeItem />
+              <HomeItem /> <HomeItem />
+              <HomeItem /> <HomeItem />
+              <HomeItem /> <HomeItem />
+              <HomeItem />
+            </View>
+            <Empty src={EmptyIcon} title='今天还没有安排日程哦' />
+          </ScrollView>
+          <DrawerContent visible={visible} onClose={() => setVisible(false)} />
+          <Agreement
+            visible={visibleAgreement}
+            onSuccess={(isSuccess: boolean) => {
+              setVisibleAgreement(false);
+              if (isSuccess) {
+                redirectToLogin();
+              }
+            }}
+          />
         </View>
-        <Empty src={EmptyIcon} title='今天还没有安排日程哦' />
-      </ScrollView>
-      <DrawerContent visible={visible} onClose={() => setVisible(false)} />
+      </View>
       <DragButton />
-      <Agreement
-        visible={visibleAgreement}
-        onSuccess={(isSuccess: boolean) => {
-          setVisibleAgreement(false);
-          if (isSuccess) {
-            redirectToLogin();
-          }
-        }}
-      />
     </View>
   );
 };
 
 export default Home;
+
+const pageStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'white'
+  },
+  mainContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+    backgroundColor: '#000'
+  }
+});

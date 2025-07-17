@@ -1,0 +1,17 @@
+.information-detail {
+  padding: 32px;
+
+  &__bottom {
+    &-bt {
+      border-radius: 36px;
+      border: 2px solid #2660ff;
+      padding: 8px 24px;
+
+      &-title {
+        font-weight: 400;
+        font-size: 24px;
+        color: #2660ff;
+      }
+    }
+  }
+}
