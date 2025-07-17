@@ -16,11 +16,11 @@ export const colorVariable = {
   colorGray4: '#e8e8e8', // 分割线颜色
   colorGray5: '#dedede', // 线框颜色
   colorGray6: '#cccccc', // 禁用、弱化、placeholder
-  colorGray7: '#b4b4b4',
+  colorGray7: '#b4b4b4', // 弱化icon
   colorGray8: '#999999', // 三级字段（辅助描述）
   colorGray9: '#858585',
   colorGray10: '#666666', // 二级字段（正文）
-  colorGray11: '#434343',
+  colorGray11: '#434343', // 通用icon
   colorGray12: '#333333', // 一级字段（标题）
   colorGray13: '#000000', // 特级字段
   colorBlue: '#35c3ff',
