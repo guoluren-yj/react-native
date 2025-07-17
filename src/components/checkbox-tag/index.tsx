@@ -40,6 +40,9 @@ const Component: React.FC<ComponentProps> = (props) => {
                   borderColor: mergeTheme.colorGray5,
                   borderRadius: pxTransformNumber(8)
                 },
+                activeText: {
+                  fontSize: pxTransformNumber(28)
+                },
                 activeWrap: {
                   borderColor: mergeTheme.colorBrand1,
                   backgroundColor: mergeTheme.colorBrand1

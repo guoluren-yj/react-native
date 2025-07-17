@@ -1,3 +1,4 @@
+import { Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
@@ -124,84 +125,99 @@ const ModalPopup = (props: Props) => {
   };
 
   return (
-    <View className={`${styles.page}`}>
-      <View className={`${styles['page__content']}`}>
-        <View className={`${styles['page__content__header']} flex flex-row justify-between items-center line-bottom`}>
-          <View
-            className={`${styles['page__content__header__cancel']} fs-28`}
-            style={{ opacity: isHeaderCancel ? 1 : 0 }}
-            onClick={() => {
-              onCancel();
-            }}
-          >
-            取消
-          </View>
-          <View className='text-content fs-32'>{headerText}</View>
-          <View
-            className={`${styles['page__content__header__confirm']} fs-28`}
-            style={{ opacity: mode === 'multiple' ? 1 : 0 }}
-            onClick={() => {
-              if (selectData.length === 0) {
-                Taro.showToast({
-                  icon: 'error',
-                  title: '请至少选择一条数据！',
-                  duration: 2000
-                });
-                return;
-              }
-              onConfirm(selectData);
-            }}
-          >
-            确认
-          </View>
-        </View>
-
-        <View className={`${styles['page__content__container']}`}>
-          <ScrollView className='page__content__container__scroll'>
-            {list.map((item: listType, idx: number) => {
-              return (
-                <View
-                  key={item.dataKey}
-                  className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-row justify-center items-center ${idx != list.length - 1 ? 'line-bottom' : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''}`}
-                  onClick={() => {
-                    if (item.disabled) {
-                      return;
-                    }
-                    handleClickItem(item);
-                  }}
-                >
-                  <Text
-                    className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                  >
-                    {item.dataValue}
-                  </Text>
-                </View>
-              );
-            })}
-          </ScrollView>
-
-          {!isHeaderCancel && (
+    <Modal
+      modalType='portal'
+      visible
+      animationDuration={600}
+      popup
+      animationType='slide-up'
+      style={{
+        backgroundColor: 'transparent'
+      }}
+    >
+      <View
+        className={`${styles.page}`}
+        onClick={() => {
+          onCancel?.();
+        }}
+      >
+        <View
+          className={`${styles['page__content']}`}
+          onClick={(e) => {
+            e.stopPropagation?.();
+          }}
+        >
+          <View className={`${styles['page__content__header']} flex flex-row justify-between items-center line-bottom`}>
             <View
-              className={`${styles['page__content__container__item']} flex flex-col justify-center items-center`}
+              className={`${styles['page__content__header__cancel']} fs-28`}
+              style={{ opacity: isHeaderCancel ? 1 : 0 }}
               onClick={() => {
+                if (!isHeaderCancel) {
+                  return;
+                }
                 onCancel();
               }}
             >
-              <View className={`${styles['page__content__container__underline']}`}></View>
-              <View className={`${styles['page__content__header__cancel']} fs-28`}>取消</View>
+              取消
             </View>
-          )}
+            <View className='text-content fs-32'>{headerText}</View>
+            <View
+              className={`${styles['page__content__header__confirm']} fs-28`}
+              style={{ opacity: mode === 'multiple' ? 1 : 0 }}
+              onClick={() => {
+                if (selectData.length === 0) {
+                  Taro.showToast({
+                    icon: 'error',
+                    title: '请至少选择一条数据！',
+                    duration: 2000
+                  });
+                  return;
+                }
+                onConfirm(selectData);
+              }}
+            >
+              确认
+            </View>
+          </View>
+          <View className={`${styles['page__content__container']}`}>
+            <ScrollView className='page__content__container__scroll'>
+              {list.map((item: listType, idx: number) => {
+                return (
+                  <View
+                    key={item.dataKey}
+                    className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-row justify-center items-center ${idx != list.length - 1 ? 'line-bottom' : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''}`}
+                    onClick={() => {
+                      if (item.disabled) {
+                        return;
+                      }
+                      handleClickItem(item);
+                    }}
+                  >
+                    <Text
+                      className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                    >
+                      {item.dataValue}
+                    </Text>
+                  </View>
+                );
+              })}
+            </ScrollView>
+
+            {!isHeaderCancel && (
+              <View
+                className={`${styles['page__content__container__item']} flex flex-col justify-center items-center`}
+                onClick={() => {
+                  onCancel();
+                }}
+              >
+                <View className={`${styles['page__content__container__underline']}`}></View>
+                <View className={`${styles['page__content__header__cancel']} fs-28`}>取消</View>
+              </View>
+            )}
+          </View>
         </View>
       </View>
-
-      {/* 灰色蒙层 */}
-      <View
-        className={`${styles['page__mask-wrap']}`}
-        onClick={() => {
-          onCancel();
-        }}
-      />
-    </View>
+    </Modal>
   );
 };
 

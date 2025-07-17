@@ -4,12 +4,16 @@ export default defineAppConfig({
   /** 入口页面 */
   entryPagePath: 'pages/client/list/index',
   pages: [
-    'pages/clue/list/index',
     'pages/client/list/index',
+    'pages/clue/list/index',
     'pages/home/list/index',
     'pages/clue/add/index',
     'pages/clue/list-filter/index',
     'pages/clue/detail/index',
+    'pages/clue/detail/secondlevel/mission-log-detail/index',
+    'pages/clue/detail/secondlevel/contact-detail/index',
+    'pages/clue/detail/secondlevel/invoice-detail/index',
+    'pages/clue/detail/secondlevel/contract-detail/index',
     'pages/information/list/index',
     'pages/information/detail/index',
     'pages/client/search/index',

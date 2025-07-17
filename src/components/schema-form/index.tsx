@@ -1,9 +1,10 @@
 import { mergeTheme } from '@/theme';
-import { Button, Form } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
+import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
+import { formatToDateTime } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -19,9 +20,6 @@ type ComponentProps = {
   schema: any;
   onChange?: (value: any) => void;
 };
-
-/** 不需要表单样式的组件 */
-const noStyleComponents = ['Input.Duplicate'];
 
 const Component: React.FC<ComponentProps> = (props) => {
   const { schema, onChange } = props;
@@ -63,13 +61,50 @@ const Component: React.FC<ComponentProps> = (props) => {
         formComponent = <CheckboxTag options={schemaRow.enum} />;
         break;
       case 'Select':
-        formComponent = <SelectTag componentProps={schemaRow['x-component-props']} />;
+        formComponent = (
+          <SelectTag
+            noStyle
+            textAlign='right'
+            options={schemaRow['x-component-props']?.enum}
+            componentProps={schemaRow['x-component-props']}
+          />
+        );
         break;
       case 'Input.Duplicate':
         formComponent = <InputDuplicate componentProps={schemaRow['x-component-props']} />;
         break;
       case 'DatePicker.RangePicker':
         formComponent = <DatePickerRange />;
+        break;
+      case 'DatePicker':
+        formComponent = (
+          <DatePicker precision='day' {...{ ...schemaRow['x-component-props'], payload: null }}>
+            <View>
+              {form.getFieldValue(schemaRow.name)
+                ? formatToDateTime(form.getFieldValue(schemaRow.name))
+                : schemaRow['x-component-props'].placeholder}
+            </View>
+          </DatePicker>
+        );
+        break;
+      case 'Input':
+        formComponent = <Input {...{ ...schemaRow['x-component-props'], payload: null }} textAlign='right' />;
+        break;
+      case 'Switch':
+        formComponent = <Switch value {...{ ...schemaRow['x-component-props'], payload: null }} />;
+        break;
+      case 'Input.TextArea':
+        formComponent = (
+          <Input.TextArea
+            style={{
+              paddingTop: pxTransformNumber(10),
+              paddingLeft: pxTransformNumber(20),
+              paddingRight: pxTransformNumber(20)
+            }}
+            rows={5}
+            {...{ ...schemaRow['x-component-props'], payload: null }}
+          />
+        );
         break;
     }
 
@@ -81,15 +116,20 @@ const Component: React.FC<ComponentProps> = (props) => {
         {schemaRow?.['x-component'] === 'FormGrid' ? (
           formComponent
         ) : (
-          <View className={noStyleComponents.includes(schemaRow?.['x-component']) ? 'line-bottom' : ''}>
-            <Form.Item
-              label={schemaRow.title}
-              name={schemaRow.name}
-              key={schemaRow.name}
-              noStyle={noStyleComponents.includes(schemaRow?.['x-component'])}
-            >
-              {formComponent}
-            </Form.Item>
+          <View className={`${styles['component__item-wrapper']} line-bottom`}>
+            <View className='flex-1'>
+              <Form.Item
+                label={schemaRow.title}
+                name={schemaRow.name}
+                key={schemaRow.name}
+                noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
+              >
+                {formComponent}
+              </Form.Item>
+            </View>
+            {['Select', 'DatePicker'].includes(schemaRow['x-component']) && (
+              <Icon className='text-placeholder' style={{ fontSize: pxTransformNumber(36) }} name='right' />
+            )}
           </View>
         )}
       </View>
@@ -98,11 +138,17 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={`${styles['component']}`}>
-      <Form className={`${styles['component__form']}`} layout='horizontal' form={form}>
-        {Object.keys(schema).map((key) => {
-          return renderFormItem(schema[key]);
-        })}
-      </Form>
+      <View className='h-full'>
+        <ScrollView>
+          <Form className={`${styles['component__form']}`} layout='horizontal' form={form}>
+            {Object.keys(schema).map((key) => {
+              return renderFormItem(schema[key]);
+            })}
+          </Form>
+        </ScrollView>
+      </View>
+
+      <View style={{ height: pxTransformNumber(120) }}></View>
 
       <View className={`${styles['component__action']} line-top`}>
         <Button className='flex-1' style={{ borderRadius: 999 }} onPress={() => {}}>

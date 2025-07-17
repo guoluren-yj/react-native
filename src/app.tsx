@@ -2,11 +2,14 @@ import { store } from '@/store';
 import { mergeTheme } from '@/theme';
 import { Provider as AntdProvider } from '@ant-design/react-native';
 import Taro, { useLaunch } from '@tarojs/taro';
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
 
 import { initDateUtil } from '@/utils/date-util';
 import { initLanguage } from '@/utils/i18n';
+import Trigger from '@/utils/trigger';
+
+import ModalPopupSelect from '@/components/modal-popup-select';
 
 import './app.scss';
 
@@ -16,6 +19,8 @@ initLanguage();
 initDateUtil();
 
 const App = (props: PropsWithChildren) => {
+  const [showModal, setShowModal] = useState(false);
+
   /** 初始化App配置 */
   const initAppConfig = () => {};
 
@@ -35,12 +40,14 @@ const App = (props: PropsWithChildren) => {
   useLaunch(() => {
     console.info('<==== app launched ====>');
   });
-
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
       <AntdProvider locale={store.getState()?.locale.language} theme={mergeTheme}>
         {props.children}
+
+        {/* 全局弹框选择 */}
+        <Trigger />
       </AntdProvider>
     </Provider>
   );

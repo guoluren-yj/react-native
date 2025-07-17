@@ -42,32 +42,214 @@ const Page: React.FC = () => {
           'x-decorator-props': { required: true },
           'x-component': 'Select',
           'x-component-props': {
-            placeholder: '请选择指定人员',
+            placeholder: '请选择',
             payload: {
-              noStyle: true,
-              selectMode: 'modal',
-              options: [
-                {
-                  dataValue: '选项1',
-                  dataKey: 1
-                },
-                {
-                  dataValue: '选项2',
-                  dataKey: 2
-                },
-                {
-                  dataValue: '选项3',
-                  dataKey: 3
-                },
-                {
-                  dataValue: '选项4',
-                  dataKey: 4
-                }
-              ]
+              selectMode: 'modal'
             }
           },
           'x-validator': [],
-          'x-index': 1
+          'x-index': 1,
+          enum: [
+            {
+              dataValue: '选项1',
+              dataKey: 1
+            },
+            {
+              dataValue: '选项2',
+              dataKey: 2
+            },
+            {
+              dataValue: '选项3',
+              dataKey: 3
+            },
+            {
+              dataValue: '选项4',
+              dataKey: 4
+            }
+          ]
+        },
+        sourceStatus: {
+          name: 'sourceStatus',
+          title: '线索状态',
+          type: 'Array<string | number>',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Select',
+          'x-component-props': {
+            placeholder: '请选择',
+            payload: {
+              selectMode: 'modal'
+            }
+          },
+          'x-validator': [],
+          'x-index': 2,
+          enum: [
+            {
+              dataValue: '选项1',
+              dataKey: 1
+            },
+            {
+              dataValue: '选项2',
+              dataKey: 2
+            },
+            {
+              dataValue: '选项3',
+              dataKey: 3
+            },
+            {
+              dataValue: '选项4',
+              dataKey: 4
+            }
+          ]
+        },
+        linkmanName: {
+          name: 'linkmanName',
+          title: '联系人姓名',
+          type: 'string',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Input',
+          'x-component-props': {
+            maxLength: 20,
+            placeholder: '请输入'
+          },
+          'x-validator': [[{ required: true, message: '请输入联系人姓名' }]],
+          'x-index': 3
+        },
+        role: {
+          name: 'role',
+          title: '角色',
+          type: 'Array<string | number>',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Select',
+          'x-component-props': {
+            placeholder: '请选择',
+            payload: {
+              selectMode: 'modal'
+            },
+            enum: [
+              {
+                dataValue: '选项1',
+                dataKey: 1
+              },
+              {
+                dataValue: '选项2',
+                dataKey: 2
+              },
+              {
+                dataValue: '选项3',
+                dataKey: 3
+              },
+              {
+                dataValue: '选项4',
+                dataKey: 4
+              }
+            ]
+          },
+          'x-validator': [],
+          'x-index': 4
+        },
+        phone: {
+          name: 'phone',
+          title: '手机号码',
+          type: 'string',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Input',
+          'x-component-props': {
+            maxLength: 13,
+            placeholder: '请输入'
+          },
+          'x-validator': [[{ required: true, message: '请输入手机号码' }]],
+          'x-index': 3
+        },
+        eMail: {
+          name: 'eMail',
+          title: '电子邮箱',
+          type: 'string',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Input',
+          'x-component-props': {
+            placeholder: '请输入'
+          },
+          'x-validator': [[{ required: true, message: '请输入电子邮箱' }]],
+          'x-index': 3
+        }
+      }
+    },
+    follow: {
+      name: 'follow',
+      title: '跟进任务',
+      type: 'void',
+      'x-decorator': 'FormItem',
+      'x-component': 'FormGrid',
+      properties: {
+        enableFollow: {
+          name: 'enableFollow',
+          title: '创建下次跟进任务',
+          type: 'string',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Switch',
+          'x-component-props': {},
+          'x-validator': [],
+          'x-index': 0
+        },
+        followContent: {
+          name: 'followContent',
+          title: '',
+          type: 'string',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Input.TextArea',
+          'x-component-props': { placeholder: '跟进任务内容' },
+          'x-validator': [],
+          'x-index': 0
+        },
+        followTime: {
+          name: 'followTime',
+          title: '跟进时间',
+          type: 'string',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'DatePicker',
+          'x-component-props': { placeholder: '请选择' },
+          'x-validator': [],
+          'x-index': 0
+        },
+        followPerson: {
+          name: 'followPerson',
+          title: '跟进人员',
+          type: 'Array<string | number>',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Select',
+          'x-component-props': {
+            placeholder: '请选择',
+            payload: {
+              selectMode: 'jump'
+            }
+          },
+          'x-validator': [],
+          'x-index': 2
+        },
+        notifyPerson: {
+          name: 'notifyPerson',
+          title: '通知人员',
+          type: 'Array<string | number>',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Select',
+          'x-component-props': {
+            placeholder: '请选择',
+            payload: {
+              selectMode: 'jump'
+            }
+          },
+          'x-validator': [],
+          'x-index': 2
         }
       }
     }

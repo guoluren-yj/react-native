@@ -337,7 +337,10 @@ const Page: React.FC = () => {
 
       <FooterBtn
         onConfirm={() => {
-          setData('selectValue', selectData);
+          setData('selectValue', {
+            selectPageData: selectPageData,
+            selectList: selectData
+          });
           goBack();
         }}
         onCancel={() => {
