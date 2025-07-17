@@ -35,6 +35,11 @@ const Page: React.FC = () => {
     }, 1000);
   };
 
+  useDidShow(() => {
+    console.log('111', getData('selectValue')?.selectList);
+    console.log('222', getData('selectValue')?.selectPageData);
+  });
+
   return (
     <View className={styles['page']}>
       <View>
@@ -82,50 +87,53 @@ const Page: React.FC = () => {
               //   url: `/pages/common/select-personnel/index`
               // });
 
-              // setData('selectPageData', {
-              //   title: '选择联系人',
-              //   url: `/pages/client/search/index`,
-              //   method: 'GET',
-              //   params: { a: 'xxx' },
-              //   searchKey: 'searchKey',
-              //   mode: 'multiple',
-              //   dataKey: 'aaa',
-              //   dataValue: 'bbb',
-              //   defaultValue: [
-              //     { dataKey: '1', dataValue: '测试' },
-              //     { dataKey: '5', dataValue: '测试' },
-              //     { dataKey: '8', dataValue: '测试' }
-              //   ]
-              // });
-              // Taro.navigateTo({
-              //   url: `/pages/common/client-identity/index`
-              // });
-
               setData('selectPageData', {
-                list: [
-                  { dataKey: '1', dataValue: '初步意见', disabled: true },
-                  { dataKey: '2', dataValue: '初步意见' },
-                  { dataKey: '3', dataValue: '初步意见' },
-                  { dataKey: '4', dataValue: '初步意见' },
-                  { dataKey: '5', dataValue: '初步意见' },
-                  { dataKey: '6', dataValue: '初步意见' },
-                  { dataKey: '7', dataValue: '初步意见' },
-                  { dataKey: '8', dataValue: '初步意见' },
-                  { dataKey: '9', dataValue: '初步意见' }
-                ],
-                // 展示顶部左侧取消按钮  --默认展示底部
-                isHeaderCancel: false,
+                title: '选择联系人',
+                url: `/pages/client/search/index`,
+                method: 'GET',
+                params: { a: 'xxx' },
+                searchKey: 'searchKey',
                 mode: 'multiple',
-                defaultSelectData: ['1'],
-                // 顶部标题
-                headerText: '测试'
+                dataKey: 'aaa',
+                dataValue: 'bbb',
+                defaultValue: [
+                  { dataKey: '1', dataValue: '测试' },
+                  { dataKey: '5', dataValue: '测试' },
+                  { dataKey: '8', dataValue: '测试' }
+                ]
+              });
+              Taro.navigateTo({
+                url: `/pages/common/client-identity/index`
               });
 
-              dispatch(
-                setShowModal({
-                  show: true
-                })
-              );
+              // setData('selectPageData', {
+              //   list: [
+              //     { dataKey: '1', dataValue: '初步意见', disabled: true },
+              //     { dataKey: '2', dataValue: '初步意见' },
+              //     { dataKey: '3', dataValue: '初步意见' },
+              //     { dataKey: '4', dataValue: '初步意见' },
+              //     { dataKey: '5', dataValue: '初步意见' },
+              //     { dataKey: '6', dataValue: '初步意见' },
+              //     { dataKey: '7', dataValue: '初步意见' },
+              //     { dataKey: '8', dataValue: '初步意见' },
+              //     { dataKey: '9', dataValue: '初步意见' }
+              //   ],
+              //   // 展示顶部左侧取消按钮  --默认展示底部
+              //   isHeaderCancel: false,
+              //   mode: 'multiple',
+              //   defaultSelectData: ['1'],
+              //   // 顶部标题
+              //   headerText: '测试',
+              //   onSuccess: (data: any) => {
+              //     console.log('确认数据了', data);
+              //   }
+              // });
+
+              // dispatch(
+              //   setShowModal({
+              //     show: true
+              //   })
+              // );
             }}
           >
             <Icon name='search' color={mergeTheme.color_icon_base} size={iconSize} />

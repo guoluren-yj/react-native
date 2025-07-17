@@ -80,7 +80,10 @@ const Component: React.FC<ComponentProps> = (props) => {
         mode: 'multiple',
         defaultSelectData: ['1'],
         // 顶部标题
-        headerText: '测试'
+        headerText: '测试',
+        onSuccess: (data: any) => {
+          console.log('确认数据了', data);
+        }
       });
 
       dispatch(

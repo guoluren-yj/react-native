@@ -22,13 +22,13 @@ type listType = {
 
 const Page: React.FC = () => {
   const [value, setValue] = useState<string>('');
-  const [selectClientIdentityData, setSelectClientIdentityData] = useState<SelectPageDataType | null>(null);
+  const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
   const [selectData, setSelectData] = useState<listType[]>([]);
   const [list, setList] = useState<listType[]>([]);
 
   useLoad(() => {
     // 页面数据
-    setSelectClientIdentityData(getData('selectPageData'));
+    setSelectPageData(getData('selectPageData'));
 
     // 默认勾选
     setSelectData(getData('selectPageData')?.defaultValue || []);
@@ -60,13 +60,13 @@ const Page: React.FC = () => {
     // 转为dataKey
     const paramsData: any = objList.map((item: any) => {
       return {
-        dataKey: item[selectClientIdentityData?.dataKey || 'dataKey'],
-        dataValue: item[selectClientIdentityData?.dataValue || 'dataValue'],
+        dataKey: item[selectPageData?.dataKey || 'dataKey'],
+        dataValue: item[selectPageData?.dataValue || 'dataValue'],
         ...item
       };
     });
     setList(paramsData);
-  }, [selectClientIdentityData]);
+  }, [selectPageData]);
 
   const goBack = () => {
     // 回到上一级
@@ -85,7 +85,7 @@ const Page: React.FC = () => {
         >
           <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
         </View>
-        <View className={`${styles['page__header-title']} text-center`}>{selectClientIdentityData?.title}</View>
+        <View className={`${styles['page__header-title']} text-center`}>{selectPageData?.title}</View>
         <View style={{ opacity: 0 }}>
           <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
         </View>
@@ -133,7 +133,10 @@ const Page: React.FC = () => {
 
       <FooterBtn
         onConfirm={() => {
-          setData('selectValue', selectData);
+          setData('selectValue', {
+            selectPageData: selectPageData,
+            selectList: selectData
+          });
           goBack();
         }}
         onCancel={() => {

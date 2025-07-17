@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Button, Dimensions, SafeAreaView } from 'react-native';
 import { Provider, shallowEqual, useDispatch, useSelector } from 'react-redux';
 
-import { getData, listType, setData } from '@/utils/transform';
+import { getData, listType, resetData, setData } from '@/utils/transform';
 
 import { setShowModal } from '@/store/reducer/modal-popup';
 
@@ -13,7 +13,14 @@ import styles from './index.module.scss';
 const { height } = Dimensions.get('window');
 
 const ModalPopup = () => {
-  const { list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '标题' } = getData('selectPageData');
+  const {
+    list,
+    isHeaderCancel,
+    mode = 'single',
+    defaultSelectData,
+    headerText = '标题',
+    onSuccess
+  } = getData('selectPageData');
   const translateY = useRef(new Animated.Value(height)).current;
 
   const dispatch = useDispatch();
@@ -69,6 +76,11 @@ const ModalPopup = () => {
 
   const onConfirm = (data: any) => {
     setData('selectValue', data);
+    onSuccess?.({
+      selectPageData: getData('selectPageData'),
+      selectList: data
+    });
+    resetData('selectPageData');
     dispatch(
       setShowModal({
         show: false
