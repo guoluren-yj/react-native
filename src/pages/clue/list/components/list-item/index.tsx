@@ -1,0 +1,90 @@
+import { mergeTheme } from '@/theme';
+import { Button, Icon } from '@ant-design/react-native';
+import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
+import React from 'react';
+
+import { pxTransformNumber } from '@/utils/tools';
+
+import styles from './index.module.scss';
+
+type ComponentProps = {
+  row: any;
+};
+
+const Component: React.FC<ComponentProps> = (props) => {
+  const { row } = props;
+
+  return (
+    <View className={`${styles['component']} line-bottom `}>
+      <View
+        onClick={() => {
+          Taro.navigateTo({ url: '/pages/clue/detail/index' });
+        }}
+      >
+        <View className='flex flex-row justify-between mb-10'>
+          <View className='text-title'>上海术语科技有限公司</View>
+          <View className='text-content'>初步意向</View>
+        </View>
+        <View className='text-content mb-10'>联系人姓名：李晓红</View>
+        <View className='flex flex-row justify-between mb-20'>
+          <View className='text-content'>手机号码：18666323369</View>
+          <View className='text-content'>归属：张思德</View>
+        </View>
+      </View>
+
+      <View className='flex flex-row justify-between items-center'>
+        <Button
+          type='ghost'
+          styles={{
+            ghostRawText: {
+              color: '#333'
+            },
+            ghostRaw: {
+              borderColor: '#fff'
+            }
+          }}
+        >
+          <View className='flex flex-row items-center'>
+            <Icon className='mr-10' name='edit' />
+            <Text className='text-btn'>跟进</Text>
+          </View>
+        </Button>
+        <Button
+          type='ghost'
+          styles={{
+            ghostRawText: {
+              color: '#333'
+            },
+            ghostRaw: {
+              borderColor: '#fff'
+            }
+          }}
+        >
+          <View className='flex flex-row items-center'>
+            <Icon className='mr-10' name='folder-add' />
+            <Text className='text-btn'>任务</Text>
+          </View>
+        </Button>
+        <Button
+          type='ghost'
+          styles={{
+            ghostRawText: {
+              color: '#333'
+            },
+            ghostRaw: {
+              borderColor: '#fff'
+            }
+          }}
+        >
+          <View className='flex flex-row items-center'>
+            <Icon className='mr-10' name='phone' />
+            <Text className='text-btn'>电话</Text>
+          </View>
+        </Button>
+      </View>
+    </View>
+  );
+};
+
+export default Component;

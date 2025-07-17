@@ -64,6 +64,14 @@
   margin-right: $gap-24;
 }
 
+.ml-6 {
+  margin-left: $gap-6;
+}
+
+.ml-8 {
+  margin-left: $gap-8;
+}
+
 .ml-10 {
   margin-left: $gap-10;
 }
@@ -289,6 +297,16 @@
 .text-content {
   font-size: $text-28;
   color: $color-gray-10;
+}
+
+.text-form-label {
+  font-size: $text-32;
+  color: $color-gray-10;
+}
+
+.text-btn {
+  font-size: $text-28;
+  color: $color-gray-12;
 }
 
 .text-tip {
