@@ -1,30 +1,23 @@
+/** http类型 */
+export enum HttpMethods {
+  Get = 'GET',
+  Post = 'POST'
+}
+
+/** API域名 */
+export const SERVICE_DOMAIN = process.env.TARO_APP_API;
+
 /** 主要mime类型 */
 export const MAIN_MIME = 'application/json';
 
-/** 请求域名 */
-export const SERVICE_DOMAIN = process.env.TARO_APP_API;
-
-/** 配置 customService 可选择的服务 */
-export enum CustomService {
-  Moa = 'https://s.login.viphrm.com',
-  MoaPre = 'https://pre.s.login.viphrm.com',
-  Moss = 'https://moss.viphrm.com',
-  MossPre = 'https://premoss.viphrm.com',
-  Roster = 'https://mosscallcenter.viphrm.com',
-  RosterPre = 'https://premoss-recruit.viphrm.com',
-  Tripartite = 'https://smarthr.viphrm.com',
-  TripartitePre = 'https://prethird.viphrm.com',
-  Recruit = 'https://mossrecruit.viphrm.com',
-  RecruitPre = 'https://prerecruit.viphrm.com'
+/** 自定义服务域名 */
+export enum CustomHost {
+  Local = 'http://116.62.125.249:18080'
 }
 
-/** customService keys */
-export enum CustomServiceKeys {
-  Moa = 'Moa',
-  Moss = 'Moss',
-  Roster = 'Roster',
-  Tripartite = 'Tripartite',
-  Recruit = 'Recruit'
+/** 自定义服务路径 */
+export enum CustomService {
+  Crm = '/crm/server'
 }
 
 /** 业务 code */

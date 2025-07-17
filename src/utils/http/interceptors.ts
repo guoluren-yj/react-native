@@ -22,6 +22,7 @@ import Taro from '@tarojs/taro';
 // Taro 提供了两个内置拦截器
 // logInterceptor - 用于打印请求的相关信息
 // timeoutInterceptor - 在请求超时时抛出错误。
-const interceptors = [Taro.interceptors.logInterceptor];
+// const interceptors = [Taro.interceptors.logInterceptor];
+const interceptors: any = [];
 
 export default interceptors;
