@@ -15,7 +15,7 @@ const Page: React.FC = () => {
       style={{ paddingTop: statusBarHeight }}
       onClick={() => {
         Taro.navigateTo({
-          url: `/pages/clue/detail/index`
+          url: `/pages/client/search/index`
         });
       }}
     >
