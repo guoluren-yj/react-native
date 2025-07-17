@@ -22,7 +22,7 @@ type listType = {
 
 const Page: React.FC = () => {
   const [value, setValue] = useState<string>('');
-  const [selectPersonnelData, setSelectPersonnelData] = useState<SelectPageDataType | null>(null);
+  const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
   const [selectData, setSelectData] = useState<listType[]>([]);
   const [list, setList] = useState<listType[]>([]);
 
@@ -48,7 +48,7 @@ const Page: React.FC = () => {
   };
   useLoad(() => {
     // 页面数据
-    setSelectPersonnelData(getData('selectPageData'));
+    setSelectPageData(getData('selectPageData'));
 
     // 默认勾选
     console.log(getData('selectPageData')?.defaultValue);
@@ -211,18 +211,18 @@ const Page: React.FC = () => {
     // 转为dataKey
     const paramsData: any = objList.map((item: any) => {
       return {
-        dataKey: item[selectPersonnelData?.dataKey || 'dataKey'],
-        dataValue: item[selectPersonnelData?.dataValue || 'dataValue'],
+        dataKey: item[selectPageData?.dataKey || 'dataKey'],
+        dataValue: item[selectPageData?.dataValue || 'dataValue'],
         ...item
       };
     });
     setList(paramsData);
-  }, [selectPersonnelData]);
+  }, [selectPageData]);
 
   // 点击item
   const handleClickItem = (data: listType) => {
     // 单选
-    if (selectPersonnelData?.mode === 'single') {
+    if (selectPageData?.mode === 'single') {
       setSelectData([data]);
       // 如果是单选直接返回数据
       return;
@@ -271,7 +271,7 @@ const Page: React.FC = () => {
         >
           <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
         </View>
-        <View className={`${styles['page__header-title']} text-center`}>{selectPersonnelData?.title}</View>
+        <View className={`${styles['page__header-title']} text-center`}>{selectPageData?.title}</View>
         <View style={{ opacity: 0 }}>
           <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
         </View>
@@ -420,7 +420,10 @@ const Page: React.FC = () => {
 
       <FooterBtn
         onConfirm={() => {
-          setData('selectValue', selectData);
+          setData('selectValue', {
+            selectPageData: selectPageData,
+            selectList: selectData
+          });
           goBack();
         }}
         onCancel={() => {
