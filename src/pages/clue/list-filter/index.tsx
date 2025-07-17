@@ -3,6 +3,8 @@ import { Text, View } from '@tarojs/components';
 import { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
+import { queryTenantFieldsByBlock } from '@/services/clue';
+
 import SchemaFilter from '@/components/schema-filter';
 
 import styles from './index.module.scss';
@@ -126,6 +128,19 @@ const Page: React.FC = () => {
       name: 'follow'
     }
   });
+
+  useLoad(() => {
+    getSchemaConfig();
+  });
+
+  /** 加载页面配置 */
+  const getSchemaConfig = async () => {
+    try {
+      const res = await queryTenantFieldsByBlock();
+    } catch (error) {
+      console.info(error);
+    }
+  };
 
   return (
     <View className={`${styles['page']} line-top`}>

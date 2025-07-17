@@ -1,17 +1,25 @@
 import Taro from '@tarojs/taro';
 
-import { CustomService, CustomServiceKeys, SERVICE_DOMAIN } from './constants';
+import { CustomHost, CustomService, SERVICE_DOMAIN } from './constants';
+import { FetchOpts } from './type';
 import { getCurrentPageUrl } from './utils';
 
-/** 组合完整服务前段url地址(host + 服务名) */
-export const getBaseUrl = (url?: string, opts?: Recordable & { customService?: CustomServiceKeys }) => {
+/** 组合完整服务地址(host + 服务名) */
+export const getUrl = (url?: string, opts?: FetchOpts) => {
   let baseUrl = '';
-  if (opts?.customService) {
-    baseUrl = SERVICE_DOMAIN + CustomService[opts.customService];
+  // 处理域名
+  if (opts?.customHost) {
+    baseUrl = CustomHost[opts.customHost];
   } else {
-    baseUrl = SERVICE_DOMAIN + CustomService.Roster;
+    baseUrl = SERVICE_DOMAIN;
   }
-  return baseUrl;
+  // 处理路径
+  if (opts?.customService) {
+    baseUrl = baseUrl + CustomService[opts.customService];
+  } else {
+    baseUrl = baseUrl + CustomService.Crm;
+  }
+  return baseUrl + url;
 };
 
 /**
@@ -21,7 +29,7 @@ export const getBaseUrl = (url?: string, opts?: Recordable & { customService?: C
  * @param info
  */
 export const putLog = (name: string, action: string, info: any) => {
-  console.info('====log====', name, action, info);
+  console.info('错误日志 =============>', name, action, info);
   // try {
   //   let deviceInfo = Taro.getSystemInfoSync(); // 这替换成 taro的
   //   var device = JSON.stringify(deviceInfo);
