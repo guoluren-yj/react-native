@@ -13,6 +13,7 @@ import { getData, resetData, setData } from '@/utils/transform';
 import { IStore } from '@/store/index';
 
 import CardClient from '../components/card-client';
+import ModalPopupOrganizationTreeSelect from '@/components/modal-popup-organization-tree-select';
 import ModalPopupSelect from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
@@ -142,7 +143,7 @@ const Page: React.FC = () => {
       </ScrollView>
 
       {/* 全局弹框选择 */}
-      {showModal && (
+      {/* {showModal && (
         <ModalPopupSelect
           list={[
             { dataKey: '1', dataValue: '初步意见', disabled: true },
@@ -170,7 +171,21 @@ const Page: React.FC = () => {
             setShowModal(false);
           }}
         />
-      )}
+      )} */}
+
+      {/* {showModal && (
+        <ModalPopupOrganizationTreeSelect
+          defaultSelectData={["2"]}
+          mode='multiple'
+          onConfirm={(data) => {
+            console.log(data, 11111111);
+            setShowModal(false);
+          }}
+          onCancel={() => {
+            setShowModal(false);
+          }}
+        />
+      )} */}
     </View>
   );
 };
