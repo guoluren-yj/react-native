@@ -136,7 +136,7 @@ const Page: React.FC = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock();
+      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000 });
     } catch (error) {
       console.info(error);
     }
