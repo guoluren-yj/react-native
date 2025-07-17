@@ -1,0 +1,13 @@
+.information-page {
+  &__item {
+    padding: 32px;
+    background-color: $color-white;
+
+    &__red {
+      width: 16px;
+      height: 16px;
+      border-radius: 8px;
+      background: #f33f3f;
+    }
+  }
+}

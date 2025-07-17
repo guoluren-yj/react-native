@@ -4,13 +4,12 @@ import type { TagProps } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
-import { setShowModal } from '@/store/reducer/modal-popup';
+import ModalPopupSelect from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
 
@@ -37,7 +36,6 @@ type ComponentProps = {
 
 const Component: React.FC<ComponentProps> = (props) => {
   const { options = [], noStyle = false, textAlign = 'left', componentProps, onChange } = props;
-  const dispatch = useDispatch();
   const { placeholder = '' } = componentProps ?? {};
   const {
     title = '',
@@ -63,34 +61,6 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
     if (selectMode === 'modal') {
       setModalVisible(true);
-      setData('selectPageData', {
-        list: [
-          { dataKey: '1', dataValue: '初步意见' },
-          { dataKey: '2', dataValue: '初步意见' },
-          { dataKey: '3', dataValue: '初步意见' },
-          { dataKey: '4', dataValue: '初步意见' },
-          { dataKey: '5', dataValue: '初步意见' },
-          { dataKey: '6', dataValue: '初步意见' },
-          { dataKey: '7', dataValue: '初步意见' },
-          { dataKey: '8', dataValue: '初步意见' },
-          { dataKey: '9', dataValue: '初步意见' }
-        ],
-        // 展示顶部左侧取消按钮  --默认展示底部
-        isHeaderCancel: false,
-        mode: 'multiple',
-        defaultSelectData: ['1'],
-        // 顶部标题
-        headerText: '测试',
-        onSuccess: (data: any) => {
-          console.log('确认数据了', data);
-        }
-      });
-
-      dispatch(
-        setShowModal({
-          show: true
-        })
-      );
     }
   };
 
@@ -160,6 +130,37 @@ const Component: React.FC<ComponentProps> = (props) => {
           })}
           <View style={{ width: pxTransformNumber(24) }}></View>
         </ScrollView>
+      )}
+
+      {/* 全局弹框选择 */}
+      {modalVisible && (
+        <ModalPopupSelect
+          list={[
+            { dataKey: '1', dataValue: '初步意见', disabled: true },
+            { dataKey: '2', dataValue: '初步意见' },
+            { dataKey: '3', dataValue: '初步意见' },
+            { dataKey: '4', dataValue: '初步意见' },
+            { dataKey: '5', dataValue: '初步意见' },
+            { dataKey: '6', dataValue: '初步意见' },
+            { dataKey: '7', dataValue: '初步意见' },
+            { dataKey: '8', dataValue: '初步意见' },
+            { dataKey: '9', dataValue: '初步意见11' },
+            { dataKey: '10', dataValue: '初步意见11' },
+            { dataKey: '11', dataValue: '初步意见11' },
+            { dataKey: '12', dataValue: '初步意见11' },
+            { dataKey: '13', dataValue: '初步意见11' },
+            { dataKey: '14', dataValue: '初步意见11' },
+            { dataKey: '15', dataValue: '初步意见11' }
+          ]}
+          mode='multiple'
+          onConfirm={(data) => {
+            console.log(data, 11111111);
+            setModalVisible(false);
+          }}
+          onCancel={() => {
+            setModalVisible(false);
+          }}
+        />
       )}
     </View>
   );
