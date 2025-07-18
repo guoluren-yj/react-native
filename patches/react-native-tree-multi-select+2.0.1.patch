@@ -1,0 +1,37 @@
+diff --git a/node_modules/react-native-tree-multi-select/src/components/NodeList.tsx b/node_modules/react-native-tree-multi-select/src/components/NodeList.tsx
+index 9a04fc0..138759c 100644
+--- a/node_modules/react-native-tree-multi-select/src/components/NodeList.tsx
++++ b/node_modules/react-native-tree-multi-select/src/components/NodeList.tsx
+@@ -218,16 +218,19 @@ function _Node<ID>(props: NodeProps<ID>) {
+                     testID={`${node.id}`}
+                     {...checkBoxViewStyleProps} />
+ 
+-                {node.children?.length ? (
+                     <ExpandCollapseTouchableComponent
+                         testID={`expandable_arrow_${node.id}`}
+-                        style={styles.nodeExpandableArrowTouchable}
+-                        onPress={_onToggleExpand}>
++                        style={{...styles.nodeExpandableArrowTouchable, opacity: node.children?.length ? 1 : 0}}
++                        activeOpacity={node.children?.length ? 0.2 : 0}
++                        onPress={()=>{
++                          if(node.children?.length){
++                            _onToggleExpand()
++                          }
++                        }}>
+                         <ExpandCollapseIconComponent
+                             isExpanded={isExpanded}
+                         />
+                     </ExpandCollapseTouchableComponent>
+-                ) : null}
+             </View>
+         );
+     }
+@@ -249,7 +252,7 @@ const styles = StyleSheet.create({
+         padding: 5
+     },
+     nodeExpandableArrowTouchable: {
+-        flex: 1
++        flex: 1,
+     },
+     nodeCheckboxAndArrowRow: {
+         flex: 1,

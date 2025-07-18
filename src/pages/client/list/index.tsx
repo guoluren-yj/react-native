@@ -173,9 +173,9 @@ const Page: React.FC = () => {
         />
       )} */}
 
-      {/* {showModal && (
+      {showModal && (
         <ModalPopupOrganizationTreeSelect
-          defaultSelectData={["2"]}
+          defaultSelectData={['2']}
           mode='multiple'
           onConfirm={(data) => {
             console.log(data, 11111111);
@@ -185,7 +185,7 @@ const Page: React.FC = () => {
             setShowModal(false);
           }}
         />
-      )} */}
+      )}
     </View>
   );
 };
