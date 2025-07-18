@@ -21,7 +21,7 @@ type ComponentProps = {
   options?: ValueType;
   componentProps?: TagProps & {
     placeholder?: string;
-    payload: {
+    payload?: {
       fieldName?: { keyName: string; valueName: string };
       title?: string;
       placeholder?: string;

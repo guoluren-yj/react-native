@@ -11,12 +11,12 @@ import styles from './index.module.scss';
 type ComponentProps = {
   value?: string[];
   defaultValue?: string[];
-  options: { label: string; value: string }[];
+  options?: any[];
   onChange?: (value: string[]) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { options, onChange } = props;
+  const { options = [], onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,

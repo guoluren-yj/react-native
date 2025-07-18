@@ -3,6 +3,8 @@ import { Text, View } from '@tarojs/components';
 import { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
+import { blockToSchema } from '@/utils/schema';
+
 import { queryTenantFieldsByBlock } from '@/services/clue';
 
 import SchemaFilter from '@/components/schema-filter';
@@ -136,7 +138,35 @@ const Page: React.FC = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000 });
+      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isSearch: 1 });
+      const newSchema: API.Common.SchemaConfig[] = [
+        {
+          name: 'classify',
+          type: 'Array<string | number>',
+          title: '线索分类',
+          'x-decorator': 'FormItem',
+          'x-component': 'Checkbox.Tag',
+          enum: [
+            {
+              dataValue: '选项1',
+              dataKey: '1'
+            },
+            {
+              dataValue: '选项2',
+              dataKey: '2'
+            },
+            {
+              dataValue: '选项3',
+              dataKey: '3'
+            },
+            {
+              dataValue: '选项4',
+              dataKey: '4'
+            }
+          ]
+        }
+      ];
+      setSchema([...newSchema, ...blockToSchema(res.data.records, 'filter')]);
     } catch (error) {
       console.info(error);
     }

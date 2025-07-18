@@ -14,7 +14,7 @@ import styles from './index.module.scss';
 
 type ComponentProps = {
   defaultValue?: Recordable;
-  schema: any;
+  schema: API.Common.SchemaConfig[];
   onChange?: (value: any) => void;
 };
 
@@ -46,12 +46,12 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
   };
 
-  const renderFormItem = (schemaRow: any, parentSchema?: any) => {
+  const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
     let formComponent = null;
     switch (schemaRow['x-component']) {
       case 'FormGrid':
-        formComponent = Object.keys(schemaRow.properties).map((key) => {
-          return renderFormItem(schemaRow.properties[key], schemaRow);
+        formComponent = schemaRow?.properties?.map((item) => {
+          return renderFormItem(item, schemaRow);
         });
         break;
       case 'Checkbox.Tag':
@@ -103,8 +103,8 @@ const Component: React.FC<ComponentProps> = (props) => {
         }}
         form={form}
       >
-        {Object.keys(schema).map((key) => {
-          return renderFormItem(schema[key]);
+        {schema.map((item) => {
+          return renderFormItem(item);
         })}
       </Form>
 

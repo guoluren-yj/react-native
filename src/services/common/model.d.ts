@@ -27,5 +27,36 @@ declare namespace API {
     };
     /** 树字典出参 */
     type DictTreeRes = DictTreeItem[];
+
+    /** 表单配置 */
+    type SchemaConfig = {
+      /** 字段名 */
+      name: string;
+      /** 数据类型 'Array<string | number>' */
+      type?: string;
+      /** 字段标题 */
+      title?: string;
+      /** 表单item */
+      'x-decorator': 'FormItem';
+      /** 表单item props */
+      'x-decorator-props'?: Recordable;
+      /** 表单组件名 */
+      'x-component': 'FormGrid' | 'Input' | 'Checkbox.Tag' | 'Select' | 'DatePicker.RangePicker';
+      /** 表单组件props */
+      'x-component-props'?: {
+        maxLength?: number;
+        placeholder?: string;
+      } & Recordable;
+      /** 校验 */
+      'x-validator'?: Recordable[];
+      /** 排序 */
+      'x-index'?: number;
+      /** 固定枚举 */
+      enum?: DictItem[];
+      /** 子表单配置 */
+      properties?: SchemaConfig[];
+      /** 区块code */
+      parentBlockCode?: number;
+    };
   }
 }
