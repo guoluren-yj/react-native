@@ -1,5 +1,6 @@
 import { mergeTheme } from '@/theme';
-import { DatePicker, Icon, Tag } from '@ant-design/react-native';
+import { DatePicker, Icon } from '@ant-design/react-native';
+import type { DatePickerProps } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React from 'react';
@@ -12,14 +13,18 @@ import { getData, resetData } from '@/utils/transform';
 import styles from './index.module.scss';
 
 type ComponentProps = {
-  placeholder?: string[];
   value?: any[];
   defaultValue?: any[];
+  placeholder?: string[];
+  uiProps?: {
+    min?: DatePickerProps;
+    max?: DatePickerProps;
+  };
   onChange?: (value: any[]) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { placeholder = ['开始时间', '结束时间'], onChange } = props;
+  const { uiProps = { min: {}, max: {} }, placeholder = ['开始时间', '结束时间'], onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -34,6 +39,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             value={value[0]}
             precision='day'
             format='YYYY-MM-DD'
+            {...uiProps?.min}
             onChange={(date) => {
               onChange?.([date, value[1]]);
             }}
@@ -51,6 +57,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             value={value[1]}
             precision='day'
             format='YYYY-MM-DD'
+            {...uiProps?.max}
             onChange={(date) => {
               onChange?.([value[0], date]);
             }}

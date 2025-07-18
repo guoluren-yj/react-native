@@ -818,7 +818,6 @@ const ModalPopup = (props: Props) => {
             <View className='text-content fs-32'>{headerText}</View>
             <View
               className={`${styles['page__content__header__confirm']} fs-28`}
-              style={{ opacity: mode === 'multiple' ? 1 : 0 }}
               onClick={() => {
                 if (selectData.current.length === 0) {
                   Taro.showToast({

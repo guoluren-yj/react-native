@@ -91,12 +91,27 @@ declare namespace API {
       /** 表单item props */
       'x-decorator-props'?: Recordable;
       /** 表单组件名 */
-      'x-component': 'FormGrid' | 'Input' | 'Checkbox.Tag' | 'Select' | 'DatePicker.RangePicker';
+      'x-component':
+        | 'FormGrid'
+        | 'Input'
+        | 'Input.TextArea'
+        | 'Checkbox.Tag.Single'
+        | 'Checkbox.Tag.Multi'
+        | 'Select.Single'
+        | 'Select.Multi'
+        | 'Input.Integer'
+        | 'Input.Decimals'
+        | 'DatePicker'
+        | 'DatePicker.Time'
+        | 'Upload'
+        | 'Input.Phone'
+        | 'Input.Mail'
+        | 'Select.People'
+        | 'DatePicker.RangePicker';
       /** 表单组件props */
-      'x-component-props'?: {
-        maxLength?: number;
-        placeholder?: string;
-      } & Recordable;
+      'x-component-props'?: Recordable;
+      /** 表单组件内部ui库组件props */
+      'ui-component-props'?: Recordable;
       /** 校验 */
       'x-validator'?: Recordable[];
       /** 排序 */
@@ -107,6 +122,8 @@ declare namespace API {
       properties?: SchemaConfig[];
       /** 区块code */
       blockCode?: number;
+      /** 区块name */
+      blockName?: string;
       /** 模块code */
       moduleCode?: number;
     };

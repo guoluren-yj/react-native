@@ -10,7 +10,7 @@ import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
-import { IStore } from '@/store/index';
+import { RootState } from '@/store/index';
 
 import CardClient from '../components/card-client';
 import ModalPopupOrganizationTreeSelect from '@/components/modal-popup-organization-tree-select';
@@ -18,7 +18,7 @@ import ModalPopupSelect from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
 
-const mapStateToProps = ({ user }: IStore) => ({
+const mapStateToProps = ({ user }: RootState) => ({
   user: user
 });
 

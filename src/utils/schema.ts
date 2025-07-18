@@ -1,9 +1,9 @@
+type ComponentType = API.Common.SchemaConfig['x-component'];
+
 /** 表单配置映射组件 */
-const FORM_FIELD_TYPE_COMPONENT_MAP: any = {
+const FORM_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   1: 'Input',
   5: 'Input.TextArea',
-  10: 'Select',
-  15: 'Select',
   20: 'Select.Single',
   25: 'Select.Multi',
   30: 'Input.Integer',
@@ -18,13 +18,11 @@ const FORM_FIELD_TYPE_COMPONENT_MAP: any = {
 };
 
 /** 筛选配置映射组件 */
-const FILTER_FIELD_TYPE_COMPONENT_MAP: any = {
+const FILTER_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   1: 'Input',
   5: 'Input.TextArea',
-  10: 'Checkbox.Tag',
-  15: 'Checkbox.Tag',
-  20: 'Select.Single',
-  25: 'Select.Multi',
+  20: 'Checkbox.Tag.Single',
+  25: 'Checkbox.Tag.Multi',
   30: 'Input.Integer',
   35: 'Input.Decimals',
   40: 'DatePicker',
@@ -38,8 +36,8 @@ const FILTER_FIELD_TYPE_COMPONENT_MAP: any = {
 
 /** 组件配置集合 */
 const COMPONENT_SET = {
-  filter: FILTER_FIELD_TYPE_COMPONENT_MAP,
-  form: FORM_FIELD_TYPE_COMPONENT_MAP
+  filter: FILTER_CODE_COMPONENT_MAP,
+  form: FORM_CODE_COMPONENT_MAP
 };
 
 /** 字段配置转Schema配置 */
@@ -53,13 +51,30 @@ export const fieldToSchema = (
       const formatSchema: API.Common.SchemaConfig = {
         moduleCode: parentConfig.moduleCode,
         blockCode: parentConfig.blockCode,
+        blockName: parentConfig.blockName,
         name: item.fieldCode,
         title: item.fieldName,
         'x-decorator': 'FormItem',
         'x-component': COMPONENT_SET[mode][item.fieldType],
+        'x-component-props': {
+          metaCode: item.metaCode
+        },
         'x-index': item.sort,
         enum: item.enum
       };
+      if ([20, 25].includes(item.fieldType)) {
+        const metaType = item.metaCode?.split(':')?.[0];
+        if (metaType === 'url' && formatSchema['x-component-props']) {
+          const url = item.metaCode?.split(':')?.[1] || '';
+          formatSchema['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
+          formatSchema['x-component-props'].selectMode = 'jump';
+          formatSchema['x-component-props'].selectConfig = {
+            title: '选择',
+            url,
+            pageUrl: '/pages/common/select-personnel/index'
+          };
+        }
+      }
       return formatSchema;
     }) ?? []
   );
@@ -81,4 +96,15 @@ export const blockToSchema = (config: API.Common.QueryTenantFieldsByBlockRow[], 
       return formatSchema;
     }) ?? []
   );
+};
+
+/** 获取拍平Schema配置 */
+export const flatSchema = (schema: API.Common.SchemaConfig[]) => {
+  const formatSchema: API.Common.SchemaConfig[] = [];
+  schema?.forEach((item) => {
+    if (item.properties) {
+      formatSchema.push(...item.properties);
+    }
+  });
+  return formatSchema;
 };

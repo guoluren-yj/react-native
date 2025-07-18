@@ -1,19 +1,21 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import LocaleReducer, { LocaleState } from './reducer/locale.ts';
-import ModalReducer, { ModalState } from './reducer/modal-popup.ts';
-import UserReducer, { UserState } from './reducer/user.ts';
-
-export interface IStore {
-  user: UserState;
-  locale: LocaleState;
-  modalState: ModalState;
-}
+import DictReducer from './reducer/dict';
+import LocaleReducer from './reducer/locale';
+import ModalReducer from './reducer/modal-popup';
+import UserReducer from './reducer/user';
 
 export const store = configureStore({
   reducer: {
     user: UserReducer, // 全局用户信息
     locale: LocaleReducer, // 多语言
-    modalState: ModalReducer
+    modalState: ModalReducer,
+    dict: DictReducer // 字典
   }
 });
+
+/** 仓库全量类型 */
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+
+export default store;

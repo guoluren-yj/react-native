@@ -1,9 +1,8 @@
+import { RootState } from '@/store';
 import { shallowEqual, useSelector } from 'react-redux';
 
 import { initDateUtil } from '@/utils/date-util';
 import { initLanguage } from '@/utils/i18n';
-
-import { IStore } from '@/store/index';
 
 import ModalPopupSelect from '@/components/modal-popup-select';
 
@@ -12,7 +11,7 @@ initLanguage();
 // 初始化时间工具
 initDateUtil();
 
-const mapStateToProps = ({ modalState }: IStore) => ({
+const mapStateToProps = ({ modalState }: RootState) => ({
   modalState: modalState
 });
 
