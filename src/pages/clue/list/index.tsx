@@ -24,20 +24,21 @@ const Page: React.FC = () => {
   const [list, setList] = useState([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 }]);
 
   return (
-    <View
-      className={styles['page']}
-      style={{ paddingTop: statusBarHeight }}
-      onClick={() => {
-        Taro.navigateTo({
-          url: `/pages/client/search/index`
-        });
-      }}
-    >
+    <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
       <View className={styles['page__header']}>
-        <Icon name='search' />
+        <View
+          className='h-full flex flex-row items-center'
+          onClick={() => {
+            Taro.navigateTo({
+              url: `/pages/client/search/index`
+            });
+          }}
+        >
+          <Icon name='search' />
+        </View>
         <View className={styles['page__header-title']}>线索管理</View>
         <View
-          className='flex flex-row items-center'
+          className='h-full flex flex-row items-center'
           onClick={() => {
             Taro.navigateTo({ url: '/pages/clue/list-filter/index' });
           }}
