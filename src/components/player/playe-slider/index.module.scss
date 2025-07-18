@@ -1,0 +1,45 @@
+.modal {
+  &__content {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.2);
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__center {
+    width: 100%;
+    padding: 52px;
+    position: relative;
+
+    &-content {
+      background-color: #fff;
+      height: 130px;
+      border-radius: 20px;
+      padding-left: 30px;
+      padding-right: 52px;
+
+      &-icon {
+        width: 60px;
+        height: 60px;
+      }
+
+      &-slider-box {
+        margin-top: 10px;
+        margin-left: 16px;
+        flex: 1;
+
+        &-top {
+          flex: 1;
+          margin-top: 20px;
+        }
+      }
+    }
+
+    &-close {
+      position: absolute;
+      top: 12px;
+      right: 22px;
+      padding: 20px;
+    }
+  }
+}

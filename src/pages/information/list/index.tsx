@@ -3,16 +3,28 @@ import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 
-import useWindowInfo from '@/utils/hooks/use-window-info';
-
+// import TrackPlayer from 'react-native-track-player';
 import TabView from './components/tab';
+import PlayerButton from '@/components/player/player-button';
 
 import styles from './index.module.scss';
 
 const Information = () => {
-  const { statusBarHeight } = useWindowInfo();
+  // const start = async () => {
+  //   // Set up the player
+  //   await TrackPlayer.setupPlayer();
+
+  //   // Add a track to the queue
+  //   await TrackPlayer.add({
+  //     url: 'https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
+  //   });
+
+  //   // Start playing it
+  //   await TrackPlayer.play();
+  // };
 
   useEffect(() => {
+    // start();
     setTimeout(() => {
       Taro.setTabBarBadge({
         index: 3,
@@ -83,6 +95,10 @@ const Information = () => {
 
   return (
     <View className='page-container '>
+      <PlayerButton
+        time='2043213:14'
+        url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
+      />
       <TabView />
       <View className='flex flex-col' style={{ paddingBottom: pxTransform(300) }}>
         <ListView
