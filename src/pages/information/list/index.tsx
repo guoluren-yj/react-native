@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 
 // import TrackPlayer from 'react-native-track-player';
 import TabView from './components/tab';
-import PlayerButton from '@/components/player/player-button';
+import UploadButton from '@/components/upload/upload-button';
 
 import styles from './index.module.scss';
 
@@ -95,6 +95,12 @@ const Information = () => {
 
   return (
     <View className='page-container '>
+      <UploadButton
+      // data={[
+      //   { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
+      //   { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
+      // ]}
+      />
       <TabView />
       <View className='flex flex-col' style={{ paddingBottom: pxTransform(300) }}>
         <ListView
