@@ -5,7 +5,7 @@ import { initLanguage } from '@/utils/i18n';
 
 import { IStore } from '@/store/index';
 
-import ModalPopupSelect from '@/components/modal-popup-select';
+// import ModalPopupSelect from '@/components/modal-popup-select';
 
 // 初始化i18next配置
 initLanguage();
@@ -22,7 +22,7 @@ const Trigger = () => {
   return (
     <>
       {/* 全局弹框选择 */}
-      {modalState?.modal?.show && <ModalPopupSelect />}
+      {/* {modalState?.modal?.show && <ModalPopupSelect />} */}
     </>
   );
 };

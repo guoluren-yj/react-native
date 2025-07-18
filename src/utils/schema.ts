@@ -36,10 +36,17 @@ const FILTER_FIELD_TYPE_COMPONENT_MAP: any = {
   101: 'DatePicker.RangePicker'
 };
 
+/** 详情展示配置 */
+const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
+  1: 'Text',
+  5: 'StarRating'
+};
+
 /** 组件配置集合 */
 const COMPONENT_SET = {
   filter: FILTER_FIELD_TYPE_COMPONENT_MAP,
-  form: FORM_FIELD_TYPE_COMPONENT_MAP
+  form: FORM_FIELD_TYPE_COMPONENT_MAP,
+  listItem: LIST_ITEM_FIELD_TYPE_COMPONENT_MAP
 };
 
 /** 字段配置转Schema配置 */
