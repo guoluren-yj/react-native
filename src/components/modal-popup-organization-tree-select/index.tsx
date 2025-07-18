@@ -748,11 +748,11 @@ const ModalPopup = (props: Props) => {
     selectData.current = defaultSelectData || [];
   }, [defaultSelectData]);
 
-  // 递归查找名称
-  // 检查一下递归哪里出问题了
-  const findNodeById = (tree: any, targetId: string): listType | null => {
+  // 递归查找子节点名称
+  const findNodeById = (tree: any, targetId: string): any => {
     for (const node of tree) {
-      if (node.id === targetId) {
+      // 只查找最后一级子节点
+      if (node.id === targetId && !node?.children.length) {
         return {
           dataKey: node.id,
           dataValue: node.name
@@ -760,25 +760,19 @@ const ModalPopup = (props: Props) => {
       }
       if (node.children && node.children.length > 0) {
         const found: any = findNodeById(node.children, targetId); // 递归查找子节点
-        if (found) {
+        if (found && !found.children?.length) {
           // 如果在子节点中找到，返回结果
-          return {
-            dataKey: found.id,
-            dataValue: found.name
-          };
+          return found;
         }
       }
     }
     return null; // 未找到返回 null
   };
 
-  // Callback functions for check and expand state changes:
   const handleSelectionChange = (_checkedIds: string[]) => {
-    // NOTE: Handle _checkedIds and _indeterminateIds here
     selectData.current = _checkedIds || [];
   };
   const handleExpanded = (expandedIds: string[]) => {
-    // NOTE: Do something with updated expandedIds here
     console.log('22222', expandedIds);
   };
 

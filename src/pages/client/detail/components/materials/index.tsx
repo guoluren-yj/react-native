@@ -1,178 +1,86 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+
+import { blockToSchema } from '@/utils/schema';
+
+import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
-export default () => {
-  const [schema, setSchema] = useState<any>({
-    a1: {
-      type: 'Array<string | number>',
-      title: '基本信息',
-      'x-decorator': 'FormItem',
-      'x-component': 'Card.title',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a1'
-    },
-    a2: {
-      type: 'Array<string | number>',
-      title: '客户名称',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a2'
-    },
-    a3: {
-      type: 'Array<string | number>',
-      title: '助记名称',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a3'
-    },
-    a4: {
-      type: 'Array<string | number>',
-      title: '客户类型',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a4'
-    },
-    a5: {
-      type: 'Array<string | number>',
-      title: '客户阶段',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a5'
-    },
-    a6: {
-      type: 'Array<string | number>',
-      title: '客户星级',
-      'x-decorator': 'FormItem',
-      'x-component': 'Star.level',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a6'
-    },
-    a7: {
-      type: 'Array<string | number>',
-      title: '客户来源',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a7'
-    },
-    a8: {
-      type: 'Array<string | number>',
-      title: '客户身份',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a8'
-    },
+type Props = {
+  moduleCode: number;
+};
+const Component: React.FC<Props> = (props) => {
+  const { moduleCode } = props;
 
-    a9: {
-      type: 'Array<string | number>',
-      title: '系统信息',
-      'x-decorator': 'FormItem',
-      'x-component': 'Card.title',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a9'
-    },
-    a10: {
-      type: 'Array<string | number>',
-      title: '系统编号',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a10'
-    },
-    a11: {
-      type: 'Array<string | number>',
-      title: '创建人员',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a11'
-    },
-    a12: {
-      type: 'Array<string | number>',
-      title: '前归属人',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a12'
-    },
-    a13: {
-      type: 'Array<string | number>',
-      title: '创建时间',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a13'
-    },
-    a14: {
-      type: 'Array<string | number>',
-      title: '更新时间',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a14'
-    },
-    a15: {
-      type: 'Array<string | number>',
-      title: '最后跟进',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a15'
-    },
-    a16: {
-      type: 'Array<string | number>',
-      title: '下次跟进',
-      'x-decorator': 'FormItem',
-      'x-component': 'text',
-      enum: [],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'a16'
-    }
+  const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+
+  const [schemaValue, setSchemaValue] = useState<any>({
+    mnemonic_name: '助记名称',
+    company_type: '客户类型',
+    stage: '客户阶段',
+    star_rating: '3'
   });
+
+  useEffect(() => {
+    console.log('schema', schema);
+  }, [schema]);
+  useEffect(() => {
+    getSchemaConfig();
+  }, []);
+
+  /** 加载页面配置 */
+  const getSchemaConfig = async () => {
+    try {
+      const res = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1201000 });
+      const newSchema: API.Common.QueryTenantFieldsByBlockRow[] = [
+        {
+          blockCode: 1201000,
+          blockName: '系统信息',
+          id: 0,
+          isEnable: 1,
+          isSystem: 1,
+          moduleCode: moduleCode,
+          sort: 0,
+          fieldsRespList: [
+            {
+              blockCode: 1201000,
+              defaultValue: '',
+              emptyText: '',
+              fieldCode: 'mnemonic_name',
+              fieldMax: 0,
+              fieldMin: 0,
+              fieldName: '助记名称',
+              fieldType: 1,
+              id: 3,
+              isDetail: 1,
+              isEditor: 1,
+              isEnable: 1,
+              isGrid: 1,
+              isNotNull: 0,
+              isSearch: 1,
+              metaCode: '',
+              moduleCode: 1200000,
+              remark: '',
+              ruleCode: '',
+              sort: 0
+            }
+          ]
+        }
+      ];
+      setSchema([...blockToSchema(res.data.records, 'listItem'), ...blockToSchema([...newSchema], 'listItem')]);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <View className={`${styles['page']}`}>
-      <SchemaView schema={schema} />
+      <SchemaView schema={schema} schemaValue={schemaValue} />
     </View>
   );
 };
+
+export default Component;
