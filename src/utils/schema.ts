@@ -36,25 +36,27 @@ const FILTER_FIELD_TYPE_COMPONENT_MAP: any = {
   101: 'DatePicker.RangePicker'
 };
 
-const COMPONENT_MAP = {
+/** 组件配置集合 */
+const COMPONENT_SET = {
   filter: FILTER_FIELD_TYPE_COMPONENT_MAP,
   form: FORM_FIELD_TYPE_COMPONENT_MAP
 };
 
 /** 字段配置转Schema配置 */
 export const fieldToSchema = (
-  config: API.Clue.FieldsRespListRow[],
-  parentConfig: API.Clue.QueryTenantFieldsByBlockRow,
-  mode: keyof typeof COMPONENT_MAP
+  config: API.Common.FieldsRespListRow[],
+  parentConfig: API.Common.QueryTenantFieldsByBlockRow,
+  mode: keyof typeof COMPONENT_SET
 ) => {
   return (
     config?.map((item) => {
       const formatSchema: API.Common.SchemaConfig = {
-        parentBlockCode: parentConfig.blockCode,
+        moduleCode: parentConfig.moduleCode,
+        blockCode: parentConfig.blockCode,
         name: item.fieldCode,
         title: item.fieldName,
         'x-decorator': 'FormItem',
-        'x-component': COMPONENT_MAP[mode][item.fieldType + ''],
+        'x-component': COMPONENT_SET[mode][item.fieldType],
         'x-index': item.sort,
         enum: item.enum
       };
@@ -64,17 +66,19 @@ export const fieldToSchema = (
 };
 
 /** 区块配置转Schema配置 */
-export const blockToSchema = (config: API.Clue.QueryTenantFieldsByBlockRow[], mode: keyof typeof COMPONENT_MAP) => {
+export const blockToSchema = (config: API.Common.QueryTenantFieldsByBlockRow[], mode: keyof typeof COMPONENT_SET) => {
   return (
     config?.map((item) => {
-      return {
+      const formatSchema: API.Common.SchemaConfig = {
         name: item.blockCode,
         title: item.blockName,
         type: 'void',
         'x-decorator': 'FormItem',
         'x-component': 'FormGrid',
-        properties: item.fieldsRespList ? fieldToSchema(item.fieldsRespList, item, mode) : null
+        properties: item.fieldsRespList ? fieldToSchema(item.fieldsRespList, item, mode) : undefined,
+        moduleCode: item.moduleCode
       };
+      return formatSchema;
     }) ?? []
   );
 };

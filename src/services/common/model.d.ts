@@ -28,10 +28,60 @@ declare namespace API {
     /** 树字典出参 */
     type DictTreeRes = DictTreeItem[];
 
+    type FieldsRespListRow = {
+      id: number;
+      moduleCode: number;
+      blockCode: number;
+      fieldName: string;
+      fieldCode: string;
+      fieldType: number;
+      sort: number;
+      emptyText: string;
+      remark: string;
+      fieldMin: number;
+      fieldMax: number;
+      defaultValue: string;
+      ruleCode: string;
+      metaCode: string;
+      isSearch: number;
+      isEditor: number;
+      isGrid: number;
+      isDetail: number;
+      isNotNull: number;
+      isEnable: number;
+      enum?: DictItem[];
+    };
+    type QueryTenantFieldsByBlockRow = {
+      id: number;
+      moduleCode: number;
+      blockCode: number;
+      blockName: string;
+      sort: number;
+      isSystem: number;
+      isEnable: number;
+      fieldsRespList: FieldsRespListRow[];
+    };
+    type QueryTenantFieldsByBlockReq = Partial<{
+      moduleCode: number;
+      blockCode: number;
+      blockName: string;
+      isSystemBlock: number;
+      isEnableBlock: number;
+      isSearch: number;
+      isEditor: number;
+      isGrid: number;
+      isDetail: number;
+      isNotNull: number;
+      isEnable: number;
+    }>;
+    type QueryTenantFieldsByBlockRes = {
+      records: QueryTenantFieldsByBlockRow[];
+    };
+
     /** 表单配置 */
     type SchemaConfig = {
       /** 字段名 */
-      name: string;
+      name: string | number;
       /** 数据类型 'Array<string | number>' */
       type?: string;
       /** 字段标题 */
@@ -56,7 +106,9 @@ declare namespace API {
       /** 子表单配置 */
       properties?: SchemaConfig[];
       /** 区块code */
-      parentBlockCode?: number;
+      blockCode?: number;
+      /** 模块code */
+      moduleCode?: number;
     };
   }
 }
