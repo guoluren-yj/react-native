@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 
 // import TrackPlayer from 'react-native-track-player';
 import TabView from './components/tab';
-import PlayerButton from '@/components/player/player-button';
+import UploadButton from '@/components/upload/upload-button';
 
 import styles from './index.module.scss';
 
@@ -95,9 +95,11 @@ const Information = () => {
 
   return (
     <View className='page-container '>
-      <PlayerButton
-        time='2043213:14'
-        url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
+      <UploadButton
+      // data={[
+      //   { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
+      //   { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
+      // ]}
       />
       <TabView />
       <View className='flex flex-col' style={{ paddingBottom: pxTransform(300) }}>

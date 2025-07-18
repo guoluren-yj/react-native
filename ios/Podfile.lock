@@ -1188,6 +1188,10 @@ PODS:
     - React-Core
   - RNDeviceInfo (14.0.0):
     - React-Core
+  - RNFlashList (2.0.0-rc.11):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
+    - React-Core
   - RNGestureHandler (2.14.1):
     - glog
     - RCT-Folly (= 2022.05.16.00)
@@ -1199,6 +1203,10 @@ PODS:
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
   - RNSVG (14.1.0):
+    - React-Core
+  - RNVectorIcons (10.2.0):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
     - React-Core
   - SocketRocket (0.6.1)
   - SwiftAudioEx (1.1.0)
@@ -1310,10 +1318,12 @@ DEPENDENCIES:
   - "RNCClipboard (from `../node_modules/@react-native-clipboard/clipboard`)"
   - "RNCPicker (from `../node_modules/@react-native-picker/picker`)"
   - RNDeviceInfo (from `../node_modules/react-native-device-info`)
+  - "RNFlashList (from `../node_modules/@shopify/flash-list`)"
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNLocalize (from `../node_modules/react-native-localize`)
   - RNScreens (from `../node_modules/react-native-screens`)
   - RNSVG (from `../node_modules/react-native-svg`)
+  - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -1486,6 +1496,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-picker/picker"
   RNDeviceInfo:
     :path: "../node_modules/react-native-device-info"
+  RNFlashList:
+    :path: "../node_modules/@shopify/flash-list"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
   RNLocalize:
@@ -1494,6 +1506,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-screens"
   RNSVG:
     :path: "../node_modules/react-native-svg"
+  RNVectorIcons:
+    :path: "../node_modules/react-native-vector-icons"
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
@@ -1585,10 +1599,12 @@ SPEC CHECKSUMS:
   RNCClipboard: 7c3e3b5f71d84ef61690ad377b6c50cf27864ff5
   RNCPicker: 7ea4c112b43a2033ddb1e5e2ecb2e826f222b897
   RNDeviceInfo: f632df5f5d9262794c03eac265e4a0f6dbb14f0a
+  RNFlashList: 76b9c3b58c0d9ca5a1461e20905ed20e2f8cb740
   RNGestureHandler: 55447e4051459b0b7f5f5173567f92286d01cf88
   RNLocalize: 6a87f0490f1793d7a70042e4c55eb9a1ba6dd5b4
   RNScreens: 8d1521c6e375a79dbd4525efaf21704cc64ac0cf
   RNSVG: 6d5ed33b6635ed6d6ecb50744dcf127580c39ed5
+  RNVectorIcons: 36b9fb776f0d0722582af7c5cbde94a4157c6914
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   SwiftAudioEx: f6aa653770f3a0d3851edaf8d834a30aee4a7646
   Yoga: 4f53dc50008d626fa679c7a1cb4bed898f8c0bde
