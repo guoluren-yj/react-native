@@ -1,8 +1,9 @@
-import { Button, Form, Input } from '@ant-design/react-native';
+import { Button, DatePicker, Form, Input, List } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useRef } from 'react';
 
+import { getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -67,13 +68,13 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
     let formComponent = null;
-    if (schemaRow['x-component']?.includes('FormGrid')) {
+    if (schemaRow['x-component']?.includes('FormGrid') && !formComponent) {
       formComponent = schemaRow?.properties?.map((item) => {
         return renderFormItem(item, schemaRow);
       });
     }
 
-    if (schemaRow['x-component']?.includes('Checkbox.Tag')) {
+    if (schemaRow['x-component']?.includes('Checkbox.Tag') && !formComponent) {
       formComponent = (
         <CheckboxTag
           {...schemaRow['x-component-props']}
@@ -84,27 +85,71 @@ const Component: React.FC<ComponentProps> = (props) => {
       );
     }
 
-    if (schemaRow['x-component']?.includes('Select')) {
+    if (schemaRow['x-component']?.includes('Select') && !formComponent) {
       formComponent = <SelectTag {...schemaRow['x-component-props']} uiProps={schemaRow['ui-component-props']} />;
     }
 
-    if (schemaRow['x-component']?.includes('DatePicker.RangePicker')) {
+    if (schemaRow['x-component']?.includes('DatePicker.RangePicker') && !formComponent) {
       formComponent = <DatePickerRange {...schemaRow['x-component-props']} uiProps={schemaRow['ui-component-props']} />;
     }
 
-    if (schemaRow['x-component']?.includes('Input')) {
-      formComponent = <Input {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }} />;
+    if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {
+      const COMPONENT_TO_PRECISION: any = {
+        'DatePicker.Time': 'second'
+      };
+      const QUICK_TO_TIME: any = {
+        Today: getDateTiem()
+      };
+
+      formComponent = (
+        <DatePicker
+          precision={COMPONENT_TO_PRECISION[schemaRow['x-component']] || 'day'}
+          minDate={
+            schemaRow['x-component-props']?.minDate
+              ? getDateTiem(schemaRow['x-component-props']?.minDate)
+              : QUICK_TO_TIME[schemaRow['x-component-props']?.minDateQuick]
+          }
+          maxDate={
+            schemaRow['x-component-props']?.maxDate
+              ? getDateTiem(schemaRow['x-component-props']?.maxDate)
+              : QUICK_TO_TIME[schemaRow['x-component-props']?.maxDateQuick]
+          }
+          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
+        >
+          <List.Item className='border-outline rounded-12' style={{ height: pxTransformNumber(88) }}></List.Item>
+        </DatePicker>
+      );
     }
 
-    if (schemaRow['x-component']?.includes('Input.TextArea')) {
+    if (schemaRow['x-component']?.includes('Input.TextArea') && !formComponent) {
       formComponent = (
         <Input.TextArea
+          className='border-outline rounded-12'
           style={{
             paddingTop: pxTransformNumber(10),
             paddingLeft: pxTransformNumber(20),
             paddingRight: pxTransformNumber(20)
           }}
+          placeholder='请输入'
           rows={5}
+          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
+        />
+      );
+    }
+
+    if (schemaRow['x-component']?.includes('Input') && !formComponent) {
+      const COMPONENT_TO_TYPE: any = {
+        'Input.Phone': 'number'
+      };
+      const COMPONENT_TO_MAX_LENGTH: any = {
+        'Input.Phone': 11
+      };
+      formComponent = (
+        <Input
+          type={COMPONENT_TO_TYPE[schemaRow['x-component']] || 'text'}
+          className='border-outline rounded-12'
+          placeholder='请输入'
+          maxLength={COMPONENT_TO_MAX_LENGTH[schemaRow['x-component']] || 0}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />
       );

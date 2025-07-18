@@ -35,6 +35,48 @@ export const UserSlice = createSlice({
           dataKey: '3',
           dataValue: '测3'
         }
+      ],
+      'crm.roleType': [
+        {
+          dataKey: '1',
+          dataValue: '测1'
+        },
+        {
+          dataKey: '2',
+          dataValue: '测2'
+        },
+        {
+          dataKey: '3',
+          dataValue: '测3'
+        }
+      ],
+      'crm.taskStatus': [
+        {
+          dataKey: '1',
+          dataValue: '测1'
+        },
+        {
+          dataKey: '2',
+          dataValue: '测2'
+        },
+        {
+          dataKey: '3',
+          dataValue: '测3'
+        }
+      ],
+      'crm.followType': [
+        {
+          dataKey: '1',
+          dataValue: '测1'
+        },
+        {
+          dataKey: '2',
+          dataValue: '测2'
+        },
+        {
+          dataKey: '3',
+          dataValue: '测3'
+        }
       ]
     }
   } as DictState,

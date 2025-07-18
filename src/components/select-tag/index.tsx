@@ -26,7 +26,7 @@ type ComponentProps = {
   textAlign?: 'left' | 'right';
   noStyle?: boolean;
   isMultiple?: boolean;
-  metaCode?: string;
+  metaValue?: string;
   fieldName?: { keyName: string; valueName: string };
   selectMode?: 'modal' | 'treeModal' | 'jump';
   selectConfig?: Recordable & { pageUrl: string; url: string };
@@ -43,7 +43,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     placeholder = '请选择',
     fieldName = { keyName: 'dataValue', valueName: 'dataKey' },
     noStyle = false,
-    metaCode = '',
+    metaValue = '',
     textAlign = 'left',
     isMultiple = false,
     uiProps = {},
@@ -146,7 +146,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       {/* 单列选择弹框 */}
       {modalVisible && (
         <ModalPopupSelect
-          list={fullDict[metaCode?.split(':')?.[1]]}
+          list={fullDict[metaValue]}
           mode={isMultiple ? 'multiple' : 'single'}
           onConfirm={(data) => {
             onChange?.([...data]);

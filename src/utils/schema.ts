@@ -47,6 +47,42 @@ const COMPONENT_SET = {
   listItem: LIST_ITEM_FIELD_TYPE_COMPONENT_MAP
 };
 
+/** 格式化组件props */
+const formatComponentProps = (
+  data: API.Common.SchemaConfig,
+  item: API.Common.FieldsRespListRow,
+  mode: keyof typeof COMPONENT_SET
+) => {
+  // 详情表单特殊处理
+  if (mode === 'listItem' && data['x-component-props']) {
+  }
+  // 筛选表单特殊处理
+  if (mode === 'filter' && data['x-component-props']) {
+    if (item.emptyText) {
+      data['x-component-props'].placeholder = item.emptyText;
+    }
+    if (item.fieldMax) {
+      data['x-component-props'].maxLength = item.fieldMax;
+    }
+    if (item.metaCode) {
+      data['x-component-props'].metaType = item.metaCode?.split(':')?.[0] || '';
+      data['x-component-props'].metaValue = item.metaCode?.split(':')?.[1] || '';
+    }
+    if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'url') {
+      data['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
+      data['x-component-props'].selectMode = 'jump';
+      data['x-component-props'].selectConfig = {
+        title: '选择',
+        url: data['x-component-props'].metaValue,
+        pageUrl: '/pages/common/select-personnel/index'
+      };
+    }
+    if (item.fieldCode === '1103000-follow_time') {
+      data['x-component-props'].minDateQuick = 'Today';
+    }
+  }
+};
+
 /** 字段配置转Schema配置 */
 export const fieldToSchema = (
   config: API.Common.FieldsRespListRow[],
@@ -63,25 +99,11 @@ export const fieldToSchema = (
         title: item.fieldName,
         'x-decorator': 'FormItem',
         'x-component': COMPONENT_SET[mode][item.fieldType],
-        'x-component-props': {
-          metaCode: item.metaCode
-        },
+        'x-component-props': {},
         'x-index': item.sort,
         enum: item.enum
       };
-      if ([20, 25].includes(item.fieldType)) {
-        const metaType = item.metaCode?.split(':')?.[0];
-        if (metaType === 'url' && formatSchema['x-component-props']) {
-          const url = item.metaCode?.split(':')?.[1] || '';
-          formatSchema['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
-          formatSchema['x-component-props'].selectMode = 'jump';
-          formatSchema['x-component-props'].selectConfig = {
-            title: '选择',
-            url,
-            pageUrl: '/pages/common/select-personnel/index'
-          };
-        }
-      }
+      formatComponentProps(formatSchema, item, mode);
       return formatSchema;
     }) ?? []
   );

@@ -17,4 +17,24 @@ declare module '@ant-design/react-native' {
   interface ButtonProps {
     className?: string;
   }
+
+  interface InputProps {
+    className?: string;
+  }
+
+  interface InputItemProps {
+    className?: string;
+  }
+
+  interface ListProps {
+    className?: string;
+  }
+
+  interface DatePickerProps {
+    className?: string;
+  }
+
+  interface ListItemProps {
+    className?: string;
+  }
 }

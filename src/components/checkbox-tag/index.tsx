@@ -18,7 +18,7 @@ type ComponentProps = {
   options?: any[];
   isMultiple?: boolean;
   fieldName?: { keyName: string; valueName: string };
-  metaCode?: string;
+  metaValue?: string;
   payload?: Recordable;
   uiProps?: TagProps;
   onChange?: (value: string[]) => void;
@@ -28,7 +28,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const {
-    metaCode = '',
+    metaValue = '',
     isMultiple = false,
     fieldName = { keyName: 'dataValue', valueName: 'dataKey' },
     options = [],
@@ -42,7 +42,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={styles['component']}>
-      {(options || fullDict[metaCode?.split(':')?.[1]])?.map((item) => {
+      {(options?.length ? options : fullDict[metaValue])?.map((item) => {
         return (
           <View className={styles['component__wrapper']} key={item[fieldName.valueName]}>
             <Tag
