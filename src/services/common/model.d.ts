@@ -107,7 +107,9 @@ declare namespace API {
         | 'Input.Phone'
         | 'Input.Mail'
         | 'Select.People'
-        | 'DatePicker.RangePicker';
+        | 'DatePicker.RangePicker'
+        | 'Input.Duplicate'
+        | 'Switch';
       /** 表单组件props */
       'x-component-props'?: Recordable;
       /** 表单组件内部ui库组件props */

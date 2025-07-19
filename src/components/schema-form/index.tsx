@@ -4,9 +4,10 @@ import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
-import { formatToDateTime } from '@/utils/date-util';
+import { formatToDateTime, getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
+import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
 import CheckboxTag from '@/components/checkbox-tag';
 import DatePickerRange from '@/components/date-picker-range';
@@ -17,7 +18,7 @@ import styles from './index.module.scss';
 
 type ComponentProps = {
   defaultValue?: Recordable;
-  schema: any;
+  schema: API.Common.SchemaConfig[];
   onChange?: (value: any) => void;
 };
 
@@ -49,69 +50,122 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
   };
 
-  const renderFormItem = (schemaRow: any, parentSchema?: any) => {
+  const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
     let formComponent = null;
-    switch (schemaRow['x-component']) {
-      case 'FormGrid':
-        formComponent = Object.keys(schemaRow.properties).map((key) => {
-          return renderFormItem(schemaRow.properties[key], schemaRow);
-        });
-        break;
-      case 'Checkbox.Tag':
-        formComponent = <CheckboxTag options={schemaRow.enum} />;
-        break;
-      case 'Select':
-        formComponent = (
-          <SelectTag
-            noStyle
-            textAlign='right'
-            options={schemaRow['x-component-props']?.enum}
-            componentProps={schemaRow['x-component-props']}
-          />
-        );
-        break;
-      case 'Input.Duplicate':
-        formComponent = <InputDuplicate componentProps={schemaRow['x-component-props']} />;
-        break;
-      case 'DatePicker.RangePicker':
-        formComponent = <DatePickerRange />;
-        break;
-      case 'DatePicker':
-        formComponent = (
-          <DatePicker precision='day' {...{ ...schemaRow['x-component-props'], payload: null }}>
-            <View>
-              {form.getFieldValue(schemaRow.name)
-                ? formatToDateTime(form.getFieldValue(schemaRow.name))
-                : schemaRow['x-component-props'].placeholder}
-            </View>
-          </DatePicker>
-        );
-        break;
-      case 'Input':
-        formComponent = <Input {...{ ...schemaRow['x-component-props'], payload: null }} textAlign='right' />;
-        break;
-      case 'Switch':
-        formComponent = <Switch value {...{ ...schemaRow['x-component-props'], payload: null }} />;
-        break;
-      case 'Input.TextArea':
-        formComponent = (
-          <Input.TextArea
-            style={{
-              paddingTop: pxTransformNumber(10),
-              paddingLeft: pxTransformNumber(20),
-              paddingRight: pxTransformNumber(20)
-            }}
-            rows={5}
-            {...{ ...schemaRow['x-component-props'], payload: null }}
-          />
-        );
-        break;
+    let normalizeFn = (currentValue: any) => {
+      return currentValue;
+    };
+
+    // 区块组件
+    if (schemaRow['x-component']?.includes('FormGrid') && !formComponent) {
+      formComponent = schemaRow?.properties?.map((item) => {
+        return renderFormItem(item, schemaRow);
+      });
+    }
+
+    // 下拉 单选 多选 弹窗形式
+    if (schemaRow['x-component']?.includes('Select') && !formComponent) {
+      formComponent = (
+        <SelectTag
+          {...schemaRow['x-component-props']}
+          uiProps={schemaRow['ui-component-props']}
+          isMultiple={schemaRow['x-component']?.includes('Multi')}
+        />
+      );
+    }
+
+    // 时间 日期
+    if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {
+      const COMPONENT_TO_PRECISION: any = {
+        'DatePicker.Time': 'second'
+      };
+      const QUICK_TO_TIME: any = {
+        Today: getDateTiem()
+      };
+
+      formComponent = (
+        <DatePicker
+          precision={COMPONENT_TO_PRECISION[schemaRow['x-component']] || 'day'}
+          minDate={
+            schemaRow['x-component-props']?.minDate
+              ? getDateTiem(schemaRow['x-component-props']?.minDate)
+              : QUICK_TO_TIME[schemaRow['x-component-props']?.minDateQuick]
+          }
+          maxDate={
+            schemaRow['x-component-props']?.maxDate
+              ? getDateTiem(schemaRow['x-component-props']?.maxDate)
+              : QUICK_TO_TIME[schemaRow['x-component-props']?.maxDateQuick]
+          }
+          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
+        >
+          <List.Item className='border-outline rounded-12' style={{ height: pxTransformNumber(88) }}></List.Item>
+        </DatePicker>
+      );
+    }
+
+    // 查重输入
+    if (schemaRow['x-component']?.includes('Input.Duplicate') && !formComponent) {
+      formComponent = <InputDuplicate {...schemaRow['x-component-props']} uiProps={schemaRow['ui-component-props']} />;
+    }
+
+    // 多行文本
+    if (schemaRow['x-component']?.includes('Input.TextArea') && !formComponent) {
+      formComponent = (
+        <Input.TextArea
+          className='border-outline rounded-12'
+          style={{
+            paddingTop: pxTransformNumber(10),
+            paddingLeft: pxTransformNumber(20),
+            paddingRight: pxTransformNumber(20)
+          }}
+          placeholder='请输入'
+          rows={5}
+          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
+        />
+      );
+    }
+
+    // 单行文本
+    if (schemaRow['x-component']?.includes('Input') && !formComponent) {
+      const COMPONENT_TO_TYPE: any = {
+        'Input.Phone': 'number',
+        'Input.Integer': 'number',
+        'Input.Decimals': 'number'
+      };
+      const COMPONENT_TO_MAX_LENGTH: any = {
+        'Input.Phone': 11
+      };
+      if (schemaRow['x-component'] === 'Input.Integer') {
+        normalizeFn = (currentValue) => {
+          return currentValue.replace(NOT_NUMBER, '');
+        };
+      }
+
+      if (schemaRow['x-component'] === 'Input.Decimals') {
+        normalizeFn = (currentValue) => {
+          return currentValue.replace(NOT_NUMBER_AND_POINT, '');
+        };
+      }
+      formComponent = (
+        <Input
+          type={COMPONENT_TO_TYPE[schemaRow['x-component']] || 'text'}
+          className='border-outline rounded-12'
+          placeholder='请输入'
+          maxLength={COMPONENT_TO_MAX_LENGTH[schemaRow['x-component']] || 0}
+          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
+        />
+      );
+    }
+
+    // 开关
+    if (schemaRow['x-component']?.includes('Input.Duplicate') && !formComponent) {
+      formComponent = <Switch {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }} />;
     }
 
     return (
       <View key={schemaRow.name}>
         {!!schemaRow.title && schemaRow?.['x-component'] === 'FormGrid' && (
-          <View className={`${styles['component__block-title']} text-tip px-32`}>{schemaRow.title}</View>
+          <View className={`${styles['component__block-title']} text-tip`}>{schemaRow.title}</View>
         )}
         {schemaRow?.['x-component'] === 'FormGrid' ? (
           formComponent
@@ -138,17 +192,13 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={`${styles['component']}`}>
-      <View className='h-full'>
-        <ScrollView>
-          <Form className={`${styles['component__form']}`} layout='horizontal' form={form}>
-            {Object.keys(schema).map((key) => {
-              return renderFormItem(schema[key]);
-            })}
-          </Form>
-        </ScrollView>
-      </View>
-
-      <View style={{ height: pxTransformNumber(120) }}></View>
+      <ScrollView>
+        <Form className={`${styles['component__form']}`} layout='horizontal' form={form}>
+          {schema.map((item) => {
+            return renderFormItem(item);
+          })}
+        </Form>
+      </ScrollView>
 
       <View className={`${styles['component__action']} line-top`}>
         <Button className='flex-1' style={{ borderRadius: 999 }} onPress={() => {}}>

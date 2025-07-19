@@ -15,16 +15,16 @@ import styles from './index.module.scss';
 type ValueType = string;
 
 type ComponentProps = {
-  componentProps?: InputProps & { payload: { reqUrl: string; reqParams: any } };
   value?: ValueType;
   defaultValue?: ValueType;
+  reqUrl?: string;
+  reqParams?: string;
+  uiProps?: InputProps;
   onChange?: (value: ValueType) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { componentProps, onChange } = props;
-
-  const { reqUrl = '', reqParams = {} } = componentProps?.payload ?? {};
+  const { uiProps = {}, reqUrl = '', reqParams = {}, onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -48,10 +48,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           onChange={(e: any) => {
             onChange?.(e.target.value ?? '');
           }}
-          {...{
-            ...componentProps,
-            payload: null
-          }}
+          {...uiProps}
         />
       </View>
       <Text className={`${styles['component__btn']} text-link`} onClick={handleCheckDuplicate}>

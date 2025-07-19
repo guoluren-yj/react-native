@@ -21,7 +21,7 @@ const Page: React.FC = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isDetail: 1 });
+      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isSearch: 1 });
       const newSchema: API.Common.SchemaConfig[] = [
         {
           name: 'classify',
@@ -75,7 +75,14 @@ const Page: React.FC = () => {
               title: '指定部门',
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
-              'x-component-props': { title: '指定部门', placeholder: '请选择', selectMode: 'treeModal' }
+              'x-component-props': {
+                title: '指定部门',
+                placeholder: '请选择',
+                selectMode: 'treeModal',
+                selectConfig: {
+                  url: ''
+                }
+              }
             }
           ]
         },
