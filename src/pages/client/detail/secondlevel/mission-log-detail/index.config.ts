@@ -1,4 +1,4 @@
 export default definePageConfig({
-  navigationBarTitleText: '客户',
+  navigationBarTitleText: '任务详情',
   enableShareAppMessage: true
 });

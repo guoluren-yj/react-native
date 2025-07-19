@@ -6,6 +6,7 @@ import { blockToSchema } from '@/utils/schema';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
 
+import CardTitle from '@/components/card-title';
 import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
@@ -18,16 +19,47 @@ const Component: React.FC<Props> = (props) => {
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
 
-  const [schemaValue, setSchemaValue] = useState<any>({
-    mnemonic_name: '助记名称',
-    company_type: '客户类型',
-    stage: '客户阶段',
-    star_rating: '3'
-  });
+  // 需要新增的某个区块的字段
+  const customSchemaFeild: any = [
+    {
+      // 对应区块的name
+      blockCode: 1201000,
+      // 需要新增的字段
+      feild: [
+        {
+          name: 'searchUserIds1',
+          title: '自定义字段',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        }
+      ]
+    }
+  ];
 
-  useEffect(() => {
-    console.log('schema', schema);
-  }, [schema]);
+  // 新增自定义系统区块
+  const newBlock: API.Common.SchemaConfig[] = [
+    {
+      name: 'belonger',
+      title: '系统信息',
+      'x-decorator': 'FormItem',
+      'x-component': 'FormGrid',
+      properties: [
+        {
+          name: 'searchUserIds',
+          title: '系统编号',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        },
+        {
+          name: 'groupCodes',
+          title: '创建人员',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        }
+      ]
+    }
+  ];
+
   useEffect(() => {
     getSchemaConfig();
   }, []);
@@ -36,49 +68,52 @@ const Component: React.FC<Props> = (props) => {
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1201000 });
-      const newSchema: API.Common.QueryTenantFieldsByBlockRow[] = [
-        {
-          blockCode: 1201000,
-          blockName: '系统信息',
-          id: 0,
-          isEnable: 1,
-          isSystem: 1,
-          moduleCode: moduleCode,
-          sort: 0,
-          fieldsRespList: [
-            {
-              blockCode: 1201000,
-              defaultValue: '',
-              emptyText: '',
-              fieldCode: 'mnemonic_name',
-              fieldMax: 0,
-              fieldMin: 0,
-              fieldName: '助记名称',
-              fieldType: 1,
-              id: 3,
-              isDetail: 1,
-              isEditor: 1,
-              isEnable: 1,
-              isGrid: 1,
-              isNotNull: 0,
-              isSearch: 1,
-              metaCode: '',
-              moduleCode: 1200000,
-              remark: '',
-              ruleCode: '',
-              sort: 0
-            }
-          ]
-        }
+      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
+
+      // 处理需要展示的区块
+      const newSchema = [
+        ...blockToSchemaArr.map((item: any, index) => {
+          // 筛选需要过滤的字段
+          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === item.name);
+          if (obj) {
+            return {
+              ...item,
+              properties: [
+                ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
+                  return obj?.filterFeild ? !obj?.filterFeild?.includes(feild.name) : true;
+                }) || []),
+                // 新增区块里面的自定义字段
+                ...obj?.feild
+              ]
+            };
+          }
+          return item;
+        }),
+        ...newBlock
       ];
-      setSchema([...blockToSchema(res.data.records, 'listItem'), ...blockToSchema([...newSchema], 'listItem')]);
+
+      setSchema(newSchema);
     } catch (error) {
       console.log(error);
     }
   };
+
   return (
     <View className={`${styles['page']}`}>
-      <SchemaView schema={schema} schemaValue={schemaValue} />
+      {schema.map?.((schemaItem: any, idx: number) => {
+        return (
+          <View key={idx}>
+            <CardTitle text={schemaItem.title} noPt />
+            <SchemaView
+              schema={schemaItem?.properties}
+              schemaValue={{
+                searchUserIds: '123',
+                groupCodes: '456'
+              }}
+            />
+          </View>
+        );
+      })}
     </View>
   );
 };
