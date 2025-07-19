@@ -6,7 +6,7 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import React from 'react';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
-import { fetchApi } from '@/utils/http';
+import fetchApi from '@/utils/http';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData } from '@/utils/transform';
 
