@@ -6,6 +6,7 @@ import React, { useRef } from 'react';
 import { getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
+import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
 import CheckboxTag from '@/components/checkbox-tag';
 import DatePickerRange from '@/components/date-picker-range';
@@ -66,14 +67,21 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
   };
 
+  // 区间标题
   const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
     let formComponent = null;
+    let normalizeFn = (currentValue: any) => {
+      return currentValue;
+    };
+
+    // 区块组件
     if (schemaRow['x-component']?.includes('FormGrid') && !formComponent) {
       formComponent = schemaRow?.properties?.map((item) => {
         return renderFormItem(item, schemaRow);
       });
     }
 
+    // 下拉 单选 多选 标签形式
     if (schemaRow['x-component']?.includes('Checkbox.Tag') && !formComponent) {
       formComponent = (
         <CheckboxTag
@@ -85,14 +93,23 @@ const Component: React.FC<ComponentProps> = (props) => {
       );
     }
 
+    // 下拉 单选 多选 弹窗形式
     if (schemaRow['x-component']?.includes('Select') && !formComponent) {
-      formComponent = <SelectTag {...schemaRow['x-component-props']} uiProps={schemaRow['ui-component-props']} />;
+      formComponent = (
+        <SelectTag
+          {...schemaRow['x-component-props']}
+          uiProps={schemaRow['ui-component-props']}
+          isMultiple={schemaRow['x-component']?.includes('Multi')}
+        />
+      );
     }
 
+    // 日期区间
     if (schemaRow['x-component']?.includes('DatePicker.RangePicker') && !formComponent) {
       formComponent = <DatePickerRange {...schemaRow['x-component-props']} uiProps={schemaRow['ui-component-props']} />;
     }
 
+    // 时间 日期
     if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {
       const COMPONENT_TO_PRECISION: any = {
         'DatePicker.Time': 'second'
@@ -121,6 +138,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       );
     }
 
+    // 多行文本
     if (schemaRow['x-component']?.includes('Input.TextArea') && !formComponent) {
       formComponent = (
         <Input.TextArea
@@ -137,13 +155,27 @@ const Component: React.FC<ComponentProps> = (props) => {
       );
     }
 
+    // 单行文本
     if (schemaRow['x-component']?.includes('Input') && !formComponent) {
       const COMPONENT_TO_TYPE: any = {
-        'Input.Phone': 'number'
+        'Input.Phone': 'number',
+        'Input.Integer': 'number',
+        'Input.Decimals': 'number'
       };
       const COMPONENT_TO_MAX_LENGTH: any = {
         'Input.Phone': 11
       };
+      if (schemaRow['x-component'] === 'Input.Integer') {
+        normalizeFn = (currentValue) => {
+          return currentValue.replace(NOT_NUMBER, '');
+        };
+      }
+
+      if (schemaRow['x-component'] === 'Input.Decimals') {
+        normalizeFn = (currentValue) => {
+          return currentValue.replace(NOT_NUMBER_AND_POINT, '');
+        };
+      }
       formComponent = (
         <Input
           type={COMPONENT_TO_TYPE[schemaRow['x-component']] || 'text'}
@@ -172,7 +204,13 @@ const Component: React.FC<ComponentProps> = (props) => {
               paddingRight: schemaRow?.['x-component']?.includes('Checkbox.Tag') ? 0 : pxTransformNumber(32)
             }}
           >
-            <Form.Item label={schemaRow.title} name={schemaRow.name} key={schemaRow.name} noStyle>
+            <Form.Item
+              label={schemaRow.title}
+              name={schemaRow.name}
+              key={schemaRow.name}
+              noStyle
+              normalize={normalizeFn}
+            >
               {formComponent}
             </Form.Item>
           </View>
@@ -199,6 +237,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           })}
         </Form>
       </ScrollView>
+
       <View className={`${styles['component__action']} line-top`}>
         <Button className='flex-1' style={{ borderRadius: 999 }} onPress={() => {}}>
           重置

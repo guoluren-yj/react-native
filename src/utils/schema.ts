@@ -1,5 +1,20 @@
 type ComponentType = API.Common.SchemaConfig['x-component'];
 
+/** 筛选配置映射组件 */
+const FILTER_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
+  1: 'Input',
+  5: 'Input.TextArea',
+  20: 'Checkbox.Tag.Single',
+  25: 'Checkbox.Tag.Multi',
+  30: 'Input.Integer',
+  35: 'Input.Decimals',
+  40: 'DatePicker',
+  45: 'DatePicker.Time',
+  50: 'Input',
+  90: 'Input.Phone',
+  91: 'Input.Mail'
+};
+
 /** 表单配置映射组件 */
 const FORM_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   1: 'Input',
@@ -12,26 +27,7 @@ const FORM_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   45: 'DatePicker.Time',
   50: 'Upload',
   90: 'Input.Phone',
-  91: 'Input.Mail',
-  99: 'Select.People',
-  101: 'DatePicker.RangePicker'
-};
-
-/** 筛选配置映射组件 */
-const FILTER_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
-  1: 'Input',
-  5: 'Input.TextArea',
-  20: 'Checkbox.Tag.Single',
-  25: 'Checkbox.Tag.Multi',
-  30: 'Input.Integer',
-  35: 'Input.Decimals',
-  40: 'DatePicker',
-  45: 'DatePicker.Time',
-  50: 'Upload',
-  90: 'Input.Phone',
-  91: 'Input.Mail',
-  99: 'Select.People',
-  101: 'DatePicker.RangePicker'
+  91: 'Input.Mail'
 };
 
 /** 详情展示配置 */
@@ -68,6 +64,7 @@ const formatComponentProps = (
       data['x-component-props'].metaType = item.metaCode?.split(':')?.[0] || '';
       data['x-component-props'].metaValue = item.metaCode?.split(':')?.[1] || '';
     }
+    // 筛选下拉单选需要跳转页面的特殊处理
     if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'url') {
       data['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
       data['x-component-props'].selectMode = 'jump';
@@ -77,8 +74,16 @@ const formatComponentProps = (
         pageUrl: '/pages/common/select-personnel/index'
       };
     }
-    if (item.fieldCode === '1103000-follow_time') {
+    if (item.fieldCode === 'follow_time') {
       data['x-component-props'].minDateQuick = 'Today';
+    }
+  }
+  // 表单特殊处理
+  if (mode === 'form' && data['x-component-props']) {
+    if (item.fieldCode.includes('company_name')) {
+      data['x-component'] = 'Input.Duplicate';
+      data['x-component-props'].reqUrl = '';
+      data['x-component-props'].reqParams = {};
     }
   }
 };
@@ -95,7 +100,7 @@ export const fieldToSchema = (
         moduleCode: parentConfig.moduleCode,
         blockCode: parentConfig.blockCode,
         blockName: parentConfig.blockName,
-        name: item.fieldCode,
+        name: `${parentConfig.blockCode},${item.fieldCode}`,
         title: item.fieldName,
         'x-decorator': 'FormItem',
         'x-component': COMPONENT_SET[mode][item.fieldType],

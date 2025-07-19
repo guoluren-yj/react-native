@@ -32,6 +32,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     isMultiple = false,
     fieldName = { keyName: 'dataValue', valueName: 'dataKey' },
     options = [],
+    uiProps = {},
     onChange
   } = props;
 
@@ -83,6 +84,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                   }
                 }
               }}
+              {...uiProps}
             >
               {item[fieldName.keyName]}
             </Tag>
