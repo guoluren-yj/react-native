@@ -10,3 +10,26 @@ export const queryTenantFieldsByBlock = (data?: API.Common.QueryTenantFieldsByBl
     }
   );
 };
+
+/** 公共-字典配置 */
+export const queryGroupTree = (data?: API.Common.QueryTenantFieldsByBlockReq) => {
+  return post<API.Common.QueryTenantFieldsByBlockRes>(
+    '/organizationalGroup/queryGroupTree',
+    { ...data, tenantId: '1' },
+    {
+      customHost: 'MossSmarthr',
+      customService: 'MossSmarthr'
+    }
+  );
+};
+
+/** 公共-字典配置 */
+export const queryExtraMetaMapList = (data?: API.Common.QueryTenantFieldsByBlockReq) => {
+  return post<API.Common.QueryTenantFieldsByBlockRes>(
+    '/tenantDataDicType/queryExtraMetaMapList',
+    { ...data, tenantId: '1' },
+    {
+      customHost: 'Local'
+    }
+  );
+};

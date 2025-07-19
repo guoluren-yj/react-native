@@ -3,156 +3,110 @@ import { Text, View } from '@tarojs/components';
 import { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
-import DataFilter from '@/components/schema-filter';
+import { blockToSchema, flatSchema } from '@/utils/schema';
+
+import { queryTenantFieldsByBlock } from '@/services/common';
+
+import SchemaFilter from '@/components/schema-filter';
 
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
-  const [schema, setSchema] = useState<any>({
-    classify: {
-      type: 'Array<string | number>',
-      title: '客户分类',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox.Tag',
-      enum: [
-        {
-          label: '选项1',
-          value: 1
-        },
-        {
-          label: '选项2',
-          value: 2
-        },
-        {
-          label: '选项3',
-          value: 3
-        },
-        {
-          label: '选项4',
-          value: 4
-        }
-      ],
-      'x-validator': [],
-      'x-index': 0,
-      name: 'classify'
-    },
-    source: {
-      type: 'Array<string | number>',
-      title: '客户阶段',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox.Tag',
-      enum: [
-        {
-          label: '选项1',
-          value: 1
-        },
-        {
-          label: '选项2',
-          value: 2
-        }
-      ],
-      'x-validator': [],
-      'x-index': 1,
-      name: 'source'
-    },
-    status: {
-      type: 'Array<string | number>',
-      title: '客户星级',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox.Tag',
-      enum: [
-        {
-          label: '选项1',
-          value: 1
-        },
-        {
-          label: '选项2',
-          value: 2
-        }
-      ],
-      'x-validator': [],
-      'x-index': 2,
-      name: 'status'
-    },
-    status1: {
-      type: 'Array<string | number>',
-      title: '客户状态',
-      'x-decorator': 'FormItem',
-      'x-component': 'Checkbox.Tag',
-      enum: [
-        {
-          label: '选项1',
-          value: 1
-        },
-        {
-          label: '选项2',
-          value: 2
-        }
-      ],
-      'x-validator': [],
-      'x-index': 2,
-      name: 'status1'
-    },
-    belonger: {
-      type: 'void',
-      title: '归属人员',
-      'x-decorator': 'FormItem',
-      'x-component': 'FormGrid',
-      name: 'belonger',
-      properties: {
-        belongerPersonnel: {
-          title: '指定人员 ',
-          'x-decorator': 'FormItem',
-          'x-component': 'Pick',
-          'x-validator': [],
-          'x-component-props': {
-            placeholder: '请选择指定人员',
-            selectMode: 'jump',
-            selectPayload: {
-              jumpPage: '',
-              jumpQuery: ''
-            }
-          },
-          'x-decorator-props': {},
-          'x-designable-id': 'xfzg88gu46e',
-          'x-index': 3,
-          name: 'belongerPersonnel'
-        },
-        belongerDepartment: {
-          title: '指定部门',
-          'x-decorator': 'FormItem',
-          'x-component': 'Pick',
-          'x-validator': [],
-          'x-component-props': { placeholder: '请选择指定部门', selectMode: 'treeModal' },
-          'x-decorator-props': {},
-          'x-designable-id': 'un2g0q9c3s3',
-          'x-index': 4,
-          name: 'belongerDepartment'
-        }
-      }
-    },
-    follow: {
-      type: 'string[]',
-      title: '最后跟进时间',
-      'x-decorator': 'FormItem',
-      'x-component': 'DatePicker.RangePicker',
-      'x-validator': [],
-      'x-component-props': {},
-      'x-decorator-props': {},
-      'x-designable-id': 'fgsesqrmapl',
-      'x-index': 5,
-      name: 'follow'
-    }
+  const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+
+  useLoad(() => {
+    getSchemaConfig();
   });
+
+  /** 加载页面配置 */
+  const getSchemaConfig = async () => {
+    try {
+      const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isSearch: 1 });
+      const newSchema: API.Common.SchemaConfig[] = [
+        {
+          name: 'classify',
+          title: '线索分类',
+          'x-decorator': 'FormItem',
+          'x-component': 'Checkbox.Tag.Single',
+          enum: [
+            {
+              dataValue: '选项1',
+              dataKey: '1'
+            },
+            {
+              dataValue: '选项2',
+              dataKey: '2'
+            },
+            {
+              dataValue: '选项3',
+              dataKey: '3'
+            },
+            {
+              dataValue: '选项4',
+              dataKey: '4'
+            }
+          ]
+        },
+        ...flatSchema(blockToSchema(res.data.records, 'filter')),
+        {
+          name: 'belonger',
+          title: '归属人员',
+          'x-decorator': 'FormItem',
+          'x-component': 'FormGrid',
+          properties: [
+            {
+              name: 'searchUserIds',
+              title: '指定人员',
+              'x-decorator': 'FormItem',
+              'x-component': 'Select.Multi',
+              'x-component-props': {
+                title: '指定人员',
+                placeholder: '请选择',
+                selectMode: 'jump',
+                selectConfig: {
+                  title: '指定人员',
+                  pageUrl: '/pages/common/select-personnel/index',
+                  url: ''
+                }
+              }
+            },
+            {
+              name: 'groupCodes',
+              title: '指定部门',
+              'x-decorator': 'FormItem',
+              'x-component': 'Select.Multi',
+              'x-component-props': {
+                title: '指定部门',
+                placeholder: '请选择',
+                selectMode: 'treeModal',
+                selectConfig: {
+                  url: ''
+                }
+              }
+            }
+          ]
+        },
+        {
+          name: 'lastFollow',
+          title: '最后跟进时间',
+          'x-decorator': 'FormItem',
+          'x-component': 'DatePicker.RangePicker'
+        }
+      ];
+      setSchema(newSchema);
+    } catch (error) {
+      console.info(error);
+    }
+  };
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <DataFilter
+      <SchemaFilter
         schema={schema}
-        onChange={(values) => {
-          console.log(values);
+        onChange={(data) => {
+          console.log('11111111', data);
         }}
-      ></DataFilter>
+      ></SchemaFilter>
     </View>
   );
 };

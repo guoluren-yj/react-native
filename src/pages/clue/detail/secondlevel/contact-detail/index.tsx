@@ -10,7 +10,7 @@ import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
 import CardTitle from '@/components/card-title';
-import FollowCard from '@/pages/client/components/follow-card';
+import FollowCard from '@/pages/client/detail/components/followUpRecord/follow-card';
 
 import ActionBar from './actionBar';
 

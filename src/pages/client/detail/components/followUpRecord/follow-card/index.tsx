@@ -7,7 +7,7 @@ import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
-export default (props: { fillFeild: string[]; schemaValue: any }) => {
+export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
   const { fillFeild, schemaValue } = props;
 
   return (
