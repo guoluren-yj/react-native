@@ -10,7 +10,7 @@ import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
-import { IStore } from '@/store/index';
+import { RootState } from '@/store/index';
 
 import CardClient from '../components/card-client';
 import ModalPopupOrganizationTreeSelect from '@/components/modal-popup-organization-tree-select';
@@ -18,7 +18,7 @@ import ModalPopupSelect from '@/components/modal-popup-select';
 
 import styles from './index.module.scss';
 
-const mapStateToProps = ({ user }: IStore) => ({
+const mapStateToProps = ({ user }: RootState) => ({
   user: user
 });
 
@@ -69,24 +69,24 @@ const Page: React.FC = () => {
               //   url: `/pages/common/select-page/index`
               // });
 
-              // setData('selectPageData', {
-              //   title: '选择联系人',
-              //   url: `/pages/client/search/index`,
-              //   method: 'GET',
-              //   params: { a: 'xxx' },
-              //   searchKey: 'searchKey',
-              //   mode: 'multiple',
-              //   dataKey: 'aaa',
-              //   dataValue: 'bbb',
-              //   // defaultValue: [
-              //   //   { dataKey: '1', dataValue: '测试' },
-              //   //   { dataKey: '5', dataValue: '测试' },
-              //   //   { dataKey: '8', dataValue: '测试' }
-              //   // ]
-              // });
-              // Taro.navigateTo({
-              //   url: `/pages/common/select-personnel/index`
-              // });
+              setData('selectPageData', {
+                title: '选择联系人',
+                url: `/employee/pages`,
+                method: 'GET',
+                params: { pageIndex: 1, pageSize: 100 },
+                searchKey: 'searchKey',
+                mode: 'multiple',
+                dataKey: 'aaa',
+                dataValue: 'bbb'
+                // defaultValue: [
+                //   { dataKey: '1', dataValue: '测试' },
+                //   { dataKey: '5', dataValue: '测试' },
+                //   { dataKey: '8', dataValue: '测试' }
+                // ]
+              });
+              Taro.navigateTo({
+                url: `/pages/common/select-personnel/index`
+              });
 
               // setData('selectPageData', {
               //   title: '选择联系人',
@@ -107,7 +107,7 @@ const Page: React.FC = () => {
               //   url: `/pages/common/client-identity/index`
               // });
 
-              setShowModal(true);
+              // setShowModal(true);
             }}
           >
             <Icon name='search' color={mergeTheme.color_icon_base} size={iconSize} />

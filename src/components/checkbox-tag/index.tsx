@@ -1,7 +1,11 @@
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { Icon, Tag } from '@ant-design/react-native';
+import type { TagProps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
+import Taro, { useLoad } from '@tarojs/taro';
 import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
@@ -12,11 +16,25 @@ type ComponentProps = {
   value?: string[];
   defaultValue?: string[];
   options?: any[];
+  isMultiple?: boolean;
+  fieldName?: { keyName: string; valueName: string };
+  metaValue?: string;
+  payload?: Recordable;
+  uiProps?: TagProps;
   onChange?: (value: string[]) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { options = [], onChange } = props;
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
+  const {
+    metaValue = '',
+    isMultiple = false,
+    fieldName = { keyName: 'dataValue', valueName: 'dataKey' },
+    options = [],
+    uiProps = {},
+    onChange
+  } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -25,9 +43,9 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={styles['component']}>
-      {options?.map((item) => {
+      {(options?.length ? options : fullDict[metaValue])?.map((item) => {
         return (
-          <View className={styles['component__wrapper']} key={item.value}>
+          <View className={styles['component__wrapper']} key={item[fieldName.valueName]}>
             <Tag
               styles={{
                 normalText: {
@@ -48,18 +66,29 @@ const Component: React.FC<ComponentProps> = (props) => {
                   backgroundColor: mergeTheme.colorBrand1
                 }
               }}
-              selected={value.includes(item.value)}
+              selected={value.includes(item[fieldName.valueName])}
               onChange={(selected: boolean) => {
-                setValue((prev) => {
-                  const newValue = selected ? [...prev, item.value] : prev.filter((v) => v !== item.value);
-                  onChange?.([...newValue]);
-                  return newValue;
-                });
+                if (isMultiple) {
+                  setValue((prev) => {
+                    const newValue = selected
+                      ? [...prev, item[fieldName.valueName]]
+                      : prev.filter((v) => v !== item[fieldName.valueName]);
+                    onChange?.([...newValue]);
+                    return newValue;
+                  });
+                } else {
+                  if (item[fieldName.valueName] === value[0]) {
+                    setValue([]);
+                  } else {
+                    setValue([item[fieldName.valueName]]);
+                  }
+                }
               }}
+              {...uiProps}
             >
-              {item.label}
+              {item[fieldName.keyName]}
             </Tag>
-            {value.includes(item.value) && (
+            {value.includes(item[fieldName.valueName]) && (
               <View className={styles['component__corner-mark']}>
                 <View className={styles['component__corner-mark--bg']}></View>
                 <Icon

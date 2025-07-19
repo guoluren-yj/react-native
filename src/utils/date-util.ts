@@ -65,3 +65,8 @@ export const getLocalTime = () => {
 export const getUtcTime = () => {
   return dayjs.utc().format();
 };
+
+/** 获取此刻Date时间 */
+export const getDateTiem = (date?: any) => {
+  return dayjs(date).toDate();
+};

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
+import { get, post } from '@/utils/http';
 import { pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
@@ -24,7 +25,7 @@ const Page: React.FC = () => {
   const [value, setValue] = useState<string>('');
   const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
   const [selectData, setSelectData] = useState<listType[]>([]);
-  const [list, setList] = useState<listType[]>([]);
+  const [list, setList] = useState<any[]>([]);
 
   const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
     borderWidth: 1,
@@ -41,17 +42,13 @@ const Page: React.FC = () => {
 
   const onRefresh = async () => {
     setRefreshing(true);
-
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 1000);
+    getList(value);
   };
   useLoad(() => {
     // 页面数据
     setSelectPageData(getData('selectPageData'));
 
     // 默认勾选
-    console.log(getData('selectPageData')?.defaultValue);
     setSelectData(getData('selectPageData')?.defaultValue || []);
 
     // 清空
@@ -60,164 +57,42 @@ const Page: React.FC = () => {
 
   useEffect(() => {
     // 接口数据
-    const objList = [
-      {
-        dataKey: '1',
-        dataValue: '测试',
-        phone: '15907224947',
-        role: '角色',
-        a: 'xxxx'
-      },
-      {
-        dataKey: '2',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试',
-        disabled: true
-      },
-      {
-        dataKey: '3',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '4',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '5',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '6',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '7',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '8',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '9',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '10',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '11',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '12',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '13',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '14',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '15',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '16',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '17',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '18',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '19',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '20',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '21',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '22',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试'
-      },
-      {
-        dataKey: '23',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试333'
-      },
-      {
-        dataKey: '24',
-        phone: '15907224947',
-        role: '角色',
-        dataValue: '测试123'
-      }
-    ];
-    // 转为dataKey
-    const paramsData: any = objList.map((item: any) => {
-      return {
-        dataKey: item[selectPageData?.dataKey || 'dataKey'],
-        dataValue: item[selectPageData?.dataValue || 'dataValue'],
+    selectPageData && getList();
+  }, [selectPageData]);
+
+  function renameKeys(data: any[]) {
+    return data.map((item) => {
+      // 创建新对象，复制现有属性并重命名
+      const newItem = {
+        dataKey: item.userId,
+        dataValue: item.realName,
         ...item
       };
+      return newItem;
     });
-    setList(paramsData);
-  }, [selectPageData]);
+  }
+
+  const getList = async (keyWord?: string) => {
+    try {
+      Taro.showLoading({
+        title: '加载中',
+        mask: true
+      });
+      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(
+        selectPageData?.url,
+        { ...selectPageData?.params, keyWord },
+        {
+          customHost: 'MossRecruit',
+          customService: 'MossRecruit'
+        }
+      );
+      setList(renameKeys(res?.data?.records) || []);
+      Taro.hideLoading();
+      setRefreshing(false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   // 点击item
   const handleClickItem = (data: listType) => {
@@ -302,6 +177,7 @@ const Page: React.FC = () => {
                     borderColor: '#e8e8e8',
                     color: '#999999'
                   });
+                  getList();
                 }}
               >
                 <Icon name='close' color='#fff' size={pxTransformNumber(28)} />
@@ -318,14 +194,7 @@ const Page: React.FC = () => {
             color: border.color
           }}
           onSubmitEditing={() => {
-            Taro.showLoading({
-              title: '加载中',
-              mask: true
-            });
-
-            setTimeout(() => {
-              Taro.hideLoading();
-            }, 3000);
+            getList(value);
           }}
           onChangeText={(val) => {
             setValue(val);
@@ -396,7 +265,7 @@ const Page: React.FC = () => {
                     <Text
                       className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
                     >
-                      {item.phone}
+                      {item.workMobile}
                     </Text>
                   </View>
                   <View className='flex flex-row items-center'>
@@ -408,7 +277,7 @@ const Page: React.FC = () => {
                     <Text
                       className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
                     >
-                      {item.role}
+                      {item.realName}
                     </Text>
                   </View>
                 </View>
@@ -420,6 +289,7 @@ const Page: React.FC = () => {
 
       <FooterBtn
         onConfirm={() => {
+          console.log('selectData', selectData);
           setData('selectValue', {
             selectPageData: selectPageData,
             selectList: selectData

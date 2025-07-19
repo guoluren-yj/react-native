@@ -7,7 +7,10 @@ import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
+import { blockToSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
+
+import { queryTenantFieldsByBlock } from '@/services/common';
 
 import ActionBar from './components/actionBar';
 import ApplicationMessage from './components/applicationMessage';
@@ -25,6 +28,7 @@ import styles from './index.module.scss';
 const Page: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
   const [refreshing, setRefreshing] = useState(false);
+  const [schema, setSchema] = useState<any[]>([]); // 页面配置信息
 
   const tabs = [
     { title: '跟进记录', index: '1' },
@@ -44,27 +48,21 @@ const Page: React.FC = () => {
     客户归属: '张小海（10.25）',
     协作: '李白、张三'
   };
-  const a = async () => {
-    Audio.setAudioModeAsync({ playsInSilentModeIOS: true });
+
+  useEffect(() => {
+    // getSchemaConfig();
+  }, []);
+
+  /** 加载页面配置 */
+  const getSchemaConfig = async () => {
     try {
-      const { sound } = await Audio.Sound.createAsync(
-        {
-          uri: encodeURI(
-            'https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202506/1d5c80a067a14484b6dd1d04af93b2be.mp3'
-          )
-        },
-        { shouldPlay: true } // 或 require('./audio.mp3')
-      );
-      Audio.setAudioModeAsync({ playsInSilentModeIOS: true });
-      console.log(sound);
+      const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1 });
+      const newSchema: API.Common.SchemaConfig[] = [];
+      setSchema([...newSchema, ...blockToSchema(res.data.records, 'listItem')]);
     } catch (error) {
-      console.log('播放失败', error);
+      console.log(error);
     }
   };
-  useEffect(() => {
-    console.log('123', Taro.pxTransform(10));
-    // a();
-  }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -153,19 +151,19 @@ const Page: React.FC = () => {
       >
         <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
           {/* 跟进记录 */}
-          {activeIndex === '1' && <FollowUpRecord />}
+          {activeIndex === '1' && <FollowUpRecord moduleCode={1200000} />}
           {/* 资料详情 */}
-          {activeIndex === '2' && <Materials />}
+          {activeIndex === '2' && <Materials moduleCode={1200000} />}
           {/* 任务记录 */}
-          {activeIndex === '3' && <MissionLog />}
+          {activeIndex === '3' && <MissionLog moduleCode={1200000} />}
           {/* 应用信息 */}
-          {activeIndex === '4' && <ApplicationMessage />}
+          {activeIndex === '4' && <ApplicationMessage moduleCode={1200000} />}
           {/* 联系人 */}
-          {activeIndex === '5' && <Contact />}
+          {activeIndex === '5' && <Contact moduleCode={1200000} />}
           {/* 财务 */}
-          {activeIndex === '6' && <Finance />}
+          {activeIndex === '6' && <Finance moduleCode={1200000} />}
           {/* 合同 */}
-          {activeIndex === '7' && <Contract />}
+          {activeIndex === '7' && <Contract moduleCode={1200000} />}
         </WingBlank>
       </ScrollView>
 

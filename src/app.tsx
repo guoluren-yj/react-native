@@ -9,6 +9,10 @@ import { initDateUtil } from '@/utils/date-util';
 import { initLanguage } from '@/utils/i18n';
 import Trigger from '@/utils/trigger';
 
+import { setFullDict } from '@/store/reducer/dict';
+
+import { queryExtraMetaMapList } from '@/services/common';
+
 import ModalPopupSelect from '@/components/modal-popup-select';
 
 import './app.scss';
@@ -25,7 +29,14 @@ const App = (props: PropsWithChildren) => {
   const initAppConfig = () => {};
 
   /** 初始化全局字典 */
-  const initDictionary = () => {};
+  const initDictionary = async () => {
+    try {
+      const res = await queryExtraMetaMapList();
+      store.dispatch(setFullDict(res?.data || {}));
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   /** 初始化用户信息 */
   const initUserInfo = () => {};
@@ -38,6 +49,7 @@ const App = (props: PropsWithChildren) => {
 
   /** 应用启动 */
   useLaunch(() => {
+    initDictionary();
     console.info('<==== app launched ====>');
   });
   return (
