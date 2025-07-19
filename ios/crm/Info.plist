@@ -37,6 +37,10 @@
 	<string>Allow $(PRODUCT_NAME) to use your camera</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to access your contacts</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>用于上传合同，发票文件，允许吗？</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>用于上传合同，发票文件，允许吗？</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Allow $(PRODUCT_NAME) to use your location</string>
 	<key>NSLocationAlwaysUsageDescription</key>
@@ -50,7 +54,9 @@
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Give $(PRODUCT_NAME) permission to save photos</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Give $(PRODUCT_NAME) permission to access your photos</string>
+	<string>用于上传合同，发票图片，允许吗？</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>用于将合同，发票文件保存文件到下载目录，允许吗？</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>antfill.ttf</string>

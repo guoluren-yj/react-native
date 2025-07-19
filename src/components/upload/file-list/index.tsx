@@ -2,25 +2,40 @@ import { mergeTheme } from '@/theme';
 import { Button, Icon, Modal } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import styles from './index.module.scss';
 
 const ThemeColor = mergeTheme.colorBrand6;
 
+export type FileListType = {
+  name: string;
+  url: string;
+  [key: string]: any;
+};
+
 type ComponentProps = {
-  data?: any[];
+  data?: FileListType[];
   disabled?: boolean;
   deleteSubTitle?: string;
+  onChange: (data: FileListType[]) => void;
 };
 
 const Component = (props: ComponentProps) => {
-  const { data = [], disabled, deleteSubTitle } = props;
+  const { data = [], disabled, deleteSubTitle, onChange } = props;
   const [visible, setVisible] = useState(false);
   const [currentData, setCurrentData] = useState(data);
   const currentIndex = useRef(0);
+
+  useEffect(() => {
+    setCurrentData(data);
+  }, [data]);
+
   const onDelete = (index: number) => {
-    setCurrentData(currentData.filter((item, idenx) => idenx !== index));
+    setVisible(false);
+    const newData = currentData.filter((item, idenx) => idenx !== index);
+    setCurrentData(newData);
+    onChange(newData);
   };
 
   const footerButtons = [
@@ -48,9 +63,13 @@ const Component = (props: ComponentProps) => {
                 borderColor: ThemeColor
               }}
             >
-              <View className='flex flex-row items-center justify-between'>
-                <Text className=' text-subtitle fs-24 ' numberOfLines={1} style={{ color: ThemeColor }}>
-                  {item.fileName}
+              <View className='flex flex-row items-center '>
+                <Text
+                  className={`text-subtitle fs-24 ${!disabled && styles['component-title']}`}
+                  numberOfLines={1}
+                  style={{ color: ThemeColor }}
+                >
+                  {item.name}
                 </Text>
                 {!disabled && (
                   <View

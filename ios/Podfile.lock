@@ -990,6 +990,14 @@ PODS:
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
+  - react-native-document-picker (10.1.5):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
+    - React-Core
+  - react-native-document-viewer (1.0.1):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
+    - React-Core
   - react-native-geolocation (3.4.0):
     - glog
     - RCT-Folly (= 2022.05.16.00)
@@ -1286,6 +1294,8 @@ DEPENDENCIES:
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
   - "react-native-cameraroll (from `../node_modules/@react-native-camera-roll/camera-roll`)"
+  - "react-native-document-picker (from `../node_modules/@react-native-documents/picker`)"
+  - "react-native-document-viewer (from `../node_modules/@react-native-documents/viewer`)"
   - "react-native-geolocation (from `../node_modules/@react-native-community/geolocation`)"
   - "react-native-image-resizer (from `../node_modules/@bam.tech/react-native-image-resizer`)"
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
@@ -1432,6 +1442,10 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon"
   react-native-cameraroll:
     :path: "../node_modules/@react-native-camera-roll/camera-roll"
+  react-native-document-picker:
+    :path: "../node_modules/@react-native-documents/picker"
+  react-native-document-viewer:
+    :path: "../node_modules/@react-native-documents/viewer"
   react-native-geolocation:
     :path: "../node_modules/@react-native-community/geolocation"
   react-native-image-resizer:
@@ -1567,6 +1581,8 @@ SPEC CHECKSUMS:
   React-logger: c6cc01d7cff5f77924db08c7fbaf5a4d7a9ab857
   React-Mapbuffer: cdacbf489e965b624d6b8a9b3a4529c15116a708
   react-native-cameraroll: a4d90c4c40b3bbf9fffdd4aeb27bdd08c1151d70
+  react-native-document-picker: 0b27d2fc3e2876116f30e02da61434dfc8dd2d41
+  react-native-document-viewer: d348abda2ceab01e89d1ad67f6db7ead1d898da4
   react-native-geolocation: fa6f4031769bf0053e24456c16511b00347d5c4c
   react-native-image-resizer: 9fe82f440e55e8fa20af971a0786ff9b07ee8714
   react-native-netinfo: 5364263f903da576bdef9c84a76fe243ab06812c
@@ -1610,6 +1626,6 @@ SPEC CHECKSUMS:
   Yoga: 4f53dc50008d626fa679c7a1cb4bed898f8c0bde
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: cddcaf60ac0ce818a07929804bcdd9254b1e1c7f
+PODFILE CHECKSUM: 098aaae1af13e5675ddbf16da50d23ea5bdfda71
 
 COCOAPODS: 1.16.2
