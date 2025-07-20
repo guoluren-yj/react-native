@@ -1,6 +1,6 @@
 import { Image, View } from '@tarojs/components';
 import { useState } from 'react';
-import Interactable from 'react-native-interactable';
+import { View as Interactable } from 'react-native-interactable';
 
 import AddModal from '../add-modal';
 
@@ -13,7 +13,7 @@ const DragButton = () => {
 
   return (
     <>
-      <Interactable.View
+      <Interactable
         snapPoints={[
           { x: -150, y: -250 },
           { x: 150, y: -250 },
@@ -33,7 +33,7 @@ const DragButton = () => {
         <View className={styles['drag-button']} onClick={() => setVisible(true)}>
           <Image className={styles['drag-button-image']} src={HomeAddIcon} />
         </View>
-      </Interactable.View>
+      </Interactable>
       <AddModal visible={visible} onClose={() => setVisible(false)} />
     </>
   );

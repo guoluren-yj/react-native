@@ -1,10 +1,12 @@
-import { List, ListView, SwipeAction } from '@ant-design/react-native';
+import { ActionSheet, List, ListView, SwipeAction } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Button, ScrollView } from 'react-native';
 
 // import TrackPlayer from 'react-native-track-player';
 import TabView from './components/tab';
+import PlayerButton from '@/components/player/player-button';
 import UploadButton from '@/components/upload/upload-button';
 
 import styles from './index.module.scss';
@@ -95,11 +97,16 @@ const Information = () => {
 
   return (
     <View className='page-container '>
+      {/* <PlayerButton
+        time={45}
+        url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
+      /> */}
       <UploadButton
       // data={[
       //   { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
       //   { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
       // ]}
+      // disabled
       />
       <TabView />
       <View className='flex flex-col' style={{ paddingBottom: pxTransform(300) }}>

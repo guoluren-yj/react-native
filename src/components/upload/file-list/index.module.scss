@@ -1,4 +1,8 @@
 .component {
+  &-title {
+    margin-left: auto;
+    max-width: 90%;
+  }
   &-delete {
     padding-left: 24px;
     align-items: center;

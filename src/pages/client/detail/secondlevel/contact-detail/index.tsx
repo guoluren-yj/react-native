@@ -1,16 +1,19 @@
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
-import { Image, ScrollView, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import { Image, Picker, Text, View } from '@tarojs/components';
+import Taro, { useRouter } from '@tarojs/taro';
 import { Audio } from 'expo-av';
 import { useEffect, useState } from 'react';
-import { StatusBar } from 'react-native';
+import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
+import { blockToSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
-import CardTitle from '@/components/card-title';
-import FollowCard from '@/pages/client/components/follow-card';
+import { queryTenantFieldsByBlock } from '@/services/common';
+
+import FollowUpRecord from '../../components/followUpRecord';
+import SchemaView from '@/components/schema-view';
 
 import ActionBar from './actionBar';
 
@@ -18,31 +21,78 @@ import Gradual from '@/assets/images/gradual.png';
 
 import styles from './index.module.scss';
 
-const Step = Steps.Step;
-
+type PageProps = {
+  moduleCode: string;
+};
 const Page: React.FC = () => {
+  const pageRouter = useRouter<PageProps>();
+  const { moduleCode } = pageRouter.params;
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
+  const [refreshing, setRefreshing] = useState(false);
+  const [schema, setSchema] = useState<any[]>([]); // 页面配置信息
 
-  const tabs = [
-    { title: '跟进记录', index: '1' },
-    { title: '资料详情', index: '2' },
-    { title: '任务记录', index: '3' },
-    { title: '应用信息', index: '4' },
-    { title: '联系人', index: '5' },
-    { title: '财务', index: '6' },
-    { title: '合同', index: '7' }
+  // 需要新增的某个区块的字段
+  const customSchemaFeild: any = [
+    {
+      // 对应区块的name
+      blockCode: 1203000,
+      // 需要新增的字段
+      feild: [],
+      // 需要被筛选掉的字段名
+      filterFeild: [],
+      // 如果配置没有返回，则填充需要隐藏的字段名
+      fillFeild: []
+    }
   ];
 
-  const clientInfo = {
-    角色: '了解产品',
-    手机号码: '企业',
-    邮箱: '招聘服务商',
-    创建时间: '2022-02-02 12:12'
-  };
+  useEffect(() => {
+    // getSchemaConfig();
+  }, []);
 
   useEffect(() => {
-    console.log('123', Taro.pxTransform(10));
+    getSchemaConfig();
   }, []);
+
+  /** 加载页面配置 */
+  const getSchemaConfig = async () => {
+    try {
+      const res = await queryTenantFieldsByBlock({ moduleCode: Number(moduleCode), isDetail: 1, blockCode: 1203000 });
+      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
+
+      // 处理需要展示的区块
+      const newSchema = [
+        ...blockToSchemaArr.map((item: any, index) => {
+          // 筛选需要过滤的字段
+          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === item.name);
+          if (obj) {
+            return {
+              ...item,
+              properties: [
+                ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
+                  return obj?.filterFeild ? !obj?.filterFeild?.includes(feild.name) : true;
+                }) || []),
+                // 新增区块里面的自定义字段
+                ...obj?.feild
+              ]
+            };
+          }
+          return item;
+        })
+      ];
+
+      setSchema(newSchema);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+
+    setTimeout(() => {
+      setRefreshing(false);
+    }, 1000);
+  };
 
   return (
     <View className={`${styles['page']} page-container`}>
@@ -62,60 +112,41 @@ const Page: React.FC = () => {
           >
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
-          <View className={`${styles['page__header-title']}`} style={{ marginRight: pxTransformNumber(40) }}>
-            杨景
+          <View className={`${styles['page__header-title']}`}>深圳木为科技有限公司</View>
+          <View className='flex flex-row'>
+            <Text className='text-line-1 fs-28 mr-10'></Text>
+            <Icon name='edit' color={mergeTheme.colorGray2} />
           </View>
-          <View className='flex flex-row'></View>
         </View>
 
         {/* 客户信息卡片 */}
-        <View className={`${styles['page__info-card']} flex flex-row px-32 ps-8`} style={{ marginBottom: 0 }}>
-          <View className='mr-16'>
-            {Object.entries(clientInfo).map(([label, value]) => (
-              <View key={label} className={`${styles['page__infor-label']} mr-10 text-tip ps-8`}>
-                {label}
-              </View>
-            ))}
-          </View>
-          <View className='ml-24'>
-            {Object.entries(clientInfo).map(([label, value]) => (
-              <View key={label} className={`${styles['page__info-value']} text-subtitle ps-8`}>
-                {value}
-              </View>
-            ))}
-          </View>
+        <View className={`${styles['page__info-card']} flex flex-row px-32 ps-8`}>
+          {schema.map?.((schemaItem: any, idx: number) => {
+            return (
+              <SchemaView
+                key={idx}
+                schema={schemaItem?.properties}
+                schemaValue={{
+                  searchUserIds: '123',
+                  groupCodes: '456'
+                }}
+              />
+            );
+          })}
         </View>
-
-        <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20) }}>
-          <CardTitle text='跟进记录' noPt />
-        </WingBlank>
-        <ScrollView
-          key={activeIndex}
-          style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(500) }}
-        >
-          <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20) }}>
-            {/* 跟进记录 */}
-            <View style={{ marginRight: pxTransformNumber(20) }}>
-              <Steps size='small' current={0}>
-                {[{ name: 'error' }, {}, {}, {}, {}].map((item: any, index: any) => (
-                  <Step
-                    key={index}
-                    size='small'
-                    title={
-                      <View style={{ width: '100%' }}>
-                        <FollowCard />
-                      </View>
-                    }
-                    renderIcon={() => {
-                      return null;
-                    }}
-                  />
-                ))}
-              </Steps>
-            </View>
-          </WingBlank>
-        </ScrollView>
       </View>
+
+      {/* tab内容区 */}
+      <ScrollView
+        key={activeIndex}
+        style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+      >
+        <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
+          {/* 跟进记录 */}
+          <FollowUpRecord moduleCode={1200000} />
+        </WingBlank>
+      </ScrollView>
 
       {/* 操作栏 */}
       <ActionBar />

@@ -34,8 +34,13 @@ const FORM_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
 
 /** 详情展示配置 */
 const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
-  1: 'Text',
-  5: 'StarRating'
+  1: 'Input',
+  2: 'Input',
+  5: 'Input.TextArea',
+  20: 'Checkbox.Tag.Single',
+  45: 'DatePicker.Time',
+  90: 'Input',
+  91: 'Input'
 };
 
 /** 组件配置集合 */

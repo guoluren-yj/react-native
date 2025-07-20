@@ -50,40 +50,14 @@ const Page: React.FC = () => {
   };
 
   useEffect(() => {
-    getSchemaConfig();
+    // getSchemaConfig();
   }, []);
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1 });
-      const newSchema: API.Common.SchemaConfig[] = [
-        {
-          name: 'classify',
-          type: 'Array<string | number>',
-          title: '线索分类',
-          'x-decorator': 'FormItem',
-          'x-component': 'Checkbox.Tag',
-          enum: [
-            {
-              dataValue: '选项1',
-              dataKey: '1'
-            },
-            {
-              dataValue: '选项2',
-              dataKey: '2'
-            },
-            {
-              dataValue: '选项3',
-              dataKey: '3'
-            },
-            {
-              dataValue: '选项4',
-              dataKey: '4'
-            }
-          ]
-        }
-      ];
+      const newSchema: API.Common.SchemaConfig[] = [];
       setSchema([...newSchema, ...blockToSchema(res.data.records, 'listItem')]);
     } catch (error) {
       console.log(error);
@@ -181,15 +155,15 @@ const Page: React.FC = () => {
           {/* 资料详情 */}
           {activeIndex === '2' && <Materials moduleCode={1200000} />}
           {/* 任务记录 */}
-          {activeIndex === '3' && <MissionLog />}
+          {activeIndex === '3' && <MissionLog moduleCode={1200000} />}
           {/* 应用信息 */}
-          {activeIndex === '4' && <ApplicationMessage />}
+          {activeIndex === '4' && <ApplicationMessage moduleCode={1200000} />}
           {/* 联系人 */}
-          {activeIndex === '5' && <Contact />}
+          {activeIndex === '5' && <Contact moduleCode={1200000} />}
           {/* 财务 */}
-          {activeIndex === '6' && <Finance />}
+          {activeIndex === '6' && <Finance moduleCode={1200000} />}
           {/* 合同 */}
-          {activeIndex === '7' && <Contract />}
+          {activeIndex === '7' && <Contract moduleCode={1200000} />}
         </WingBlank>
       </ScrollView>
 

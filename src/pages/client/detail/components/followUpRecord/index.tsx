@@ -1,6 +1,6 @@
 import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
@@ -9,7 +9,10 @@ import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
 import SchemaView from '@/components/schema-view';
-import FollowCard from '@/pages/client/components/follow-card';
+
+import FollowCard from './follow-card';
+
+import styles from './index.module.scss';
 
 const Step = Steps.Step;
 
@@ -17,10 +20,30 @@ type Props = {
   moduleCode: number;
 };
 
-const Component: React.FC<Props> = (props) => {
+export default (props: Props) => {
   const { moduleCode } = props;
 
-  const [schema, setSchema] = useState<any[]>([]); // 页面配置信息
+  const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+
+  const [customSchemaFeild, setCustomSchemaFeild] = useState<any[]>([
+    {
+      // 对应区块的name
+      blockCode: 1208000,
+      // 需要新增的字段
+      feild: [
+        {
+          name: 'searchUserIds1',
+          title: '自定义字段',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        }
+      ],
+      // 需要被筛选掉的字段名
+      filterFeild: ['follow_type', 'follow_time', 'follow_content', 'contacts_id'],
+      // 如果配置没有返回，则填充需要隐藏的字段名
+      fillFeild: []
+    }
+  ]);
 
   useEffect(() => {
     getSchemaConfig();
@@ -30,152 +53,82 @@ const Component: React.FC<Props> = (props) => {
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1208000 });
-      const newSchema: API.Common.QueryTenantFieldsByBlockRow[] = [
-        {
-          blockCode: 1201000,
-          blockName: '跟进记录',
-          id: 0,
-          isEnable: 1,
-          isSystem: 1,
-          moduleCode: moduleCode,
-          sort: 0,
-          fieldsRespList: [
-            {
-              blockCode: 1201000,
-              defaultValue: '',
-              emptyText: '',
-              fieldCode: 'name1',
-              fieldMax: 0,
-              fieldMin: 0,
-              fieldName: '助记名称',
-              fieldType: 1,
-              id: 3,
-              isDetail: 1,
-              isEditor: 1,
-              isEnable: 1,
-              isGrid: 1,
-              isNotNull: 0,
-              isSearch: 1,
-              metaCode: '',
-              moduleCode: 1200000,
-              remark: '',
-              ruleCode: '',
-              sort: 0
-            },
-            {
-              blockCode: 1201000,
-              defaultValue: '',
-              emptyText: '',
-              fieldCode: 'name2',
-              fieldMax: 0,
-              fieldMin: 0,
-              fieldName: '助记名称',
-              fieldType: 1,
-              id: 3,
-              isDetail: 1,
-              isEditor: 1,
-              isEnable: 1,
-              isGrid: 1,
-              isNotNull: 0,
-              isSearch: 1,
-              metaCode: '',
-              moduleCode: 1200000,
-              remark: '',
-              ruleCode: '',
-              sort: 0
-            },
-            {
-              blockCode: 1201000,
-              defaultValue: '',
-              emptyText: '',
-              fieldCode: 'name3',
-              fieldMax: 0,
-              fieldMin: 0,
-              fieldName: '助记名称',
-              fieldType: 1,
-              id: 3,
-              isDetail: 1,
-              isEditor: 1,
-              isEnable: 1,
-              isGrid: 1,
-              isNotNull: 0,
-              isSearch: 1,
-              metaCode: '',
-              moduleCode: 1200000,
-              remark: '',
-              ruleCode: '',
-              sort: 0
-            },
-            {
-              blockCode: 1201000,
-              defaultValue: '',
-              emptyText: '',
-              fieldCode: 'name4',
-              fieldMax: 0,
-              fieldMin: 0,
-              fieldName: '助记名称',
-              fieldType: 1,
-              id: 3,
-              isDetail: 1,
-              isEditor: 1,
-              isEnable: 1,
-              isGrid: 1,
-              isNotNull: 0,
-              isSearch: 1,
-              metaCode: '',
-              moduleCode: 1200000,
-              remark: '',
-              ruleCode: '',
-              sort: 0
-            },
-            {
-              blockCode: 1201000,
-              defaultValue: '',
-              emptyText: '',
-              fieldCode: 'name5',
-              fieldMax: 0,
-              fieldMin: 0,
-              fieldName: '助记名称',
-              fieldType: 1,
-              id: 3,
-              isDetail: 1,
-              isEditor: 1,
-              isEnable: 1,
-              isGrid: 1,
-              isNotNull: 0,
-              isSearch: 1,
-              metaCode: '',
-              moduleCode: 1200000,
-              remark: '',
-              ruleCode: '',
-              sort: 0
-            }
-          ]
-        }
+      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
+
+      // 处理需要展示的区块
+      const newSchema = [
+        ...blockToSchemaArr.map((item: any, index) => {
+          // 筛选需要过滤的字段
+          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === item.name);
+          if (obj) {
+            return {
+              ...item,
+              properties: [
+                ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
+                  const flag = obj.filterFeild?.includes(feild.name);
+                  if (flag) {
+                    // 筛选没有返回的字段
+                    setCustomSchemaFeild((pre) => {
+                      return pre.map((customFeild: any) => {
+                        if (customFeild.blockCode === feild.name) {
+                          // 把过滤掉的字段放到fillFeild
+                          customFeild.fillFeild?.push(feild.name);
+                        }
+                        return customFeild;
+                      });
+                    });
+                    return false;
+                  }
+                  return true;
+                }) || []),
+                // 新增区块里面的自定义字段
+                ...obj?.feild
+              ]
+            };
+          }
+          return item;
+        })
       ];
-      setSchema([...blockToSchema([...newSchema], 'listItem')]);
+      setSchema(newSchema);
     } catch (error) {
       console.log(error);
     }
   };
 
   return (
-    <View style={{ marginRight: pxTransformNumber(20) }}>
-      <CardTitle text='跟进记录' />
+    <View style={{ marginRight: pxTransformNumber(20) }} className={`${styles['component']}`}>
       <Steps size='small' current={0}>
-        {[{ name: 'error' }, {}, {}, {}, {}].map((item: any, index: any) => (
+        {[{ name: 'error' }, {}, {}, {}, {}, {}].map((item: any, index: any) => (
           <Step
             key={index}
             size='small'
             title={
-              <View style={{ width: '100%' }}>
-                <SchemaView
-                  schema={schema}
-                  noBorder
-                  noCardTitle
-                  aggregationFeild={['name1', 'name2', 'name3', 'name4', 'name5']}
-                  module='followUpRecord'
+              <View className='flex flex-col' style={{ width: pxTransformNumber(640) }}>
+                <FollowCard
+                  fillFeild={customSchemaFeild[0].fillFeild}
+                  schemaValue={{
+                    follow_type: '到访',
+                    follow_name: '赵小刚',
+                    follow_content: '客户对产品意向很高，但是希望价格能有优惠，有折扣或优惠套餐等',
+                    follow_time: '2023.12.12 12:12:12',
+                    contacts_id: '杨景'
+                  }}
                 />
+                <View className={`${styles['component__list-item']}`}>
+                  {schema.map?.((schemaItem: any, idx: number) => {
+                    return (
+                      <View key={idx}>
+                        <SchemaView
+                          schema={schemaItem?.properties}
+                          schemaValue={{
+                            searchUserIds: '123',
+                            groupCodes: '456'
+                          }}
+                        />
+                      </View>
+                    );
+                  })}
+                </View>
               </View>
             }
             renderIcon={() => {
@@ -187,5 +140,3 @@ const Component: React.FC<Props> = (props) => {
     </View>
   );
 };
-
-export default Component;

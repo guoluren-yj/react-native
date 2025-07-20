@@ -4,7 +4,7 @@ import { View } from '@tarojs/components';
 import { pxTransformNumber } from '@/utils/tools';
 
 import CardTitle from '@/components/card-title';
-import FollowCard from '@/pages/client/components/follow-card';
+import FollowCard from '@/pages/client/detail/components/followUpRecord/follow-card';
 
 const Step = Steps.Step;
 export default () => {
