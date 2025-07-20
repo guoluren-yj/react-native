@@ -1,9 +1,9 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { options, useLoad, usePullDownRefresh } from '@tarojs/taro';
+import { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
-import { blockToSchema, flatSchema } from '@/utils/schema';
+import { blockToSchema, filterEmptyBlock } from '@/utils/schema';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
 
@@ -21,9 +21,14 @@ const Page: React.FC = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isEditor: 1 });
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1100000,
+        isEditor: 1,
+        isEnableBlock: 1,
+        isEnable: 1
+      });
       const newSchema: API.Common.SchemaConfig[] = [
-        ...blockToSchema(res.data.records, 'filter'),
+        ...filterEmptyBlock(blockToSchema(res.data.records, 'form')),
         {
           name: 'follow',
           title: '跟进任务',
@@ -32,7 +37,7 @@ const Page: React.FC = () => {
           'x-component': 'FormGrid',
           properties: [
             {
-              name: 'enableFollow',
+              name: 'isCreateLastFollow',
               title: '创建下次跟进任务',
               type: 'string',
               'x-decorator': 'FormItem',
@@ -51,7 +56,21 @@ const Page: React.FC = () => {
               'x-component': 'Input.TextArea',
               'x-component-props': { placeholder: '跟进任务内容' },
               'x-validator': [],
-              'x-index': 0
+              'x-index': 0,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
+              }
             },
             {
               name: 'followTime',
@@ -62,10 +81,24 @@ const Page: React.FC = () => {
               'x-component': 'DatePicker',
               'x-component-props': { placeholder: '请选择' },
               'x-validator': [],
-              'x-index': 0
+              'x-index': 0,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
+              }
             },
             {
-              name: 'followPerson',
+              name: 'followUpId',
               title: '跟进人员',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
@@ -78,10 +111,24 @@ const Page: React.FC = () => {
                 }
               },
               'x-validator': [],
-              'x-index': 2
+              'x-index': 2,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
+              }
             },
             {
-              name: 'notifyPerson',
+              name: 'notifyPersons',
               title: '通知人员',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
@@ -94,7 +141,21 @@ const Page: React.FC = () => {
                 }
               },
               'x-validator': [],
-              'x-index': 2
+              'x-index': 2,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
+              }
             }
           ]
         }
@@ -105,9 +166,14 @@ const Page: React.FC = () => {
     }
   };
 
+  /** 提交 */
+  const handleSubmit = (res: any) => {
+    console.log(res, 222222222);
+  };
+
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm schema={schema}></SchemaForm>
+      <SchemaForm schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

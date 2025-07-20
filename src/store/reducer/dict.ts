@@ -20,6 +20,22 @@ export const UserSlice = createSlice({
         {
           dataKey: '3',
           dataValue: '测3'
+        },
+        {
+          dataKey: '4',
+          dataValue: '测4'
+        },
+        {
+          dataKey: '5',
+          dataValue: '测5'
+        },
+        {
+          dataKey: '6',
+          dataValue: '测6'
+        },
+        {
+          dataKey: '7',
+          dataValue: '测7'
         }
       ],
       'crm.leads.status': [

@@ -181,7 +181,7 @@ const ModalPopup = (props: Props) => {
           </View>
           <View className={`${styles['page__content__container']}`}>
             <ScrollView className='page__content__container__scroll'>
-              {list.map((item: listType, idx: number) => {
+              {list?.map((item: listType, idx: number) => {
                 return (
                   <View
                     key={item.dataKey}

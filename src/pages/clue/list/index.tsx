@@ -2,10 +2,13 @@ import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
-import { RefreshControl, ScrollView } from 'react-native';
+import { FlatList, RefreshControl } from 'react-native';
 
+import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
+
+import { tenantLeadsList } from '@/services/clue';
 
 import ListItem from './components/list-item';
 
@@ -14,14 +17,66 @@ import styles from './index.module.scss';
 const Page: React.FC = () => {
   const { statusBarHeight } = useWindowInfo();
 
-  const onRefresh = async () => {
-    setRefreshing(true);
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 1000);
-  };
+  /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
-  const [list, setList] = useState([{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 }]);
+
+  /** 加载线索列表 */
+  const loadClueList = async (params: any) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await tenantLeadsList({ ...params });
+      // return {
+      //   total: res?.data?.totalCount ?? 0,
+      //   totalPages: res?.data?.totalPages ?? 0,
+      //   list: params.pageIndex === 1 ? [...res?.data?.records] : [...clueData, ...res?.data?.records]
+      // };
+      return {
+        total: 7,
+        totalPages: 1,
+        list: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 }]
+      };
+    } catch (error) {
+      console.info(error);
+      return Promise.reject();
+    } finally {
+      Taro.hideLoading();
+      setRefreshing(false);
+    }
+  };
+
+  /** 层级表格 */
+  const {
+    loading: clueLoading,
+    tableData: clueData,
+    pagination: cluePagination,
+    onReload: clueReload,
+    onPageChange: cluePageChange,
+    onShowSizeChange: clueShowSizeChange
+  } = useSearchTable({
+    service: loadClueList
+  });
+
+  /** 下拉刷新 */
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    clueReload();
+  };
+
+  /** 上拉加载 */
+  const handleLoad = () => {
+    if (clueLoading) {
+      return;
+    }
+    const nextPage = (cluePagination.current ?? 0) + 1;
+    if (nextPage > (cluePagination?.totalPages ?? 0)) {
+      Taro.showToast({
+        icon: 'none',
+        title: '没有更多'
+      });
+      return;
+    }
+    cluePageChange(nextPage);
+  };
 
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
@@ -49,7 +104,7 @@ const Page: React.FC = () => {
       </View>
 
       <View className={styles['page__total']}>
-        <View className='text-btn'>共3923条</View>
+        <View className='flex flex-row text-btn'>共{cluePagination.total ?? 0}条</View>
         <View
           className='flex flex-row items-center'
           onClick={() => {
@@ -61,11 +116,14 @@ const Page: React.FC = () => {
         </View>
       </View>
 
-      <ScrollView refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
-        {list?.map((row) => {
-          return <ListItem key={row.id} row={row}></ListItem>;
-        })}
-      </ScrollView>
+      <FlatList
+        data={clueData}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <ListItem key={item.id} row={item} />}
+        refreshing={refreshing}
+        onEndReached={handleLoad}
+        onRefresh={handleRefresh}
+      />
     </View>
   );
 };

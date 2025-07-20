@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 type PaginationParams = {
   total?: number;
+  totalPages?: number;
   defaultCurrent?: number;
   disabled?: boolean;
   current?: number;
@@ -56,7 +57,7 @@ interface SearchTableProps {
   /** 是否禁止第一次自动请求 */
   disabledFirst?: boolean;
   /** 请求函数 */
-  service?: (params: Record<string, any>) => Promise<{ total: number; list: any[] }>;
+  service?: (params: Record<string, any>) => Promise<{ total: number; totalPages: number; list: any[] }>;
 }
 
 const useSearchTable = (props: SearchTableProps) => {
@@ -104,17 +105,18 @@ const useSearchTable = (props: SearchTableProps) => {
       };
       const res = await service(mergeParams);
       const list = res && res.list ? res.list : [];
-      if (list.length === 0 && current !== 1 && current != null) {
-        onReload(current - 1);
-        return;
-      }
+      // if (list.length === 0 && current !== 1 && current != null) {
+      //   onReload(current - 1);
+      //   return;
+      // }
       setTableData(list);
       setPagination((value: any) => {
         return {
           ...value,
           current,
           pageSize,
-          total: res.total
+          total: res.total,
+          totalPages: res.totalPages
         };
       });
       onScrollToTop();

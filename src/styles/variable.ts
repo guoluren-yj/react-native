@@ -24,6 +24,7 @@ export const colorVariable = {
   colorGray12: '#333333', // 一级字段（标题）
   colorGray13: '#000000', // 特级字段
   colorBlue: '#35c3ff',
+  colorGreenLight: '#dafaea',
   colorGreen: '#18be6b', // success
   colorYellow: '#ffd24a',
   colorOrange: '#ffa716', // warning

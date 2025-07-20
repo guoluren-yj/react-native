@@ -165,7 +165,7 @@ type ComponentProps = {
   value?: any[];
   defaultValue?: any[];
   disabled?: boolean;
-  options: { label: string; value: string; children: any }[];
+  options?: { label: string; value: string; children: any }[];
   onChange?: (value: any[]) => void;
 };
 

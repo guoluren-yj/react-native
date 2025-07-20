@@ -34,7 +34,14 @@ type Props = {
 };
 
 const ModalPopup = (props: Props) => {
-  const { onCancel, onConfirm, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '请选择部门' } = props;
+  const {
+    onCancel,
+    onConfirm,
+    isHeaderCancel = false,
+    mode = 'single',
+    defaultSelectData,
+    headerText = '请选择部门'
+  } = props;
 
   const treeViewRef = useRef<TreeViewRef | null>(null);
 

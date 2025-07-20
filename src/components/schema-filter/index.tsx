@@ -210,6 +210,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               key={schemaRow.name}
               noStyle
               normalize={normalizeFn}
+              {...schemaRow?.['x-decorator-props']}
             >
               {formComponent}
             </Form.Item>

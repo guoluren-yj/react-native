@@ -4,7 +4,7 @@ import { Icon, Tag } from '@ant-design/react-native';
 import type { TagProps } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
@@ -60,6 +60,14 @@ const Component: React.FC<ComponentProps> = (props) => {
   const [modalVisible, setModalVisible] = useState<any>(null);
   /**  树选择弹窗 */
   const [treeModalVisible, setTreeModalVisible] = useState<any>(null);
+  /** 滚动距离左侧 */
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setScrollLeft(9999);
+    }, 200);
+  }, [value]);
 
   /** 选择 */
   const handleSelect = () => {
@@ -100,46 +108,50 @@ const Component: React.FC<ComponentProps> = (props) => {
           {placeholder}
         </View>
       ) : (
-        <ScrollView scrollX className={styles['component__value']}>
-          {value?.map((item) => {
-            return (
-              <View className='mr-10' key={item[fieldName.valueName]}>
-                <Tag
-                  small
-                  styles={{
-                    normalText: {
-                      color: mergeTheme.colorGray12,
-                      fontSize: pxTransformNumber(28)
-                    },
-                    wrapSmall: {
-                      height: pxTransformNumber(64),
-                      borderColor: mergeTheme.colorGray5,
-                      borderRadius: pxTransformNumber(8),
-                      paddingLeft: pxTransformNumber(20),
-                      paddingRight: pxTransformNumber(0)
-                    }
-                  }}
-                  {...uiProps}
+        <ScrollView className={styles['component__value']} scrollLeft={scrollLeft} scrollX scrollWithAnimation>
+          <View className={`${textAlign === 'right' ? styles['component__value-wrapper--right'] : ''}`}>
+            {value?.map((item) => {
+              return (
+                <View
+                  className={`${textAlign ? styles['component__value--right'] : ''} mr-10`}
+                  key={item[fieldName.valueName]}
                 >
-                  <Text className='text-subtitle'>{item[fieldName.keyName]} </Text>
-                  <View
-                    className={styles['component__icon']}
-                    onClick={(e) => {
-                      e.stopPropagation?.();
-                      setValue((prev) => {
-                        const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
-                        onChange?.([...newValue]);
-                        return newValue;
-                      });
+                  <Tag
+                    small
+                    styles={{
+                      normalText: {
+                        color: mergeTheme.colorGray12,
+                        fontSize: pxTransformNumber(28)
+                      },
+                      wrapSmall: {
+                        height: pxTransformNumber(64),
+                        borderColor: mergeTheme.colorGray5,
+                        borderRadius: pxTransformNumber(8),
+                        paddingLeft: pxTransformNumber(20),
+                        paddingRight: pxTransformNumber(0)
+                      }
                     }}
+                    {...uiProps}
                   >
-                    <Icon className='ml-20 fs-20' name='close' />
-                  </View>
-                </Tag>
-              </View>
-            );
-          })}
-          <View style={{ width: pxTransformNumber(24) }}></View>
+                    <Text className='text-subtitle'>{item[fieldName.keyName]} </Text>
+                    <View
+                      className={styles['component__icon']}
+                      onClick={(e) => {
+                        e.stopPropagation?.();
+                        setValue((prev) => {
+                          const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
+                          onChange?.([...newValue]);
+                          return newValue;
+                        });
+                      }}
+                    >
+                      <Icon className='ml-20 fs-20' name='close' />
+                    </View>
+                  </Tag>
+                </View>
+              );
+            })}
+          </View>
         </ScrollView>
       )}
 

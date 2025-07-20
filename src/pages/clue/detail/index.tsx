@@ -1,12 +1,12 @@
-import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
-import { Image, Picker, Text, View } from '@tarojs/components';
+import { Button, Icon, Tabs, WingBlank } from '@ant-design/react-native';
+import { Image, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { Audio } from 'expo-av';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 
 import ActionBar from './components/actionBar';
@@ -19,48 +19,39 @@ import Gradual from '@/assets/images/gradual.png';
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const { statusBarHeight } = useWindowInfo();
+
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
   const [refreshing, setRefreshing] = useState(false);
 
   const tabs = [
     { title: '跟进记录', index: '1' },
     { title: '资料详情', index: '2' },
-    { title: '任务记录', index: '3' },
-    { title: '应用信息', index: '4' },
-    { title: '联系人', index: '5' },
-    { title: '财务', index: '6' },
-    { title: '合同', index: '7' }
+    { title: '任务记录', index: '3' }
   ];
 
-  const clientInfo = {
-    客户阶段: '了解产品',
-    客户类型: '企业',
-    客户身份: '招聘服务商',
-    客户状态: '已启动',
-    客户归属: '张小海（10.25）',
-    协作: '李白、张三'
-  };
-  const a = async () => {
-    Audio.setAudioModeAsync({ playsInSilentModeIOS: true });
-    try {
-      const { sound } = await Audio.Sound.createAsync(
-        {
-          uri: encodeURI(
-            'https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202506/1d5c80a067a14484b6dd1d04af93b2be.mp3'
-          )
-        },
-        { shouldPlay: true } // 或 require('./audio.mp3')
-      );
-      Audio.setAudioModeAsync({ playsInSilentModeIOS: true });
-      console.log(sound);
-    } catch (error) {
-      console.log('播放失败', error);
+  const cardConfig = [
+    {
+      title: '线索状态',
+      key: '1'
+    },
+    {
+      title: '联系人姓名',
+      key: '2'
+    },
+    {
+      title: '手机号码',
+      key: '3'
+    },
+    {
+      title: '联系人角色',
+      key: '4'
+    },
+    {
+      title: '线索归属',
+      key: '5'
     }
-  };
-  useEffect(() => {
-    console.log('123', Taro.pxTransform(10));
-    // a();
-  }, []);
+  ];
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -71,46 +62,44 @@ const Page: React.FC = () => {
   };
 
   return (
-    <View className={`${styles['page']} page-container`}>
+    <View className={`${styles['page']} page-container`} style={{ paddingTop: statusBarHeight }}>
       {/* 顶部信号区颜色 */}
-      <StatusBar
-        backgroundColor='#2660FF' // 背景色
-      />
+      <StatusBar backgroundColor={mergeTheme.colorBrand6} />
+
+      {/* 基本信息 */}
       <View>
-        <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} />
+        <Image src={Gradual} style={{ position: 'absolute', top: 0, width: '100%' }} />
+
         <View className={styles['page__header']}>
           <View
             onClick={() => {
-              Taro.navigateBack({
-                delta: 1
-              });
+              Taro.navigateBack();
             }}
           >
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
           <View className={`${styles['page__header-title']}`}>深圳木为科技有限公司</View>
-          <View className='flex flex-row'>
-            <Text className='text-line-1 fs-28 mr-10'></Text>
-            <Icon name='edit' color={mergeTheme.colorGray2} />
-          </View>
+          <View></View>
         </View>
 
         {/* 客户信息卡片 */}
-        <View className={`${styles['page__info-card']} flex flex-row px-32 ps-8`} style={{ marginBottom: 0 }}>
-          <View className='mr-16'>
-            {Object.entries(clientInfo).map(([label, value]) => (
-              <View key={label} className={`${styles['page__infor-label']} mr-10 text-tip ps-8`}>
-                {label}
+        <View className={`${styles['page__info-card']}`}>
+          {cardConfig.map((item) => {
+            return (
+              <View className={`${styles['page__info-card-row']}`} key={item.key}>
+                <View
+                  className='text-card-title'
+                  style={{ width: pxTransformNumber(150), marginRight: pxTransformNumber(22) }}
+                >
+                  线索状态:
+                </View>
+                <Text className='text-card-content'>初步意见</Text>
               </View>
-            ))}
-          </View>
-          <View className='ml-24'>
-            {Object.entries(clientInfo).map(([label, value]) => (
-              <View key={label} className={`${styles['page__info-value']} text-subtitle ps-8`}>
-                {value}
-              </View>
-            ))}
-          </View>
+            );
+          })}
+
+          <View className={`${styles['page__info-card-status']}`}>已转客户</View>
+          <View className={`${styles['page__info-card-btn']}`}>平台共享信息&nbsp;</View>
         </View>
 
         {/* tab */}
@@ -122,11 +111,11 @@ const Page: React.FC = () => {
             tabBarPosition='top'
             distanceToChangeTab={0.1}
             tabBarUnderlineStyle={{
-              backgroundColor: '#2660FF',
+              backgroundColor: mergeTheme.colorBrand6,
               height: 4,
               borderRadius: pxTransformNumber(6)
             }}
-            tabBarActiveTextColor='#2660FF'
+            tabBarActiveTextColor={mergeTheme.colorBrand6}
             tabBarBackgroundColor={mergeTheme.colorGray2}
             styles={{
               topTabBarSplitLine: {

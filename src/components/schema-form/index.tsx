@@ -9,10 +9,13 @@ import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
+import AreaPicker from '@/components/area-picker';
 import CheckboxTag from '@/components/checkbox-tag';
 import DatePickerRange from '@/components/date-picker-range';
 import InputDuplicate from '@/components/input-duplicate';
+import InputTextarea from '@/components/input-textarea';
 import SelectTag from '@/components/select-tag';
+import StarRating from '@/components/star-rating';
 
 import styles from './index.module.scss';
 
@@ -63,10 +66,17 @@ const Component: React.FC<ComponentProps> = (props) => {
       });
     }
 
+    // 等级
+    if (schemaRow['x-component']?.includes('Select.Star') && !formComponent) {
+      formComponent = <StarRating {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }} />;
+    }
+
     // 下拉 单选 多选 弹窗形式
     if (schemaRow['x-component']?.includes('Select') && !formComponent) {
       formComponent = (
         <SelectTag
+          textAlign='right'
+          noStyle
           {...schemaRow['x-component-props']}
           uiProps={schemaRow['ui-component-props']}
           isMultiple={schemaRow['x-component']?.includes('Multi')}
@@ -98,7 +108,19 @@ const Component: React.FC<ComponentProps> = (props) => {
           }
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         >
-          <List.Item className='border-outline rounded-12' style={{ height: pxTransformNumber(88) }}></List.Item>
+          <List.Item
+            arrow='horizontal'
+            styles={{
+              Arrow: {
+                color: mergeTheme.colorGray6,
+                marginLeft: pxTransformNumber(6)
+              },
+              Line: {
+                borderBottomWidth: 0
+              }
+            }}
+            style={{ height: pxTransformNumber(88), paddingRight: 0 }}
+          />
         </DatePicker>
       );
     }
@@ -111,8 +133,9 @@ const Component: React.FC<ComponentProps> = (props) => {
     // 多行文本
     if (schemaRow['x-component']?.includes('Input.TextArea') && !formComponent) {
       formComponent = (
-        <Input.TextArea
-          className='border-outline rounded-12'
+        <InputTextarea
+          title={schemaRow.title}
+          className='line-bottom'
           style={{
             paddingTop: pxTransformNumber(10),
             paddingLeft: pxTransformNumber(20),
@@ -149,7 +172,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       formComponent = (
         <Input
           type={COMPONENT_TO_TYPE[schemaRow['x-component']] || 'text'}
-          className='border-outline rounded-12'
+          inputStyle={{ textAlign: 'right' }}
           placeholder='请输入'
           maxLength={COMPONENT_TO_MAX_LENGTH[schemaRow['x-component']] || 0}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
@@ -158,8 +181,22 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     // 开关
-    if (schemaRow['x-component']?.includes('Input.Duplicate') && !formComponent) {
-      formComponent = <Switch {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }} />;
+    if (schemaRow['x-component']?.includes('Switch') && !formComponent) {
+      formComponent = (
+        <Switch
+          styles={{
+            switch_unchecked: {
+              backgroundColor: mergeTheme.colorGray4
+            }
+          }}
+          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
+        />
+      );
+    }
+
+    // 区域
+    if (schemaRow['x-component']?.includes('Picker.Area') && !formComponent) {
+      formComponent = <AreaPicker {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }} />;
     }
 
     return (
@@ -170,19 +207,46 @@ const Component: React.FC<ComponentProps> = (props) => {
         {schemaRow?.['x-component'] === 'FormGrid' ? (
           formComponent
         ) : (
-          <View className={`${styles['component__item-wrapper']} line-bottom`}>
-            <View className='flex-1'>
-              <Form.Item
-                label={schemaRow.title}
-                name={schemaRow.name}
-                key={schemaRow.name}
-                noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
-              >
-                {formComponent}
-              </Form.Item>
-            </View>
-            {['Select', 'DatePicker'].includes(schemaRow['x-component']) && (
-              <Icon className='text-placeholder' style={{ fontSize: pxTransformNumber(36) }} name='right' />
+          <View>
+            <Form.Item
+              styles={{
+                Arrow: {
+                  color: mergeTheme.colorGray6,
+                  marginLeft: 0
+                },
+                Line: {
+                  borderBottomColor: !!schemaRow?.['x-decorator-props']?.help
+                    ? mergeTheme.colorWhite
+                    : mergeTheme.colorGray4
+                },
+                error: {
+                  textAlign: 'right'
+                }
+              }}
+              label={schemaRow.title}
+              labelStyle={{
+                marginRight: pxTransformNumber(20)
+              }}
+              // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
+              name={schemaRow.name}
+              key={schemaRow.name}
+              validateFirst
+              arrow={
+                (schemaRow['x-component'].includes('Select') || schemaRow['x-component'].includes('Picker.Area')) &&
+                schemaRow['x-component'] !== 'Select.Star'
+                  ? 'horizontal'
+                  : ''
+              }
+              rules={schemaRow['x-validator'] ?? []}
+              align='top'
+              noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
+              {...schemaRow?.['x-decorator-props']}
+              help={undefined}
+            >
+              {formComponent}
+            </Form.Item>
+            {!!schemaRow?.['x-decorator-props']?.help && (
+              <View className='text-hint pl-32 mb-20'>{schemaRow['x-decorator-props'].help}</View>
             )}
           </View>
         )}
@@ -194,7 +258,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     <View className={`${styles['component']}`}>
       <ScrollView>
         <Form className={`${styles['component__form']}`} layout='horizontal' form={form}>
-          {schema.map((item) => {
+          {schema?.map((item) => {
             return renderFormItem(item);
           })}
         </Form>

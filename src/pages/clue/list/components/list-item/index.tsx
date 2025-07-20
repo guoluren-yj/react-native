@@ -23,13 +23,13 @@ const Component: React.FC<ComponentProps> = (props) => {
         }}
       >
         <View className='flex flex-row justify-between mb-10'>
-          <View className='text-title'>上海术语科技有限公司</View>
-          <View className='text-content'>初步意向</View>
+          <View className='text-title'>{row.companyName ?? '-'}</View>
+          <View className='text-content'>{row.status ?? '-'}</View>
         </View>
-        <View className='text-content mb-10'>联系人姓名：李晓红</View>
+        <View className='flex flex-row items-center text-content mb-10'>联系人姓名：{row.name ?? '-'}</View>
         <View className='flex flex-row justify-between mb-20'>
-          <View className='text-content'>手机号码：18666323369</View>
-          <View className='text-content'>归属：张思德</View>
+          <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>
+          <View className='flex flex-row items-center text-content'>归属：{row.followUpName ?? '-'}</View>
         </View>
       </View>
 
@@ -47,7 +47,16 @@ const Component: React.FC<ComponentProps> = (props) => {
         >
           <View className='flex flex-row items-center'>
             <Icon className='mr-10' name='edit' />
-            <Text className='text-btn'>跟进</Text>
+            <Text
+              className='text-btn'
+              onClick={() => {
+                Taro.navigateTo({
+                  url: '/pages/clue/follow/index?clientId=1&clientName=22&clientStatus=1'
+                });
+              }}
+            >
+              跟进
+            </Text>
           </View>
         </Button>
         <Button
@@ -63,7 +72,16 @@ const Component: React.FC<ComponentProps> = (props) => {
         >
           <View className='flex flex-row items-center'>
             <Icon className='mr-10' name='folder-add' />
-            <Text className='text-btn'>任务</Text>
+            <Text
+              className='text-btn'
+              onClick={() => {
+                Taro.navigateTo({
+                  url: '/pages/clue/task/index'
+                });
+              }}
+            >
+              任务
+            </Text>
           </View>
         </Button>
         <Button
@@ -79,7 +97,16 @@ const Component: React.FC<ComponentProps> = (props) => {
         >
           <View className='flex flex-row items-center'>
             <Icon className='mr-10' name='phone' />
-            <Text className='text-btn'>电话</Text>
+            <Text
+              className='text-btn'
+              onClick={() => {
+                Taro.navigateTo({
+                  url: 'pages/client/contact/add/index'
+                });
+              }}
+            >
+              电话
+            </Text>
           </View>
         </Button>
       </View>

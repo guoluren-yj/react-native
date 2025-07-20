@@ -109,7 +109,9 @@ declare namespace API {
         | 'Select.People'
         | 'DatePicker.RangePicker'
         | 'Input.Duplicate'
-        | 'Switch';
+        | 'Switch'
+        | 'Picker.Area'
+        | 'Select.Star';
       /** 表单组件props */
       'x-component-props'?: Recordable;
       /** 表单组件内部ui库组件props */
@@ -118,6 +120,8 @@ declare namespace API {
       'x-validator'?: Recordable[];
       /** 排序 */
       'x-index'?: number;
+      /** 联动 */
+      'x-reactions'?: Recordable;
       /** 固定枚举 */
       enum?: DictItem[];
       /** 子表单配置 */

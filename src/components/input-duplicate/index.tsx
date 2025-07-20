@@ -17,6 +17,7 @@ type ValueType = string;
 type ComponentProps = {
   value?: ValueType;
   defaultValue?: ValueType;
+  placeholder?: string;
   reqUrl?: string;
   reqParams?: string;
   uiProps?: InputProps;
@@ -24,7 +25,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { uiProps = {}, reqUrl = '', reqParams = {}, onChange } = props;
+  const { placeholder = '请输入', uiProps = {}, reqUrl = '', reqParams = {}, onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -48,6 +49,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           onChange={(e: any) => {
             onChange?.(e.target.value ?? '');
           }}
+          placeholder={placeholder}
           {...uiProps}
         />
       </View>

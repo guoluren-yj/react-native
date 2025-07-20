@@ -157,6 +157,10 @@
 }
 
 // ================================= Padding =========================================
+.pt-24 {
+  padding-top: $gap-24;
+}
+
 .pt-32 {
   padding-top: $gap-32;
 }
@@ -318,6 +322,11 @@
   color: $color-gray-8;
 }
 
+.text-hint {
+  font-size: $text-24;
+  color: $color-gray-8;
+}
+
 .text-placeholder {
   font-size: $text-32;
   color: $color-gray-6;
@@ -326,6 +335,16 @@
 .text-link {
   font-size: $text-28;
   color: $color-brand-6;
+}
+
+.text-card-title {
+  font-size: $text-28;
+  color: $color-gray-8;
+}
+
+.text-card-content {
+  font-size: $text-28;
+  color: $color-gray-12;
 }
 
 // ================================= Text Layout =========================================

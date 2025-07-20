@@ -2,7 +2,7 @@
   height: 100%;
 
   &__form {
-    padding-bottom: 112px;
+    padding-bottom: 200px;
     background-color: $color-white;
   }
 
@@ -11,13 +11,6 @@
     height: 74px;
     line-height: 74px;
     background-color: $color-gray-2;
-  }
-
-  &__item-wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding-right: 24px;
   }
 
   &__action {

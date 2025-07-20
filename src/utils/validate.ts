@@ -16,3 +16,21 @@ export const EMAIL =
 
 /** 小数 */
 export const DECIMALS = /^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)?)$/;
+
+/** 校验器-手机号 */
+export const validatorPhone = (rule: any, value: any) => {
+  if (!PHONE.test(value)) {
+    return Promise.reject('请输入正确的手机号');
+  } else {
+    return Promise.resolve();
+  }
+};
+
+/** 校验器-邮箱 */
+export const validatorEmail = (rule: any, value: any) => {
+  if (!EMAIL.test(value)) {
+    return Promise.reject('请输入正确的邮箱');
+  } else {
+    return Promise.resolve();
+  }
+};

@@ -21,7 +21,12 @@ const Page: React.FC = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isSearch: 1 });
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1100000,
+        isSearch: 1,
+        isEnableBlock: 1,
+        isEnable: 1
+      });
       const newSchema: API.Common.SchemaConfig[] = [
         {
           name: 'classify',
