@@ -53,7 +53,25 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
   };
 
+  /** 处理组件间显示隐藏依赖 */
+  const middlewareReactionsVisible = (schemaRow: API.Common.SchemaConfig) => {
+    if (schemaRow['x-reactions']?.fulfill?.state?.visible && schemaRow['x-reactions']?.dependencies?.source) {
+      const currentValue =
+        schemaRow['x-reactions']?.dependencies?.property === 'value'
+          ? form.getFieldValue(schemaRow['x-reactions']?.dependencies)
+          : schemaRow[schemaRow['x-reactions']?.dependencies?.property as keyof API.Common.SchemaConfig];
+      if (!schemaRow['x-reactions']?.fulfill?.state?.visible?.(currentValue)) {
+        return false;
+      }
+    }
+    return true;
+  };
+
   const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
+    if (!middlewareReactionsVisible(schemaRow)) {
+      return null;
+    }
+
     let formComponent = null;
     let normalizeFn = (currentValue: any) => {
       return currentValue;

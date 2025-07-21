@@ -73,6 +73,7 @@ declare namespace API {
       isDetail: number;
       isNotNull: number;
       isEnable: number;
+      invertBlockCode: string;
     }>;
     type QueryTenantFieldsByBlockRes = {
       records: QueryTenantFieldsByBlockRow[];
@@ -132,6 +133,8 @@ declare namespace API {
       blockName?: string;
       /** 模块code */
       moduleCode?: number;
+      /** 是否系统字段(基础字段) */
+      isSystem?: number;
     };
   }
 }

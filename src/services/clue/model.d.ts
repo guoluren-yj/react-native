@@ -36,5 +36,36 @@ declare namespace API {
         isTransformCustomer: number;
       }>
     >;
+
+    type SaveOrUpdateReq = Partial<{
+      leadsInfo: Partial<{
+        id: number;
+        companyName: string;
+        source: number;
+        status: number;
+        extJson: string;
+      }>;
+      contactsInfo: Partial<{
+        name: string;
+        roleType: number;
+        phone: string;
+        email: string;
+        extJson: string;
+      }>;
+      followTaskInfo: Partial<{
+        followContent: string;
+        followTime: string;
+        followUpId: number;
+        followUpName: string;
+        isCreateLastFollow: number;
+        notifyPersons: {
+          notifyPersonId: number;
+          notifyPersonName: string;
+        }[];
+        extJson: string;
+      }>;
+    }>;
+
+    type SaveOrUpdateRes = any;
   }
 }
