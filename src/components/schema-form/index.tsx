@@ -89,6 +89,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         <SelectTag
           textAlign='right'
           noStyle
+          name={schemaRow?.name}
           {...schemaRow['x-component-props']}
           uiProps={schemaRow['ui-component-props']}
           isMultiple={schemaRow['x-component']?.includes('Multi')}

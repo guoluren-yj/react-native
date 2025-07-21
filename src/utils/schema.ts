@@ -72,24 +72,29 @@ const formatComponentProps = (
   if (mode === 'listItem' && data['x-component-props']) {
   }
 
-  // <================ 筛选特殊处理 =================>
-  if (mode === 'filter' && data['x-component-props']) {
-    // 筛选下拉单选需要跳转页面的特殊处理
+  // 筛选下拉单选需要跳转页面的特殊处理
+  if (data['x-component-props']) {
     if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'url') {
       data['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
       data['x-component-props'].selectMode = 'jump';
       data['x-component-props'].selectConfig = {
         title: '选择',
         url: data['x-component-props'].metaValue,
-        pageUrl: '/pages/common/select-personnel/index'
+        pageUrl: '/pages/common/select-personnel/index',
+        name: data.name
       };
     }
+  }
+
+  // <================ 筛选特殊处理 =================>
+  if (mode === 'filter' && data['x-component-props']) {
     if (item.fieldCode === 'follow_time') {
       data['x-component-props'].minDateQuick = 'Today';
     }
   }
 
   // <================ 新建/编辑表单特殊处理 =================>
+  console.log(123);
   if (mode === 'form' && data['x-component-props']) {
     if (item.fieldCode.includes('company_name')) {
       data['x-component'] = 'Input.Duplicate';

@@ -20,6 +20,7 @@ export default defineAppConfig({
     'pages/client/detail/secondlevel/contact-detail/index',
     'pages/client/detail/secondlevel/invoice-detail/index',
     'pages/client/detail/secondlevel/contract-detail/index',
+    'pages/client/add/index',
     'pages/client/contact/add/index',
     'pages/user/company/change/index',
     'pages/user/account/manger/index',

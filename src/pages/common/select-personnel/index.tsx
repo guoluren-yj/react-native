@@ -79,7 +79,7 @@ const Page: React.FC = () => {
         mask: true
       });
       const res = await post<API.Common.QueryTenantFieldsByBlockRes>(
-        selectPageData?.url,
+        '/employee/pages',
         { ...selectPageData?.params, keyWord },
         {
           customHost: 'MossRecruit',
