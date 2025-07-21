@@ -29,139 +29,85 @@ const Page: React.FC = () => {
         isEnable: 1,
         invertBlockCode: '1103000'
       });
-      const newSchema: API.Common.SchemaConfig[] = [
-        ...filterEmptyBlock(blockToSchema(res.data.records, 'form')),
-        {
-          name: 'follow',
-          title: '跟进任务',
-          type: 'void',
-          'x-decorator': 'FormItem',
-          'x-component': 'FormGrid',
-          properties: [
-            {
-              name: 'isCreateLastFollow',
-              title: '创建下次跟进任务',
-              type: 'string',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Switch',
-              'x-component-props': {},
-              'x-validator': [],
-              'x-index': 0
-            },
-            {
-              name: 'followContent',
-              title: '',
-              type: 'string',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Input.TextArea',
-              'x-component-props': { placeholder: '跟进任务内容' },
-              'x-validator': [],
-              'x-index': 0,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
-            },
-            {
-              name: 'followTime',
-              title: '跟进时间',
-              type: 'string',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'DatePicker',
-              'x-component-props': { placeholder: '请选择' },
-              'x-validator': [],
-              'x-index': 0,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
-            },
-            {
-              name: 'followUpId',
-              title: '跟进人员',
-              type: 'Array<string | number>',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Select.Single',
-              'x-component-props': {
-                placeholder: '请选择',
-                payload: {
-                  selectMode: 'jump'
-                }
+      const sourceSchema: API.Common.SchemaConfig[] = [...filterEmptyBlock(blockToSchema(res.data.records, 'form'))];
+      const newSchema: API.Common.SchemaConfig[] = sourceSchema.filter((item) => item.name !== 1104000);
+
+      const taskSchema =
+        sourceSchema
+          .find((item) => item.name === 1104000)
+          ?.properties?.filter((item) => item.blockCode === 1104000 && item.name !== '1104000,task_status')
+          ?.map((item) => {
+            const schemaItem = { ...item };
+            if (item.name === '1104000,follow_content') {
+              schemaItem.title = '';
+              schemaItem['x-component-props']!.placeholder = '跟进任务内容';
+            }
+            schemaItem['x-reactions'] = {
+              dependencies: {
+                property: 'value',
+                source: 'isCreateLastFollow',
+                name: 'value'
               },
-              'x-validator': [],
-              'x-index': 2,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
+              fulfill: {
+                state: {
+                  visible: (depValue: any) => {
+                    return depValue === true;
                   }
                 }
               }
+            };
+            return schemaItem;
+          }) ?? [];
+
+      newSchema.push({
+        name: 'follow',
+        title: '跟进任务',
+        type: 'void',
+        'x-decorator': 'FormItem',
+        'x-component': 'FormGrid',
+        properties: [
+          {
+            name: 'isCreateLastFollow',
+            title: '创建下次跟进任务',
+            type: 'string',
+            'x-decorator': 'FormItem',
+            'x-decorator-props': { required: true },
+            'x-component': 'Switch',
+            'x-component-props': {},
+            'x-validator': [],
+            'x-index': 0
+          },
+          ...taskSchema,
+          {
+            name: 'notifyPersons',
+            title: '通知人员',
+            'x-decorator': 'FormItem',
+            'x-decorator-props': { required: true },
+            'x-component': 'Select.Multi',
+            'x-component-props': {
+              placeholder: '请选择',
+              selectMode: 'jump'
             },
-            {
-              name: 'notifyPersons',
-              title: '通知人员',
-              type: 'Array<string | number>',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Select.Multi',
-              'x-component-props': {
-                placeholder: '请选择',
-                payload: {
-                  selectMode: 'jump'
-                }
+            'x-validator': [],
+            'x-index': 2,
+            'x-reactions': {
+              dependencies: {
+                property: 'value',
+                source: 'isCreateLastFollow',
+                name: 'value'
               },
-              'x-validator': [],
-              'x-index': 2,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
+              fulfill: {
+                state: {
+                  visible: (depValue: any) => {
+                    return depValue === true;
                   }
                 }
               }
             }
-          ]
-        }
-      ];
+          }
+        ]
+      });
+
       setSchema(newSchema);
     } catch (error) {
       console.info(error);
@@ -196,38 +142,36 @@ const Page: React.FC = () => {
           });
         }
       });
-      const res = await saveOrUpdate({
+      const params = {
         leadsInfo: {
-          companyName: result['1101000,company_name'],
-          source: result['1101000,source'],
-          status: result['1101000,status'],
+          companyName: result['1101000,company_name'] || '',
+          source: result['1101000,source']?.[0]?.dataKey,
+          status: result['1101000,status']?.[0]?.dataKey,
           extJson: JSON.stringify(leadsInfoExtJson)
         },
         contactsInfo: {
-          name: result['1102000,name'],
-          roleType: result['1102000,roleType'],
-          phone: result['1102000,phone'],
-          email: result['1102000,email'],
+          name: result['1102000,name'] || '',
+          roleType: result['1102000,role_type']?.[0]?.dataKey,
+          phone: result['1102000,phone'] || '',
+          email: result['1102000,email'] || '',
           extJson: JSON.stringify(contactsInfoExtJson)
         },
         followTaskInfo: {
-          followContent: result['followContent'],
+          followContent: result['followContent'] || '',
           followTime: result['followTime'],
           followUpId: result['followUpId'],
           followUpName: result['followUpName'],
-          isCreateLastFollow: result['isCreateLastFollow'],
+          isCreateLastFollow: result['isCreateLastFollow'] ? 1 : 0,
           notifyPersons: result['notifyPersons']?.map((item: any) => {
             return {
               notifyPersonId: item.dataKey || '',
               notifyPersonName: item.dataValue || ''
             };
           }),
-
           extJson: JSON.stringify(followTaskInfoExtJson)
         }
-      });
-      console.log(FIELD_TO_SCHEMA, 11111111);
-      console.log(result, 222222222);
+      };
+      const res = await saveOrUpdate(params);
     } catch (error) {
       console.info(error);
     }
@@ -235,7 +179,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm defaultValue={{ isCreateLastFollow: true }} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

@@ -122,7 +122,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         >
           <List.Item
-            arrow='horizontal'
+            style={{ height: pxTransformNumber(88), paddingRight: 0 }}
             styles={{
               Arrow: {
                 color: mergeTheme.colorGray6,
@@ -132,7 +132,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderBottomWidth: 0
               }
             }}
-            style={{ height: pxTransformNumber(88), paddingRight: 0 }}
+            arrow='horizontal'
           />
         </DatePicker>
       );
@@ -253,13 +253,14 @@ const Component: React.FC<ComponentProps> = (props) => {
               rules={schemaRow['x-validator'] ?? []}
               align='top'
               noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
-              {...schemaRow?.['x-decorator-props']}
               dependencies={
                 schemaRow['x-reactions']?.dependencies?.source
                   ? [schemaRow['x-reactions']?.dependencies?.source]
                   : undefined
               }
+              normalize={normalizeFn}
               hidden={middlewareReactionsVisible(schemaRow) ?? false}
+              {...schemaRow?.['x-decorator-props']}
               help={undefined}
             >
               {formComponent}
