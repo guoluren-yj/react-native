@@ -3,6 +3,7 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 
+const DATE_TIME_MINUTE_FORMAT = 'YYYY-MM-DD HH:mm';
 const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
 const DATE_FORMAT = 'YYYY-MM-DD';
 
@@ -22,6 +23,14 @@ const isValidDate = (date?: any) => {
     return false;
   }
   return true;
+};
+
+/** 格式化为分钟 */
+export const formatToMinute = (date?: dayjs.ConfigType, format = DATE_TIME_MINUTE_FORMAT): string => {
+  if (!isValidDate(date)) {
+    return '';
+  }
+  return dayjs(date).format(format);
 };
 
 /** 格式化为日期+时间格式 */

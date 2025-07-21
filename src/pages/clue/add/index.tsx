@@ -1,9 +1,10 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { useLoad } from '@tarojs/taro';
+import Taro, { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import { saveOrUpdate } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -41,6 +42,15 @@ const Page: React.FC = () => {
             if (item.name === '1104000,follow_content') {
               schemaItem.title = '';
               schemaItem['x-component-props']!.placeholder = '跟进任务内容';
+            }
+            if (item.name === '1104000,follow_up') {
+              schemaItem['x-component-props']!.selectMode = 'jump';
+              schemaItem['x-component-props']!.selectConfig = {
+                title: '选择跟进人员',
+                url: '/employee/pages',
+                pageUrl: '/pages/common/select-personnel/index',
+                name: '1104000,follow_up'
+              };
             }
             schemaItem['x-reactions'] = {
               dependencies: {
@@ -82,11 +92,17 @@ const Page: React.FC = () => {
             name: 'notifyPersons',
             title: '通知人员',
             'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
+            'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
             'x-component': 'Select.Multi',
             'x-component-props': {
               placeholder: '请选择',
-              selectMode: 'jump'
+              selectMode: 'jump',
+              selectConfig: {
+                title: '选择',
+                url: '/employee/pages',
+                pageUrl: '/pages/common/select-personnel/index',
+                name: 'notifyPersons'
+              }
             },
             'x-validator': [],
             'x-index': 2,
@@ -121,7 +137,7 @@ const Page: React.FC = () => {
       const leadsInfoExtJson: any = [];
       const contactsInfoExtJson: any = [];
       const followTaskInfoExtJson: any = [];
-      const fixedField = ['isCreateLastFollow', 'followContent', 'followTime', 'followUpId', 'notifyPersons'];
+      const fixedField = ['isCreateLastFollow', 'notifyPersons'];
       schema.forEach((item) => {
         if (item.blockCode === 1101000 && !item.isSystem && !fixedField.includes(item.name as string)) {
           leadsInfoExtJson.push({
@@ -142,6 +158,7 @@ const Page: React.FC = () => {
           });
         }
       });
+
       const params = {
         leadsInfo: {
           companyName: result['1101000,company_name'] || '',
@@ -156,11 +173,14 @@ const Page: React.FC = () => {
           email: result['1102000,email'] || '',
           extJson: JSON.stringify(contactsInfoExtJson)
         },
-        followTaskInfo: {
-          followContent: result['followContent'] || '',
-          followTime: result['followTime'],
-          followUpId: result['followUpId'],
-          followUpName: result['followUpName'],
+        followTaskInfo: {}
+      };
+      if (result['isCreateLastFollow']) {
+        params.followTaskInfo = {
+          followContent: result['1104000,task_content'] || '',
+          followTime: result['1104000,follow_time'] || '',
+          followUpId: result['1104000,follow_up']?.[0]?.dataKey,
+          followUpName: result['1104000,follow_up']?.[0]?.dataValue,
           isCreateLastFollow: result['isCreateLastFollow'] ? 1 : 0,
           notifyPersons: result['notifyPersons']?.map((item: any) => {
             return {
@@ -169,9 +189,15 @@ const Page: React.FC = () => {
             };
           }),
           extJson: JSON.stringify(followTaskInfoExtJson)
-        }
-      };
-      const res = await saveOrUpdate(params);
+        };
+      }
+      await saveOrUpdate(params);
+      Taro.showToast({
+        title: '保存成功',
+        icon: 'none'
+      });
+      setData('clueNeedRefresh', {});
+      Taro.navigateBack();
     } catch (error) {
       console.info(error);
     }
@@ -179,7 +205,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ isCreateLastFollow: true }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

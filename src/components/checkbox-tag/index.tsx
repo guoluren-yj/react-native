@@ -68,22 +68,24 @@ const Component: React.FC<ComponentProps> = (props) => {
               }}
               selected={value.includes(item[fieldName.valueName])}
               onChange={(selected: boolean) => {
+                let newValue: any = [];
                 if (isMultiple) {
-                  console.log('selected', selected);
                   setValue((prev) => {
-                    const newValue = selected
+                    newValue = selected
                       ? [...prev, item[fieldName.valueName]]
                       : prev.filter((v) => v !== item[fieldName.valueName]);
-                    onChange?.([...newValue]);
                     return newValue;
                   });
                 } else {
                   if (item[fieldName.valueName] === value[0]) {
-                    setValue([]);
+                    newValue = [];
+                    setValue(newValue);
                   } else {
-                    setValue([item[fieldName.valueName]]);
+                    newValue = [item[fieldName.valueName]];
+                    setValue(newValue);
                   }
                 }
+                onChange?.([...newValue]);
               }}
               {...uiProps}
             >

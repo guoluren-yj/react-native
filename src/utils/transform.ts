@@ -43,6 +43,8 @@ type TransferDataType = {
   selectResult: any;
   selectPageData: SelectPageDataType;
   selectValue: SelectValueType | null;
+  clueFilter: any;
+  clueNeedRefresh: any;
 };
 
 type Keys = keyof TransferDataType;
@@ -50,7 +52,9 @@ type Keys = keyof TransferDataType;
 const transferData: TransferDataType = {
   selectResult: null,
   selectPageData: null,
-  selectValue: null
+  selectValue: null,
+  clueFilter: null,
+  clueNeedRefresh: null
 };
 
 export const setData = (key: Keys, data: any) => {

@@ -223,49 +223,60 @@ const Component: React.FC<ComponentProps> = (props) => {
           <View>
             <Form.Item
               styles={{
-                Arrow: {
-                  color: mergeTheme.colorGray6,
-                  marginLeft: 0
-                },
                 Line: {
-                  borderBottomColor: !!schemaRow?.['x-decorator-props']?.help
-                    ? mergeTheme.colorWhite
-                    : mergeTheme.colorGray4
-                },
-                error: {
-                  textAlign: 'right'
+                  borderBottomColor: mergeTheme.colorWhite
                 }
               }}
-              label={schemaRow.title}
-              labelStyle={{
-                marginRight: pxTransformNumber(20)
-              }}
-              // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
-              name={schemaRow.name}
-              key={schemaRow.name}
-              validateFirst
-              arrow={
-                (schemaRow['x-component'].includes('Select') || schemaRow['x-component'].includes('Picker.Area')) &&
-                schemaRow['x-component'] !== 'Select.Star'
-                  ? 'horizontal'
-                  : ''
-              }
-              rules={schemaRow['x-validator'] ?? []}
-              align='top'
-              noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
-              dependencies={
-                schemaRow['x-reactions']?.dependencies?.source
-                  ? [schemaRow['x-reactions']?.dependencies?.source]
-                  : undefined
-              }
-              normalize={normalizeFn}
-              hidden={middlewareReactionsVisible(schemaRow) ?? false}
-              {...schemaRow?.['x-decorator-props']}
-              help={undefined}
+              shouldUpdate
             >
-              {formComponent}
+              {() => (
+                <Form.Item
+                  styles={{
+                    Arrow: {
+                      color: mergeTheme.colorGray6,
+                      marginLeft: 0
+                    },
+                    Line: {
+                      borderBottomColor: !!schemaRow?.['x-decorator-props']?.help
+                        ? mergeTheme.colorWhite
+                        : mergeTheme.colorGray4
+                    },
+                    error: {
+                      textAlign: 'right'
+                    }
+                  }}
+                  // dependencies={
+                  //   schemaRow['x-reactions']?.dependencies?.source
+                  //     ? [schemaRow['x-reactions']?.dependencies?.source]
+                  //     : undefined
+                  // }
+                  label={schemaRow.title}
+                  labelStyle={{
+                    marginRight: pxTransformNumber(20)
+                  }}
+                  // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
+                  name={schemaRow.name}
+                  key={schemaRow.name}
+                  validateFirst
+                  arrow={
+                    (schemaRow['x-component'].includes('Select') || schemaRow['x-component'].includes('Picker.Area')) &&
+                    schemaRow['x-component'] !== 'Select.Star'
+                      ? 'horizontal'
+                      : ''
+                  }
+                  rules={schemaRow['x-validator'] ?? []}
+                  align='top'
+                  noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
+                  normalize={normalizeFn}
+                  hidden={middlewareReactionsVisible(schemaRow) ?? false}
+                  {...schemaRow?.['x-decorator-props']}
+                  help={undefined}
+                >
+                  {formComponent}
+                </Form.Item>
+              )}
             </Form.Item>
-            {!!schemaRow?.['x-decorator-props']?.help && (
+            {!!schemaRow?.['x-decorator-props']?.help && !middlewareReactionsVisible(schemaRow) && (
               <View className='text-hint pl-32 mb-20'>{schemaRow['x-decorator-props'].help}</View>
             )}
           </View>
