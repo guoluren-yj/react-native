@@ -1,4 +1,4 @@
-import { validatorEmail, validatorPhone } from '@/utils/validate';
+import { validatorEmail, validatorPhone, validatorStringMinMax } from '@/utils/validate';
 
 type ComponentType = API.Common.SchemaConfig['x-component'];
 
@@ -17,7 +17,7 @@ const FILTER_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   91: 'Input.Mail'
 };
 
-/** 表单配置映射组件 */
+/** 新建/编辑表单配置映射组件 */
 const FORM_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   1: 'Input',
   5: 'Input.TextArea',
@@ -68,11 +68,11 @@ const formatComponentProps = (
     data['x-component-props'].maxLength = item.fieldMax;
   }
 
-  // <================ 详情表单特殊处理 =================>
+  // <================ 详情特殊处理 =================>
   if (mode === 'listItem' && data['x-component-props']) {
   }
 
-  // <================ 筛选表单特殊处理 =================>
+  // <================ 筛选特殊处理 =================>
   if (mode === 'filter' && data['x-component-props']) {
     // 筛选下拉单选需要跳转页面的特殊处理
     if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'url') {
@@ -89,12 +89,12 @@ const formatComponentProps = (
     }
   }
 
-  // <================ 通用表单特殊处理 =================>
+  // <================ 新建/编辑表单特殊处理 =================>
   if (mode === 'form' && data['x-component-props']) {
     if (item.fieldCode.includes('company_name')) {
       data['x-component'] = 'Input.Duplicate';
-      data['x-component-props'].reqUrl = '';
-      data['x-component-props'].reqParams = {};
+      data['x-component-props'].reqUrl = '/tenantLeads/checkDuplicate/';
+      data['x-component-props'].reqField = 'companyName';
     }
 
     if ([20].includes(item.fieldType) && data['x-component-props'].metaType === 'star') {
@@ -121,19 +121,26 @@ const formatValidator = (
   // 手机号
   if ([90].includes(item.fieldType)) {
     data['x-validator']?.push({
-      validator: validatorPhone
+      validator: validatorPhone()
     });
   }
 
   // 邮箱
   if ([91].includes(item.fieldType)) {
     data['x-validator']?.push({
-      validator: validatorEmail
+      validator: validatorEmail()
     });
   }
 
-  // <================ 通用表单特殊处理 =================>
-  if (mode === 'form') {
+  // <================ 新建/编辑表单特殊处理 =================>
+  if (mode === 'form' && data['x-validator']) {
+    if (data['x-component'].includes('Input') && item.fieldMin && item.fieldMax) {
+      const min = item.fieldMin;
+      const max = item.fieldMax;
+      data['x-validator']?.push({
+        validator: validatorStringMinMax(min, max)
+      });
+    }
   }
 };
 
@@ -149,6 +156,7 @@ export const fieldToSchema = (
         moduleCode: parentConfig.moduleCode,
         blockCode: parentConfig.blockCode,
         blockName: parentConfig.blockName,
+        isSystem: parentConfig.isSystem,
         name: `${parentConfig.blockCode},${item.fieldCode}`,
         title: item.fieldName || '',
         'x-decorator': 'FormItem',
@@ -198,4 +206,13 @@ export const flatSchema = (schema: API.Common.SchemaConfig[]) => {
 /** 过滤空区块 */
 export const filterEmptyBlock = (schema: API.Common.SchemaConfig[]) => {
   return schema?.filter((item) => item.properties?.length) ?? [];
+};
+
+/** 获取字段和Schema配置映射 */
+export const getFieldSchemaMap = (schema: API.Common.SchemaConfig[]) => {
+  const formatSchema: Recordable<API.Common.SchemaConfig> = {};
+  flatSchema(schema)?.forEach((item) => {
+    formatSchema[item.name] = item;
+  });
+  return formatSchema;
 };

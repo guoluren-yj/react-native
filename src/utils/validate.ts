@@ -18,19 +18,34 @@ export const EMAIL =
 export const DECIMALS = /^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)?)$/;
 
 /** 校验器-手机号 */
-export const validatorPhone = (rule: any, value: any) => {
-  if (!PHONE.test(value)) {
-    return Promise.reject('请输入正确的手机号');
-  } else {
-    return Promise.resolve();
-  }
+export const validatorPhone = (tip = '请输入正确的手机号') => {
+  return (rule: any, value: any) => {
+    if (!PHONE.test(value)) {
+      return Promise.reject(tip);
+    } else {
+      return Promise.resolve();
+    }
+  };
 };
 
 /** 校验器-邮箱 */
-export const validatorEmail = (rule: any, value: any) => {
-  if (!EMAIL.test(value)) {
-    return Promise.reject('请输入正确的邮箱');
-  } else {
-    return Promise.resolve();
-  }
+export const validatorEmail = (tip = '请输入正确的邮箱') => {
+  return (rule: any, value: any) => {
+    if (!EMAIL.test(value)) {
+      return Promise.reject(tip);
+    } else {
+      return Promise.resolve();
+    }
+  };
+};
+
+/** 校验器-字符串位数 */
+export const validatorStringMinMax = (min = 0, max = 0, tip = '') => {
+  return (rule: any, value: any) => {
+    if ((min !== 0 && value?.length < min) || (max !== 0 && value?.length > max)) {
+      return Promise.reject(tip || `长度需在${min}-${max}字`);
+    } else {
+      return Promise.resolve();
+    }
+  };
 };

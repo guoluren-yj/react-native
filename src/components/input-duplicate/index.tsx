@@ -19,13 +19,14 @@ type ComponentProps = {
   defaultValue?: ValueType;
   placeholder?: string;
   reqUrl?: string;
+  reqField?: string;
   reqParams?: string;
   uiProps?: InputProps;
   onChange?: (value: ValueType) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { placeholder = '请输入', uiProps = {}, reqUrl = '', reqParams = {}, onChange } = props;
+  const { placeholder = '请输入', uiProps = {}, reqUrl = '', reqField = '', reqParams = {}, onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -35,7 +36,14 @@ const Component: React.FC<ComponentProps> = (props) => {
   /** 查重 */
   const handleCheckDuplicate = async () => {
     try {
-      const res = await fetchApi('POST', reqUrl, reqParams);
+      const res = await fetchApi('POST', reqUrl, {
+        [reqField]: value,
+        ...reqParams
+      });
+      Taro.showToast({
+        title: '未查询到相同客户',
+        icon: 'none'
+      });
     } catch (error) {
       console.info(error);
     }
