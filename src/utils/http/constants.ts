@@ -12,7 +12,7 @@ export const MAIN_MIME = 'application/json';
 
 /** 自定义服务域名 */
 export enum CustomHost {
-  Local = 'http://116.62.125.249:18080',
+  Local = 'http://precrm.viphrm.com',
   MossSmarthr = 'http://presmarthr.viphrm.com',
   MossRecruit = 'http://prerecruit.viphrm.com'
 }
@@ -21,7 +21,8 @@ export enum CustomHost {
 export enum CustomService {
   Crm = '/crm/server',
   MossSmarthr = '/api',
-  MossRecruit = '/home-server'
+  MossRecruit = '/home-server',
+  PermissionServer = '/permissionServer'
 }
 
 /** 业务 code */

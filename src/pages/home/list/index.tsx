@@ -5,11 +5,14 @@ import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, StyleSheet } from 'react-native';
+import { FlatList, Platform, StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
+
+import { queryTaskCalendarByHomePage } from '@/services/home';
 
 import CalendarView from '../list/components/calender';
 import DrawerContent from '../list/components/drawer-content';
@@ -17,6 +20,7 @@ import Agreement from './components/agreement';
 import DragButton from './components/drag-button';
 import Empty from './components/empty';
 import HomeItem from './components/home-item';
+import Alert from '@/components/alert';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 import EmptyIcon from '@/assets/images/home_empty.png';
@@ -34,39 +38,89 @@ const ThemeColor = mergeTheme.colorBrand6;
 const Home = () => {
   const { statusBarHeight } = useWindowInfo();
 
-  const TopHeight =
-    Platform.OS === 'ios' ? statusBarHeight - Number(pxTransform(15)) : statusBarHeight - Number(pxTransform(55));
-
   const [visible, setVisible] = useState<boolean>(false);
   const [visibleAgreement, setVisibleAgreement] = useState<boolean>(false);
   const [selectedTab, setSelectedTab] = useState<number>(0);
   const loginShowRef = useRef<boolean>(false);
+  const [loginVisible, setLoginVisible] = useState<boolean>(false);
 
   useDidShow(() => {
     checkLogin();
   });
 
+  /** 是否下拉loading */
+  const [refreshing, setRefreshing] = useState(false);
+
+  /** 加载列表 */
+  const loadHomeList = async (params: any) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryTaskCalendarByHomePage({ ...params });
+      // return {
+      //   total: res?.data?.totalCount ?? 0,
+      //   totalPages: res?.data?.totalPages ?? 0,
+      //   list: params.pageIndex === 1 ? [...res?.data?.records] : [...homeData, ...res?.data?.records]
+      // };
+      return {
+        total: 7,
+        totalPages: 1,
+        list: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 }, { id: 8 }, { id: 9 }]
+      };
+    } catch (error) {
+      console.info(error);
+      return Promise.reject();
+    } finally {
+      Taro.hideLoading();
+      setRefreshing(false);
+    }
+  };
+
+  /** 层级表格 */
+  const {
+    loading: loading,
+    tableData: homeData,
+    pagination: cluePagination,
+    onReload: homeReload,
+    onPageChange: pageChange,
+    onShowSizeChange: clueShowSizeChange
+  } = useSearchTable({
+    service: loadHomeList
+  });
+
+  /** 下拉刷新 */
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    homeReload();
+  };
+
+  /** 上拉加载 */
+  const handleLoad = () => {
+    if (loading) {
+      return;
+    }
+    const nextPage = (cluePagination.current ?? 0) + 1;
+    if (nextPage > (cluePagination?.totalPages ?? 0)) {
+      Taro.showToast({
+        icon: 'none',
+        title: '没有更多'
+      });
+      return;
+    }
+    pageChange(nextPage);
+  };
+
   const checkLogin = async () => {
     try {
       await getStorage(StorageKeys.AppFirst);
       try {
+        // await getStorage(StorageKeys.Cid);
         await getStorage(StorageKeys.Token);
       } catch {
         if (loginShowRef.current) {
           return;
         }
         loginShowRef.current = true;
-        Taro.showModal({
-          title: '账号未登录请登录!',
-          content: '',
-          confirmColor: mergeTheme.colorBrand6,
-          showCancel: false,
-          success: function (res) {
-            if (res.confirm) {
-              redirectToLogin();
-            }
-          }
-        });
+        setLoginVisible(true);
       }
     } catch {
       setVisibleAgreement(true);
@@ -74,6 +128,7 @@ const Home = () => {
   };
 
   const redirectToLogin = () => {
+    setLoginVisible(false);
     Taro.redirectTo({
       url: '/pages/user/account/login/index'
     });
@@ -81,7 +136,7 @@ const Home = () => {
 
   const TopView = () => {
     return (
-      <View className={`${styles['page-box__header']} line-bottom`} style={{ marginTop: TopHeight }}>
+      <View className={`${styles['page-box__header']} line-bottom`}>
         <View className={`${styles['page-box__header-image']}`} onClick={() => setVisible(true)}>
           <Image className={`${styles['page-box__header-image']}`} src={HomeCompanyIcon} />
         </View>
@@ -128,28 +183,25 @@ const Home = () => {
 
   return (
     <View style={pageStyles.container}>
-      <View style={pageStyles.mainContainer}>
+      <View style={{ ...pageStyles.mainContainer, paddingTop: statusBarHeight }}>
         <View className={styles['page-box']}>
           <TopView />
-          <ScrollView
-            className={styles['page']}
-            style={{
-              marginTop: Number(pxTransform(88)) + TopHeight
-            }}
-          >
+          <View className={styles['page']}>
             <TabView />
             <CalendarView />
             <View className={styles['page__list']}>
-              <HomeItem />
-              <HomeItem />
-              <HomeItem />
-              <HomeItem /> <HomeItem />
-              <HomeItem /> <HomeItem />
-              <HomeItem /> <HomeItem />
-              <HomeItem />
+              <FlatList
+                data={homeData}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => <HomeItem key={item.id} row={item} />}
+                refreshing={refreshing}
+                onEndReached={handleLoad}
+                onRefresh={handleRefresh}
+                ListEmptyComponent={<Empty src={EmptyIcon} title='今天还没有安排日程哦' />}
+                showsVerticalScrollIndicator={false}
+              />
             </View>
-            <Empty src={EmptyIcon} title='今天还没有安排日程哦' />
-          </ScrollView>
+          </View>
           <DrawerContent visible={visible} onClose={() => setVisible(false)} />
           <Agreement
             visible={visibleAgreement}
@@ -160,6 +212,19 @@ const Home = () => {
               }
             }}
           />
+          {loginVisible && (
+            <Alert
+              content='账号未登录请登录'
+              footerButtons={[
+                {
+                  text: '确定',
+                  onPress: () => {
+                    redirectToLogin();
+                  }
+                }
+              ]}
+            />
+          )}
         </View>
       </View>
       <DragButton />
@@ -182,6 +247,6 @@ const pageStyles = StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    backgroundColor: '#000'
+    backgroundColor: '#fbfbfb'
   }
 });

@@ -1,23 +1,32 @@
-import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
+import { WebView } from 'react-native-webview';
 
+import { SERVICE_H5_DOMAIN } from '@/constants/application';
 import { StorageKeys, setStorage } from '@/utils/storage';
 
+const webUrl = `${SERVICE_H5_DOMAIN}/#/pages/login/index`;
+
 const Login = () => {
+  const onMessage = async (res: any) => {
+    const loginData = JSON.parse(res.nativeEvent?.data);
+    console.log('loginData', loginData);
+    if (loginData) {
+      await setStorage(StorageKeys.Token, loginData.token);
+      Taro.navigateTo({
+        url: `pages/user/company/change/index`
+      });
+    }
+  };
+
   return (
-    <View>
-      <View
-        style={{ width: 100, height: 100, backgroundColor: 'red', marginTop: 100 }}
-        onClick={async () => {
-          await setStorage(StorageKeys.Token, '1');
-          Taro.reLaunch({
-            url: '/pages/home/list/index'
-          });
-        }}
-      >
-        <Text>点我进首页</Text>
-      </View>
-    </View>
+    <WebView
+      source={{
+        uri: webUrl
+      }}
+      originWhitelist={['*']}
+      javaScriptEnabled
+      onMessage={onMessage}
+    />
   );
 };
 export default Login;

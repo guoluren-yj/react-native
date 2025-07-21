@@ -1,3 +1,5 @@
+import { SERVICE_UPLOAD_DOMAIN } from '@/constants/application';
+
 import { StorageKeys, getStorage } from './storage';
 
 type File = {
@@ -20,7 +22,7 @@ export const uploadFile = async (
       type: 'multipart/form-data'
     });
     const token = await getStorage(StorageKeys.Token);
-    const url = `${process.env.TARO_APP_UPLOAD_API}/filemanager/upload`;
+    const url = `${SERVICE_UPLOAD_DOMAIN}/filemanager/upload`;
     fetch(url, {
       method: 'POST',
       body: formData,

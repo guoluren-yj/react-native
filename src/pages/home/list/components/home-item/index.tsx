@@ -8,7 +8,12 @@ const MapStatus = {
   1: '#18be6b',
   2: '#f33f3f'
 };
-const HomeItem = () => {
+type ComponentProps = {
+  row: any;
+};
+
+const Component: React.FC<ComponentProps> = (props) => {
+  const { row } = props;
   return (
     <View className={`${styles['home-item']} line-bottom`}>
       <View className={styles['home-item__top']}>
@@ -42,4 +47,4 @@ const HomeItem = () => {
   );
 };
 
-export default HomeItem;
+export default Component;

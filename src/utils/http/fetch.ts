@@ -44,6 +44,9 @@ export const fetchApi = <T>(
       data,
       ...opts,
       success: (res) => {
+        if (process.env.TARO_APP_ENV === 'development') {
+          console.log(url, JSON.stringify(res.data));
+        }
         // http服务异常
         if (res.statusCode !== HTTP_CODE.SUCCESS) {
           Taro.showToast({

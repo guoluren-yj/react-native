@@ -27,5 +27,9 @@ declare namespace NodeJS {
     TARO_APP_ENV: 'development' | 'staging' | 'production';
     /** app默认接口域名 */
     TARO_APP_API: string;
+    /** app文件服务域名 */
+    TARO_APP_UPLOAD_API: string;
+    /** appH5域名 */
+    TARO_APP_H5_API: string;
   }
 }

@@ -1,7 +1,5 @@
 .page-box {
-  background-color: white;
-  position: relative;
-  overflow: hidden;
+  flex: 1;
 
   &__header {
     padding: 0 28px 0 32px;
@@ -11,11 +9,6 @@
     align-items: center;
     height: 88px;
     background-color: $color-white;
-    position: absolute;
-    z-index: 999;
-    top: 0;
-    left: 0;
-    right: 0;
 
     &-image {
       width: 72px;
@@ -31,6 +24,7 @@
   }
 }
 .page {
+  flex: 1;
   background-color: #fbfbfb;
   &__tab {
     padding: 22px 32px;
@@ -93,7 +87,7 @@
   }
 
   &__list {
-    background-color: white;
+    background-color: fbfbfb;
     padding: 0 32px;
   }
 }
