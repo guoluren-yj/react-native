@@ -98,7 +98,7 @@ const formatComponentProps = (
   if (mode === 'form' && data['x-component-props']) {
     if (item.fieldCode.includes('company_name')) {
       data['x-component'] = 'Input.Duplicate';
-      data['x-component-props'].reqUrl = '/tenantLeads/checkDuplicate/';
+      data['x-component-props'].reqUrl = '/tenantLeads/checkDuplicate';
       data['x-component-props'].reqField = 'companyName';
     }
 
