@@ -20,6 +20,9 @@ export const DECIMALS = /^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)
 /** 校验器-手机号 */
 export const validatorPhone = (tip = '请输入正确的手机号') => {
   return (rule: any, value: any) => {
+    if (!value) {
+      return Promise.resolve();
+    }
     if (!PHONE.test(value)) {
       return Promise.reject(tip);
     } else {
@@ -31,6 +34,9 @@ export const validatorPhone = (tip = '请输入正确的手机号') => {
 /** 校验器-邮箱 */
 export const validatorEmail = (tip = '请输入正确的邮箱') => {
   return (rule: any, value: any) => {
+    if (!value) {
+      return Promise.resolve();
+    }
     if (!EMAIL.test(value)) {
       return Promise.reject(tip);
     } else {
