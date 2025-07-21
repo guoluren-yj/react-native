@@ -68,9 +68,9 @@ const Component: React.FC<ComponentProps> = (props) => {
   };
 
   const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
-    if (!middlewareReactionsVisible(schemaRow)) {
-      return null;
-    }
+    // if (!middlewareReactionsVisible(schemaRow)) {
+    //   return null;
+    // }
 
     let formComponent = null;
     let normalizeFn = (currentValue: any) => {
@@ -95,6 +95,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         <SelectTag
           textAlign='right'
           noStyle
+          name={schemaRow?.name}
           {...schemaRow['x-component-props']}
           uiProps={schemaRow['ui-component-props']}
           isMultiple={schemaRow['x-component']?.includes('Multi')}

@@ -19,6 +19,7 @@ import styles from './index.module.scss';
 type ValueType = Recordable[];
 
 type ComponentProps = {
+  name?: string | number;
   value?: ValueType;
   defaultValue?: ValueType;
   title?: string;
@@ -39,6 +40,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const {
+    name,
     title = '',
     placeholder = '请选择',
     fieldName = { keyName: 'dataValue', valueName: 'dataKey' },
@@ -71,8 +73,12 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   /** 选择 */
   const handleSelect = () => {
+    console.log('selectMode123', selectMode, selectConfig);
     if (selectMode === 'jump' && selectConfig?.pageUrl) {
-      setData('selectPageData', selectConfig);
+      setData('selectPageData', {
+        defaultValue: value,
+        ...selectConfig
+      });
       Taro.navigateTo({
         url: selectConfig.pageUrl
       });
@@ -88,9 +94,12 @@ const Component: React.FC<ComponentProps> = (props) => {
   useDidShow(() => {
     const newValue: any = getData('selectValue');
     if (newValue) {
+      console.log('newValue===>', newValue, name);
       const copy = JSON.parse(JSON.stringify(newValue));
-      onChange?.([...copy.selectList]);
-      resetData('selectValue');
+      if (copy.selectPageData.name === name) {
+        onChange?.([...copy.selectList]);
+        resetData('selectValue');
+      }
     }
   });
 

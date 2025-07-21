@@ -126,7 +126,12 @@ const Page: React.FC = () => {
 
         <View className={styles['page__total']}>
           <View>共3923条</View>
-          <View className='flex flex-row items-center'>
+          <View
+            className='flex flex-row items-center'
+            onClick={() => {
+              Taro.navigateTo({ url: '/pages/client/add/index' });
+            }}
+          >
             <Icon name='plus-circle' color={mergeTheme.color_icon_base} size={18} />
             <View className='text-line-2 fs-28 ml-10'>客户</View>
           </View>
