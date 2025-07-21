@@ -6,7 +6,7 @@ const localToken =
     ? '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo'
     : '';
 /** 本地cid */
-const localCid = process.env.TARO_APP_ENV === 'development' ? '288572' : '';
+const localCid = process.env.TARO_APP_ENV === 'development' ? '201267' : '';
 
 let TOKEN_CODE = '';
 let CID_CODE = '';

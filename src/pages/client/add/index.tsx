@@ -48,7 +48,7 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择',
+                  title: '选择人员',
                   url: '/employee/pages',
                   pageUrl: '/pages/common/client-identity/index',
                   name: 'sysIdentityConfigIds'
@@ -68,10 +68,12 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择',
-                  url: '/employee/pages',
+                  title: '选择客户',
+                  url: '/tenantCustomer/queryTenantCustomerPage/11',
                   pageUrl: '/pages/common/select-personnel/index',
-                  name: 'principalUserId'
+                  name: 'principalUserId',
+                  customHost: 'Local',
+                  customService: 'Crm'
                 }
               },
               'x-validator': [],

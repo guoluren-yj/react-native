@@ -37,15 +37,17 @@ export default (props: { search?: Boolean; row?: any }) => {
         <View className='flex flex-row justify-between mb-10'>
           <View className='font-bold fs-32 text-line-1'>{row?.companyName}</View>
           <View>
-            <Text>初步意向</Text>
+            <Text>{getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}</Text>
           </View>
         </View>
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row justify-between mb-10'>
             <Text>最后跟进：</Text>
-            <Text>{row?.lastFollowTimeStart}</Text>
+            <Text>{row?.lastFollowTime}</Text>
           </View>
-          <View className='mb-10'>{/* <Text>{getTextByDict(row?.companyType)}</Text> */}</View>
+          <View className='mb-10'>
+            <Text>{getTextByDict(fullDict['crm.company.type'], `${row?.companyType || ''}`)}</Text>
+          </View>
         </View>
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row justify-between mb-10'>
