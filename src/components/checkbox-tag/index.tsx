@@ -69,6 +69,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               selected={value.includes(item[fieldName.valueName])}
               onChange={(selected: boolean) => {
                 if (isMultiple) {
+                  console.log('selected', selected);
                   setValue((prev) => {
                     const newValue = selected
                       ? [...prev, item[fieldName.valueName]]

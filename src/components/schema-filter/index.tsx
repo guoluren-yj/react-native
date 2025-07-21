@@ -98,6 +98,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       formComponent = (
         <SelectTag
           {...schemaRow['x-component-props']}
+          name={schemaRow?.name}
           uiProps={schemaRow['ui-component-props']}
           isMultiple={schemaRow['x-component']?.includes('Multi')}
         />

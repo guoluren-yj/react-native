@@ -64,9 +64,10 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '指定人员',
+                  title: '选择指定人员',
+                  url: '/employee/pages',
                   pageUrl: '/pages/common/select-personnel/index',
-                  url: ''
+                  name: 'searchUserIds'
                 }
               }
             },

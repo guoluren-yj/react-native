@@ -4,7 +4,7 @@ import Taro from '@tarojs/taro';
 
 import styles from './index.module.scss';
 
-export default (props: { search?: Boolean }) => {
+export default (props: { search?: Boolean; row?: any }) => {
   return (
     <View
       className='flex flex-col'

@@ -47,7 +47,7 @@ declare namespace API {
       }>;
       contactsInfo: Partial<{
         name: string;
-        roleType: number;
+        roleType: string;
         phone: string;
         email: string;
         extJson: string;

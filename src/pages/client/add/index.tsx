@@ -1,11 +1,11 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { useLoad } from '@tarojs/taro';
+import Taro, { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
-import { saveOrUpdate } from '@/services/clue';
+import { saveOrUpdate } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
@@ -30,8 +30,92 @@ const Page: React.FC = () => {
         isEnable: 1,
         invertBlockCode: '1209000,1208000,1207000,1206000,1205000,1204000'
       });
+      const filterEmptyBlockSchema = filterEmptyBlock(blockToSchema(res.data.records, 'form'));
+      const customSchemaFeild: any[] = [
+        {
+          // 对应区块的name
+          blockCode: 1201000,
+          // 需要新增的字段
+          feild: [
+            {
+              name: 'sysIdentityConfigIds',
+              title: '客户身份',
+              type: 'Array<string | number>',
+              'x-decorator': 'FormItem',
+              'x-decorator-props': { required: true },
+              'x-component': 'Select.Single',
+              'x-component-props': {
+                placeholder: '请选择',
+                selectMode: 'jump',
+                selectConfig: {
+                  title: '选择',
+                  url: '/employee/pages',
+                  pageUrl: '/pages/common/client-identity/index',
+                  name: 'sysIdentityConfigIds'
+                }
+              },
+              'x-validator': [],
+              'x-index': 2,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
+              }
+            },
+            {
+              name: 'principalUserId',
+              title: '归属人员',
+              type: 'Array<string | number>',
+              'x-decorator': 'FormItem',
+              'x-decorator-props': { required: true },
+              'x-component': 'Select.Single',
+              'x-component-props': {
+                placeholder: '请选择',
+                selectMode: 'jump',
+                selectConfig: {
+                  title: '选择',
+                  url: '/employee/pages',
+                  pageUrl: '/pages/common/select-personnel/index',
+                  name: 'principalUserId'
+                }
+              },
+              'x-validator': [],
+              'x-index': 2,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ];
       const newSchema: API.Common.SchemaConfig[] = [
-        ...filterEmptyBlock(blockToSchema(res.data.records, 'form')),
+        ...filterEmptyBlockSchema.map((schemaItem) => {
+          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === schemaItem.name);
+          return {
+            ...schemaItem,
+            properties: [...(schemaItem?.properties || []), ...(obj?.feild || [])]
+          };
+        }),
         {
           name: 'follow',
           title: '跟进任务',
@@ -51,7 +135,7 @@ const Page: React.FC = () => {
               'x-index': 0
             },
             {
-              name: 'followContent',
+              name: 'taskContent',
               title: '',
               type: 'string',
               'x-decorator': 'FormItem',
@@ -101,7 +185,7 @@ const Page: React.FC = () => {
               }
             },
             {
-              name: 'followUpId',
+              name: 'taskFollowUserId',
               title: '跟进人员',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
@@ -114,7 +198,7 @@ const Page: React.FC = () => {
                   title: '选择',
                   url: '/employee/pages',
                   pageUrl: '/pages/common/select-personnel/index',
-                  name: 'followUpId'
+                  name: 'taskFollowUserId'
                 }
               },
               'x-validator': [],
@@ -135,7 +219,7 @@ const Page: React.FC = () => {
               }
             },
             {
-              name: 'notifyPersons',
+              name: 'notifyUserList',
               title: '通知人员',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
@@ -143,8 +227,12 @@ const Page: React.FC = () => {
               'x-component': 'Select.Multi',
               'x-component-props': {
                 placeholder: '请选择',
-                payload: {
-                  selectMode: 'jump'
+                selectMode: 'jump',
+                selectConfig: {
+                  title: '选择',
+                  url: '/employee/pages',
+                  pageUrl: '/pages/common/select-personnel/index',
+                  name: 'notifyUserList'
                 }
               },
               'x-validator': [],
@@ -176,63 +264,94 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
+      console.log('result===>', result);
       const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
-      const leadsInfoExtJson: any = [];
-      const contactsInfoExtJson: any = [];
-      const followTaskInfoExtJson: any = [];
-      const fixedField = ['isCreateLastFollow', 'followContent', 'followTime', 'followUpId', 'notifyPersons'];
+      const addCustomerCustomerJson: any = {};
+      const contactsInfoExtJson: any = {};
+      const followTaskInfoExtJson: any = {};
+      const fixedField = ['isCreateLastFollow', 'taskContent', 'followTime', 'taskFollowUserId', 'notifyUserList'];
       schema.forEach((item) => {
-        if (item.blockCode === 1101000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          leadsInfoExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
+        if (item.blockCode === 1201000 && !item.isSystem && !fixedField.includes(item.name as string)) {
+          addCustomerCustomerJson[item.name] = result[item.name] ?? null;
         }
-        if (item.blockCode === 1102000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          contactsInfoExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
+        if (item.blockCode === 1203000 && !item.isSystem && !fixedField.includes(item.name as string)) {
+          contactsInfoExtJson[item.name] = result[item.name] ?? null;
         }
-        if (item.blockCode === 1103000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          followTaskInfoExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
+        if (item.blockCode === 1203000 && !item.isSystem && !fixedField.includes(item.name as string)) {
+          followTaskInfoExtJson[item.name] = result[item.name] ?? null;
         }
       });
-      const res = await saveOrUpdate({
-        leadsInfo: {
-          companyName: result['1101000,company_name'],
-          source: result['1101000,source'],
-          status: result['1101000,status'],
-          extJson: JSON.stringify(leadsInfoExtJson)
+
+      const params = {
+        addCustomerCustomerVo: {
+          companyName: result['1201000,company_name'],
+          mnemonicName: result['1201000,mnemonic_name'],
+          companyType: result['1201000,company_type'][0]?.dataKey,
+          source: result['1201000,source'][0]?.dataKey,
+          stage: result['1201000,stage'][0]?.dataKey,
+          starRating: result['1201000,star_rating'],
+          principalUserId: result['principalUserId'][0]?.dataKey,
+          principalUserName: result['principalUserId'][0]?.dataValue,
+          sysIdentityConfigIds: result['sysIdentityConfigIds']?.map((item: any) => {
+            return item.dataKey || '';
+          }),
+          sysIdentityConfigNames: result['sysIdentityConfigIds']?.map((item: any) => {
+            return item.dataValue || '';
+          }),
+          extJson: JSON.stringify(addCustomerCustomerJson)
         },
-        contactsInfo: {
-          name: result['1102000,name'],
-          roleType: result['1102000,roleType'],
-          phone: result['1102000,phone'],
-          email: result['1102000,email'],
-          extJson: JSON.stringify(contactsInfoExtJson)
-        },
-        followTaskInfo: {
-          followContent: result['followContent'],
+        addCustomerAdditionalVo: {},
+        addCustomerTaskVo: {
+          taskContent: result['taskContent'],
           followTime: result['followTime'],
-          followUpId: result['followUpId'],
+          taskFollowUserId: result['taskFollowUserId'][0].dataKey,
+          taskFollowUserName: result['taskFollowUserId'][0].dataValue,
           followUpName: result['followUpName'],
           isCreateLastFollow: result['isCreateLastFollow'],
-          notifyPersons: result['notifyPersons']?.map((item: any) => {
+          notifyUserList: result['notifyUserList']?.map((item: any) => {
             return {
-              notifyPersonId: item.dataKey || '',
-              notifyPersonName: item.dataValue || ''
+              userId: item.dataKey || '',
+              userName: item.dataValue || ''
             };
           }),
-
-          extJson: JSON.stringify(followTaskInfoExtJson)
+          extJson: '{}'
+        },
+        addCustomerContactVo: {
+          name: result['1203000,name'],
+          phone: result['1203000,phone'],
+          email: result['1203000,email'],
+          roleType: result['1203000,role_type'][0]?.dataKey,
+          extJson: JSON.stringify(contactsInfoExtJson)
         }
+      };
+      const res = await saveOrUpdate(params);
+      console.log('res', res);
+
+      if (res.data?.createCustomer && !res?.data?.shareLeads) {
+        Taro.showToast({
+          title: '客户添加成功',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+      if (!res.data?.createCustomer && res?.data?.shareLeads) {
+        Taro.showToast({
+          title: '客户不在本公司服务范围内，已分享给指定公司服务',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+      if (res.data?.createCustomer && res?.data?.shareLeads) {
+        Taro.showToast({
+          title: '客户添加成功，已同步分享给指定公司服务',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+
+      Taro.navigateBack({
+        delta: 1
       });
-      console.log(FIELD_TO_SCHEMA, 11111111);
-      console.log(result, 222222222);
     } catch (error) {
       console.info(error);
     }
@@ -240,7 +359,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ followContent: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm defaultValue={{ taskContent: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

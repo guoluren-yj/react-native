@@ -24,7 +24,7 @@ export const fetchApi = <T>(
     'Content-Type': MAIN_MIME,
     Authorization: token,
     Mscid: cid,
-    tenantId: '1'
+    tenantId: '11'
   };
   if (!token) {
     delete headers.Authorization;

@@ -8,7 +8,7 @@ import { RefreshControl, ScrollView } from 'react-native';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
-import CardClient from '../components/card-client';
+import ListItem from '../list/components/list-item';
 
 import styles from './index.module.scss';
 
@@ -60,7 +60,7 @@ const Page: React.FC = () => {
         style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
         {list?.client?.map((item: any, idx: number) => {
-          return <CardClient key={idx} search />;
+          return <ListItem key={idx} search />;
         })}
       </ScrollView>
     );
@@ -74,7 +74,7 @@ const Page: React.FC = () => {
         style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
         {list?.clue?.map((item: any, idx: number) => {
-          return <CardClient key={idx} search />;
+          return <ListItem key={idx} search />;
         })}
       </ScrollView>
     );
