@@ -73,10 +73,10 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   /** 选择 */
   const handleSelect = () => {
-    console.log('selectMode123', selectMode, selectConfig);
     if (selectMode === 'jump' && selectConfig?.pageUrl) {
       setData('selectPageData', {
         defaultValue: value,
+        mode: isMultiple ? 'multiple' : 'single',
         ...selectConfig
       });
       Taro.navigateTo({

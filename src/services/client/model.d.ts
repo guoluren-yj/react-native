@@ -1,5 +1,5 @@
 declare namespace API {
-  namespace Clue {
+  namespace Client {
     type TenantLeadsListReq = Partial<{
       pageIndex: number;
       pageSize: number;
@@ -38,29 +38,48 @@ declare namespace API {
     >;
 
     type SaveOrUpdateReq = Partial<{
-      leadsInfo: Partial<{
-        id: number;
+      addCustomerCustomerVo: Partial<{
         companyName: string;
-        source: number;
-        status: number;
+        mnemonicName: string;
+        companyType: string;
+        stage: string;
+        starRating: string;
+        source: string;
+        sysIdentityConfigIds: string;
+        principalUserId: string;
+        principalUserName: string;
         extJson: string;
       }>;
-      contactsInfo: Partial<{
-        name: string;
-        roleType: number;
+
+      addCustomerAdditionalVo: Partial<{
+        provinceId: number;
+        provinceName: string;
+        cityId: number;
+        cityName: string;
+        areaId: number;
+        areaName: string;
+        detailedAddress: string;
+        remark: string;
+        relatedCustomerId: string;
+        extJson: string;
+      }>;
+      addCustomerContactVo: Partial<{
+        name?: string;
         phone: string;
+        email: string;
+        roleType: string;
         email: string;
         extJson: string;
       }>;
-      followTaskInfo: Partial<{
-        followContent: string;
+      addCustomerTaskVo: Partial<{
+        tenantCustomerId?: number;
+        taskContent: string;
         followTime: string;
-        followUpId: number;
-        followUpName: string;
-        isCreateLastFollow: number;
-        notifyPersons: {
-          notifyPersonId: number;
-          notifyPersonName: string;
+        taskFollowUserId: string;
+        taskFollowUserName: string;
+        notifyUserList: {
+          userId: number;
+          userName: string;
         }[];
         extJson: string;
       }>;

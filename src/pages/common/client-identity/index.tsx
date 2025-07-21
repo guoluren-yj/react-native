@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
+import { get, post } from '@/utils/http';
 import { pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
@@ -39,34 +40,42 @@ const Page: React.FC = () => {
 
   useEffect(() => {
     // 接口数据
-    const objList = [
-      {
-        label: '选项1',
-        value: '1'
-      },
-      {
-        label: '选项2',
-        value: '2'
-      },
-      {
-        label: '选项1',
-        value: '3'
-      },
-      {
-        label: '选项2',
-        value: '4'
-      }
-    ];
-    // 转为dataKey
-    const paramsData: any = objList.map((item: any) => {
-      return {
-        dataKey: item[selectPageData?.dataKey || 'dataKey'],
-        dataValue: item[selectPageData?.dataValue || 'dataValue'],
+    getList();
+    // setList(paramsData);
+  }, [selectPageData]);
+
+  function renameKeys(data: any[]) {
+    return data.map((item) => {
+      // 创建新对象，复制现有属性并重命名
+      const newItem = {
+        dataKey: item.id,
+        dataValue: item.name,
         ...item
       };
+      return newItem;
     });
-    setList(paramsData);
-  }, [selectPageData]);
+  }
+
+  const getList = async (keyWord?: string) => {
+    try {
+      Taro.showLoading({
+        title: '加载中',
+        mask: true
+      });
+      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(
+        '/sysIdentityConfig/queryAllEnableSysIdentityConfig',
+        { ...selectPageData?.params, keyWord },
+        {
+          customHost: 'Local'
+        }
+      );
+      setList(renameKeys(res?.data?.records) || []);
+      Taro.hideLoading();
+      // setRefreshing(false);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const goBack = () => {
     // 回到上一级
@@ -116,18 +125,22 @@ const Page: React.FC = () => {
           value={selectData.map((item: listType) => item.dataKey)}
           onChange={(val) => {
             const obj = list
-              .filter((item: listType) => val.includes(item.value))
+              .filter((item: listType) => val.includes(item.dataKey))
               ?.map((item: listType) => {
                 return {
-                  dataKey: item.value,
-                  dataValue: item.label
+                  dataKey: item.dataKey,
+                  dataValue: item.dataValue
                 };
               });
+            console.log('list', obj);
             setSelectData(obj);
           }}
-          options={list.map((item: listType) => {
-            return { label: item.label, value: item.value };
-          })}
+          fieldName={{
+            keyName: 'dataValue',
+            valueName: 'dataKey'
+          }}
+          isMultiple
+          options={list}
         />
       </View>
 
