@@ -57,6 +57,12 @@ const ModalPopup = (props: Props) => {
     queryGroupTreeList();
   }, [defaultSelectData]);
 
+  useEffect(() => {
+    setTimeout(() => {
+      treeViewRef?.current?.selectNodes(defaultSelectData || []);
+    }, 0);
+  }, [groupTree]);
+
   function renameKeys(data: any[]) {
     return data.map((item) => {
       // 创建新对象，复制现有属性并重命名

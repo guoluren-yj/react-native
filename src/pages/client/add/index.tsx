@@ -48,28 +48,14 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择',
+                  title: '选择人员',
                   url: '/employee/pages',
                   pageUrl: '/pages/common/client-identity/index',
                   name: 'sysIdentityConfigIds'
                 }
               },
               'x-validator': [],
-              'x-index': 2,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
+              'x-index': 2
             },
             {
               name: 'principalUserId',
@@ -82,28 +68,16 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择',
-                  url: '/employee/pages',
+                  title: '选择客户',
+                  url: '/tenantCustomer/queryTenantCustomerPage/11',
                   pageUrl: '/pages/common/select-personnel/index',
-                  name: 'principalUserId'
+                  name: 'principalUserId',
+                  customHost: 'Local',
+                  customService: 'Crm'
                 }
               },
               'x-validator': [],
-              'x-index': 2,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
+              'x-index': 2
             }
           ]
         }
@@ -264,7 +238,6 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
-      console.log('result===>', result);
       const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
       const addCustomerCustomerJson: any = {};
       const contactsInfoExtJson: any = {};
@@ -281,6 +254,7 @@ const Page: React.FC = () => {
           followTaskInfoExtJson[item.name] = result[item.name] ?? null;
         }
       });
+      console.log('result===>', result);
 
       const params = {
         addCustomerCustomerVo: {
@@ -324,6 +298,7 @@ const Page: React.FC = () => {
           extJson: JSON.stringify(contactsInfoExtJson)
         }
       };
+      console.log('params===>', params);
       const res = await saveOrUpdate(params);
       console.log('res', res);
 
@@ -359,7 +334,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ taskContent: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm defaultValue={{ isCreateLastFollow: true }} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

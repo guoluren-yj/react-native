@@ -64,8 +64,8 @@ const Page: React.FC = () => {
     return data.map((item) => {
       // 创建新对象，复制现有属性并重命名
       const newItem = {
-        dataKey: item.userId,
-        dataValue: item.realName,
+        dataKey: item.userId || item.id,
+        dataValue: item.realName || item.companyName,
         ...item
       };
       return newItem;
@@ -82,8 +82,8 @@ const Page: React.FC = () => {
         selectPageData?.url,
         { ...selectPageData?.params, keyWord },
         {
-          customHost: 'MossRecruit',
-          customService: 'MossRecruit'
+          customHost: selectPageData?.customHost ? selectPageData?.customHost : 'MossRecruit',
+          customService: selectPageData?.customService ? selectPageData?.customService : 'MossRecruit'
         }
       );
       setList(renameKeys(res?.data?.records) || []);
@@ -242,45 +242,47 @@ const Page: React.FC = () => {
                   handleClickItem(item);
                 }}
               >
-                <View className='flex flex-row justify-between items-center mb-10' style={{ width: '100%' }}>
+                <View className='flex flex-row justify-between items-center' style={{ width: '100%' }}>
                   <View className='flex flex-row'>
                     <Text
                       className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
                     >
                       {item.dataValue}
                     </Text>
-                    {idx === 0 && (
+                    {/* {idx === 0 && (
                       <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
-                    )}
+                    )} */}
                   </View>
                   {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.colorBrand6} />}
                 </View>
-                <View className='flex flex-row justify-between items-center' style={{ width: '100%' }}>
-                  <View className='flex flex-row items-center'>
-                    <Text
-                      className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                    >
-                      手机号码：
-                    </Text>
-                    <Text
-                      className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                    >
-                      {item.workMobile}
-                    </Text>
+                {(item.workMobile || item.realName) && (
+                  <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
+                    <View className='flex flex-row items-center'>
+                      <Text
+                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                      >
+                        手机号码：
+                      </Text>
+                      <Text
+                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                      >
+                        {item.workMobile}
+                      </Text>
+                    </View>
+                    <View className='flex flex-row items-center'>
+                      <Text
+                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                      >
+                        角色：
+                      </Text>
+                      <Text
+                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                      >
+                        {item.realName}
+                      </Text>
+                    </View>
                   </View>
-                  <View className='flex flex-row items-center'>
-                    <Text
-                      className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                    >
-                      角色：
-                    </Text>
-                    <Text
-                      className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                    >
-                      {item.realName}
-                    </Text>
-                  </View>
-                </View>
+                )}
               </View>
             );
           })}
