@@ -8,7 +8,7 @@ import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 
-import { tenantLeadsList } from '@/services/clue';
+import { tenantLeadsList } from '@/services/client';
 
 import ListItem from './components/list-item';
 
@@ -31,9 +31,9 @@ const Page: React.FC = () => {
       //   list: params.pageIndex === 1 ? [...res?.data?.records] : [...clueData, ...res?.data?.records]
       // };
       return {
-        total: 7,
+        total: res?.data?.totalCount,
         totalPages: 1,
-        list: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 }]
+        list: res.data?.records
       };
     } catch (error) {
       console.info(error);
