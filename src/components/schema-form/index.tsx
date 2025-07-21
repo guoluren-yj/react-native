@@ -55,23 +55,17 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   /** 处理组件间显示隐藏依赖 */
   const middlewareReactionsVisible = (schemaRow: API.Common.SchemaConfig) => {
-    if (schemaRow['x-reactions']?.fulfill?.state?.visible && schemaRow['x-reactions']?.dependencies?.source) {
-      const currentValue =
-        schemaRow['x-reactions']?.dependencies?.property === 'value'
-          ? form.getFieldValue(schemaRow['x-reactions']?.dependencies)
-          : schemaRow[schemaRow['x-reactions']?.dependencies?.property as keyof API.Common.SchemaConfig];
-      if (!schemaRow['x-reactions']?.fulfill?.state?.visible?.(currentValue)) {
-        return false;
-      }
+    const source = schemaRow['x-reactions']?.dependencies?.source;
+    const property = schemaRow['x-reactions']?.dependencies?.property;
+    const visible = schemaRow['x-reactions']?.fulfill?.state?.visible;
+    if (visible && source && property) {
+      const currentValue = property === 'value' ? form.getFieldValue(source) : null;
+      return visible?.(currentValue) ? false : true;
     }
-    return true;
+    return false;
   };
 
   const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
-    if (!middlewareReactionsVisible(schemaRow)) {
-      return null;
-    }
-
     let formComponent = null;
     let normalizeFn = (currentValue: any) => {
       return currentValue;
@@ -259,6 +253,12 @@ const Component: React.FC<ComponentProps> = (props) => {
               align='top'
               noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
               {...schemaRow?.['x-decorator-props']}
+              dependencies={
+                schemaRow['x-reactions']?.dependencies?.source
+                  ? [schemaRow['x-reactions']?.dependencies?.source]
+                  : undefined
+              }
+              hidden={middlewareReactionsVisible(schemaRow) ?? false}
               help={undefined}
             >
               {formComponent}
