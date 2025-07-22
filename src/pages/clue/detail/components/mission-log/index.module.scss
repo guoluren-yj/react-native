@@ -1,6 +1,8 @@
 .page {
+  &__card {
+  }
   &__list-item {
-    padding: $gap-32;
+    padding: $gap-24;
     background-color: $color-white;
     min-height: 200px;
     line-height: 40px;

@@ -1,68 +1,41 @@
 .page {
-  &__header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-    padding: 0 28px 0 32px;
-    height: 100px;
-    background-color: transparent;
-
-    &-title {
-      color: $color-white;
-      font-weight: 700;
-      font-size: 34px;
-    }
-  }
-
   &__info-card {
     position: relative;
     display: flex;
-    flex-direction: row;
-    background-color: #fff;
-    border-radius: 8px;
     margin: 0 24px;
-    padding: 28px 32px;
-    min-height: 340px;
+    padding: 28px 32px 8px;
+    min-height: 200px;
+    border-radius: $radius-16;
+    background-color: #fff;
 
     &-row {
       display: flex;
       flex-direction: row;
+      margin-bottom: 20px;
     }
 
     &-status {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      padding: 0 20px;
+      top: 32px;
+      right: 0;
+      border-radius: $radius-full 0 0 $radius-full;
+      padding: 0 10px 0 20px;
       height: 44px;
+      line-height: 44px;
       color: $color-green;
+      font-size: $text-24;
       background-color: $color-green-light;
     }
 
     &-btn {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
+      bottom: 28px;
+      right: 40px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      height: 44px;
+      line-height: 44px;
     }
-  }
-
-  &__info-row {
-    flex-direction: row;
-    margin-bottom: 8px;
-  }
-  &__info-label {
-    color: '#999';
-    width: 90px;
-    font-size: 28px;
-  }
-  &__info-value {
-    color: '#333';
-    font-size: 28px;
-    flex: 1;
-  }
-
-  &__footer {
   }
 }
