@@ -3,8 +3,9 @@ import Taro from '@tarojs/taro';
 import { Modal } from 'react-native';
 
 import AddClientIcon from '@/assets/images/home_add_client.png';
+import AddTaskClientIcon from '@/assets/images/home_add_cllient_task.png';
 import AddClueIcon from '@/assets/images/home_add_clue.png';
-import AddTaskIcon from '@/assets/images/home_add_task.png';
+import AddTaskClueIcon from '@/assets/images/home_add_clue_task.png';
 import FollowClientIcon from '@/assets/images/home_follow_client.png';
 import FollowClueIcon from '@/assets/images/home_follow_clue.png';
 
@@ -20,8 +21,12 @@ const Arr = [
     icon: AddClientIcon
   },
   {
-    title: '新建任务',
-    icon: AddTaskIcon
+    title: '线索任务',
+    icon: AddTaskClueIcon
+  },
+  {
+    title: '客户任务',
+    icon: AddTaskClientIcon
   },
   {
     title: '跟进线索',
@@ -51,12 +56,17 @@ const AddModal = (props: TProps) => {
         break;
       case 1:
         {
-          // Taro.navigateTo({ url: '/pages/clue/task/index' });
+          Taro.navigateTo({ url: '/pages/client/add/index' });
         }
         break;
       case 2:
         {
           Taro.navigateTo({ url: '/pages/clue/task/index' });
+        }
+        break;
+      case 3:
+        {
+          Taro.navigateTo({ url: '/pages/client/add-task/index' });
         }
         break;
 

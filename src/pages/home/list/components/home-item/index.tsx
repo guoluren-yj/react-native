@@ -1,35 +1,51 @@
+import { RootState } from '@/store';
 import { Text, View } from '@tarojs/components';
-import { pxTransform } from '@tarojs/taro';
+import Taro, { pxTransform } from '@tarojs/taro';
+import { useSelector } from 'react-redux';
 
 import { formatToDateTime } from '@/utils/date-util';
+import { getTextByDict } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
-const MapStatus = {
-  0: '#cccccc',
-  1: '#18be6b',
-  2: '#f33f3f'
+const MapStatus: any = {
+  0: '#999', // 未开始
+  1: '#18BE6B', //进行中
+  2: '#000', // 已经完成
+  3: '#999', //已取消
+  4: '#F33F3F' //已超时
 };
 type ComponentProps = {
   row: any;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { row } = props;
   return (
-    <View className={`${styles['home-item']} line-bottom`}>
+    <View
+      className={`${styles['home-item']} line-bottom`}
+      onClick={() => {
+        Taro.navigateTo({
+          url: `/pages/client/detail/secondlevel/mission-log-detail/index?moduleCode=${'moduleCode'}`
+        });
+      }}
+    >
       <View className={styles['home-item__top']}>
         <Text className='text-title'>{formatToDateTime(row?.followTime)}</Text>
         <View className={styles['home-item__top-right']}>
-          <View className={`${styles['home-item__top-right-doc']}`} style={{ backgroundColor: MapStatus[0] }} />
+          <View
+            className={`${styles['home-item__top-right-doc']}`}
+            style={{ backgroundColor: MapStatus[row?.taskStatus || 0] }}
+          />
           <Text
             className='text-subtitle'
             style={{
-              color: MapStatus[0],
+              color: MapStatus[row?.taskStatus || 0],
               marginLeft: Number(pxTransform(8))
             }}
           >
-            未开始
+            {getTextByDict(fullDict['crm.taskStatus'], `${row?.taskStatus}`)}
           </Text>
         </View>
       </View>
