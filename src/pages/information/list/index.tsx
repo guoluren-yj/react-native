@@ -11,6 +11,7 @@ import { delMsg, queryByPageFromUser } from '@/services/information';
 // import TrackPlayer from 'react-native-track-player';
 import TabView from './components/tab';
 import Alert from '@/components/alert';
+import AreaPicker from '@/components/area-picker';
 import Empty from '@/components/empty';
 import PlayerButton from '@/components/player/player-button';
 import UploadButton from '@/components/upload/upload-button';
@@ -197,6 +198,7 @@ const Information = () => {
           ]}
         />
       )}
+      {/* <AreaPicker /> */}
     </View>
   );
 };

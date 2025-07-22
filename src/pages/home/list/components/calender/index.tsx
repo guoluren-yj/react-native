@@ -86,6 +86,7 @@ const Calender = (props: TProps) => {
 
   const markedDates = useMemo(() => {
     const dotItem = tipDays[selected] || {};
+    console.log('dotItemdotItemdotItem', dotItem);
     return {
       [selected]: {
         ...dotItem,

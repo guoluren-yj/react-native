@@ -48,6 +48,7 @@ const Home = () => {
 
   useDidShow(() => {
     checkLogin();
+    handleRefresh(false);
   });
 
   /** 是否下拉loading */
@@ -92,9 +93,9 @@ const Home = () => {
   });
 
   /** 下拉刷新 */
-  const handleRefresh = async () => {
+  const handleRefresh = async (isRefresh: boolean = true) => {
     cluePagination.current = 1;
-    setRefreshing(true);
+    setRefreshing(isRefresh);
     homeReload();
   };
 
@@ -116,8 +117,7 @@ const Home = () => {
 
   const currentSelectDayAction = (day: string) => {
     selectDayRef.current = currentDateToUTC(`${day} 00:00:00`);
-    cluePagination.current = 1;
-    homeReload();
+    handleRefresh(false);
   };
 
   const checkLogin = async () => {
