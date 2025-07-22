@@ -151,7 +151,7 @@ const Page: React.FC = () => {
       <FlatList
         data={clueData}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <ListItem key={item.id} row={item} />}
+        renderItem={({ item }) => <ListItem key={item.id} row={item} hasBtn />}
         refreshing={refreshing}
         onEndReached={handleLoad}
         onRefresh={handleRefresh}

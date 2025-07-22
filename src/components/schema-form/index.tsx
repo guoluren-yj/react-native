@@ -2,7 +2,7 @@ import { mergeTheme } from '@/theme';
 import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { formatToDateTime, getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
@@ -35,11 +35,11 @@ const Component: React.FC<ComponentProps> = (props) => {
     defaultValue: props.defaultValue || {}
   });
 
-  useLoad(() => {
-    if (value) {
-      form.setFieldsValue(value);
+  useEffect(() => {
+    if (props.defaultValue) {
+      form.setFieldsValue(props.defaultValue);
     }
-  });
+  }, [props.defaultValue]);
 
   /** 提交 */
   const handleSubmit = async () => {
