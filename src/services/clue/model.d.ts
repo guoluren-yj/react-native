@@ -1,41 +1,41 @@
 declare namespace API {
   namespace Clue {
-    type TenantLeadsListReq = Partial<{
-      pageIndex: number;
-      pageSize: number;
+    type TenantLeadsListRow = Partial<{
+      id: number;
       companyName: string;
-      classify: string;
-      source: string;
-      status: string;
-      searchUserIds: string;
-      groupCodes: string;
-      lastFollowTimeStart: string;
-      lastFollowTimeEnd: string;
-      tenantId: number;
-      leadsIds: string;
-      extJson: string;
+      source: number;
+      status: number;
+      name: string;
+      phone: string;
+      followUpId: number;
+      followUpName: string;
+      roleType: number;
+      email: string;
+      lastFollowTime: string;
+      nextFollowTime: string;
+      createId: number;
+      createName: string;
+      updateTime: string;
+      isTransformCustomer: number;
     }>;
 
-    type TenantLeadsListRes = API.ListResult<
+    type TenantLeadsListReq = API.ListParams<
       Partial<{
-        id: number;
         companyName: string;
-        source: number;
-        status: number;
-        name: string;
-        phone: string;
-        followUpId: number;
-        followUpName: string;
-        roleType: number;
-        email: string;
-        lastFollowTime: string;
-        nextFollowTime: string;
-        createId: number;
-        createName: string;
-        updateTime: string;
-        isTransformCustomer: number;
+        classify: string;
+        source: string;
+        status: string;
+        searchUserIds: string;
+        groupCodes: string;
+        lastFollowTimeStart: string;
+        lastFollowTimeEnd: string;
+        tenantId: number;
+        leadsIds: string;
+        extJson: string;
       }>
     >;
+
+    type TenantLeadsListRes = API.ListResult<TenantLeadsListRow>;
 
     type SaveOrUpdateReq = Partial<{
       leadsInfo: Partial<{
@@ -47,7 +47,7 @@ declare namespace API {
       }>;
       contactsInfo: Partial<{
         name: string;
-        roleType: number;
+        roleType: string;
         phone: string;
         email: string;
         extJson: string;
@@ -67,5 +67,51 @@ declare namespace API {
     }>;
 
     type SaveOrUpdateRes = any;
+
+    type QueryDetailRow = Partial<{
+      id: number;
+      companyName: string;
+      source: number;
+      status: number;
+      name: string;
+      phone: string;
+      followUpId: number;
+      followUpName: string;
+      roleType: number;
+      email: string;
+      lastFollowTime: string;
+      nextFollowTime: string;
+      createId: number;
+      createName: string;
+      updateTime: string;
+      isTransformCustomer: number;
+      bizId: number;
+    }>;
+
+    type QueryDetailReq = Partial<{
+      id: string;
+    }>;
+
+    type QueryDetailRes = {
+      extra: QueryDetailRow;
+    };
+
+    type QueryFollowUpRecordRow = Partial<{
+      id: number;
+      followType: number;
+      followTime: string;
+      followContent: string;
+      name: string;
+      phone: string;
+    }>;
+
+    type QueryFollowUpRecordReq = API.ListParams<
+      Partial<{
+        bizId: string;
+        bizType: number;
+      }>
+    >;
+
+    type QueryFollowUpRecordRes = API.ListResult<TenantLeadsListRow>;
   }
 }

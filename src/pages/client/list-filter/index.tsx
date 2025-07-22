@@ -21,11 +21,17 @@ const Page: React.FC = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isSearch: 1 });
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1200000,
+        isSearch: 1,
+        isEnableBlock: 1,
+        isEnable: 1,
+        invertBlockCode: '1209000,1208000,1207000,1206000,1205000,1204000'
+      });
       const newSchema: API.Common.SchemaConfig[] = [
         {
           name: 'classify',
-          title: '线索分类',
+          title: '客户分类',
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Single',
           enum: [
@@ -64,9 +70,10 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '指定人员',
+                  title: '选择指定人员',
+                  url: '/employee/pages',
                   pageUrl: '/pages/common/select-personnel/index',
-                  url: ''
+                  name: 'searchUserIds'
                 }
               }
             },

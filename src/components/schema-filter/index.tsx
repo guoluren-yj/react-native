@@ -31,35 +31,16 @@ const Component: React.FC<ComponentProps> = (props) => {
   });
 
   useLoad(() => {
-    getNeedFormatField();
     if (value) {
       form.setFieldsValue(value);
     }
   });
-
-  /** 提取需要格式化数据的字段 */
-  const getNeedFormatField = () => {
-    schema.forEach((item) => {
-      if (item['x-component'] === 'DatePicker.RangePicker') {
-        needFormatField.current[item.name] = (key: string, data: any, result: any) => {
-          if (data) {
-            result[`${key}Start`] = result[0] || '';
-            result[`${key}End`] = result[1] || '';
-          }
-        };
-      }
-    });
-  };
 
   /** 提交 */
   const handleSubmit = async () => {
     try {
       const res = await form.validateFields();
       if (res) {
-        const newValue = { ...res };
-        Object.keys(needFormatField.current).forEach((key) => {
-          needFormatField.current[key](key, newValue[key], newValue);
-        });
         onChange?.(res);
       }
     } catch (error) {
@@ -98,6 +79,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       formComponent = (
         <SelectTag
           {...schemaRow['x-component-props']}
+          name={schemaRow?.name}
           uiProps={schemaRow['ui-component-props']}
           isMultiple={schemaRow['x-component']?.includes('Multi')}
         />

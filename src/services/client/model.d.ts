@@ -1,0 +1,126 @@
+declare namespace API {
+  namespace Client {
+    type TenantLeadsListReq = Partial<{
+      pageIndex: number;
+      pageSize: number;
+      companyName: string;
+      classify: string;
+      source: string;
+      status: string;
+      searchUserIds: string;
+      groupCodes: string;
+      lastFollowTimeStart: string;
+      lastFollowTimeEnd: string;
+      tenantId: number;
+      leadsIds: string;
+      extJson: string;
+    }>;
+
+    type TenantLeadsListRes = API.ListResult<
+      Partial<{
+        id: number;
+        companyName: string;
+        source: number;
+        status: number;
+        name: string;
+        phone: string;
+        followUpId: number;
+        followUpName: string;
+        roleType: number;
+        email: string;
+        lastFollowTime: string;
+        nextFollowTime: string;
+        createId: number;
+        createName: string;
+        updateTime: string;
+        isTransformCustomer: number;
+      }>
+    >;
+
+    type SaveOrUpdateReq = Partial<{
+      addCustomerCustomerVo: Partial<{
+        companyName: string;
+        mnemonicName: string;
+        companyType: string;
+        stage: string;
+        starRating: string;
+        source: string;
+        sysIdentityConfigIds: string;
+        principalUserId: string;
+        principalUserName: string;
+        extJson: string;
+      }>;
+
+      addCustomerAdditionalVo: Partial<{
+        provinceId: number;
+        provinceName: string;
+        cityId: number;
+        cityName: string;
+        areaId: number;
+        areaName: string;
+        detailedAddress: string;
+        remark: string;
+        relatedCustomerId: string;
+        extJson: string;
+      }>;
+      addCustomerContactVo: Partial<{
+        name?: string;
+        phone: string;
+        email: string;
+        roleType: string;
+        email: string;
+        extJson: string;
+      }> | null;
+      addCustomerTaskVo: Partial<{
+        tenantCustomerId?: number;
+        taskContent: string;
+        followTime: string;
+        taskFollowUserId: string;
+        taskFollowUserName: string;
+        notifyUserList: {
+          userId: number;
+          userName: string;
+        }[];
+        extJson: string;
+      }> | null;
+    }>;
+
+    type addTenantCustomerFollowReq = Partial<{
+      followTime: string;
+      followContent: string;
+      contactsId: string;
+      followType: string;
+      contactsName: string;
+      customerStarRating: string;
+      customerStage: string;
+      extJson: string;
+
+      addCustomerTaskVo: Partial<{
+        tenantCustomerId?: number;
+        taskContent: string;
+        followTime: string;
+        taskFollowUserId: string;
+        taskFollowUserName: string;
+        notifyUserList: {
+          userId: number;
+          userName: string;
+        }[];
+        extJson: string;
+      }> | null;
+    }>;
+
+    type addTenantCustomerTaskReq = Partial<{
+      tenantCustomerId: string;
+      taskContent: string;
+      followTime: string;
+      taskFollowUserId: string;
+      taskFollowUserName: string;
+      notifyUserList: {
+        userId: number;
+        userName: string;
+      }[];
+    }>;
+
+    type SaveOrUpdateRes = any;
+  }
+}

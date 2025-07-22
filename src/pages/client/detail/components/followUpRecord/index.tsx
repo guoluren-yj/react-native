@@ -39,7 +39,7 @@ export default (props: Props) => {
         }
       ],
       // 需要被筛选掉的字段名
-      filterFeild: ['follow_type', 'follow_time', 'follow_content', 'contacts_id'],
+      filterFeild: ['1208000,follow_type', '1208000,follow_time', '1208000,follow_content', '1208000,contacts_id'],
       // 如果配置没有返回，则填充需要隐藏的字段名
       fillFeild: []
     }
@@ -65,11 +65,13 @@ export default (props: Props) => {
               ...item,
               properties: [
                 ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
+                  console.log('feild', feild);
                   const flag = obj.filterFeild?.includes(feild.name);
                   if (flag) {
                     // 筛选没有返回的字段
                     setCustomSchemaFeild((pre) => {
                       return pre.map((customFeild: any) => {
+                        console.log('customFeild', customFeild);
                         if (customFeild.blockCode === feild.name) {
                           // 把过滤掉的字段放到fillFeild
                           customFeild.fillFeild?.push(feild.name);

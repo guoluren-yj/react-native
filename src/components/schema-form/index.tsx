@@ -55,23 +55,17 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   /** 处理组件间显示隐藏依赖 */
   const middlewareReactionsVisible = (schemaRow: API.Common.SchemaConfig) => {
-    if (schemaRow['x-reactions']?.fulfill?.state?.visible && schemaRow['x-reactions']?.dependencies?.source) {
-      const currentValue =
-        schemaRow['x-reactions']?.dependencies?.property === 'value'
-          ? form.getFieldValue(schemaRow['x-reactions']?.dependencies)
-          : schemaRow[schemaRow['x-reactions']?.dependencies?.property as keyof API.Common.SchemaConfig];
-      if (!schemaRow['x-reactions']?.fulfill?.state?.visible?.(currentValue)) {
-        return false;
-      }
+    const source = schemaRow['x-reactions']?.dependencies?.source;
+    const property = schemaRow['x-reactions']?.dependencies?.property;
+    const visible = schemaRow['x-reactions']?.fulfill?.state?.visible;
+    if (visible && source && property) {
+      const currentValue = property === 'value' ? form.getFieldValue(source) : null;
+      return visible?.(currentValue) ? false : true;
     }
-    return true;
+    return false;
   };
 
   const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
-    if (!middlewareReactionsVisible(schemaRow)) {
-      return null;
-    }
-
     let formComponent = null;
     let normalizeFn = (currentValue: any) => {
       return currentValue;
@@ -95,6 +89,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         <SelectTag
           textAlign='right'
           noStyle
+          name={schemaRow?.name}
           {...schemaRow['x-component-props']}
           uiProps={schemaRow['ui-component-props']}
           isMultiple={schemaRow['x-component']?.includes('Multi')}
@@ -127,7 +122,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         >
           <List.Item
-            arrow='horizontal'
+            style={{ height: pxTransformNumber(88), paddingRight: 0 }}
             styles={{
               Arrow: {
                 color: mergeTheme.colorGray6,
@@ -137,7 +132,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderBottomWidth: 0
               }
             }}
-            style={{ height: pxTransformNumber(88), paddingRight: 0 }}
+            arrow='horizontal'
           />
         </DatePicker>
       );
@@ -228,42 +223,61 @@ const Component: React.FC<ComponentProps> = (props) => {
           <View>
             <Form.Item
               styles={{
-                Arrow: {
-                  color: mergeTheme.colorGray6,
-                  marginLeft: 0
-                },
                 Line: {
-                  borderBottomColor: !!schemaRow?.['x-decorator-props']?.help
-                    ? mergeTheme.colorWhite
-                    : mergeTheme.colorGray4
-                },
-                error: {
-                  textAlign: 'right'
+                  borderBottomColor: mergeTheme.colorWhite
                 }
               }}
-              label={schemaRow.title}
-              labelStyle={{
-                marginRight: pxTransformNumber(20)
-              }}
-              // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
-              name={schemaRow.name}
-              key={schemaRow.name}
-              validateFirst
-              arrow={
-                (schemaRow['x-component'].includes('Select') || schemaRow['x-component'].includes('Picker.Area')) &&
-                schemaRow['x-component'] !== 'Select.Star'
-                  ? 'horizontal'
-                  : ''
-              }
-              rules={schemaRow['x-validator'] ?? []}
-              align='top'
-              noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
-              {...schemaRow?.['x-decorator-props']}
-              help={undefined}
+              shouldUpdate
             >
-              {formComponent}
+              {() => (
+                <Form.Item
+                  styles={{
+                    Arrow: {
+                      color: mergeTheme.colorGray6,
+                      marginLeft: 0
+                    },
+                    Line: {
+                      borderBottomColor: !!schemaRow?.['x-decorator-props']?.help
+                        ? mergeTheme.colorWhite
+                        : mergeTheme.colorGray4
+                    },
+                    error: {
+                      textAlign: 'right'
+                    }
+                  }}
+                  // dependencies={
+                  //   schemaRow['x-reactions']?.dependencies?.source
+                  //     ? [schemaRow['x-reactions']?.dependencies?.source]
+                  //     : undefined
+                  // }
+                  label={schemaRow.title}
+                  labelStyle={{
+                    marginRight: pxTransformNumber(20)
+                  }}
+                  // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
+                  name={schemaRow.name}
+                  key={schemaRow.name}
+                  validateFirst
+                  arrow={
+                    (schemaRow['x-component']?.includes('Select') ||
+                      schemaRow['x-component']?.includes('Picker.Area')) &&
+                    schemaRow['x-component'] !== 'Select.Star'
+                      ? 'horizontal'
+                      : ''
+                  }
+                  rules={schemaRow['x-validator'] ?? []}
+                  align='top'
+                  noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
+                  normalize={normalizeFn}
+                  hidden={middlewareReactionsVisible(schemaRow) ?? false}
+                  {...schemaRow?.['x-decorator-props']}
+                  help={undefined}
+                >
+                  {formComponent}
+                </Form.Item>
+              )}
             </Form.Item>
-            {!!schemaRow?.['x-decorator-props']?.help && (
+            {!!schemaRow?.['x-decorator-props']?.help && !middlewareReactionsVisible(schemaRow) && (
               <View className='text-hint pl-32 mb-20'>{schemaRow['x-decorator-props'].help}</View>
             )}
           </View>

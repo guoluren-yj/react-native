@@ -1,9 +1,10 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { useLoad } from '@tarojs/taro';
+import Taro, { useLoad } from '@tarojs/taro';
 import React, { useState } from 'react';
 
-import { blockToSchema, flatSchema } from '@/utils/schema';
+import { blockToSchema, flatSchema, getFieldSchemaMap } from '@/utils/schema';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
 
@@ -33,24 +34,10 @@ const Page: React.FC = () => {
           title: '线索分类',
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Single',
-          enum: [
-            {
-              dataValue: '选项1',
-              dataKey: '1'
-            },
-            {
-              dataValue: '选项2',
-              dataKey: '2'
-            },
-            {
-              dataValue: '选项3',
-              dataKey: '3'
-            },
-            {
-              dataValue: '选项4',
-              dataKey: '4'
-            }
-          ]
+          'x-component-props': {
+            metaType: 'enum',
+            metaValue: 'crm.leads.classify'
+          }
         },
         ...flatSchema(blockToSchema(res.data.records, 'filter')),
         {
@@ -85,7 +72,8 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'treeModal',
                 selectConfig: {
-                  url: ''
+                  title: '选择指定部门',
+                  name: 'groupCodes'
                 }
               }
             }
@@ -104,9 +92,22 @@ const Page: React.FC = () => {
     }
   };
 
+  /** 提交 */
+  const handleSubmit = async (result: any) => {
+    try {
+      setData('clueFilter', {
+        values: result,
+        schema: schema
+      });
+      Taro.navigateBack();
+    } catch (error) {
+      console.info(error);
+    }
+  };
+
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaFilter schema={schema}></SchemaFilter>
+      <SchemaFilter schema={schema} onChange={handleSubmit}></SchemaFilter>
     </View>
   );
 };

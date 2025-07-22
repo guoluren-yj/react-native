@@ -13,10 +13,6 @@ export default defineAppConfig({
     'pages/clue/follow/index',
     'pages/clue/task/index',
     'pages/clue/detail/index',
-    'pages/clue/detail/secondlevel/mission-log-detail/index',
-    'pages/clue/detail/secondlevel/contact-detail/index',
-    'pages/clue/detail/secondlevel/invoice-detail/index',
-    'pages/clue/detail/secondlevel/contract-detail/index',
     'pages/information/list/index',
     'pages/information/detail/index',
     'pages/client/search/index',
@@ -25,6 +21,7 @@ export default defineAppConfig({
     'pages/client/detail/secondlevel/contact-detail/index',
     'pages/client/detail/secondlevel/invoice-detail/index',
     'pages/client/detail/secondlevel/contract-detail/index',
+    'pages/client/add/index',
     'pages/client/contact/add/index',
     'pages/user/company/change/index',
     'pages/user/account/manger/index',
@@ -36,7 +33,9 @@ export default defineAppConfig({
     'pages/common/select-page/index',
     'pages/common/select-personnel/index',
     'pages/common/client-identity/index',
-    'pages/client/list-filter/index'
+    'pages/client/list-filter/index',
+    'pages/client/add-follow/index',
+    'pages/client/add-task/index'
   ],
   window: {
     backgroundTextStyle: 'light',

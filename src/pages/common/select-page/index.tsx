@@ -47,6 +47,7 @@ const Page: React.FC = () => {
     }, 1000);
   };
   useLoad(() => {
+    console.log(getData('selectPageData'));
     // 页面数据
     setselectPageData(getData('selectPageData'));
 

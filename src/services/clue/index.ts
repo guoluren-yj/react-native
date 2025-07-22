@@ -9,3 +9,13 @@ export const tenantLeadsList = (data?: API.Clue.TenantLeadsListReq) => {
 export const saveOrUpdate = (data?: API.Clue.SaveOrUpdateReq) => {
   return post<API.Clue.SaveOrUpdateRes>(`/tenantLeads/saveOrUpdate`, data);
 };
+
+/** 线索-详情页面-详情 */
+export const queryDetail = (data?: API.Clue.QueryDetailReq) => {
+  return get<API.Clue.QueryDetailRes>(`/tenantLeads/queryDetail/${data?.id || ''}`);
+};
+
+/** 线索-详情页面-tab跟进记录 */
+export const queryFollowUpRecord = (data?: API.Clue.QueryFollowUpRecordReq) => {
+  return post<API.Clue.QueryFollowUpRecordRes>(`/tenantFollow/queryFollowUpRecord`, data);
+};

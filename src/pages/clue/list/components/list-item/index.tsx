@@ -1,10 +1,12 @@
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
@@ -13,18 +15,22 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
   const { row } = props;
 
   return (
     <View className={`${styles['component']} line-bottom `}>
       <View
         onClick={() => {
-          Taro.navigateTo({ url: '/pages/clue/detail/index' });
+          Taro.navigateTo({ url: `/pages/clue/detail/index?detailId=${row.id}` });
         }}
       >
         <View className='flex flex-row justify-between mb-10'>
           <View className='text-title'>{row.companyName ?? '-'}</View>
-          <View className='text-content'>{row.status ?? '-'}</View>
+          <View className='text-content'>
+            {row.status ? getTextByDict(fullDict['crm.leads.status'], `${row.status}`) : '-'}
+          </View>
         </View>
         <View className='flex flex-row items-center text-content mb-10'>联系人姓名：{row.name ?? '-'}</View>
         <View className='flex flex-row justify-between mb-20'>

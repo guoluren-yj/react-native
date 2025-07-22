@@ -1,10 +1,21 @@
+import type { RootState } from '@/store';
+import moduleName from '@/store';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { getTextByDict } from '@/utils/tools';
+
+import StarRating from '@/components/star-rating';
 
 import styles from './index.module.scss';
 
-export default (props: { search?: Boolean }) => {
+export default (props: { search?: Boolean; row?: any }) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
+  const { row } = props;
+
   return (
     <View
       className='flex flex-col'
@@ -24,28 +35,28 @@ export default (props: { search?: Boolean }) => {
         }}
       >
         <View className='flex flex-row justify-between mb-10'>
-          <View className='font-bold fs-32 text-line-1'>上海术语科技有限公司</View>
+          <View className='font-bold fs-32 text-line-1'>{row?.companyName}</View>
           <View>
-            <Text>初步意向</Text>
+            <Text>{getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}</Text>
           </View>
         </View>
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row justify-between mb-10'>
             <Text>最后跟进：</Text>
-            <Text>2023.12.12</Text>
+            <Text>{row?.lastFollowTime}</Text>
           </View>
           <View className='mb-10'>
-            <Text>已启动</Text>
+            <Text>{getTextByDict(fullDict['crm.company.type'], `${row?.companyType || ''}`)}</Text>
           </View>
         </View>
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row justify-between mb-10'>
             <Text>客户星级：</Text>
-            <Text className='text-yellow'>☆☆☆☆☆</Text>
+            <StarRating value={row?.starRating} />
           </View>
           <View className='flex flex-row justify-between mb-10'>
             <Text>归属：</Text>
-            <Text>杨景</Text>
+            <Text>{row?.principalIdValue}</Text>
           </View>
         </View>
 
@@ -62,23 +73,9 @@ export default (props: { search?: Boolean }) => {
               }}
               size='small'
               type='ghost'
-            >
-              <View className='flex flex-row'>
-                <Icon name='plus' size={18} />
-                <Text className='ml-10'>客户</Text>
-              </View>
-            </Button>
-            <Button
-              styles={{
-                ghostRawText: {
-                  color: '#333'
-                },
-                ghostRaw: {
-                  borderColor: '#fff'
-                }
+              onPress={() => {
+                Taro.navigateTo({ url: '/pages/client/add-follow/index' });
               }}
-              size='small'
-              type='ghost'
             >
               <View className='flex flex-row'>
                 <Icon name='edit' size={18} />
@@ -96,6 +93,9 @@ export default (props: { search?: Boolean }) => {
               }}
               size='small'
               type='ghost'
+              onPress={() => {
+                Taro.navigateTo({ url: '/pages/client/add-task/index' });
+              }}
             >
               <View className='flex flex-row'>
                 <Icon name='folder-add' size={18} />
