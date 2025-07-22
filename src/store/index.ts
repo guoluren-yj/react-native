@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 
 import AreaReducer from './reducer/area';
 import DictReducer from './reducer/dict';
+import HomeReducer from './reducer/home';
 import LocaleReducer from './reducer/locale';
 import ModalReducer from './reducer/modal-popup';
 import UserReducer from './reducer/user';
@@ -12,7 +13,8 @@ export const store = configureStore({
     locale: LocaleReducer, // 多语言
     modalState: ModalReducer,
     dict: DictReducer, // 字典
-    area: AreaReducer // 地区
+    area: AreaReducer, // 地区
+    home: HomeReducer // 首页筛选
   }
 });
 
