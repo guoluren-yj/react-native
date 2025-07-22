@@ -1,94 +1,153 @@
 import { ActionSheet, List, ListView, SwipeAction } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { pxTransform } from '@tarojs/taro';
+import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
-import { Button, ScrollView } from 'react-native';
+import { Button, FlatList, ScrollView } from 'react-native';
+
+import useSearchTable from '@/utils/hooks/search-table';
+
+import { delMsg, queryByPageFromUser } from '@/services/information';
 
 // import TrackPlayer from 'react-native-track-player';
 import TabView from './components/tab';
+import Alert from '@/components/alert';
+import AreaPicker from '@/components/area-picker';
+import Empty from '@/components/empty';
 import PlayerButton from '@/components/player/player-button';
 import UploadButton from '@/components/upload/upload-button';
 
 import styles from './index.module.scss';
 
 const Information = () => {
-  // const start = async () => {
-  //   // Set up the player
-  //   await TrackPlayer.setupPlayer();
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number>(0);
+  const [deleteAlertVisible, setDeleteAlertVisible] = useState(false);
+  const currentItem = useRef<any>(null);
 
-  //   // Add a track to the queue
-  //   await TrackPlayer.add({
-  //     url: 'https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
-  //   });
+  useDidShow(() => {
+    handleRefresh();
+  });
 
-  //   // Start playing it
-  //   await TrackPlayer.play();
-  // };
+  /** 是否下拉loading */
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    // start();
-    setTimeout(() => {
-      Taro.setTabBarBadge({
-        index: 3,
-        text: '99+'
+  /** 加载列表 */
+  const loadHomeList = async (params: any) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+
+      const res = await queryByPageFromUser({
+        ...params,
+        messageCategoryId: selectedCategoryId
       });
-    }, 3000);
-  }, []);
+      return {
+        total: res?.data?.totalCount ?? 0,
+        totalPages: res?.data?.totalPages ?? 0,
+        list: params.pageIndex === 1 ? [...res?.data?.records] : [...informationReload, ...res?.data?.records]
+      };
+    } catch (error) {
+      console.info(error);
+      return Promise.reject();
+    } finally {
+      Taro.hideLoading();
+      setRefreshing(false);
+    }
+  };
 
-  const right = [
+  /** 层级表格 */
+  const {
+    loading: loading,
+    tableData: informationReload,
+    pagination: cluePagination,
+    onReload: homeReload,
+    onPageChange: pageChange,
+    onShowSizeChange: clueShowSizeChange
+  } = useSearchTable({
+    service: loadHomeList,
+    disabledFirst: true // 禁止第一次网络请求
+  });
+
+  /** 下拉刷新 */
+  const handleRefresh = async (isRefush = true) => {
+    cluePagination.current = 1;
+    setRefreshing(isRefush);
+    homeReload();
+  };
+
+  /** 上拉加载 */
+  const handleLoad = () => {
+    if (loading) {
+      return;
+    }
+    const nextPage = (cluePagination.current ?? 0) + 1;
+    if (nextPage > (cluePagination?.totalPages ?? 0)) {
+      Taro.showToast({
+        icon: 'none',
+        title: '没有更多'
+      });
+      return;
+    }
+    pageChange(nextPage);
+  };
+
+  const getRightActions = (item: any) => [
     {
       text: '删除',
-      onPress: () => console.log('delete'),
+      onPress: () => {
+        currentItem.current = item;
+        setDeleteAlertVisible(true);
+      },
       backgroundColor: 'red',
       color: 'white'
     }
   ];
 
-  const sleep = (time: any) => new Promise((resolve) => setTimeout(() => resolve(''), time));
+  useEffect(() => {
+    handleRefresh(false);
+  }, [selectedCategoryId]);
 
-  const onFetch = async (page = 1, startFetch: (arg0: string[], arg1: number) => void, abortFetch: () => void) => {
+  const selectedAction = (categoryId: number) => {
+    setSelectedCategoryId(categoryId);
+  };
+
+  const deleteMessage = async () => {
     try {
-      //This is required to determinate whether the first loading list is all loaded.
-      let pageLimit = 30;
-
-      const skip = (page - 1) * pageLimit;
-
-      //Generate dummy data
-      let rowData = Array.from({ length: pageLimit }, (_, index) => `item -> ${index + skip}`);
-
-      //Simulate the end of the list if there is no more data returned from the server
-      if (page === 3) {
-        rowData = [];
+      Taro.showLoading({ title: '删除中...', mask: true });
+      const res = await delMsg(currentItem.current.id);
+      if (res?.result === 0) {
+        setTimeout(() => {
+          Taro.showToast({
+            icon: 'success',
+            title: '删除成功'
+          });
+        }, 500);
+        handleRefresh();
       }
-
-      //Simulate the network loading in ES7 syntax (async/await)
-      await sleep(2000);
-      startFetch(rowData, pageLimit);
-    } catch (err) {
-      abortFetch(); //manually stop the refresh or pagination if it encounters network error
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
     }
   };
 
-  const renderItem = () => {
+  const renderItem = (item: any) => {
     return (
-      <SwipeAction right={right} closeOnAction closeOnTouchOutside>
+      <SwipeAction right={getRightActions(item)} closeOnAction closeOnTouchOutside key={item.id}>
         <View
           className={`flex flex-col line-bottom ${styles['information-page__item']}`}
           onClick={() => {
             Taro.navigateTo({
-              url: '/pages/information/detail/index'
+              url: `/pages/information/detail/index?id=${item.id}`
             });
           }}
         >
           <View className='flex flex-row items-center justify-between'>
-            <Text className=' text-title'>通知标题</Text>
-            <Text className=' text-placeholder'>7月28日 14:30:45</Text>
+            <Text className=' text-title'>{item.title}</Text>
+            <Text className=' text-placeholder'>{item.createTime}</Text>
           </View>
           <View className='flex flex-row items-center justify-between  mt-20'>
             <Text className='text-subtitle mr-24' numberOfLines={1}>
-              通知标题通知标题通知标题通知标题通知标题通知标题通知标题通知标题通知标题通知标题通知标题
+              {item.messageContent}
             </Text>
-            <View className={styles['information-page__item__red']} />
+            {[1].includes(item.readStatus) && <View className={styles['information-page__item__red']} />}
           </View>
         </View>
       </SwipeAction>
@@ -101,22 +160,45 @@ const Information = () => {
         time={45}
         url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
       /> */}
-      <UploadButton
-      // data={[
-      //   { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
-      //   { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
-      // ]}
-      // disabled
-      />
-      <TabView />
-      <View className='flex flex-col' style={{ paddingBottom: pxTransform(300) }}>
-        <ListView
-          onFetch={onFetch}
-          keyExtractor={(item: any, index: any) => `${index}`}
-          renderItem={renderItem}
-          numColumns={1}
+      {/* <UploadButton
+      data={[
+        { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
+        { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
+      ]}
+      disabled
+      /> */}
+      <TabView selectedAction={selectedAction} selectedCategoryId={selectedCategoryId} />
+      <View className='flex flex-col'>
+        <FlatList
+          data={informationReload}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => renderItem(item)}
+          refreshing={refreshing}
+          onEndReached={handleLoad}
+          onRefresh={handleRefresh}
+          ListEmptyComponent={<Empty />}
+          showsVerticalScrollIndicator={false}
         />
       </View>
+      {deleteAlertVisible && (
+        <Alert
+          content='是否删除消息?'
+          footerButtons={[
+            {
+              text: '取消',
+              onPress: () => {}
+            },
+            {
+              text: '确定',
+              onPress: () => {
+                setDeleteAlertVisible(false);
+                deleteMessage();
+              }
+            }
+          ]}
+        />
+      )}
+      {/* <AreaPicker /> */}
     </View>
   );
 };

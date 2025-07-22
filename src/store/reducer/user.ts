@@ -1,31 +1,27 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 export interface UserState {
-  loading: {
-    name: string;
-    show: boolean;
+  user: {
+    userInfo: any;
+    companyInfo: any;
   };
 }
 
 export const UserSlice = createSlice({
-  name: 'user',
+  name: 'userInfo',
   initialState: {
-    loading: {
-      name: 'loading',
-      show: false
+    user: {
+      userInfo: {},
+      companyInfo: {}
     }
   } as UserState,
   reducers: {
-    setLoading: (state, action: PayloadAction<{ show: boolean; name?: string }>) => {
-      const { show, name } = action.payload;
-      state.loading = {
-        name: name ?? 'loading',
-        show: show
-      };
+    setUserInfo: (state, action: PayloadAction<any>) => {
+      state.user = action.payload;
     }
   }
 });
 
-export const { setLoading } = UserSlice.actions;
+export const { setUserInfo } = UserSlice.actions;
 
 export default UserSlice.reducer;

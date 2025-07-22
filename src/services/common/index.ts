@@ -19,3 +19,8 @@ export const queryExtraMetaMapList = (data?: API.Common.QueryTenantFieldsByBlock
     customHost: 'Local'
   });
 };
+
+/** 公共-地区配置 */
+export const queryAreaDictionary = (data?: any) => {
+  return post<API.Common.QueryTenantFieldsByBlockRes>('/tenantDataDicType/queryDictTreeList', data);
+};

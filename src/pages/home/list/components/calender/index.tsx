@@ -1,8 +1,14 @@
+import { mergeTheme } from '@/theme';
 import { Icon } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
 import dayjs from 'dayjs';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
+
+import { currentDateToUTC, formatToDate, getUtcTime } from '@/utils/date-util';
+
+import { queryTaskCalendarByHomePage } from '@/services/home';
 
 import UpIcon from '../../../../../assets/images/home_up.png';
 
@@ -23,7 +29,7 @@ LocaleConfig.defaultLocale = 'zh';
 
 const INITIAL_DATE = dayjs(new Date()).format('YYYY-MM-DD');
 
-const ThemeColor = '#2660FF';
+const ThemeColor = mergeTheme.colorBrand6;
 
 /**
  * 获取当前周的7天日期（必须全部属于当前月）
@@ -49,13 +55,25 @@ const getCurrentWeekDates = (selectedToday: string) => {
   return weekDates;
 };
 
-const Calender = () => {
+type TProps = {
+  currentSelectAction: (date: string) => void;
+};
+
+const Calender = (props: TProps) => {
+  const { currentSelectAction } = props;
   const [isWeek, setIsWeek] = useState<boolean>(true);
   const [selected, setSelected] = useState(INITIAL_DATE);
   const [current, setCurrent] = useState(INITIAL_DATE);
   const [weekList, setWeekList] = useState(getCurrentWeekDates(INITIAL_DATE));
+  const [tipDays, setTipDays] = useState<any>({});
+
+  useDidShow(() => {
+    getTaskCalenda(INITIAL_DATE);
+  });
+
   useEffect(() => {
     setWeekList(getCurrentWeekDates(selected));
+    currentSelectAction(selected);
   }, [selected]);
 
   const changeCalender = () => {
@@ -67,12 +85,13 @@ const Calender = () => {
   }, []);
 
   const markedDates = useMemo(() => {
+    const dotItem = tipDays[selected] || {};
+    console.log('dotItemdotItemdotItem', dotItem);
     return {
       [selected]: {
+        ...dotItem,
         selected: true,
-        selectedColor: ThemeColor, // 选择颜色
-        marked: true, //  显示dot
-        dotColor: 'red' // dot显示的颜色
+        selectedColor: ThemeColor // 选择颜色
       }
     };
   }, [selected]);
@@ -90,6 +109,7 @@ const Calender = () => {
           const day = !isDate ? item : item ? dayjs(item).format('DD') : '';
           const isSelect = markedDates[item];
           const dotStyle = isSelect ? { borderRadius: 16, backgroundColor: ThemeColor } : {};
+          const dotDate = tipDays[item];
           return (
             <View
               style={{
@@ -108,7 +128,9 @@ const Calender = () => {
               }}
             >
               <Text style={{ color: isSelect ? '#ffffff' : '#333' }}>{day}</Text>
-              {isDate && <View style={{ backgroundColor: 'red', width: 4, height: 4, borderRadius: 2 }} />}
+              {isDate && dotDate && (
+                <View style={{ backgroundColor: dotDate?.dotColor, width: 4, height: 4, borderRadius: 2 }} />
+              )}
             </View>
           );
         })}
@@ -126,6 +148,7 @@ const Calender = () => {
               const newCurrent = dayjs(current).subtract(1, 'month').format('YYYY-MM-DD');
               setSelected(newCurrent);
               setCurrent(newCurrent);
+              getTaskCalenda(newCurrent);
             }}
           >
             <Icon name='left' />
@@ -137,17 +160,61 @@ const Calender = () => {
               const newCurrent = dayjs(current).add(1, 'month').format('YYYY-MM-DD');
               setSelected(newCurrent);
               setCurrent(newCurrent);
+              getTaskCalenda(newCurrent);
             }}
           >
             <Icon name='right' />
           </View>
         </View>
-        <View className={styles['calender__change-right']}>
+        <View
+          className={styles['calender__change-right']}
+          onClick={() => {
+            Taro.navigateTo({ url: '/pages/home/list-filter/index' });
+          }}
+        >
           <Text className={styles['calender__change-right-title']}>筛选</Text>
           <Icon name='filter' />
         </View>
       </View>
     );
+  };
+
+  const getTaskCalenda = async (newCurrent: any) => {
+    const taskTime = currentDateToUTC(`${newCurrent} 00:00:00`);
+    try {
+      const res = await queryTaskCalendarByHomePage({
+        pageIndex: 1,
+        pageSize: 31,
+        taskTime
+      });
+      if (res.result === 0) {
+        const tipDay: any = {};
+        const data = res?.data || [];
+        if (data.length > 0) {
+          data.forEach((item: any) => {
+            const itemDate = formatToDate(item);
+            if (dayjs(item).isBefore(dayjs(taskTime))) {
+              tipDay[itemDate] = {
+                marked: true, //  显示dot
+                dotColor: 'gray' // dot显示的颜色
+              };
+            } else if (dayjs(item).isSame(dayjs(taskTime))) {
+              tipDay[itemDate] = {
+                marked: true, //  显示dot
+                dotColor: 'white' // dot显示的颜色
+              };
+            } else {
+              tipDay[itemDate] = {
+                marked: true, //  显示dot
+                dotColor: ThemeColor // dot显示的颜色
+              };
+            }
+          });
+        }
+        console.log(tipDay, 'tipDaytipDay');
+        setTipDays(tipDay);
+      }
+    } catch (error) {}
   };
 
   return (
@@ -167,11 +234,8 @@ const Calender = () => {
           hideExtraDays
           customHeader={() => <View> </View>}
           markedDates={{
-            ...markedDates,
-            '2025-07-20': {
-              marked: true, //  显示dot
-              dotColor: 'red' // dot显示的颜色
-            }
+            ...tipDays,
+            ...markedDates
           }}
           onDayPress={onDayPress}
         />

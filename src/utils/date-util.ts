@@ -79,3 +79,8 @@ export const getUtcTime = () => {
 export const getDateTiem = (date?: any) => {
   return dayjs(date).toDate();
 };
+
+/** 本地时间转换为UTC时间 */
+export const currentDateToUTC = (localTime: any, format = DATE_TIME_FORMAT) => {
+  return dayjs(localTime, format).utc().format();
+};

@@ -7,8 +7,10 @@ const EVN_PREFIX = ['development', 'staging'].includes(process.env.TARO_APP_ENV)
 export enum StorageKeys {
   Token = 'authorized-token',
   Cid = 'authorized-cid',
+  TenantId = 'authorized-tenantId',
   Lang = 'lang-config',
-  AppFirst = 'app-first'
+  AppFirst = 'app-first',
+  UserInfo = 'authorized-user-info'
 }
 
 /** 设置全局本地长缓存 */
