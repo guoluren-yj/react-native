@@ -11,6 +11,7 @@ import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
+import AreaPicker from '@/components/area-picker';
 import ModalPopupOrganizationTreeSelect from '@/components/modal-popup-organization-tree-select';
 import ModalPopupSelect from '@/components/modal-popup-select';
 
@@ -29,7 +30,7 @@ type ComponentProps = {
   isMultiple?: boolean;
   metaValue?: string;
   fieldName?: { keyName: string; valueName: string };
-  selectMode?: 'modal' | 'treeModal' | 'jump';
+  selectMode?: 'modal' | 'treeModal' | 'jump' | 'areaPicker';
   selectConfig?: Recordable & { pageUrl: string; url: string };
   payload?: Recordable;
   uiProps?: TagProps;
@@ -62,6 +63,9 @@ const Component: React.FC<ComponentProps> = (props) => {
   const [modalVisible, setModalVisible] = useState<any>(null);
   /**  树选择弹窗 */
   const [treeModalVisible, setTreeModalVisible] = useState<any>(null);
+  /**  地区弹框 */
+  const [treeAreaPickerModalVisible, setTreeAreaPickerModalVisible] = useState<any>(null);
+
   /** 滚动距离左侧 */
   const [scrollLeft, setScrollLeft] = useState(0);
 
@@ -88,6 +92,9 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
     if (selectMode === 'treeModal') {
       setTreeModalVisible(true);
+    }
+    if (selectMode === 'areaPicker') {
+      setTreeAreaPickerModalVisible(true);
     }
   };
 
@@ -189,6 +196,15 @@ const Component: React.FC<ComponentProps> = (props) => {
           }}
           onCancel={() => {
             setTreeModalVisible(false);
+          }}
+        />
+      )}
+
+      {/* 地区 */}
+      {treeAreaPickerModalVisible && (
+        <AreaPicker
+          onChange={(val) => {
+            onChange?.([...val]);
           }}
         />
       )}

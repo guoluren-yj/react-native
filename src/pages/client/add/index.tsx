@@ -88,7 +88,9 @@ const Page: React.FC = () => {
           };
         })
       ];
-      const newSchema: API.Common.SchemaConfig[] = filterEmptyBlockSchema.filter((item) => item.name !== 1209000);
+      const newSchema: API.Common.SchemaConfig[] = filterEmptyBlockSchema.filter(
+        (item) => item.name !== 1209000 && item.name !== 1202000
+      );
 
       const taskSchema =
         filterEmptyBlockSchema
@@ -116,7 +118,53 @@ const Page: React.FC = () => {
             };
             return schemaItem;
           }) ?? [];
-      console.log(123);
+
+      const taskSchema2 =
+        filterEmptyBlockSchema
+          .find((item: any) => item.name === 1202000)
+          ?.properties?.filter((item) => item.blockCode === 1202000)
+          ?.map((item) => {
+            if (item.name === '1202000,related_customer_id') {
+              item['x-component-props'] = {
+                placeholder: '请选择',
+                selectMode: 'jump',
+                selectConfig: {
+                  title: '选择客户',
+                  url: '/tenantCustomer/queryTenantCustomerPage',
+                  pageUrl: '/pages/common/select-personnel/index',
+                  name: '1202000,related_customer_id',
+                  customHost: 'Local',
+                  customService: 'Crm'
+                }
+              };
+            }
+            return item;
+          }) ?? [];
+
+      newSchema.push({
+        name: 'follow',
+        title: '附加信息',
+        type: 'void',
+        'x-decorator': 'FormItem',
+        'x-component': 'FormGrid',
+        properties: [
+          {
+            name: 'region',
+            title: '所在地区',
+            type: 'Array<string | number>',
+            'x-decorator': 'FormItem',
+            'x-decorator-props': { required: true },
+            'x-component': 'Select.Single',
+            'x-component-props': {
+              placeholder: '请选择',
+              selectMode: 'areaPicker'
+            },
+            'x-validator': [],
+            'x-index': 2
+          },
+          ...taskSchema2
+        ]
+      });
 
       newSchema.push({
         name: 'follow',
@@ -206,7 +254,7 @@ const Page: React.FC = () => {
           }
         ]
       });
-      setSchema(newSchema);
+      setSchema([...newSchema]);
     } catch (error) {
       console.info(error);
     }
@@ -251,7 +299,12 @@ const Page: React.FC = () => {
           }),
           extJson: JSON.stringify(addCustomerCustomerJson)
         },
-        addCustomerAdditionalVo: {},
+        addCustomerAdditionalVo: {
+          detailedAddress: result['1202000,detailed_address'],
+          remark: result['1202000,remark'],
+          relatedCustomerId: result['1202000,related_customer_id'][0]?.dataKey,
+          extJson: '{}'
+        },
         addCustomerTaskVo: result['isCreateLastFollow']
           ? {
               taskContent: result['1209000,task_content'],
@@ -277,8 +330,8 @@ const Page: React.FC = () => {
         }
       };
       console.log('params===>', params);
+      // console.log('res', res);
       const res = await saveOrUpdate(params);
-      console.log('res', res);
 
       if (res.data?.createCustomer && !res?.data?.shareLeads) {
         Taro.showToast({

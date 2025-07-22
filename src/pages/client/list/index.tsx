@@ -20,7 +20,7 @@ const Page: React.FC = () => {
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
 
-  /** 加载线索列表 */
+  /** 加载客户列表 */
   const loadClueList = async (params: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
@@ -86,7 +86,7 @@ const Page: React.FC = () => {
           className='h-full flex flex-row items-center'
           onClick={() => {
             Taro.navigateTo({
-              url: `/pages/client/search/index`
+              url: `/pages/client/search/index?pageCount=1`
             });
           }}
         >

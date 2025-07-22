@@ -104,7 +104,7 @@ const Page: React.FC = () => {
               selectMode: 'jump',
               selectConfig: {
                 title: '选择客户',
-                url: '/tenantCustomer/queryTenantCustomerPage/11',
+                url: '/tenantCustomer/queryTenantCustomerPage',
                 pageUrl: '/pages/common/select-personnel/index',
                 name: 'sysIdentityConfigIds',
                 customHost: 'Local',
