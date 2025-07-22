@@ -1,13 +1,18 @@
+import type { RootState } from '@/store';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
 export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { fillFeild, schemaValue } = props;
 
   return (
@@ -16,7 +21,10 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row items-center mr-24'>
             <Text className='font-bold fs-32 text-title'>{schemaValue['follow_name']}</Text>
-            <View className='ml-10'>{!fillFeild?.includes('follow_type') && schemaValue['follow_type']}</View>
+            <View className='ml-10'>
+              {!fillFeild?.includes('follow_type') &&
+                getTextByDict(fullDict['crm.followType'], `${schemaValue['follow_type']}`)}
+            </View>
           </View>
           <View className='flex flex-row items-center '>
             <Text>联系人：</Text>

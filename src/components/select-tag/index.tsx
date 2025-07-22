@@ -35,6 +35,7 @@ type ComponentProps = {
   payload?: Recordable;
   uiProps?: TagProps;
   onChange?: (value: ValueType) => void;
+  form: any;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
@@ -52,6 +53,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     uiProps = {},
     selectMode = 'modal',
     selectConfig,
+    form,
     onChange
   } = props;
 
@@ -78,6 +80,15 @@ const Component: React.FC<ComponentProps> = (props) => {
   /** 选择 */
   const handleSelect = () => {
     if (selectMode === 'jump' && selectConfig?.pageUrl) {
+      // 如果是客户联系人接口 需要拼接客户id
+      if (selectConfig?.url.includes('/tenantContacts/queryCustomerContacts')) {
+        selectConfig.params = {
+          ...(selectConfig.params || {}),
+          id: form?.getFieldValue('sysIdentityConfigIds')[0]?.id
+        };
+        selectConfig.customHost = 'Local';
+        selectConfig.customService = 'Crm';
+      }
       setData('selectPageData', {
         defaultValue: value,
         mode: isMultiple ? 'multiple' : 'single',
@@ -98,6 +109,13 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
   };
 
+  // 根据选择的字段处理逻辑
+  const setFeildFn = (data: any) => {
+    if (data.selectPageData?.name === selectConfig?.neededFeildName) {
+      form?.setFieldValue?.(selectConfig?.resetFeildName, '');
+    }
+  };
+
   useDidShow(() => {
     const newValue: any = getData('selectValue');
     if (newValue) {
@@ -107,8 +125,16 @@ const Component: React.FC<ComponentProps> = (props) => {
         onChange?.([...copy.selectList]);
         resetData('selectValue');
       }
+      setFeildFn(newValue);
     }
   });
+
+  // 解析地区格式
+  const parseArea = (arr: any) => {
+    console.log(arr);
+    // let str = `${arr?.label}-${arr?.children[0]?.label}-${arr?.children[0]?.children[0]?.label}`;
+    return arr?.children[0]?.children[0]?.label;
+  };
 
   return (
     <View className={`${styles['component']} ${noStyle ? '' : 'border-outline'}`} onClick={handleSelect}>
@@ -149,7 +175,9 @@ const Component: React.FC<ComponentProps> = (props) => {
                     }}
                     {...uiProps}
                   >
-                    <Text className='text-subtitle'>{item[fieldName.keyName]} </Text>
+                    <Text className='text-subtitle'>
+                      {selectMode !== 'areaPicker' ? item[fieldName.keyName] : parseArea(item)}{' '}
+                    </Text>
                     <View
                       className={styles['component__icon']}
                       onClick={(e) => {
@@ -205,6 +233,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         <AreaPicker
           onChange={(val) => {
             onChange?.([...val]);
+            setTreeAreaPickerModalVisible(false);
           }}
         />
       )}
