@@ -86,10 +86,13 @@ const Calender = (props: TProps) => {
 
   const markedDates = useMemo(() => {
     const dotItem = tipDays[selected] || {};
-    console.log('dotItemdotItemdotItem', dotItem);
+    let newDotItem = { ...dotItem };
+    if (newDotItem) {
+      newDotItem.dotColor = 'white';
+    }
     return {
       [selected]: {
-        ...dotItem,
+        ...newDotItem,
         selected: true,
         selectedColor: ThemeColor // 选择颜色
       }
@@ -110,6 +113,12 @@ const Calender = (props: TProps) => {
           const isSelect = markedDates[item];
           const dotStyle = isSelect ? { borderRadius: 16, backgroundColor: ThemeColor } : {};
           const dotDate = tipDays[item];
+          let newDotDate: any = {};
+          const selectDot = markedDates[item];
+          if (selectDot) {
+            newDotDate = { ...dotDate };
+            newDotDate.dotColor = 'white';
+          }
           return (
             <View
               style={{
@@ -129,7 +138,14 @@ const Calender = (props: TProps) => {
             >
               <Text style={{ color: isSelect ? '#ffffff' : '#333' }}>{day}</Text>
               {isDate && dotDate && (
-                <View style={{ backgroundColor: dotDate?.dotColor, width: 4, height: 4, borderRadius: 2 }} />
+                <View
+                  style={{
+                    backgroundColor: newDotDate?.dotColor || dotDate.dotColor,
+                    width: 4,
+                    height: 4,
+                    borderRadius: 2
+                  }}
+                />
               )}
             </View>
           );
@@ -197,11 +213,6 @@ const Calender = (props: TProps) => {
               tipDay[itemDate] = {
                 marked: true, //  显示dot
                 dotColor: 'gray' // dot显示的颜色
-              };
-            } else if (dayjs(item).isSame(dayjs(taskTime))) {
-              tipDay[itemDate] = {
-                marked: true, //  显示dot
-                dotColor: 'white' // dot显示的颜色
               };
             } else {
               tipDay[itemDate] = {

@@ -114,7 +114,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
           <Image className={styles['modal__top-image']} src={user.user?.companyInfo?.companyLogo || HomeCompanyIcon} />
         </View>
         <View className='flex flex-col'>
-          <Text className={styles['modal__top-title']}>登录公司</Text>
+          <Text className={styles['modal__top-title']}>{user.user?.userInfo?.realName || '-'}</Text>
           <Text className={styles['modal__top-des']}>{user.user?.companyInfo?.name}</Text>
         </View>
       </View>

@@ -19,19 +19,24 @@ type PageProps = {
   clientId?: string;
   clientName?: string;
   clientStatus?: string;
-  detailId?: string;
 };
 
 const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
-  const { clientId = '', clientName = '', clientStatus = '', detailId = '' } = pageRouter.params;
+  const { clientId = '', clientName = '', clientStatus = '' } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [defaultValue, setDefaultValue] = useState({});
 
   useLoad(() => {
+    setDefaultValue({
+      '1101000,company_name': clientId ? [{ dataKey: clientId, dataValue: clientName }] : [],
+      '1101000,status': [
+        { dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }
+      ]
+    });
     getSchemaConfig();
   });
 
@@ -52,13 +57,14 @@ const Page: React.FC = () => {
         isEnableBlock: 1,
         isEnable: 1
       });
+
       const followSchema =
-        blockToSchema(followRes.data.records, 'form')?.filter(
-          (item) => !['1103000,contacts_id', '1103000,follow_up'].includes(item.name as string)
-        ) ?? [];
+        flatSchema(blockToSchema(followRes.data.records, 'form'))?.filter((item) => {
+          return !['1103000,contacts_id', '1103000,follow_up'].includes(item.name as string);
+        }) ?? [];
 
       const taskSchema =
-        blockToSchema(taskRes.data.records, 'form')
+        flatSchema(blockToSchema(taskRes.data.records, 'form'))
           ?.filter((item) => !['1104000,task_status'].includes(item.name as string))
           ?.map((item) => {
             const schemaItem = { ...item };
@@ -122,9 +128,9 @@ const Page: React.FC = () => {
           'x-component': 'Select.Single',
           'x-component-props': {
             placeholder: '请选择',
-            payload: {
-              selectMode: 'modal'
-            }
+            selectMode: 'modal',
+            metaType: 'enum',
+            metaValue: 'crm.customer.stage'
           },
           'x-validator': [],
           'x-index': 2
@@ -191,12 +197,6 @@ const Page: React.FC = () => {
       ];
 
       setSchema(newSchema);
-      setDefaultValue({
-        '1101000,company_name': clientId ? [{ dataKey: clientId, dataValue: clientName }] : [],
-        '1101000,status': [
-          { dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }
-        ]
-      });
     } catch (error) {
       console.info(error);
     }
@@ -225,7 +225,6 @@ const Page: React.FC = () => {
       });
 
       const params: any = {
-        bizId: detailId,
         leadsInfo: {
           id: result['1101000,company_name']?.[0]?.dataKey,
           companyName: result['1101000,company_name']?.[0]?.dataValue,
@@ -240,8 +239,8 @@ const Page: React.FC = () => {
       };
       if (result['isCreateLastFollow']) {
         params.followTaskInfo = {
-          taskContent: result['1104000,task_content'] || '',
-          taskFollowTime: result['1104000,follow_time'] || '',
+          followContent: result['1104000,task_content'] || '',
+          followTime: result['1104000,follow_time'] || '',
           followUpId: result['1104000,follow_up']?.[0]?.dataKey,
           followUpName: result['1104000,follow_up']?.[0]?.dataValue,
           isCreateLastFollow: result['isCreateLastFollow'] ? 1 : 0,

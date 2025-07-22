@@ -185,7 +185,7 @@ const Home = () => {
             </View>
           ))}
         </View>
-        <View
+        {/* <View
           className={styles['page__top-add']}
           onClick={() => {
             Taro.navigateTo({ url: '/pages/clue/task/index' });
@@ -195,7 +195,7 @@ const Home = () => {
           <Text className={styles['page__top-add-title']} style={{ color: ThemeColor }}>
             任务
           </Text>
-        </View>
+        </View> */}
       </View>
     );
   };
