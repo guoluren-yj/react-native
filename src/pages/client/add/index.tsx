@@ -28,9 +28,8 @@ const Page: React.FC = () => {
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1,
-        invertBlockCode: '1209000,1208000,1207000,1206000,1205000,1204000'
+        invertBlockCode: '1208000,1207000,1206000,1205000,1204000'
       });
-      const filterEmptyBlockSchema = filterEmptyBlock(blockToSchema(res.data.records, 'form'));
       const customSchemaFeild: any[] = [
         {
           // 对应区块的name
@@ -68,12 +67,10 @@ const Page: React.FC = () => {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择客户',
-                  url: '/tenantCustomer/queryTenantCustomerPage/11',
+                  title: '选择人员',
+                  url: '/employee/pages',
                   pageUrl: '/pages/common/select-personnel/index',
-                  name: 'principalUserId',
-                  customHost: 'Local',
-                  customService: 'Crm'
+                  name: 'principalUserId'
                 }
               },
               'x-validator': [],
@@ -82,153 +79,133 @@ const Page: React.FC = () => {
           ]
         }
       ];
-      const newSchema: API.Common.SchemaConfig[] = [
-        ...filterEmptyBlockSchema.map((schemaItem) => {
+      const filterEmptyBlockSchema = [
+        ...filterEmptyBlock(blockToSchema(res.data.records, 'form')).map((schemaItem) => {
           const obj = customSchemaFeild.find((feild: any) => feild.blockCode === schemaItem.name);
           return {
             ...schemaItem,
             properties: [...(schemaItem?.properties || []), ...(obj?.feild || [])]
           };
-        }),
-        {
-          name: 'follow',
-          title: '跟进任务',
-          type: 'void',
-          'x-decorator': 'FormItem',
-          'x-component': 'FormGrid',
-          properties: [
-            {
-              name: 'isCreateLastFollow',
-              title: '创建下次跟进任务',
-              type: 'string',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Switch',
-              'x-component-props': {},
-              'x-validator': [],
-              'x-index': 0
-            },
-            {
-              name: 'taskContent',
-              title: '',
-              type: 'string',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Input.TextArea',
-              'x-component-props': { placeholder: '跟进任务内容' },
-              'x-validator': [],
-              'x-index': 0,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
-            },
-            {
-              name: 'followTime',
-              title: '跟进时间',
-              type: 'string',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'DatePicker',
-              'x-component-props': { placeholder: '请选择' },
-              'x-validator': [],
-              'x-index': 0,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
-            },
-            {
-              name: 'taskFollowUserId',
-              title: '跟进人员',
-              type: 'Array<string | number>',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Select.Single',
-              'x-component-props': {
-                placeholder: '请选择',
-                selectMode: 'jump',
-                selectConfig: {
-                  title: '选择',
-                  url: '/employee/pages',
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: 'taskFollowUserId'
-                }
+        })
+      ];
+      const newSchema: API.Common.SchemaConfig[] = filterEmptyBlockSchema.filter((item) => item.name !== 1209000);
+
+      const taskSchema =
+        filterEmptyBlockSchema
+          .find((item: any) => item.name === 1209000)
+          ?.properties?.filter((item) => item.blockCode === 1209000 && item.name !== '1209000,task_status')
+          ?.map((item) => {
+            const schemaItem = { ...item };
+            if (item.name === '1209000,task_content') {
+              schemaItem.title = '';
+              schemaItem['x-component-props']!.placeholder = '跟进任务内容';
+            }
+            schemaItem['x-reactions'] = {
+              dependencies: {
+                property: 'value',
+                source: 'isCreateLastFollow',
+                name: 'value'
               },
-              'x-validator': [],
-              'x-index': 2,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
+              fulfill: {
+                state: {
+                  visible: (depValue: any) => {
+                    return depValue === true;
                   }
                 }
               }
+            };
+            return schemaItem;
+          }) ?? [];
+      console.log(123);
+
+      newSchema.push({
+        name: 'follow',
+        title: '跟进任务',
+        type: 'void',
+        'x-decorator': 'FormItem',
+        'x-component': 'FormGrid',
+        properties: [
+          {
+            name: 'isCreateLastFollow',
+            title: '创建下次跟进任务',
+            type: 'string',
+            'x-decorator': 'FormItem',
+            'x-decorator-props': { required: true },
+            'x-component': 'Switch',
+            'x-component-props': {},
+            'x-validator': [],
+            'x-index': 0
+          },
+          ...taskSchema,
+          {
+            name: 'taskFollowUserId',
+            title: '跟进人员',
+            type: 'Array<string | number>',
+            'x-decorator': 'FormItem',
+            'x-decorator-props': { required: true },
+            'x-component': 'Select.Single',
+            'x-component-props': {
+              placeholder: '请选择',
+              selectMode: 'jump',
+              selectConfig: {
+                title: '选择',
+                url: '/employee/pages',
+                pageUrl: '/pages/common/select-personnel/index',
+                name: 'taskFollowUserId'
+              }
             },
-            {
-              name: 'notifyUserList',
-              title: '通知人员',
-              type: 'Array<string | number>',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
-              'x-component': 'Select.Multi',
-              'x-component-props': {
-                placeholder: '请选择',
-                selectMode: 'jump',
-                selectConfig: {
-                  title: '选择',
-                  url: '/employee/pages',
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: 'notifyUserList'
-                }
+            'x-validator': [],
+            'x-index': 2,
+            'x-reactions': {
+              dependencies: {
+                property: 'value',
+                source: 'isCreateLastFollow',
+                name: 'value'
               },
-              'x-validator': [],
-              'x-index': 2,
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: 'isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
+              fulfill: {
+                state: {
+                  visible: (depValue: any) => {
+                    return depValue === true;
                   }
                 }
               }
             }
-          ]
-        }
-      ];
+          },
+          {
+            name: 'notifyUserList',
+            title: '通知人员',
+            'x-decorator': 'FormItem',
+            'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+            'x-component': 'Select.Multi',
+            'x-component-props': {
+              placeholder: '请选择',
+              selectMode: 'jump',
+              selectConfig: {
+                title: '选择',
+                url: '/employee/pages',
+                pageUrl: '/pages/common/select-personnel/index',
+                name: 'notifyUserList'
+              }
+            },
+            'x-validator': [],
+            'x-index': 2,
+            'x-reactions': {
+              dependencies: {
+                property: 'value',
+                source: 'isCreateLastFollow',
+                name: 'value'
+              },
+              fulfill: {
+                state: {
+                  visible: (depValue: any) => {
+                    return depValue === true;
+                  }
+                }
+              }
+            }
+          }
+        ]
+      });
       setSchema(newSchema);
     } catch (error) {
       console.info(error);
@@ -275,21 +252,22 @@ const Page: React.FC = () => {
           extJson: JSON.stringify(addCustomerCustomerJson)
         },
         addCustomerAdditionalVo: {},
-        addCustomerTaskVo: {
-          taskContent: result['taskContent'],
-          followTime: result['followTime'],
-          taskFollowUserId: result['taskFollowUserId'][0].dataKey,
-          taskFollowUserName: result['taskFollowUserId'][0].dataValue,
-          followUpName: result['followUpName'],
-          isCreateLastFollow: result['isCreateLastFollow'],
-          notifyUserList: result['notifyUserList']?.map((item: any) => {
-            return {
-              userId: item.dataKey || '',
-              userName: item.dataValue || ''
-            };
-          }),
-          extJson: '{}'
-        },
+        addCustomerTaskVo: result['isCreateLastFollow']
+          ? {
+              taskContent: result['1209000,task_content'],
+              followTime: result['1209000,follow_time'],
+              taskFollowUserId: result['taskFollowUserId'][0].dataKey,
+              taskFollowUserName: result['taskFollowUserId'][0].dataValue,
+              isCreateLastFollow: result['isCreateLastFollow'],
+              notifyUserList: result['notifyUserList']?.map((item: any) => {
+                return {
+                  userId: item.dataKey || '',
+                  userName: item.dataValue || ''
+                };
+              }),
+              extJson: '{}'
+            }
+          : null,
         addCustomerContactVo: {
           name: result['1203000,name'],
           phone: result['1203000,phone'],
@@ -334,7 +312,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ isCreateLastFollow: true }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

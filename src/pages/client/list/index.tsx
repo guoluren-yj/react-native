@@ -92,7 +92,7 @@ const Page: React.FC = () => {
         >
           <Icon name='search' />
         </View>
-        <View className={styles['page__header-title']}>线索管理</View>
+        <View className={styles['page__header-title']}>客户管理</View>
         <View
           className='h-full flex flex-row items-center'
           onClick={() => {

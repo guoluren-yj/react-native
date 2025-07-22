@@ -70,7 +70,7 @@ declare namespace API {
         roleType: string;
         email: string;
         extJson: string;
-      }>;
+      }> | null;
       addCustomerTaskVo: Partial<{
         tenantCustomerId?: number;
         taskContent: string;
@@ -82,7 +82,43 @@ declare namespace API {
           userName: string;
         }[];
         extJson: string;
-      }>;
+      }> | null;
+    }>;
+
+    type addTenantCustomerFollowReq = Partial<{
+      followTime: string;
+      followContent: string;
+      contactsId: string;
+      followType: string;
+      contactsName: string;
+      customerStarRating: string;
+      customerStage: string;
+      extJson: string;
+
+      addCustomerTaskVo: Partial<{
+        tenantCustomerId?: number;
+        taskContent: string;
+        followTime: string;
+        taskFollowUserId: string;
+        taskFollowUserName: string;
+        notifyUserList: {
+          userId: number;
+          userName: string;
+        }[];
+        extJson: string;
+      }> | null;
+    }>;
+
+    type addTenantCustomerTaskReq = Partial<{
+      tenantCustomerId: string;
+      taskContent: string;
+      followTime: string;
+      taskFollowUserId: string;
+      taskFollowUserName: string;
+      notifyUserList: {
+        userId: number;
+        userName: string;
+      }[];
     }>;
 
     type SaveOrUpdateRes = any;

@@ -259,14 +259,15 @@ const Component: React.FC<ComponentProps> = (props) => {
                   key={schemaRow.name}
                   validateFirst
                   arrow={
-                    (schemaRow['x-component'].includes('Select') || schemaRow['x-component'].includes('Picker.Area')) &&
+                    (schemaRow['x-component']?.includes('Select') ||
+                      schemaRow['x-component']?.includes('Picker.Area')) &&
                     schemaRow['x-component'] !== 'Select.Star'
                       ? 'horizontal'
                       : ''
                   }
                   rules={schemaRow['x-validator'] ?? []}
                   align='top'
-                  noStyle={['Input.Duplicate', 'Input.TextArea'].includes(schemaRow?.['x-component'])}
+                  noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
                   normalize={normalizeFn}
                   hidden={middlewareReactionsVisible(schemaRow) ?? false}
                   {...schemaRow?.['x-decorator-props']}

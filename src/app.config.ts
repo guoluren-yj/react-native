@@ -32,7 +32,9 @@ export default defineAppConfig({
     'pages/common/select-page/index',
     'pages/common/select-personnel/index',
     'pages/common/client-identity/index',
-    'pages/client/list-filter/index'
+    'pages/client/list-filter/index',
+    'pages/client/add-follow/index',
+    'pages/client/add-task/index'
   ],
   window: {
     backgroundTextStyle: 'light',
