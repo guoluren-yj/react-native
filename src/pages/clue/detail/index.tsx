@@ -134,9 +134,11 @@ const Page: React.FC = () => {
           <Text className='text-card-content'>{detail?.followUpName ?? '-'}</Text>
         </View>
 
-        {detail?.isTransformCustomer !== 1 && <View className={`${styles['page__info-card-status']}`}>已转客户</View>}
+        {detail?.isTransformCustomer === 1 && <View className={`${styles['page__info-card-status']}`}>已转客户</View>}
 
-        <View className={`${styles['page__info-card-btn']} text-card-content`}>平台共享信息 {'>'}</View>
+        {detail?.isTransform === 1 && (
+          <View className={`${styles['page__info-card-btn']} text-card-content`}>平台共享信息 {'>'}</View>
+        )}
       </View>
 
       {/* tab */}

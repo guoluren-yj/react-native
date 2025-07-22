@@ -85,6 +85,7 @@ declare namespace API {
       createName: string;
       updateTime: string;
       isTransformCustomer: number;
+      isTransform: number;
       bizId: number;
     }>;
 
@@ -103,6 +104,7 @@ declare namespace API {
       followContent: string;
       name: string;
       phone: string;
+      extJson: string;
     }>;
 
     type QueryFollowUpRecordReq = API.ListParams<
@@ -112,7 +114,7 @@ declare namespace API {
       }>
     >;
 
-    type QueryFollowUpRecordRes = API.ListResult<TenantLeadsListRow>;
+    type QueryFollowUpRecordRes = API.ListResult<QueryFollowUpRecordRow>;
 
     type AddFollowUpRecordReq = Partial<{
       bizId: number;
@@ -132,6 +134,19 @@ declare namespace API {
         notifyPersonName: string;
       }[];
       isCreateLastFollow: number;
+    }>;
+
+    type AddTaskReq = Partial<{
+      bizId: number;
+      followTaskInfo: {
+        followContent: string;
+        followTime: string;
+        followUpId: number;
+        followUpName: string;
+        isCreateLastFollow: number;
+        notifyPersons: { notifyPersonId: number; notifyPersonName: string }[];
+        extJson: string;
+      };
     }>;
   }
 }

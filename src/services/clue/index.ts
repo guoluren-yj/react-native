@@ -24,3 +24,8 @@ export const queryFollowUpRecord = (data?: API.Clue.QueryFollowUpRecordReq) => {
 export const addFollowUpRecord = (data?: API.Clue.AddFollowUpRecordReq) => {
   return post(`/tenantFollow/addFollowUpRecord`, data);
 };
+
+/** 线索-列表页面-新建任务 */
+export const addTask = (data?: API.Clue.AddTaskReq) => {
+  return post(`/tenantTask/addTask`, data);
+};

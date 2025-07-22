@@ -84,7 +84,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                 className='text-btn'
                 onClick={() => {
                   Taro.navigateTo({
-                    url: '/pages/clue/task/index'
+                    url: `/pages/clue/task/index?clientId=${row.id}`
                   });
                 }}
               >

@@ -153,7 +153,8 @@ const formatValidator = (
 export const fieldToSchema = (
   config: API.Common.FieldsRespListRow[],
   parentConfig: API.Common.QueryTenantFieldsByBlockRow,
-  mode: keyof typeof COMPONENT_SET
+  mode: keyof typeof COMPONENT_SET,
+  nameNoCode = false
 ) => {
   return (
     config?.map((item) => {
@@ -162,7 +163,7 @@ export const fieldToSchema = (
         blockCode: parentConfig.blockCode,
         blockName: parentConfig.blockName,
         isSystem: parentConfig.isSystem,
-        name: `${parentConfig.blockCode},${item.fieldCode}`,
+        name: nameNoCode ? item.fieldCode : `${parentConfig.blockCode},${item.fieldCode}`,
         title: item.fieldName || '',
         'x-decorator': 'FormItem',
         'x-decorator-props': {},
@@ -180,7 +181,11 @@ export const fieldToSchema = (
 };
 
 /** 区块配置转Schema配置 */
-export const blockToSchema = (config: API.Common.QueryTenantFieldsByBlockRow[], mode: keyof typeof COMPONENT_SET) => {
+export const blockToSchema = (
+  config: API.Common.QueryTenantFieldsByBlockRow[],
+  mode: keyof typeof COMPONENT_SET,
+  nameNoCode = false
+) => {
   return (
     config?.map((item) => {
       const formatSchema: API.Common.SchemaConfig = {
@@ -189,7 +194,7 @@ export const blockToSchema = (config: API.Common.QueryTenantFieldsByBlockRow[], 
         type: 'void',
         'x-decorator': 'FormItem',
         'x-component': 'FormGrid',
-        properties: item.fieldsRespList ? fieldToSchema(item.fieldsRespList, item, mode) : undefined,
+        properties: item.fieldsRespList ? fieldToSchema(item.fieldsRespList, item, mode, nameNoCode) : undefined,
         moduleCode: item.moduleCode
       };
       return formatSchema;

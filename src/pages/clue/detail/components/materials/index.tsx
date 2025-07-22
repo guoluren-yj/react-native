@@ -4,6 +4,7 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
+import { camelToSnake } from '@/utils/tools';
 
 import { queryDetail } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -37,7 +38,12 @@ const Component: React.FC<ComponentProps> = (props) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryDetail({ id: detailId });
-      setValues(res?.data?.extra ?? {});
+      const result: any = res?.data?.extra ?? {};
+      const formatValue: any = {};
+      Object.keys(result).forEach((key) => {
+        formatValue[camelToSnake(key)] = result[key];
+      });
+      setValues(formatValue);
     } catch (error) {
       console.info(error);
     } finally {
@@ -46,19 +52,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   };
 
   // 需要新增的某个区块的字段
-  const customSchemaFeild: any = [
-    // {
-    //   blockCode: 1101000,
-    //   feild: [
-    //     {
-    //       name: 'searchUserIds1',
-    //       title: '自定义字段',
-    //       'x-decorator': 'FormItem',
-    //       'x-component': 'Input'
-    //     }
-    //   ]
-    // }
-  ];
+  const customSchemaFeild: any = [];
 
   // 新增自定义系统区块
   const newBlock: API.Common.SchemaConfig[] = [
@@ -75,37 +69,37 @@ const Component: React.FC<ComponentProps> = (props) => {
           'x-component': 'Input'
         },
         {
-          name: 'createName',
+          name: 'create_name',
           title: '创建人员',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'followUpId',
-          title: '前归属人',
+          name: 'follow_up_name',
+          title: '当前归属人',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'createTime',
+          name: 'create_time',
           title: '创建时间',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
-          name: 'updateTime',
+          name: 'update_time',
           title: '更新时间',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
-          name: 'lastFollowTime',
+          name: 'last_follow_time',
           title: '最后跟进',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
-          name: 'nextFollowTime',
+          name: 'next_follow_time',
           title: '下次跟进',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
@@ -118,7 +112,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isDetail: 1, blockCode: '1101000,1102000' });
-      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
+      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem', true) || [];
       // 处理需要展示的区块
       const newSchema = [
         ...blockToSchemaArr.map((item: any, index) => {
