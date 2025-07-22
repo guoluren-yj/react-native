@@ -173,7 +173,7 @@ const Page: React.FC = () => {
       >
         <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
           {/* 跟进记录 */}
-          {activeIndex === '1' && <FollowUpRecord bizId={detail?.bizId} />}
+          {activeIndex === '1' && <FollowUpRecord detailId={detailId} />}
           {/* 资料详情 */}
           {activeIndex === '2' && <Materials detailId={detailId} />}
           {/* 任务记录 */}

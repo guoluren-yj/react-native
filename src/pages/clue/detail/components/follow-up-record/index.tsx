@@ -18,11 +18,11 @@ import styles from './index.module.scss';
 const Step = Steps.Step;
 
 type ComponentProps = {
-  bizId?: number;
+  detailId?: string;
 };
 
 const Component = (props: ComponentProps) => {
-  const { bizId } = props;
+  const { detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
@@ -31,10 +31,10 @@ const Component = (props: ComponentProps) => {
   }, []);
 
   useEffect(() => {
-    if (bizId != null) {
+    if (detailId != null) {
       recordReload();
     }
-  }, [bizId]);
+  }, [detailId]);
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -66,7 +66,7 @@ const Component = (props: ComponentProps) => {
   const loadRecordList = async (params: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await queryFollowUpRecord({ bizId: bizId, bizType: 1 });
+      const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1 });
       return {
         total: res?.data?.totalCount ?? 0,
         totalPages: res?.data?.totalPages ?? 0,

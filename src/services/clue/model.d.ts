@@ -107,7 +107,7 @@ declare namespace API {
 
     type QueryFollowUpRecordReq = API.ListParams<
       Partial<{
-        bizId: number;
+        bizId: string;
         bizType: number;
       }>
     >;
