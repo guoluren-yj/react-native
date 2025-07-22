@@ -157,7 +157,12 @@ const Page: React.FC = () => {
             'x-component': 'Select.Single',
             'x-component-props': {
               placeholder: '请选择',
-              selectMode: 'areaPicker'
+              selectMode: 'areaPicker',
+              name: 'region',
+              fieldName: {
+                keyName: 'label',
+                valueName: 'value'
+              }
             },
             'x-validator': [],
             'x-index': 2
@@ -303,6 +308,12 @@ const Page: React.FC = () => {
           detailedAddress: result['1202000,detailed_address'],
           remark: result['1202000,remark'],
           relatedCustomerId: result['1202000,related_customer_id'][0]?.dataKey,
+          provinceId: result['region'] && result['region'][0]?.value,
+          provinceName: result['region'] && result['region'][0]?.label,
+          cityId: result['region'] && result['region'][0]?.children[0]?.value,
+          cityName: result['region'] && result['region'][0]?.children[0]?.label,
+          areaId: result['region'] && result['region'][0]?.children[0]?.children[0]?.value,
+          areaName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
           extJson: '{}'
         },
         addCustomerTaskVo: result['isCreateLastFollow']

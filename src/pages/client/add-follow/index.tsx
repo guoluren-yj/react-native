@@ -58,7 +58,9 @@ const Page: React.FC = () => {
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'sysIdentityConfigIds',
                   customHost: 'Local',
-                  customService: 'Crm'
+                  customService: 'Crm',
+                  neededFeildName: 'sysIdentityConfigIds',
+                  resetFeildName: '1208000,contacts_id'
                 }
               },
               'x-validator': [],
@@ -258,22 +260,22 @@ const Page: React.FC = () => {
       console.log('result===>', result);
 
       const params = {
-        tenantCustomerId: result['sysIdentityConfigIds'][0]?.dataKey,
+        tenantCustomerId: result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey,
         followTime: result['1208000,follow_time'],
         followContent: result['1208000,follow_content'],
-        contactsId: result['1208000,contacts_id'][0].dataKey,
-        followType: result['1208000,follow_type'][0].dataKey,
-        contactsName: result['1208000,contacts_id'][0].dataKey,
+        followType: result['1208000,follow_type'] && result['1208000,follow_type'][0]?.dataKey,
+        contactsId: result['1208000,contacts_id'] && result['1208000,contacts_id'][0]?.dataKey,
+        contactsName: result['1208000,contacts_id'] && result['1208000,contacts_id'][0]?.dataKey,
         customerStarRating: result['star_rating'],
-        customerStage: result['stage'][0].dataKey,
+        customerStage: result['stage'] && result['stage'][0]?.dataKey,
         extJson: '{}',
         addTenantCustomerTaskVO: result['isCreateLastFollow']
           ? {
-              tenantCustomerId: result['sysIdentityConfigIds'][0]?.dataKey,
+              tenantCustomerId: result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey,
               taskContent: result['1209000,task_content'],
               followTime: result['1209000,follow_time'],
-              taskFollowUserId: result['taskFollowUserId'][0].dataKey,
-              taskFollowUserName: result['taskFollowUserId'][0].dataValue,
+              taskFollowUserId: result['taskFollowUserId'] && result['taskFollowUserId'][0]?.dataKey,
+              taskFollowUserName: result['taskFollowUserId'] && result['taskFollowUserId'][0]?.dataValue,
               isCreateLastFollow: result['isCreateLastFollow'],
               notifyUserList: result['notifyUserList']?.map((item: any) => {
                 return {

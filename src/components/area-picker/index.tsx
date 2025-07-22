@@ -92,7 +92,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         cols={3}
         value={value}
         onChange={(res) => {
-          const items = JSON.stringify(findTreePath(area, res), null, 2);
+          const items = findTreePath(area, res);
           onChange?.(items);
         }}
         ref={(ref) => {
