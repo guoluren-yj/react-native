@@ -1,46 +1,65 @@
 import { mergeTheme } from '@/theme';
 import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
-import ListItem from '../list/components/list-item';
+import { tenantLeadsList as tenantLeadsListClient } from '@/services/client';
+import { tenantLeadsList as tenantLeadsListClue } from '@/services/clue';
+
+import ListItemClue from '../../clue/list/components/list-item';
+import ListItemClient from '../list/components/list-item';
 
 import styles from './index.module.scss';
 
-const Page: React.FC = () => {
+type PageProps = {
+  pageCount: string;
+};
+const Page: React.FC<PageProps> = () => {
+  const pageRouter = useRouter<PageProps>();
+  const { pageCount } = pageRouter.params;
   const [refreshing, setRefreshing] = useState(false);
   const [value, setValue] = useState<string>('');
   const [list, setList] = useState<any>({
-    client: [1, 2, 3, 5, 5, 5, 5, 5, 5],
-    clue: [1, 2, 3, 5, 5, 5, 5, 5, 5]
+    client: [],
+    clue: []
   });
-  const [isHistory, setIsHistory] = useState(true);
-  const [activeIndex, setActiveIndex] = useState<number | undefined>(undefined);
-  const [historyData, setHistoryData] = useState<string[]>([
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '哈哈哈',
-    '嘿嘿嘿'
-  ]);
+  const [isHistory, setIsHistory] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | undefined>(0);
+  const [historyData, setHistoryData] = useState<string[]>([]);
   const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
     borderWidth: 1,
     borderColor: '#e8e8e8'
   });
+
+  /** 加载线索列表 */
+  const loadList = async (searchKey: string) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res2 = await tenantLeadsListClue({ companyName: searchKey, pageIndex: 1, pageSize: 9999 });
+      const res1 = await tenantLeadsListClient({ searchKey: searchKey, pageIndex: 1, pageSize: 9999 });
+      console.log('=====>', res2.data?.records);
+      setList({
+        client: res1.data?.records,
+        clue: res2.data?.records
+      });
+    } catch (error) {
+      console.info(error);
+      return Promise.reject();
+    } finally {
+      Taro.hideLoading();
+      setRefreshing(false);
+    }
+  };
+
   useEffect(() => {
-    setActiveIndex(1);
-  }, [setActiveIndex]);
+    setActiveIndex(Number(pageCount));
+    loadList('');
+  }, [pageCount]);
 
   const tabs2 = [{ title: '线索' }, { title: '客户' }];
 
@@ -60,7 +79,7 @@ const Page: React.FC = () => {
         style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
         {list?.client?.map((item: any, idx: number) => {
-          return <ListItem key={idx} search />;
+          return <ListItemClient row={item} key={idx} search />;
         })}
       </ScrollView>
     );
@@ -74,7 +93,7 @@ const Page: React.FC = () => {
         style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
       >
         {list?.clue?.map((item: any, idx: number) => {
-          return <ListItem key={idx} search />;
+          return <ListItemClue row={item} key={idx} />;
         })}
       </ScrollView>
     );
@@ -147,9 +166,7 @@ const Page: React.FC = () => {
               mask: true
             });
 
-            setTimeout(() => {
-              Taro.hideLoading();
-            }, 3000);
+            loadList(value);
           }}
           onChangeText={(val) => {
             setValue(val);
@@ -240,6 +257,7 @@ const Page: React.FC = () => {
           <View style={{ width: '30%' }} className='ml-24'>
             <Tabs
               tabs={tabs2}
+              page={Number(pageCount)}
               swipeable={false}
               animated={false}
               tabBarPosition='top'
@@ -257,6 +275,7 @@ const Page: React.FC = () => {
                 }
               }}
               onChange={(tabData, index) => {
+                console.log('indexindex', tabData, index);
                 setActiveIndex(index);
               }}
             />

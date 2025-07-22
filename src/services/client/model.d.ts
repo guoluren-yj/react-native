@@ -1,6 +1,7 @@
 declare namespace API {
   namespace Client {
     type TenantLeadsListReq = Partial<{
+      searchKey?: string;
       pageIndex: number;
       pageSize: number;
       companyName: string;
@@ -15,6 +16,32 @@ declare namespace API {
       leadsIds: string;
       extJson: string;
     }>;
+
+    type QueryDetailRow = Partial<{
+      id: number;
+      companyName: string;
+      mnemonicName: string;
+      companyType: string;
+      stage: string;
+      starRating: string;
+      source: string;
+      status: number;
+      identityNames: string;
+      principalIdValue: string;
+      collaboratePersons: string;
+    }>;
+
+    type QueryDetailReq = Partial<{
+      id: string | number;
+      pageIndex?: number;
+      pageSize?: number;
+      followType?: string;
+      contactsName?: string;
+    }>;
+
+    type QueryDetailRes = {
+      extra: QueryDetailRow;
+    };
 
     type TenantLeadsListRes = API.ListResult<
       Partial<{

@@ -23,7 +23,7 @@ export default (props: { search?: Boolean; row?: any }) => {
         console.log('点击了客户列表');
 
         Taro.navigateTo({
-          url: `/pages/client/detail/index`
+          url: `/pages/client/detail/index?detailId=${row?.id}`
         });
       }}
     >

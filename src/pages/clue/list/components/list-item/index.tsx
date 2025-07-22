@@ -12,12 +12,13 @@ import styles from './index.module.scss';
 
 type ComponentProps = {
   row: any;
+  hasBtn?: boolean;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
-  const { row } = props;
+  const { row, hasBtn } = props;
 
   return (
     <View className={`${styles['component']} line-bottom `}>
@@ -39,83 +40,85 @@ const Component: React.FC<ComponentProps> = (props) => {
         </View>
       </View>
 
-      <View className='flex flex-row justify-between items-center'>
-        <Button
-          type='ghost'
-          styles={{
-            ghostRawText: {
-              color: '#333'
-            },
-            ghostRaw: {
-              borderColor: '#fff'
-            }
-          }}
-        >
-          <View className='flex flex-row items-center'>
-            <Icon className='mr-10' name='edit' />
-            <Text
-              className='text-btn'
-              onClick={() => {
-                Taro.navigateTo({
-                  url: '/pages/clue/follow/index?clientId=1&clientName=22&clientStatus=1'
-                });
-              }}
-            >
-              跟进
-            </Text>
-          </View>
-        </Button>
-        <Button
-          type='ghost'
-          styles={{
-            ghostRawText: {
-              color: '#333'
-            },
-            ghostRaw: {
-              borderColor: '#fff'
-            }
-          }}
-        >
-          <View className='flex flex-row items-center'>
-            <Icon className='mr-10' name='folder-add' />
-            <Text
-              className='text-btn'
-              onClick={() => {
-                Taro.navigateTo({
-                  url: '/pages/clue/task/index'
-                });
-              }}
-            >
-              任务
-            </Text>
-          </View>
-        </Button>
-        <Button
-          type='ghost'
-          styles={{
-            ghostRawText: {
-              color: '#333'
-            },
-            ghostRaw: {
-              borderColor: '#fff'
-            }
-          }}
-        >
-          <View className='flex flex-row items-center'>
-            <Icon className='mr-10' name='phone' />
-            <Text
-              className='text-btn'
-              onClick={() => {
-                Taro.navigateTo({
-                  url: 'pages/client/contact/add/index'
-                });
-              }}
-            >
-              电话
-            </Text>
-          </View>
-        </Button>
-      </View>
+      {hasBtn && (
+        <View className='flex flex-row justify-between items-center'>
+          <Button
+            type='ghost'
+            styles={{
+              ghostRawText: {
+                color: '#333'
+              },
+              ghostRaw: {
+                borderColor: '#fff'
+              }
+            }}
+          >
+            <View className='flex flex-row items-center'>
+              <Icon className='mr-10' name='edit' />
+              <Text
+                className='text-btn'
+                onClick={() => {
+                  Taro.navigateTo({
+                    url: `/pages/clue/follow/index?clientId=${row.id}&clientName=${row.companyName}&clientStatus=${row.status}`
+                  });
+                }}
+              >
+                跟进
+              </Text>
+            </View>
+          </Button>
+          <Button
+            type='ghost'
+            styles={{
+              ghostRawText: {
+                color: '#333'
+              },
+              ghostRaw: {
+                borderColor: '#fff'
+              }
+            }}
+          >
+            <View className='flex flex-row items-center'>
+              <Icon className='mr-10' name='folder-add' />
+              <Text
+                className='text-btn'
+                onClick={() => {
+                  Taro.navigateTo({
+                    url: '/pages/clue/task/index'
+                  });
+                }}
+              >
+                任务
+              </Text>
+            </View>
+          </Button>
+          <Button
+            type='ghost'
+            styles={{
+              ghostRawText: {
+                color: '#333'
+              },
+              ghostRaw: {
+                borderColor: '#fff'
+              }
+            }}
+          >
+            <View className='flex flex-row items-center'>
+              <Icon className='mr-10' name='phone' />
+              <Text
+                className='text-btn'
+                onClick={() => {
+                  Taro.navigateTo({
+                    url: 'pages/client/contact/add/index'
+                  });
+                }}
+              >
+                电话
+              </Text>
+            </View>
+          </Button>
+        </View>
+      )}
     </View>
   );
 };

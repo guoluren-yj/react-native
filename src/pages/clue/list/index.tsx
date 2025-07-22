@@ -117,7 +117,7 @@ const Page: React.FC = () => {
           className='page-header-side'
           onClick={() => {
             Taro.navigateTo({
-              url: `/pages/client/search/index`
+              url: `/pages/client/search/index?pageCount=0`
             });
           }}
         >
@@ -151,7 +151,7 @@ const Page: React.FC = () => {
       <FlatList
         data={clueData}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <ListItem key={item.id} row={item} />}
+        renderItem={({ item }) => <ListItem key={item.id} row={item} hasBtn />}
         refreshing={refreshing}
         onEndReached={handleLoad}
         onRefresh={handleRefresh}

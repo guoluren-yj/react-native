@@ -1,13 +1,14 @@
 import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
+import { queryTenantCustomerFollowsPage } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
-import CardTitle from '@/components/card-title';
 import SchemaView from '@/components/schema-view';
 
 import FollowCard from './follow-card';
@@ -18,12 +19,14 @@ const Step = Steps.Step;
 
 type Props = {
   moduleCode: number;
+  detailId: number | undefined;
 };
 
 export default (props: Props) => {
-  const { moduleCode } = props;
+  const { moduleCode, detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+  const [detail, setDetail] = useState<API.Client.QueryDetailRow | null>(null);
 
   const [customSchemaFeild, setCustomSchemaFeild] = useState<any[]>([
     {
@@ -47,6 +50,7 @@ export default (props: Props) => {
 
   useEffect(() => {
     getSchemaConfig();
+    loadDetail();
   }, []);
 
   /** 加载页面配置 */
@@ -94,6 +98,27 @@ export default (props: Props) => {
       setSchema(newSchema);
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  // 加载页面数据
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      console.log('detailId====>', detailId);
+      const res = await queryTenantCustomerFollowsPage({
+        id: detailId,
+        pageIndex: 1,
+        pageSize: 99999,
+        followType: '',
+        contactsName: ''
+      });
+      setDetail(res?.data ?? null);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
     }
   };
 
