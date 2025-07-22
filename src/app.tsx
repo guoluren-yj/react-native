@@ -11,9 +11,13 @@ import Trigger from '@/utils/trigger';
 
 import { setFullDict } from '@/store/reducer/dict';
 
-import { queryExtraMetaMapList } from '@/services/common';
+import { queryAreaDictionary, queryExtraMetaMapList } from '@/services/common';
 
 import ModalPopupSelect from '@/components/modal-popup-select';
+
+import { setUserInfo } from './store/reducer/user';
+import { initAuth } from './utils/auth';
+import { StorageKeys, getStorage } from './utils/storage';
 
 import './app.scss';
 
@@ -23,8 +27,6 @@ initLanguage();
 initDateUtil();
 
 const App = (props: PropsWithChildren) => {
-  const [showModal, setShowModal] = useState(false);
-
   /** 初始化App配置 */
   const initAppConfig = () => {};
 
@@ -38,8 +40,28 @@ const App = (props: PropsWithChildren) => {
     }
   };
 
+  /** 初始化地区字典 */
+  const initAreaDictionary = async () => {
+    try {
+      const res = await queryAreaDictionary({
+        dataTypeCode: 'common.district',
+        level: 3
+      });
+      // store.dispatch(setFullDict(res?.data || {}));
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   /** 初始化用户信息 */
-  const initUserInfo = () => {};
+  const initUserInfo = async () => {
+    try {
+      const res = await getStorage(StorageKeys.UserInfo);
+      store.dispatch(setUserInfo(res));
+    } catch (error) {
+      console.log(error, 'initUserInfoError');
+    }
+  };
 
   /** 初始化用户App配置 */
   const initUserAppConfig = () => {};
@@ -49,7 +71,11 @@ const App = (props: PropsWithChildren) => {
 
   /** 应用启动 */
   useLaunch(() => {
-    initDictionary();
+    initAuth(() => {
+      initDictionary();
+      initAreaDictionary();
+    });
+    initUserInfo();
     console.info('<==== app launched ====>');
   });
   return (

@@ -6,29 +6,30 @@ import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, StyleSheet } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
+import { getCid } from '@/utils/auth';
+import { currentDateToUTC } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
 
-import { queryTaskCalendarByHomePage } from '@/services/home';
+import { queryTaskRecordByHomePage } from '@/services/home';
 
 import CalendarView from '../list/components/calender';
 import DrawerContent from '../list/components/drawer-content';
 import Agreement from './components/agreement';
 import DragButton from './components/drag-button';
-import Empty from './components/empty';
 import HomeItem from './components/home-item';
 import Alert from '@/components/alert';
+import Empty from '@/components/empty';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
-import EmptyIcon from '@/assets/images/home_empty.png';
 
 import styles from './index.module.scss';
 
-const mapStateToProps = (app: any) => ({
-  app: app
+const mapStateToProps = ({ user }: any) => ({
+  user: user
 });
 
 const tabs = [{ title: '任务日历' }];
@@ -37,12 +38,13 @@ const ThemeColor = mergeTheme.colorBrand6;
 
 const Home = () => {
   const { statusBarHeight } = useWindowInfo();
-
+  const { user } = useSelector(mapStateToProps, shallowEqual);
   const [visible, setVisible] = useState<boolean>(false);
   const [visibleAgreement, setVisibleAgreement] = useState<boolean>(false);
   const [selectedTab, setSelectedTab] = useState<number>(0);
   const loginShowRef = useRef<boolean>(false);
   const [loginVisible, setLoginVisible] = useState<boolean>(false);
+  const selectDayRef = useRef<string>('');
 
   useDidShow(() => {
     checkLogin();
@@ -54,17 +56,18 @@ const Home = () => {
   /** 加载列表 */
   const loadHomeList = async (params: any) => {
     try {
+      if (!getCid()) {
+        return Promise.reject();
+      }
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await queryTaskCalendarByHomePage({ ...params });
-      // return {
-      //   total: res?.data?.totalCount ?? 0,
-      //   totalPages: res?.data?.totalPages ?? 0,
-      //   list: params.pageIndex === 1 ? [...res?.data?.records] : [...homeData, ...res?.data?.records]
-      // };
+      const res = await queryTaskRecordByHomePage({
+        ...params,
+        taskTime: selectDayRef.current
+      });
       return {
-        total: 7,
-        totalPages: 1,
-        list: [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 }, { id: 8 }, { id: 9 }]
+        total: res?.data?.totalCount ?? 0,
+        totalPages: res?.data?.totalPages ?? 0,
+        list: params.pageIndex === 1 ? [...res?.data?.records] : [...homeData, ...res?.data?.records]
       };
     } catch (error) {
       console.info(error);
@@ -84,11 +87,13 @@ const Home = () => {
     onPageChange: pageChange,
     onShowSizeChange: clueShowSizeChange
   } = useSearchTable({
-    service: loadHomeList
+    service: loadHomeList,
+    disabledFirst: true
   });
 
   /** 下拉刷新 */
   const handleRefresh = async () => {
+    cluePagination.current = 1;
     setRefreshing(true);
     homeReload();
   };
@@ -109,12 +114,18 @@ const Home = () => {
     pageChange(nextPage);
   };
 
+  const currentSelectDayAction = (day: string) => {
+    selectDayRef.current = currentDateToUTC(`${day} 00:00:00`);
+    cluePagination.current = 1;
+    homeReload();
+  };
+
   const checkLogin = async () => {
     try {
       await getStorage(StorageKeys.AppFirst);
       try {
-        // await getStorage(StorageKeys.Cid);
-        await getStorage(StorageKeys.Token);
+        await getStorage(StorageKeys.Cid);
+        // await getStorage(StorageKeys.Token);
       } catch {
         if (loginShowRef.current) {
           return;
@@ -138,9 +149,12 @@ const Home = () => {
     return (
       <View className={`${styles['page-box__header']} line-bottom`}>
         <View className={`${styles['page-box__header-image']}`} onClick={() => setVisible(true)}>
-          <Image className={`${styles['page-box__header-image']}`} src={HomeCompanyIcon} />
+          <Image
+            className={`${styles['page-box__header-image']}`}
+            src={user.user?.companyInfo?.companyLogo || HomeCompanyIcon}
+          />
         </View>
-        <View className={styles['page-box__header-title']}>这是公司名称</View>
+        <View className={styles['page-box__header-title']}>{user.user?.companyInfo?.name}</View>
         <View className={styles['page-box__header-image']} />
       </View>
     );
@@ -171,7 +185,12 @@ const Home = () => {
             </View>
           ))}
         </View>
-        <View className={styles['page__top-add']}>
+        <View
+          className={styles['page__top-add']}
+          onClick={() => {
+            Taro.navigateTo({ url: '/pages/clue/task/index' });
+          }}
+        >
           <Icon name='plus' color={ThemeColor} />
           <Text className={styles['page__top-add-title']} style={{ color: ThemeColor }}>
             任务
@@ -183,12 +202,13 @@ const Home = () => {
 
   return (
     <View style={pageStyles.container}>
+      <DragButton />
       <View style={{ ...pageStyles.mainContainer, paddingTop: statusBarHeight }}>
         <View className={styles['page-box']}>
           <TopView />
           <View className={styles['page']}>
             <TabView />
-            <CalendarView />
+            <CalendarView currentSelectAction={currentSelectDayAction} />
             <View className={styles['page__list']}>
               <FlatList
                 data={homeData}
@@ -197,7 +217,7 @@ const Home = () => {
                 refreshing={refreshing}
                 onEndReached={handleLoad}
                 onRefresh={handleRefresh}
-                ListEmptyComponent={<Empty src={EmptyIcon} title='今天还没有安排日程哦' />}
+                ListEmptyComponent={<Empty title='今天还没有安排日程哦' />}
                 showsVerticalScrollIndicator={false}
               />
             </View>
@@ -227,7 +247,6 @@ const Home = () => {
           )}
         </View>
       </View>
-      <DragButton />
     </View>
   );
 };
@@ -247,6 +266,7 @@ const pageStyles = StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    backgroundColor: '#fbfbfb'
+    backgroundColor: '#fbfbfb',
+    zIndex: -1
   }
 });

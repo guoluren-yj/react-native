@@ -1,3 +1,4 @@
+import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { Icon } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
@@ -5,6 +6,7 @@ import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from 'react-native';
+import { shallowEqual, useSelector } from 'react-redux';
 
 import { StorageKeys, removeStorage } from '@/utils/storage';
 
@@ -47,7 +49,13 @@ type DrawerModalProps = {
   onClose: () => void;
 };
 
+const mapStateToProps = ({ user }: RootState) => ({
+  user: user
+});
+
 const DrawerContent: React.FC<DrawerModalProps> = (props) => {
+  const { user } = useSelector(mapStateToProps, shallowEqual);
+
   const { visible, onClose } = props;
   const [selectedItem, setSelectedItem] = useState(itemArr[0]);
   const { t } = useTranslation();
@@ -73,6 +81,8 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
               success: function (res) {
                 if (res.confirm) {
                   removeStorage(StorageKeys.Token);
+                  removeStorage(StorageKeys.Cid);
+                  removeStorage(StorageKeys.UserInfo);
                   Taro.redirectTo({
                     url: '/pages/user/account/login/index'
                   });
@@ -101,11 +111,11 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
     return (
       <View className={`${styles['modal__top']} flex flex-row  items-center`}>
         <View className={styles['modal__top-image-box']}>
-          <Image className={styles['modal__top-image']} src={HomeCompanyIcon} />
+          <Image className={styles['modal__top-image']} src={user.user?.companyInfo?.companyLogo || HomeCompanyIcon} />
         </View>
         <View className='flex flex-col'>
           <Text className={styles['modal__top-title']}>登录公司</Text>
-          <Text className={styles['modal__top-des']}>上海问道天下数字科技有限公司</Text>
+          <Text className={styles['modal__top-des']}>{user.user?.companyInfo?.name}</Text>
         </View>
       </View>
     );

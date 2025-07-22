@@ -4,8 +4,11 @@ import { ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 
+import { getCid } from '@/utils/auth';
 import fetchApi from '@/utils/http';
-import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
+import { StorageKeys, getStorage } from '@/utils/storage';
+
+import { checkOpenApp } from './modle';
 
 import styles from './index.module.scss';
 
@@ -20,45 +23,24 @@ const ChangCompanyList = () => {
 
   const getCompanyList = async () => {
     try {
-      const cid = await getStorage(StorageKeys.Cid);
-      if (cid) {
-        setSelectedCompany(cid);
-      }
+      const cid = getCid();
       Taro.showLoading({
         title: '加载中'
       });
       setLoading(true);
       const res: any = await fetchApi('GET', '/personalCenter/companyTenantList');
       if (res.result === 0) {
-        setCompanyList(res.data.records);
+        const list = res.data.records;
+        setCompanyList(list);
+        if (cid) {
+          const index = list.findIndex((item: any) => item.companyVo.companyId === cid);
+          setSelectedCompany(index);
+        }
       }
     } catch (error) {
       console.log('error', error);
     } finally {
       setLoading(false);
-      Taro.hideLoading();
-    }
-  };
-
-  const checkOpenApp = async (item: any) => {
-    try {
-      Taro.showLoading({
-        title: '加载中'
-      });
-      const res: any = await fetchApi(
-        'GET',
-        '/personalCenter/companyTenantList',
-        {},
-        {
-          customService: 'PermissionServer'
-        }
-      );
-      if (res.result === 0) {
-        setCompanyList(res.data.records);
-      }
-    } catch (error) {
-      console.log('error', error);
-    } finally {
       Taro.hideLoading();
     }
   };
@@ -71,8 +53,16 @@ const ChangCompanyList = () => {
       return;
     }
 
-    //     await setStorage(StorageKeys.Cid, item.companyVo.id);
-    // checkOpenApp(item);
+    const item: any = companyList[selectedCompany];
+    let newUserInfo = {};
+    try {
+      const user = await getStorage(StorageKeys.UserInfo);
+      const { userInfo } = user;
+      newUserInfo = userInfo;
+      checkOpenApp(newUserInfo, item);
+    } catch (error) {
+      console.log(error, 'userInfoError');
+    }
   };
 
   const renderItem = (item: any, index: number) => {

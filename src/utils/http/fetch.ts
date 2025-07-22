@@ -1,6 +1,6 @@
 import Taro from '@tarojs/taro';
 
-import { getCid, getToken, setCid, setToken } from '@/utils/auth';
+import { getCid, getTenantId, getToken, setCid, setToken } from '@/utils/auth';
 
 import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, HttpMethods, MAIN_MIME } from './constants';
 import { getUrl, goLogin, putLog } from './helper';
@@ -19,16 +19,25 @@ export const fetchApi = <T>(
   // 处理header
   const token = getToken();
   const cid = getCid();
+  const tenantId = getTenantId();
+
   const headers: TaroGeneral.IAnyObject = {
     Accept: MAIN_MIME,
     'Content-Type': MAIN_MIME,
     Authorization: token,
     Mscid: cid,
-    tenantId: '1'
+    tenantId: tenantId
   };
   if (!token) {
     delete headers.Authorization;
+  }
+
+  if (!cid) {
     delete headers.Mscid;
+  }
+
+  if (!tenantId) {
+    delete headers.tenantId;
   }
 
   // 获取服务url
@@ -45,14 +54,18 @@ export const fetchApi = <T>(
       ...opts,
       success: (res) => {
         if (process.env.TARO_APP_ENV === 'development') {
-          console.log(url, JSON.stringify(res.data));
+          console.log('请求头headers', headers);
+          console.log(`${url}请求参数`, JSON.stringify(data));
+          console.log(`${url}数据响应`, JSON.stringify(res.data));
         }
         // http服务异常
         if (res.statusCode !== HTTP_CODE.SUCCESS) {
-          Taro.showToast({
-            icon: 'none',
-            title: BUSINESS_MESSAGE[BUSINESS_CODE.HTTP_ERROR]
-          });
+          setTimeout(() => {
+            Taro.showToast({
+              icon: 'none',
+              title: BUSINESS_MESSAGE[BUSINESS_CODE.HTTP_ERROR]
+            });
+          }, 500);
           return reject({
             result: BUSINESS_CODE.HTTP_ERROR,
             detail: BUSINESS_MESSAGE[BUSINESS_CODE.HTTP_ERROR]
@@ -98,10 +111,12 @@ export const fetchApi = <T>(
             } else {
               if (!opts?.notShowMsg) {
                 // 通用异常交互
-                Taro.showToast({
-                  icon: 'none',
-                  title
-                });
+                setTimeout(() => {
+                  Taro.showToast({
+                    icon: 'none',
+                    title
+                  });
+                }, 500);
               }
             }
           }

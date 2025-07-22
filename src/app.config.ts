@@ -7,6 +7,7 @@ export default defineAppConfig({
     'pages/client/list/index',
     'pages/clue/list/index',
     'pages/home/list/index',
+    'pages/home/list-filter/index',
     'pages/clue/add/index',
     'pages/clue/list-filter/index',
     'pages/clue/follow/index',

@@ -1,6 +1,8 @@
 import { Text, View } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
 
+import { formatToDateTime } from '@/utils/date-util';
+
 import styles from './index.module.scss';
 
 const MapStatus = {
@@ -17,7 +19,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   return (
     <View className={`${styles['home-item']} line-bottom`}>
       <View className={styles['home-item__top']}>
-        <Text className='text-title'>这是任务名称</Text>
+        <Text className='text-title'>{formatToDateTime(row?.followTime)}</Text>
         <View className={styles['home-item__top-right']}>
           <View className={`${styles['home-item__top-right-doc']}`} style={{ backgroundColor: MapStatus[0] }} />
           <Text
@@ -31,18 +33,24 @@ const Component: React.FC<ComponentProps> = (props) => {
           </Text>
         </View>
       </View>
-      <View className='flex flex-row items-center ps-8'>
-        <Text className='text-subtitle'>这是任务负责人</Text>
+      <View className='flex flex-row items-center  justify-between ps-8'>
+        <Text className='text-subtitle' style={{ width: '74%' }} numberOfLines={1}>
+          {row?.companyName || '-'}
+        </Text>
         <Text
           className='text-subtitle'
           style={{
-            marginLeft: 'auto'
+            width: '25%',
+            textAlign: 'right'
           }}
+          numberOfLines={1}
         >
-          这是任务负责人
+          {row?.principalName}
         </Text>
       </View>
-      <Text className='text-title'>这是任务内容</Text>
+      <Text className='text-title' numberOfLines={1}>
+        {row?.taskContent}
+      </Text>
     </View>
   );
 };
