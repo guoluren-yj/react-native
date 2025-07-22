@@ -75,7 +75,7 @@ const Page: React.FC = () => {
     }
   };
 
-  /** 层级表格 */
+  /** 表格 */
   const {
     loading: clueLoading,
     tableData: clueData,
@@ -112,9 +112,9 @@ const Page: React.FC = () => {
 
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
-      <View className={styles['page__header']}>
+      <View className='page-header'>
         <View
-          className='h-full flex flex-row items-center'
+          className='page-header-side'
           onClick={() => {
             Taro.navigateTo({
               url: `/pages/client/search/index`
@@ -123,9 +123,9 @@ const Page: React.FC = () => {
         >
           <Icon name='search' />
         </View>
-        <View className={styles['page__header-title']}>线索管理</View>
+        <View className='page-header-title'>线索管理</View>
         <View
-          className='h-full flex flex-row items-center'
+          className='page-header-side'
           onClick={() => {
             Taro.navigateTo({ url: '/pages/clue/list-filter/index' });
           }}

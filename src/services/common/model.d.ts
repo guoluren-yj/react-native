@@ -63,7 +63,7 @@ declare namespace API {
     };
     type QueryTenantFieldsByBlockReq = Partial<{
       moduleCode: number;
-      blockCode: number;
+      blockCode: number | string;
       blockName: string;
       isSystemBlock: number;
       isEnableBlock: number;

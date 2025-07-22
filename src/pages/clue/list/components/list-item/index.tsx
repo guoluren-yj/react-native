@@ -23,7 +23,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     <View className={`${styles['component']} line-bottom `}>
       <View
         onClick={() => {
-          Taro.navigateTo({ url: '/pages/clue/detail/index' });
+          Taro.navigateTo({ url: `/pages/clue/detail/index?id=${row.id}` });
         }}
       >
         <View className='flex flex-row justify-between mb-10'>
@@ -32,7 +32,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             {row.status ? getTextByDict(fullDict['crm.leads.status'], `${row.status}`) : '-'}
           </View>
         </View>
-        <View className='flex flex-row items-center text-content mb-10'>联系人姓名：{row.createName ?? '-'}</View>
+        <View className='flex flex-row items-center text-content mb-10'>联系人姓名：{row.name ?? '-'}</View>
         <View className='flex flex-row justify-between mb-20'>
           <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>
           <View className='flex flex-row items-center text-content'>归属：{row.followUpName ?? '-'}</View>
