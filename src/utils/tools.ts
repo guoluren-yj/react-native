@@ -36,3 +36,8 @@ export const getTextByDictTree = (
   const gap = opts?.isShowParent ? opts?.gapText || ' - ' : '';
   return `${opts?.isShowParent ? parent?.dataValue : ''}${gap}${child?.dataValue || ''}`;
 };
+
+/** 小驼峰转 _ 拼接 */
+export const camelToSnake = (camelCaseString: string) => {
+  return camelCaseString.replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase();
+};

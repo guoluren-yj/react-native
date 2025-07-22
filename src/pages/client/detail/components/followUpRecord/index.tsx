@@ -26,7 +26,7 @@ export default (props: Props) => {
   const { moduleCode, detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
-  const [detail, setDetail] = useState<API.Client.QueryDetailRow | null>(null);
+  const [list, setList] = useState<API.Client.QueryDetailRow[]>([]);
 
   const [customSchemaFeild, setCustomSchemaFeild] = useState<any[]>([
     {
@@ -34,12 +34,12 @@ export default (props: Props) => {
       blockCode: 1208000,
       // 需要新增的字段
       feild: [
-        {
-          name: 'searchUserIds1',
-          title: '自定义字段',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        }
+        // {
+        //   name: 'searchUserIds1',
+        //   title: '自定义字段',
+        //   'x-decorator': 'FormItem',
+        //   'x-component': 'Input'
+        // }
       ],
       // 需要被筛选掉的字段名
       filterFeild: ['1208000,follow_type', '1208000,follow_time', '1208000,follow_content', '1208000,contacts_id'],
@@ -114,7 +114,8 @@ export default (props: Props) => {
         followType: '',
         contactsName: ''
       });
-      setDetail(res?.data ?? null);
+      console.log(res?.data?.records);
+      setList(res?.data?.records ?? null);
     } catch (error) {
       console.info(error);
     } finally {
@@ -124,8 +125,8 @@ export default (props: Props) => {
 
   return (
     <View style={{ marginRight: pxTransformNumber(20) }} className={`${styles['component']}`}>
-      <Steps size='small' current={0}>
-        {[{ name: 'error' }, {}, {}, {}, {}, {}].map((item: any, index: any) => (
+      <Steps size='small' current={list.length}>
+        {[...list]?.map((item: any, index: any) => (
           <Step
             key={index}
             size='small'
@@ -134,11 +135,11 @@ export default (props: Props) => {
                 <FollowCard
                   fillFeild={customSchemaFeild[0].fillFeild}
                   schemaValue={{
-                    follow_type: '到访',
-                    follow_name: '赵小刚',
-                    follow_content: '客户对产品意向很高，但是希望价格能有优惠，有折扣或优惠套餐等',
-                    follow_time: '2023.12.12 12:12:12',
-                    contacts_id: '杨景'
+                    follow_type: item.followType,
+                    follow_name: item.contactsName,
+                    follow_content: item.followContent,
+                    follow_time: item.createTime,
+                    contacts_id: item.createName
                   }}
                 />
                 <View className={`${styles['component__list-item']}`}>

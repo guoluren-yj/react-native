@@ -1,4 +1,4 @@
 export default definePageConfig({
-  navigationBarTitleText: '联系人',
+  navigationBarTitleText: '新建任务',
   disableScroll: true
 });

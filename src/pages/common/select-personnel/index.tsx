@@ -65,7 +65,7 @@ const Page: React.FC = () => {
       // 创建新对象，复制现有属性并重命名
       const newItem = {
         dataKey: item.userId || item.id,
-        dataValue: item.realName || item.companyName,
+        dataValue: item.realName || item.companyName || item.name,
         ...item
       };
       return newItem;
@@ -230,6 +230,8 @@ const Page: React.FC = () => {
           scrollEventThrottle={5}
         >
           {list.map((item: listType, idx: number) => {
+            const phone = item.workMobile || item.phone;
+            const realName = item.realName || item.roleType;
             return (
               <View
                 key={item.dataKey}
@@ -255,7 +257,7 @@ const Page: React.FC = () => {
                   </View>
                   {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.colorBrand6} />}
                 </View>
-                {(item.workMobile || item.realName) && (
+                {(realName || phone) && (
                   <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
                     <View className='flex flex-row items-center'>
                       <Text
@@ -266,7 +268,7 @@ const Page: React.FC = () => {
                       <Text
                         className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
                       >
-                        {item.workMobile}
+                        {phone}
                       </Text>
                     </View>
                     <View className='flex flex-row items-center'>
@@ -278,7 +280,7 @@ const Page: React.FC = () => {
                       <Text
                         className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
                       >
-                        {item.realName}
+                        {realName}
                       </Text>
                     </View>
                   </View>

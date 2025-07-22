@@ -1,11 +1,13 @@
+import type { RootState } from '@/store';
 import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import useSearchTable from '@/utils/hooks/search-table';
 import { blockToSchema, flatSchema } from '@/utils/schema';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryFollowUpRecord } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -22,6 +24,8 @@ type ComponentProps = {
 };
 
 const Component = (props: ComponentProps) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
   const { detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
@@ -67,10 +71,18 @@ const Component = (props: ComponentProps) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1 });
+      const formatRecords = res?.data?.records?.map((item) => {
+        const parseExtJson = item.extJson ? JSON.parse(item.extJson) : [];
+        const extValue: any = {};
+        const formatExtJson = parseExtJson?.forEach((sub: any) => {
+          extValue[sub.fieldCode] = sub.value;
+        });
+        return { ...item, parseExtJsonValue: formatExtJson };
+      });
       return {
         total: res?.data?.totalCount ?? 0,
         totalPages: res?.data?.totalPages ?? 0,
-        list: params.pageIndex === 1 ? [...res?.data?.records] : [...recordData, ...res?.data?.records]
+        list: params.pageIndex === 1 ? [...formatRecords] : [...recordData, ...formatRecords]
       };
     } catch (error) {
       console.info(error);
@@ -90,7 +102,8 @@ const Component = (props: ComponentProps) => {
     onPageChange: recordPageChange,
     onShowSizeChange: recordShowSizeChange
   } = useSearchTable({
-    service: loadRecordList
+    service: loadRecordList,
+    disabledFirst: true
   });
 
   return (
@@ -105,21 +118,15 @@ const Component = (props: ComponentProps) => {
                 <FollowCard
                   fillFeild={[]}
                   schemaValue={{
-                    follow_type: '到访',
-                    follow_name: '赵小刚',
-                    follow_content: '客户对产品意向很高，但是希望价格能有优惠，有折扣或优惠套餐等',
-                    follow_time: '2023.12.12 12:12:12',
-                    contacts_id: '杨景'
+                    follow_type: getTextByDict(fullDict['crm.followType'], `${item.followType}`),
+                    follow_name: item.followUpName ?? '-',
+                    follow_content: item.followContent ?? '-',
+                    follow_time: item.followTime ?? '-',
+                    contacts_id: item.name ?? '-'
                   }}
                 />
                 <View className={`${styles['component__list-item']}`}>
-                  <SchemaView
-                    schema={schema}
-                    schemaValue={{
-                      searchUserIds: '123',
-                      groupCodes: '456'
-                    }}
-                  />
+                  <SchemaView schema={schema} schemaValue={item.parseExtJsonValue} />
                 </View>
               </View>
             }
