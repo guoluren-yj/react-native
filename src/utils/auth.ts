@@ -5,6 +5,7 @@ const localToken =
   process.env.TARO_APP_ENV === 'development'
     ? '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo'
     : '';
+
 /** 本地cid */
 const localCid = process.env.TARO_APP_ENV === 'development' ? '288572' : '';
 
@@ -16,10 +17,14 @@ let CID_CODE = '';
 let TENANT_ID_CODE = '';
 
 export const initAuth = async (callback: () => void) => {
-  TOKEN_CODE = await getStorage<string>(StorageKeys.Token);
-  CID_CODE = await getStorage<string>(StorageKeys.Cid);
-  TENANT_ID_CODE = await getStorage<string>(StorageKeys.TenantId);
-  callback();
+  try {
+    // TOKEN_CODE = await getStorage<string>(StorageKeys.Token);
+    // CID_CODE = await getStorage<string>(StorageKeys.Cid);
+    // TENANT_ID_CODE = await getStorage<string>(StorageKeys.TenantId);
+    callback();
+  } catch (error) {
+    callback();
+  }
 };
 
 export const setToken = async (code: any) => {
@@ -28,8 +33,7 @@ export const setToken = async (code: any) => {
 };
 
 export const getToken = () => {
-  // return localToken || TOKEN_CODE;
-  return TOKEN_CODE;
+  return localToken || TOKEN_CODE;
 };
 
 export const setCid = async (code: any) => {
@@ -38,8 +42,7 @@ export const setCid = async (code: any) => {
 };
 
 export const getCid = () => {
-  // return localCid || CID_CODE;
-  return CID_CODE;
+  return localCid || CID_CODE;
 };
 
 export const setTenantId = async (code: any) => {
@@ -48,8 +51,7 @@ export const setTenantId = async (code: any) => {
 };
 
 export const getTenantId = () => {
-  // return localTenantId || TENANT_ID_CODE;
-  return TENANT_ID_CODE;
+  return localTenantId || TENANT_ID_CODE;
 };
 
 /** 格式化用户信息 */

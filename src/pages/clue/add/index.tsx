@@ -134,10 +134,10 @@ const Page: React.FC = () => {
   const handleSubmit = async (result: any) => {
     try {
       const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
+      const fixedField = ['isCreateLastFollow', 'notifyPersons'];
       const leadsInfoExtJson: any = [];
       const contactsInfoExtJson: any = [];
       const followTaskInfoExtJson: any = [];
-      const fixedField = ['isCreateLastFollow', 'notifyPersons'];
       schema.forEach((item) => {
         if (item.blockCode === 1101000 && !item.isSystem && !fixedField.includes(item.name as string)) {
           leadsInfoExtJson.push({
@@ -175,6 +175,7 @@ const Page: React.FC = () => {
         },
         followTaskInfo: {}
       };
+
       if (result['isCreateLastFollow']) {
         params.followTaskInfo = {
           followContent: result['1104000,task_content'] || '',
@@ -191,6 +192,7 @@ const Page: React.FC = () => {
           extJson: JSON.stringify(followTaskInfoExtJson)
         };
       }
+
       await saveOrUpdate(params);
       Taro.showToast({
         title: '保存成功',

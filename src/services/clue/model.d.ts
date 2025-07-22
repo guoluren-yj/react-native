@@ -113,5 +113,25 @@ declare namespace API {
     >;
 
     type QueryFollowUpRecordRes = API.ListResult<TenantLeadsListRow>;
+
+    type AddFollowUpRecordReq = Partial<{
+      bizId: number;
+      followType: number;
+      followTime: string;
+      followContent: string;
+      companyName: string;
+      status: number;
+      name: string;
+      phone: string;
+      taskContent: string;
+      taskFollowTime: string;
+      followUpId: number;
+      followUpName: string;
+      notifyPersons: {
+        notifyPersonId: number;
+        notifyPersonName: string;
+      }[];
+      isCreateLastFollow: number;
+    }>;
   }
 }
