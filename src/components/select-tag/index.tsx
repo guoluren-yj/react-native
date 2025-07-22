@@ -84,7 +84,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       if (selectConfig?.url.includes('/tenantContacts/queryCustomerContacts')) {
         selectConfig.params = {
           ...(selectConfig.params || {}),
-          id: form?.getFieldValue('sysIdentityConfigIds')[0]?.id
+          id: form?.getFieldValue('sysIdentityConfigIds')?.[0]?.id
         };
         selectConfig.customHost = 'Local';
         selectConfig.customService = 'Crm';

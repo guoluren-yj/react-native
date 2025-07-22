@@ -1,5 +1,6 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
@@ -89,13 +90,17 @@ const Component: React.FC<Props> = (props) => {
               return (
                 <View key={key} className='mb-10'>
                   <MissionCard
-                    moduleCode={moduleCode}
                     fillFeild={customSchemaFeild[0].fillFeild}
                     schemaValue={{
                       task_status: '到访',
                       task_content: '客户对产品意向很高，但是希望价格能有优惠，有折扣或优惠套餐等',
                       follow_time: '2025.12.12 12:12:12',
                       task_name: '杨景'
+                    }}
+                    onClick={() => {
+                      Taro.navigateTo({
+                        url: `/pages/common/mission-log-detail/index?moduleCode=${moduleCode}`
+                      });
                     }}
                   />
                   <SchemaView
