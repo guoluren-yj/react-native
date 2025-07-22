@@ -117,7 +117,7 @@ const Page: React.FC = () => {
           className='page-header-side'
           onClick={() => {
             Taro.navigateTo({
-              url: `/pages/client/search/index`
+              url: `/pages/client/search/index?pageCount=0`
             });
           }}
         >

@@ -1,15 +1,18 @@
+import type { RootState } from '@/store';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, Picker, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import { Audio } from 'expo-av';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { blockToSchema } from '@/utils/schema';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
+import { queryTenantCustomerBase } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import ActionBar from './components/actionBar';
@@ -25,9 +28,22 @@ import Gradual from '@/assets/images/gradual.png';
 
 import styles from './index.module.scss';
 
-const Page: React.FC = () => {
+const cardItemStyle = {
+  width: pxTransformNumber(160),
+  marginRight: pxTransformNumber(22)
+};
+
+type PageProps = {
+  detailId: string;
+};
+
+const Page: React.FC<PageProps> = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const pageRouter = useRouter<PageProps>();
+  const { detailId } = pageRouter.params;
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
   const [refreshing, setRefreshing] = useState(false);
+  const [detail, setDetail] = useState<API.Client.QueryDetailRow | null>(null);
   const [schema, setSchema] = useState<any[]>([]); // 页面配置信息
 
   const tabs = [
@@ -40,17 +56,22 @@ const Page: React.FC = () => {
     { title: '合同', index: '7' }
   ];
 
-  const clientInfo = {
-    客户阶段: '了解产品',
-    客户类型: '企业',
-    客户身份: '招聘服务商',
-    客户状态: '已启动',
-    客户归属: '张小海（10.25）',
-    协作: '李白、张三'
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryTenantCustomerBase({ id: detailId });
+      setDetail(res?.data ?? null);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+      setRefreshing(false);
+    }
   };
 
   useEffect(() => {
-    // getSchemaConfig();
+    loadDetail();
   }, []);
 
   /** 加载页面配置 */
@@ -90,7 +111,7 @@ const Page: React.FC = () => {
           >
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
-          <View className={`${styles['page__header-title']}`}>深圳木为科技有限公司</View>
+          <View className={`${styles['page__header-title']}`}>{detail?.companyName}</View>
           <View className='flex flex-row'>
             <Text className='text-line-1 fs-28 mr-10'></Text>
             <Icon name='edit' color={mergeTheme.colorGray2} />
@@ -98,20 +119,48 @@ const Page: React.FC = () => {
         </View>
 
         {/* 客户信息卡片 */}
-        <View className={`${styles['page__info-card']} flex flex-row px-32 ps-8`} style={{ marginBottom: 0 }}>
-          <View className='mr-16'>
-            {Object.entries(clientInfo).map(([label, value]) => (
-              <View key={label} className={`${styles['page__infor-label']} mr-10 text-tip ps-8`}>
-                {label}
-              </View>
-            ))}
+        <View className={`${styles['page__info-card']}`}>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              客户阶段
+            </Text>
+            <Text className='text-card-content'>
+              {detail?.status != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) : '-'}
+            </Text>
           </View>
-          <View className='ml-24'>
-            {Object.entries(clientInfo).map(([label, value]) => (
-              <View key={label} className={`${styles['page__info-value']} text-subtitle ps-8`}>
-                {value}
-              </View>
-            ))}
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              客户类型
+            </Text>
+            <Text className='text-card-content'>
+              {detail?.companyType != null
+                ? getTextByDict(fullDict['crm.company.type'], `${detail?.companyType}`)
+                : '-'}
+            </Text>
+          </View>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              客户身份
+            </Text>
+            <Text className='text-card-content'>{detail?.identityNames}</Text>
+          </View>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              客户状态
+            </Text>
+            <Text className='text-card-content'>{detail?.status === 0 ? '初始状态' : '启动'}</Text>
+          </View>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              客户归属
+            </Text>
+            <Text className='text-card-content'>{detail?.principalIdValue}</Text>
+          </View>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              客户协作人
+            </Text>
+            <Text className='text-card-content'>{detail?.collaboratePersons || '-'}</Text>
           </View>
         </View>
 
@@ -151,7 +200,7 @@ const Page: React.FC = () => {
       >
         <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
           {/* 跟进记录 */}
-          {activeIndex === '1' && <FollowUpRecord moduleCode={1200000} />}
+          {activeIndex === '1' && detail?.id && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} />}
           {/* 资料详情 */}
           {activeIndex === '2' && <Materials moduleCode={1200000} />}
           {/* 任务记录 */}

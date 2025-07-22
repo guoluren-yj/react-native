@@ -185,6 +185,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         cols={3}
         value={value}
         onChange={(res) => {
+          console.log('res', res);
           onChange?.(res);
         }}
         ref={(ref) => {
