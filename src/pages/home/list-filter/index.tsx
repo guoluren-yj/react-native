@@ -1,53 +1,121 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
-import { useLoad } from '@tarojs/taro';
-import React, { useState } from 'react';
+import { RootState } from '@/store';
+import { View } from '@tarojs/components';
+import Taro, { useLoad } from '@tarojs/taro';
+import React, { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, flatSchema } from '@/utils/schema';
-
-import { queryTenantFieldsByBlock } from '@/services/common';
+import { setHomeFilter } from '@/store/reducer/home';
 
 import SchemaFilter from '@/components/schema-filter';
 
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const dispatch = useDispatch();
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const homeFilter = useSelector((state: RootState) => state.home.homeFilter);
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const formRef = useRef<any>(null);
 
   useLoad(() => {
     getSchemaConfig();
   });
+
+  useEffect(() => {
+    const {
+      groupCodes: filGroupCodes,
+      searchUserIds: filSearchUserIds,
+      taskStatus: filTaskStatus,
+      userType: filUserType
+    } = homeFilter;
+
+    formRef.current.setFieldsValue({
+      groupCodes: filGroupCodes,
+      searchUserIds: filSearchUserIds,
+      taskStatus: filTaskStatus,
+      userType: filUserType
+    });
+  }, []);
+
+  const handleSubmit = (result: any) => {
+    try {
+      dispatch(
+        setHomeFilter({
+          userType: result.userType || [],
+          taskStatus: result.taskStatus || [],
+          searchUserIds: result.searchUserIds || [],
+          groupCodes: result.groupCodes || []
+        })
+      );
+      Taro.navigateBack();
+    } catch (error) {}
+  };
+
+  const onFieldsChange = (changedFields: any) => {
+    const { name, value } = changedFields[0];
+    switch (name[0]) {
+      case 'taskStatus': // 日历状态筛选
+        {
+          if (value.length > 1 && value[value.length - 1] === '') {
+            formRef.current.setFieldsValue({
+              taskStatus: ['']
+            });
+            return;
+          }
+          if (value.includes('') && value.length > 1) {
+            const newVal = value.filter((item: string) => item !== '');
+            formRef.current.setFieldsValue({
+              taskStatus: newVal
+            });
+          }
+        }
+        break;
+      case 'userType': // 负责人
+        {
+          formRef.current.setFieldsValue({
+            searchUserIds: [],
+            groupCodes: []
+          });
+        }
+        break;
+      case 'searchUserIds': // 选择了指定人员
+        {
+          formRef.current.setFieldsValue({
+            userType: [],
+            groupCodes: []
+          });
+        }
+        break;
+      case 'groupCodes': // 选择了指定部门
+        {
+          formRef.current.setFieldsValue({
+            userType: [],
+            searchUserIds: []
+          });
+        }
+        break;
+    }
+  };
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
       const newSchema: API.Common.SchemaConfig[] = [
         {
-          name: 'classify',
+          name: 'taskStatus',
           title: '日程状态筛选',
           'x-decorator': 'FormItem',
-          'x-component': 'Checkbox.Tag.Single',
+          'x-component': 'Checkbox.Tag.Multi',
           enum: [
             {
-              dataValue: '选项1',
-              dataKey: '1'
+              dataValue: '全部',
+              dataKey: ''
             },
-            {
-              dataValue: '选项2',
-              dataKey: '2'
-            },
-            {
-              dataValue: '选项3',
-              dataKey: '3'
-            },
-            {
-              dataValue: '选项4',
-              dataKey: '4'
-            }
+            ...fullDict['crm.taskStatus']
           ]
         },
         {
-          name: 'classify',
+          name: 'userType',
           title: '日程负责人筛选',
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Single',
@@ -67,7 +135,7 @@ const Page: React.FC = () => {
           ]
         },
         {
-          name: 'belonger',
+          name: 'ids',
           title: '',
           'x-decorator': 'FormItem',
           'x-component': 'FormGrid',
@@ -84,7 +152,8 @@ const Page: React.FC = () => {
                 selectConfig: {
                   title: '指定人员',
                   pageUrl: '/pages/common/select-personnel/index',
-                  url: ''
+                  url: '/employee/pages',
+                  name: 'searchUserIds'
                 }
               }
             },
@@ -113,7 +182,12 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaFilter schema={schema}></SchemaFilter>
+      <SchemaFilter
+        schema={schema}
+        onChange={handleSubmit}
+        getRef={(ref) => (formRef.current = ref)}
+        onFieldsChange={onFieldsChange}
+      />
     </View>
   );
 };

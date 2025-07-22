@@ -38,6 +38,7 @@ const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
   2: 'Input',
   5: 'Input.TextArea',
   20: 'Checkbox.Tag.Single',
+  35: 'Input',
   45: 'DatePicker.Time',
   90: 'Input',
   91: 'Input'

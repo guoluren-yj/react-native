@@ -1,7 +1,7 @@
 import { Button, DatePicker, Form, Input, List } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import { getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
@@ -18,16 +18,22 @@ type ComponentProps = {
   defaultValue?: Recordable;
   schema: API.Common.SchemaConfig[];
   onChange?: (value: any) => void;
+  getRef?: (ref: any) => void;
+  onFieldsChange: any;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { schema, onChange } = props;
+  const { schema, onChange, getRef, onFieldsChange } = props;
 
   const [form] = Form.useForm();
   const needFormatField = useRef<any>({});
   const [value, setValue] = usePropsValue({
     // value: props.value,
     defaultValue: props.defaultValue || {}
+  });
+
+  useEffect(() => {
+    getRef && getRef(form);
   });
 
   useLoad(() => {
@@ -213,6 +219,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               borderBottomWidth: 0
             }
           }}
+          onFieldsChange={onFieldsChange}
           form={form}
         >
           {schema.map((item) => {
@@ -222,7 +229,13 @@ const Component: React.FC<ComponentProps> = (props) => {
       </ScrollView>
 
       <View className={`${styles['component__action']} line-top`}>
-        <Button className='flex-1' style={{ borderRadius: 999 }} onPress={() => {}}>
+        <Button
+          className='flex-1'
+          style={{ borderRadius: 999 }}
+          onPress={() => {
+            form.resetFields();
+          }}
+        >
           重置
         </Button>
         <View style={{ width: pxTransformNumber(24) }}></View>

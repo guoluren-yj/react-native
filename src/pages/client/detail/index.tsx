@@ -202,7 +202,7 @@ const Page: React.FC<PageProps> = () => {
           {/* 跟进记录 */}
           {activeIndex === '1' && detail?.id && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} />}
           {/* 资料详情 */}
-          {activeIndex === '2' && <Materials moduleCode={1200000} />}
+          {activeIndex === '2' && detail?.id && <Materials moduleCode={1200000} detail={detail} />}
           {/* 任务记录 */}
           {activeIndex === '3' && <MissionLog moduleCode={1200000} />}
           {/* 应用信息 */}

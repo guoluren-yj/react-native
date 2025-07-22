@@ -17,7 +17,7 @@ export default defineAppConfig({
     'pages/information/detail/index',
     'pages/client/search/index',
     'pages/client/detail/index',
-    'pages/client/detail/secondlevel/mission-log-detail/index',
+    'pages/common/mission-log-detail/index',
     'pages/client/detail/secondlevel/contact-detail/index',
     'pages/client/detail/secondlevel/invoice-detail/index',
     'pages/client/detail/secondlevel/contract-detail/index',
