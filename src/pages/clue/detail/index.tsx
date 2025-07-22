@@ -179,7 +179,7 @@ const Page: React.FC = () => {
           {/* 资料详情 */}
           {activeIndex === '2' && <Materials detailId={detailId} />}
           {/* 任务记录 */}
-          {activeIndex === '3' && <MissionLog />}
+          {activeIndex === '3' && <MissionLog detailId={detailId} />}
         </WingBlank>
       </ScrollView>
 

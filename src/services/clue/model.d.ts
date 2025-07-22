@@ -148,5 +148,29 @@ declare namespace API {
         extJson: string;
       };
     }>;
+
+    type QueryTaskRecordReq = API.ListParams<
+      Partial<{
+        bizId: string;
+        bizType: number;
+      }>
+    >;
+
+    type QueryTaskRecordRow = Partial<{
+      companyName: string;
+      id: number;
+      taskContent: string;
+      bizType: number;
+      taskStatus: number;
+      followTime: string;
+      principalId: number;
+      principalName: string;
+      createId: number;
+      createName: string;
+      createTime: string;
+      extJson: string;
+    }>;
+
+    type QueryTaskRecordRes = API.ListResult<QueryTaskRecordRow>;
   }
 }

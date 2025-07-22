@@ -70,7 +70,7 @@ const Component = (props: ComponentProps) => {
   const loadRecordList = async (params: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1 });
+      const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1, pageSize: 300 });
       const formatRecords = res?.data?.records?.map((item) => {
         const parseExtJson = item.extJson ? JSON.parse(item.extJson) : [];
         const extValue: any = {};
@@ -119,7 +119,7 @@ const Component = (props: ComponentProps) => {
                   fillFeild={[]}
                   schemaValue={{
                     follow_type: getTextByDict(fullDict['crm.followType'], `${item.followType}`),
-                    follow_name: item.followUpName ?? '-',
+                    follow_name: item.createName ?? '-',
                     follow_content: item.followContent ?? '-',
                     follow_time: item.followTime ?? '-',
                     contacts_id: item.name ?? '-'
