@@ -1,3 +1,4 @@
+import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { Icon } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
@@ -5,10 +6,13 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import dayjs from 'dayjs';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
+import { useSelector } from 'react-redux';
 
 import { currentDateToUTC, formatToDate, getUtcTime } from '@/utils/date-util';
 
 import { queryTaskCalendarByHomePage } from '@/services/home';
+
+import { getHomeFilterReq } from '../../model';
 
 import UpIcon from '../../../../../assets/images/home_up.png';
 
@@ -60,6 +64,7 @@ type TProps = {
 };
 
 const Calender = (props: TProps) => {
+  const homeFilter = useSelector((state: RootState) => state.home.homeFilter);
   const { currentSelectAction } = props;
   const [isWeek, setIsWeek] = useState<boolean>(true);
   const [selected, setSelected] = useState(INITIAL_DATE);
@@ -201,7 +206,8 @@ const Calender = (props: TProps) => {
       const res = await queryTaskCalendarByHomePage({
         pageIndex: 1,
         pageSize: 31,
-        taskTime
+        taskTime,
+        ...getHomeFilterReq(homeFilter)
       });
       if (res.result === 0) {
         const tipDay: any = {};
@@ -222,7 +228,6 @@ const Calender = (props: TProps) => {
             }
           });
         }
-        console.log(tipDay, 'tipDaytipDay');
         setTipDays(tipDay);
       }
     } catch (error) {}

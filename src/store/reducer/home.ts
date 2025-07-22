@@ -2,19 +2,22 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 export interface UserState {
   homeFilter: {
-    pageIndex: number;
-    pageSize: number;
-    taskTime: string;
-    userType: number | null; // 指定人员查询类型
-    taskStatus: number | null; //任务状态
-    userIds: string | null; // 指定人员
+    userType: any[]; // 指定人员查询类型
+    taskStatus: any[]; //任务状态
+    searchUserIds: any[]; // 搜索指定人员
+    groupCodes: any[]; // 指定部门
   };
 }
 
 export const UserSlice = createSlice({
   name: 'home',
   initialState: {
-    homeFilter: {}
+    homeFilter: {
+      userType: [],
+      taskStatus: [],
+      searchUserIds: [],
+      groupCodes: []
+    }
   } as UserState,
   reducers: {
     setHomeFilter: (state, action: PayloadAction<any>) => {

@@ -24,12 +24,15 @@ import HomeItem from './components/home-item';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
 
+import { getHomeFilterReq } from './model';
+
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 
 import styles from './index.module.scss';
 
-const mapStateToProps = ({ user }: any) => ({
-  user: user
+const mapStateToProps = ({ user, home }: any) => ({
+  user: user,
+  homeFilter: home.homeFilter
 });
 
 const tabs = [{ title: '任务日历' }];
@@ -38,7 +41,7 @@ const ThemeColor = mergeTheme.colorBrand6;
 
 const Home = () => {
   const { statusBarHeight } = useWindowInfo();
-  const { user } = useSelector(mapStateToProps, shallowEqual);
+  const { user, homeFilter } = useSelector(mapStateToProps, shallowEqual);
   const [visible, setVisible] = useState<boolean>(false);
   const [visibleAgreement, setVisibleAgreement] = useState<boolean>(false);
   const [selectedTab, setSelectedTab] = useState<number>(0);
@@ -61,9 +64,11 @@ const Home = () => {
         return Promise.reject();
       }
       Taro.showLoading({ title: '加载中...', mask: true });
+
       const res = await queryTaskRecordByHomePage({
         ...params,
-        taskTime: selectDayRef.current
+        taskTime: selectDayRef.current,
+        ...getHomeFilterReq(homeFilter)
       });
       return {
         total: res?.data?.totalCount ?? 0,
