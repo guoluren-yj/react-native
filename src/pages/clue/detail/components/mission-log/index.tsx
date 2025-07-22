@@ -5,6 +5,7 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { formatToMinute } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import { blockToSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
@@ -26,7 +27,6 @@ const Component: React.FC<ComponentProps> = (props) => {
   const { detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
-  const [values, setValues] = useState<API.Clue.QueryDetailRow>({});
 
   useEffect(() => {
     if (detailId != null) {
@@ -143,13 +143,17 @@ const Component: React.FC<ComponentProps> = (props) => {
               return (
                 <View key={item.id} className='mb-10'>
                   <MissionCard
-                    moduleCode={1100000}
                     fillFeild={[]}
                     schemaValue={{
                       task_status: getTextByDict(fullDict['crm.taskStatus'], `${item.taskStatus}`),
                       task_content: item.taskContent,
-                      follow_time: item.followTime,
+                      follow_time: item.followTime ? formatToMinute(item.followTime) : '',
                       task_name: item.principalName
+                    }}
+                    onClick={() => {
+                      Taro.navigateTo({
+                        url: `/pages/common/mission-log-detail/index?moduleCode=1100000`
+                      });
                     }}
                   />
                 </View>

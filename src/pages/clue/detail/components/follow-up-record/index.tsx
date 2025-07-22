@@ -5,6 +5,7 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { formatToMinute } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import { blockToSchema, flatSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
@@ -121,7 +122,7 @@ const Component = (props: ComponentProps) => {
                     follow_type: getTextByDict(fullDict['crm.followType'], `${item.followType}`),
                     follow_name: item.createName ?? '-',
                     follow_content: item.followContent ?? '-',
-                    follow_time: item.followTime ?? '-',
+                    follow_time: item.followTime ? formatToMinute(item.followTime) : '-',
                     contacts_id: item.name ?? '-'
                   }}
                 />
