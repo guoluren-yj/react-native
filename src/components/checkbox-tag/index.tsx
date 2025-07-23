@@ -4,7 +4,7 @@ import { Icon, Tag } from '@ant-design/react-native';
 import type { TagProps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
@@ -59,6 +59,9 @@ const Component: React.FC<ComponentProps> = (props) => {
       if (selected) {
         onChange?.([allKey]);
         setValue([allKey]);
+      } else {
+        onChange?.([]);
+        setValue([]);
       }
       return;
     }
@@ -66,19 +69,14 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (isMultiple) {
       if (selected) {
         setValue((prev) => {
-          newValue = [...prev, item[fieldName.valueName]]?.filter((sub) => {
-            return sub[fieldName.valueName] !== allKey;
-          });
+          newValue = [...prev, item[fieldName.valueName]]?.filter((v) => v !== allKey);
           return newValue;
         });
         onChange?.([...newValue]);
       } else {
         setValue((prev) => {
-          return prev
-            ?.filter((v) => v !== item[fieldName.valueName])
-            ?.filter((sub) => {
-              return sub[fieldName.valueName] !== allKey;
-            });
+          newValue = prev?.filter((v) => v !== item[fieldName.valueName]);
+          return newValue;
         });
         onChange?.([...newValue]);
       }
