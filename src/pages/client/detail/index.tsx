@@ -124,7 +124,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               客户阶段
             </Text>
-            <Text className='text-card-content'>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>
               {detail?.status != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
             </Text>
           </View>
@@ -132,7 +132,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               客户类型
             </Text>
-            <Text className='text-card-content'>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>
               {detail?.companyType != null
                 ? getTextByDict(fullDict['crm.customer.type'], `${detail?.companyType}`) || '-'
                 : '-'}
@@ -142,25 +142,31 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               客户身份
             </Text>
-            <Text className='text-card-content'>{detail?.identityNames}</Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.identityNames}</Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>
               客户状态
             </Text>
-            <Text className='text-card-content'>{detail?.status === 0 ? '初始状态' : '启动'}</Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+              {detail?.status === 0 ? '初始状态' : '启动'}
+            </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>
               客户归属
             </Text>
-            <Text className='text-card-content'>{detail?.principalIdValue || '-'}</Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+              {detail?.principalIdValue || '-'}
+            </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>
               客户协作人
             </Text>
-            <Text className='text-card-content'>{detail?.collaboratePersons || '-'}</Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+              {detail?.collaboratePersons || '-'}
+            </Text>
           </View>
         </View>
 
@@ -208,7 +214,7 @@ const Page: React.FC<PageProps> = () => {
           {/* 应用信息 */}
           {activeIndex === '4' && <ApplicationMessage detail={detail} />}
           {/* 联系人 */}
-          {activeIndex === '5' && <Contact moduleCode={1200000} />}
+          {activeIndex === '5' && <Contact moduleCode={1200000} detail={detail} />}
           {/* 财务 */}
           {activeIndex === '6' && <Finance moduleCode={1200000} />}
           {/* 合同 */}

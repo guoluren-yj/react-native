@@ -1,9 +1,12 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
+import { camelToSnake } from '@/utils/tools';
 
+import { queryCustomerContacts } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
@@ -15,11 +18,13 @@ import styles from './index.module.scss';
 
 type Props = {
   moduleCode: number;
+  detail: any;
 };
 const Component: React.FC<Props> = (props) => {
-  const { moduleCode } = props;
+  const { moduleCode, detail } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+  const [list, setList] = useState<API.Client.QueryDetailRow[]>([]);
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -37,7 +42,12 @@ const Component: React.FC<Props> = (props) => {
 
   useEffect(() => {
     getSchemaConfig();
+    loadDetail();
   }, []);
+
+  useDidShow(() => {
+    loadDetail();
+  });
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -72,32 +82,48 @@ const Component: React.FC<Props> = (props) => {
     }
   };
 
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryCustomerContacts({
+        id: detail?.id,
+        pageIndex: 1,
+        pageSize: 99999,
+        followType: '',
+        contactsName: ''
+      });
+      console.log(res?.data?.records);
+      setList(res?.data?.records ?? null);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
   return (
     <View className={`${styles['page']}`}>
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
           <View key={idx}>
             <CardTitle text={schemaItem.title} noPt />
-            {[1, 2, 3].map((item, key) => {
+            {[...list].map((item: any, key) => {
+              const formatValue: any = {};
+              Object.keys(item).forEach((keys: string) => {
+                formatValue[camelToSnake(keys)] = item[keys];
+              });
+              console.log(formatValue);
               return (
                 <View key={key} className='mb-10'>
-                  <ContactCard
-                    moduleCode={moduleCode}
-                    fillFeild={customSchemaFeild[0].fillFeild}
-                    schemaValue={{
-                      task_status: '到访',
-                      task_content: '客户对产品意向很高，但是希望价格能有优惠，有折扣或优惠套餐等',
-                      follow_time: '2025.12.12 12:12:12',
-                      task_name: '杨景'
-                    }}
-                  />
-                  <SchemaView
+                  <ContactCard moduleCode={moduleCode} schemaValue={formatValue} detail={detail} />
+                  {/* <SchemaView
                     schema={schemaItem?.properties}
                     schemaValue={{
                       searchUserIds: '123',
                       groupCodes: '456'
                     }}
-                  />
+                  /> */}
                 </View>
               );
             })}

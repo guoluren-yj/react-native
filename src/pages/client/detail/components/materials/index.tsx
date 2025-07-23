@@ -1,6 +1,6 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
+import Taro, { useDidShow, useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
@@ -119,6 +119,10 @@ const Component: React.FC<Props> = (props) => {
     getSchemaConfig();
     loadDetail();
   }, []);
+
+  useDidShow(() => {
+    loadDetail();
+  });
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {

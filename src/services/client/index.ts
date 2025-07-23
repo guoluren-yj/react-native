@@ -10,6 +10,16 @@ export const queryTenantCustomerBase = (data?: API.Client.QueryDetailReq) => {
   return get<API.Client.QueryDetailRow>(`/tenantCustomer/queryTenantCustomerBase/${data?.id || ''}`);
 };
 
+/** 客户-联系人-详情 */
+export const queryCustomerContactDetail = (data?: API.Client.QueryDetailReq) => {
+  return get<API.Client.QueryDetailRow>(`/tenantContacts/queryCustomerContactDetail/${data?.id || ''}`);
+};
+
+/** 客户-联系人-删除 */
+export const deleteCustomerContact = (data?: API.Client.QueryDetailReq) => {
+  return post<API.Client.QueryDetailRow>(`/tenantContacts/deleteCustomerContact/${data?.id || ''}`);
+};
+
 /** 客户-资料详情 */
 export const queryTenantCustomerInfoDetail = (data?: API.Client.QueryDetailReq) => {
   return get<API.Client.QueryDetailRow>(`/tenantCustomer/queryTenantCustomerInfoDetail/${data?.id || ''}`);
@@ -20,9 +30,19 @@ export const queryCustomerAppInfo = (data?: API.Client.QueryDetailReq) => {
   return get<API.Client.QueryDetailRow>(`/tenantCustomer/queryCustomerAppInfo?id=${data?.id || ''}`);
 };
 
-/** 客户-跟进记录-新增 */
+/** 客户-跟进记录 */
 export const queryTenantCustomerFollowsPage = (data?: API.Client.QueryDetailReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantFollow/queryTenantCustomerFollowsPage/${data?.id}`, data);
+};
+
+/** 客户-跟进记录 */
+export const queryTenantCustomerContactFollowsPage = (data?: API.Client.QueryDetailReq) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantFollow/queryTenantCustomerContactFollowsPage/${data?.id}`, data);
+};
+
+/** 客户-联系人-查询 */
+export const queryCustomerContacts = (data?: API.Client.QueryDetailReq) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantContacts/queryCustomerContacts`, data);
 };
 
 /** 客户-列表页面-新增 */
@@ -33,6 +53,11 @@ export const saveOrUpdate = (data?: API.Client.SaveOrUpdateReq) => {
 /** 客户-跟进-新增 */
 export const addTenantCustomerFollow = (data?: API.Client.addTenantCustomerFollowReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantFollow/addTenantCustomerFollow`, data);
+};
+
+/** 客户-编辑客户查询 */
+export const queryTenantCustomerDetail = (data?: { tenantCustomerId: string }) => {
+  return get<API.Client.SaveOrUpdateRes>(`/tenantCustomer/queryTenantCustomerDetail/${data?.tenantCustomerId}`, data);
 };
 
 /** 客户-任务-新增 */
@@ -80,4 +105,14 @@ export const modifyTenantCustomerAssistant = (data?: {
 /** 客户-重点关注 */
 export const focusOnTenantCustomer = (data?: { tenantCustomerId: string; focus: boolean }) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantUserFocus/focusOnTenantCustomer`, data);
+};
+
+/** 客户-添加联系人 */
+export const addCustomerContact = (data?: { tenantCustomerId: string }) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantContacts/addCustomerContact/${data?.tenantCustomerId}`, data);
+};
+
+/** 客户-编辑联系人 */
+export const editCustomerContact = (data?: { id: string }) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantContacts/editCustomerContact/${data?.id}`, data);
 };

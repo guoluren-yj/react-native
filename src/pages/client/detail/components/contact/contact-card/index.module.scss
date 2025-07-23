@@ -5,4 +5,9 @@
     min-height: 100px;
     line-height: 40px;
   }
+  &__tag {
+    padding: 4px 8px 4px 8px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
 }

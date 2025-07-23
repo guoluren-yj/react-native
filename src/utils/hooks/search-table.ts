@@ -110,6 +110,7 @@ const useSearchTable = (props: SearchTableProps) => {
       //   return;
       // }
       setTableData(list);
+      console.log('========>', res.totalPages);
       setPagination((value: any) => {
         return {
           ...value,

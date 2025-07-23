@@ -141,11 +141,11 @@ const Page: React.FC<PageProps> = () => {
       console.log('result===>', result);
 
       const params = {
-        tenantCustomerId: result['sysIdentityConfigIds'][0]?.dataKey,
-        taskContent: result['1209000,task_content'],
-        followTime: result['1209000,follow_time'],
-        taskFollowUserId: result['taskFollowUserId'][0]?.dataKey,
-        taskFollowUserName: result['taskFollowUserId'][0]?.dataValue,
+        tenantCustomerId: result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey,
+        taskContent: result['1209000,task_content'] || '',
+        followTime: result['1209000,follow_time'] || '',
+        taskFollowUserId: result['taskFollowUserId'] && result['taskFollowUserId'][0]?.dataKey,
+        taskFollowUserName: result['taskFollowUserId'] && result['taskFollowUserId'][0]?.dataValue,
         notifyUserList: result['notifyUserList']?.map((item: any) => {
           return {
             userId: item.dataKey || '',

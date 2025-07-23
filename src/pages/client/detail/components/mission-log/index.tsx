@@ -1,6 +1,6 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
@@ -72,6 +72,10 @@ const Component: React.FC<Props> = (props) => {
     loadDetail();
   }, []);
 
+  useDidShow(() => {
+    loadDetail();
+  });
+
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
@@ -123,7 +127,7 @@ const Component: React.FC<Props> = (props) => {
                     schemaValue={formatValue}
                     onClick={() => {
                       Taro.navigateTo({
-                        url: `/pages/common/mission-log-detail/index?moduleCode=${moduleCode}`
+                        url: `/pages/common/mission-log-detail/index?id=${item.id}&bizType=2`
                       });
                     }}
                   />
