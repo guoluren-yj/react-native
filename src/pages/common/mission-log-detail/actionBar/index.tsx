@@ -66,7 +66,7 @@ export default (props: Tprops) => {
       const res: any = await editTask({
         taskId: props?.taskInfo?.id,
         taskStatus: newTaskStatus,
-        followContent: props?.taskInfo?.followContent,
+        followContent: props?.taskInfo?.taskContent,
         followTime: props?.taskInfo?.followTime
       });
       if (res.result === 0) {
