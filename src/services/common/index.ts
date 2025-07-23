@@ -24,3 +24,8 @@ export const queryExtraMetaMapList = (data?: API.Common.QueryTenantFieldsByBlock
 export const queryAreaDictionary = (data?: any) => {
   return post<API.Common.QueryTenantFieldsByBlockRes>('/tenantDataDicType/queryDictTreeList', data);
 };
+
+/** 公共-地区配置 */
+export const queryConfig = (data?: any) => {
+  return get<API.Common.QueryTenantFieldsByExtraRes>('/tenantConfig/queryConfig', data);
+};

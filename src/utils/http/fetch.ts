@@ -62,6 +62,7 @@ export const fetchApi = <T>(
         if (res.statusCode !== HTTP_CODE.SUCCESS) {
           setTimeout(() => {
             Taro.showToast({
+              mask: true,
               icon: 'none',
               title: BUSINESS_MESSAGE[BUSINESS_CODE.HTTP_ERROR]
             });

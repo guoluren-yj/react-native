@@ -206,7 +206,7 @@ const Page: React.FC<PageProps> = () => {
           {/* 任务记录 */}
           {activeIndex === '3' && <MissionLog moduleCode={1200000} detailId={detail?.id} />}
           {/* 应用信息 */}
-          {activeIndex === '4' && <ApplicationMessage moduleCode={1200000} />}
+          {activeIndex === '4' && <ApplicationMessage detail={detail} />}
           {/* 联系人 */}
           {activeIndex === '5' && <Contact moduleCode={1200000} />}
           {/* 财务 */}
