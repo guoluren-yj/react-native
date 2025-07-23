@@ -1,15 +1,17 @@
 import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
-import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
-import { queryTenantCustomerFollowsPage } from '@/services/client';
+import { queryTenantCustomerContactFollowsPage, queryTenantCustomerFollowsPage } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import FollowCard from './components/follow-card';
+import CardTitle from '@/components/card-title';
+import Empty from '@/components/empty';
 import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
@@ -19,10 +21,11 @@ const Step = Steps.Step;
 type Props = {
   moduleCode: number;
   detailId: number | undefined;
+  isContact?: boolean;
 };
 
 export default (props: Props) => {
-  const { moduleCode, detailId } = props;
+  const { moduleCode, detailId, isContact } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
   const [list, setList] = useState<API.Client.QueryDetailRow[]>([]);
@@ -51,6 +54,10 @@ export default (props: Props) => {
     getSchemaConfig();
     loadDetail();
   }, []);
+
+  useDidShow(() => {
+    loadDetail();
+  });
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -100,20 +107,26 @@ export default (props: Props) => {
     }
   };
 
-  // 加载页面数据
   /** 加载详情 */
   const loadDetail = async () => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       console.log('detailId====>', detailId);
-      const res = await queryTenantCustomerFollowsPage({
-        id: detailId,
-        pageIndex: 1,
-        pageSize: 99999,
-        followType: '',
-        contactsName: ''
-      });
-      console.log(res?.data?.records);
+      const res = !isContact
+        ? await queryTenantCustomerFollowsPage({
+            id: detailId,
+            pageIndex: 1,
+            pageSize: 99999,
+            followType: '',
+            contactsName: ''
+          })
+        : await queryTenantCustomerContactFollowsPage({
+            id: detailId,
+            pageIndex: 1,
+            pageSize: 99999,
+            followType: '',
+            contactsName: ''
+          });
       setList(res?.data?.records ?? null);
     } catch (error) {
       console.info(error);
@@ -124,6 +137,7 @@ export default (props: Props) => {
 
   return (
     <View style={{ marginRight: pxTransformNumber(20) }} className={`${styles['component']}`}>
+      <CardTitle text='跟进记录' />
       <Steps size='small' current={list.length}>
         {[...list]?.map((item: any, index: any) => (
           <Step
@@ -164,6 +178,11 @@ export default (props: Props) => {
           />
         ))}
       </Steps>
+      {list.length === 0 ? (
+        <View className='flex flex-col items-center justify-center'>
+          <Empty />
+        </View>
+      ) : null}
     </View>
   );
 };

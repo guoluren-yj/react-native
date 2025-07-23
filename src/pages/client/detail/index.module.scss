@@ -1,4 +1,7 @@
 .page {
+  &__info-card-content {
+    width: 450px;
+  }
   &__header {
     padding: 0 28px 0 32px;
     display: flex;
@@ -23,12 +26,6 @@
     padding: 20px 32px;
   }
 
-  &__info-card {
-    background-color: #fff;
-    border-radius: 8px;
-    margin: 24px;
-    padding: 16px;
-  }
   &__info-row {
     flex-direction: row;
     margin-bottom: 8px;
@@ -47,8 +44,6 @@
   &__footer {
   }
   &__info-card {
-    position: relative;
-    display: flex;
     margin: 0 24px;
     padding: 28px 32px 8px;
     min-height: 200px;

@@ -1,10 +1,15 @@
+import type { RootState } from '@/store';
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import { StyleSheet } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+
+import { deleteCustomerContact } from '@/services/client';
 
 import styles from './index.module.scss';
 
@@ -16,7 +21,16 @@ const stylesSt = StyleSheet.create({
   }
 });
 
-export default () => {
+type Props = {
+  detail: any;
+  loadDetail: () => void;
+  clientDetail: any;
+};
+
+export default (props: Props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const { detail, clientDetail } = props;
+
   return (
     <View
       className={`${styles['page__footer']} ps-pxTransformNumber(16)`}
@@ -31,7 +45,23 @@ export default () => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            const params = {
+              ...detail,
+              role_type: [
+                {
+                  dataKey: detail.roleType,
+                  dataValue: getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`)
+                }
+              ]
+            };
+            Taro.navigateTo({
+              url: `/pages/client/contact/add/index?id=${detail?.id}&defaultValue=${JSON.stringify(params)}`
+            });
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -39,7 +69,29 @@ export default () => {
             编辑联系人
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            const { id, name } = detail;
+            console.log('=====>', clientDetail ? JSON.parse(clientDetail) : '');
+            const clientDetailObj = clientDetail ? JSON.parse(clientDetail) : '';
+            const params = {
+              '1208000,contacts_id': [
+                {
+                  dataKey: id,
+                  dataValue: name
+                }
+              ],
+              sysIdentityConfigIds: [
+                {
+                  dataKey: clientDetailObj?.id,
+                  dataValue: clientDetailObj?.companyName
+                }
+              ]
+            };
+            Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}` });
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -55,7 +107,28 @@ export default () => {
             拨打电话
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={async () => {
+            Taro.showModal({
+              title: '是否确认删除该联系人？',
+              content: '删除后不可恢复',
+              success: async (res) => {
+                if (res.confirm) {
+                  await deleteCustomerContact({ id: detail?.id });
+                  Taro.showToast({
+                    title: '操作成功',
+                    icon: 'none',
+                    duration: 1500
+                  });
+                  setTimeout(() => {
+                    Taro.navigateBack();
+                  }, 1500);
+                }
+              }
+            });
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
           </View>

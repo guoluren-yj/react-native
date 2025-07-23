@@ -11,6 +11,7 @@ import { pxTransformNumber } from '@/utils/tools';
 import { tenantLeadsList } from '@/services/client';
 
 import ListItem from './components/list-item';
+import Empty from '@/components/empty';
 
 import styles from './index.module.scss';
 
@@ -32,8 +33,8 @@ const Page: React.FC = () => {
       // };
       return {
         total: res?.data?.totalCount,
-        totalPages: 1,
-        list: res.data?.records
+        totalPages: res.data?.totalPages,
+        list: params.pageIndex === 1 ? [...res?.data?.records] : [...clientData, ...res?.data?.records]
       };
     } catch (error) {
       console.info(error);
@@ -59,16 +60,16 @@ const Page: React.FC = () => {
   /** 下拉刷新 */
   const handleRefresh = async () => {
     setRefreshing(true);
-    clientReload();
+    clientReload(1, 25);
   };
 
   /** 上拉加载 */
   const handleLoad = () => {
-    console.log('到底了');
     if (clientLoading) {
       return;
     }
     const nextPage = (clientPagination.current ?? 0) + 1;
+    console.log('===>', nextPage, clientPagination);
     if (nextPage > (clientPagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',
@@ -116,7 +117,7 @@ const Page: React.FC = () => {
           <Text className='text-link ml-8'>客户</Text>
         </View>
       </View>
-
+      {clientData?.length === 0 && !clientLoading && <Empty />}
       <FlatList
         data={clientData}
         keyExtractor={(item) => item.id}

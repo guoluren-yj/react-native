@@ -1,19 +1,21 @@
+import type { RootState } from '@/store';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, Picker, Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import { Audio } from 'expo-av';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { blockToSchema } from '@/utils/schema';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
+import { queryCustomerContactDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import FollowUpRecord from '../../components/followUpRecord';
-import SchemaView from '@/components/schema-view';
 
 import ActionBar from './actionBar';
 
@@ -21,66 +23,53 @@ import Gradual from '@/assets/images/gradual.png';
 
 import styles from './index.module.scss';
 
-type PageProps = {
-  moduleCode: string;
+const cardItemStyle = {
+  width: pxTransformNumber(160),
+  marginRight: pxTransformNumber(22)
 };
-const Page: React.FC = () => {
+
+type PageProps = {
+  id: string;
+  clientDetail: any;
+};
+
+const Page: React.FC<PageProps> = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
-  const { moduleCode } = pageRouter.params;
+  const { id, clientDetail } = pageRouter.params;
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
   const [refreshing, setRefreshing] = useState(false);
+  const [detail, setDetail] = useState<any>(null);
   const [schema, setSchema] = useState<any[]>([]); // 页面配置信息
 
-  // 需要新增的某个区块的字段
-  const customSchemaFeild: any = [
-    {
-      // 对应区块的name
-      blockCode: 1203000,
-      // 需要新增的字段
-      feild: [],
-      // 需要被筛选掉的字段名
-      filterFeild: [],
-      // 如果配置没有返回，则填充需要隐藏的字段名
-      fillFeild: []
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryCustomerContactDetail({ id: id });
+      setDetail(res?.data ?? null);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+      setRefreshing(false);
     }
-  ];
+  };
 
   useEffect(() => {
-    // getSchemaConfig();
+    loadDetail();
   }, []);
 
-  useEffect(() => {
-    getSchemaConfig();
-  }, []);
+  useDidShow(() => {
+    loadDetail();
+  });
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: Number(moduleCode), isDetail: 1, blockCode: 1203000 });
-      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
-
-      // 处理需要展示的区块
-      const newSchema = [
-        ...blockToSchemaArr.map((item: any, index) => {
-          // 筛选需要过滤的字段
-          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === item.name);
-          if (obj) {
-            return {
-              ...item,
-              properties: [
-                ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
-                  return obj?.filterFeild ? !obj?.filterFeild?.includes(feild.name) : true;
-                }) || []),
-                // 新增区块里面的自定义字段
-                ...obj?.feild
-              ]
-            };
-          }
-          return item;
-        })
-      ];
-
-      setSchema(newSchema);
+      const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1 });
+      const newSchema: API.Common.SchemaConfig[] = [];
+      setSchema([...newSchema, ...blockToSchema(res.data.records, 'listItem')]);
     } catch (error) {
       console.log(error);
     }
@@ -88,7 +77,7 @@ const Page: React.FC = () => {
 
   const onRefresh = async () => {
     setRefreshing(true);
-
+    loadDetail();
     setTimeout(() => {
       setRefreshing(false);
     }, 1000);
@@ -112,27 +101,38 @@ const Page: React.FC = () => {
           >
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
-          <View className={`${styles['page__header-title']}`}>深圳木为科技有限公司</View>
-          <View className='flex flex-row'>
-            <Text className='text-line-1 fs-28 mr-10'></Text>
-            <Icon name='edit' color={mergeTheme.colorGray2} />
-          </View>
+          <View className={`${styles['page__header-title']}`}>{detail?.name}</View>
+          <View className='flex flex-row'></View>
         </View>
 
         {/* 客户信息卡片 */}
-        <View className={`${styles['page__info-card']} flex flex-row px-32 ps-8`}>
-          {schema.map?.((schemaItem: any, idx: number) => {
-            return (
-              <SchemaView
-                key={idx}
-                schema={schemaItem?.properties}
-                schemaValue={{
-                  searchUserIds: '123',
-                  groupCodes: '456'
-                }}
-              />
-            );
-          })}
+        <View className={`${styles['page__info-card']}`}>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              角色
+            </Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+              {getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`)}
+            </Text>
+          </View>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              手机号码
+            </Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.phone}</Text>
+          </View>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              邮箱
+            </Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.email}</Text>
+          </View>
+          <View className={`${styles['page__info-card-row']} flex flex-row`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              创建时间
+            </Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.createTime}</Text>
+          </View>
         </View>
       </View>
 
@@ -142,14 +142,11 @@ const Page: React.FC = () => {
         style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       >
-        <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
-          {/* 跟进记录 */}
-          <FollowUpRecord moduleCode={1200000} />
-        </WingBlank>
+        {detail?.id && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} isContact />}
       </ScrollView>
 
       {/* 操作栏 */}
-      <ActionBar />
+      <ActionBar detail={detail} loadDetail={loadDetail} clientDetail={clientDetail} />
     </View>
   );
 };

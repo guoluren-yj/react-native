@@ -176,12 +176,12 @@ const Page: React.FC<PageProps> = (props) => {
             Taro.showToast({
               mask: true,
               title: '操作成功',
-              duration: 2000
+              duration: 1500
             });
             setModalOpertionVisible(false);
             setTimeout(() => {
               loadDetail();
-            }, 2000);
+            }, 1500);
           }
         }
       });
@@ -195,12 +195,12 @@ const Page: React.FC<PageProps> = (props) => {
         Taro.showToast({
           mask: true,
           title: '操作成功',
-          duration: 2000
+          duration: 1500
         });
         setModalOpertionVisible(false);
         setTimeout(() => {
           loadDetail();
-        }, 2000);
+        }, 1500);
       };
       const fn = () => {
         Taro.showModal({
@@ -236,8 +236,16 @@ const Page: React.FC<PageProps> = (props) => {
     }
 
     if (type === 'editCooperation') {
+      const collaboratePersons = detail?.collaboratePersons?.split(',') || [];
+      const defaultValue = detail?.collaborateIds?.map((item: string, index: number) => {
+        return {
+          dataKey: `${item}`,
+          dataValue: collaboratePersons[index]
+        };
+      });
+      console.log('detail?.collaborateIds', defaultValue);
       setData('selectPageData', {
-        defaultValue: [],
+        defaultValue,
         mode: 'multiple',
         title: '选择人员',
         url: '/employee/pages',
@@ -256,6 +264,15 @@ const Page: React.FC<PageProps> = (props) => {
           tenantCustomerId: detail.id,
           focus: true
         });
+        Taro.showToast({
+          mask: true,
+          title: '操作成功',
+          duration: 1500
+        });
+        setModalOpertionVisible(false);
+        setTimeout(() => {
+          loadDetail();
+        }, 1500);
       } else {
         Taro.showModal({
           title: '取消关注？',
@@ -269,16 +286,31 @@ const Page: React.FC<PageProps> = (props) => {
               Taro.showToast({
                 mask: true,
                 title: '操作成功',
-                duration: 2000
+                duration: 1500
               });
               setModalOpertionVisible(false);
               setTimeout(() => {
                 loadDetail();
-              }, 2000);
+              }, 1500);
             }
           }
         });
       }
+    }
+
+    if (type === 'editClient') {
+      setModalOpertionVisible(false);
+      console.log('===>', detail?.id, `/pages/client/edit/index?id=${detail?.id}`);
+      Taro.navigateTo({
+        url: `/pages/client/edit/index?id=${detail?.id}`
+      });
+    }
+
+    if (type === 'addContact') {
+      setModalOpertionVisible(false);
+      Taro.navigateTo({
+        url: `/pages/client/contact/add/index?tenantCustomerId=${detail?.id}`
+      });
     }
   };
 
@@ -367,6 +399,7 @@ const Page: React.FC<PageProps> = (props) => {
     const data = getData('selectValue');
     if (data) {
       confirmOpertions(data.selectPageData?.name, getData('selectValue').selectList);
+      resetData('selectValue');
     }
   });
 
@@ -470,7 +503,12 @@ const Page: React.FC<PageProps> = (props) => {
             backgroundColor: 'transparent'
           }}
         >
-          <View className={`${styles.page}`} onClick={() => {}}>
+          <View
+            className={`${styles.page}`}
+            onClick={() => {
+              setModalOpertionVisible(false);
+            }}
+          >
             <View
               className={`${styles['page__content']}`}
               onClick={(e) => {

@@ -103,15 +103,11 @@ const Page: React.FC = () => {
       <View className={`${styles['page__container']} flex`}>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>当前所属公司：</Text>
-          <Text className='text-subtitle flex-1'>
-            武汉乐了么东方神话公司中环世纪远古时代…武汉乐了么东方神话公司中环世纪远古时代…
-          </Text>
+          <Text className='text-subtitle flex-1'>-</Text>
         </View>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>服务客户身份：</Text>
-          <Text className='text-subtitle flex-1'>
-            武汉乐了么东方神话公司中环世纪远古时代…武汉乐了么东方神话公司中环世纪远古时代…
-          </Text>
+          <Text className='text-subtitle flex-1'>-</Text>
         </View>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>请选择客户的实际身份（可多选），不在本公司服务范围则无法成为客户。</Text>
