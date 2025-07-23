@@ -35,7 +35,7 @@ type ComponentProps = {
   payload?: Recordable;
   uiProps?: TagProps;
   onChange?: (value: ValueType) => void;
-  form: any;
+  form?: any;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
@@ -112,7 +112,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   // 根据选择的字段处理逻辑
   const setFeildFn = (data: any) => {
     if (data.selectPageData?.name === selectConfig?.neededFeildName) {
-      form?.setFieldValue?.(selectConfig?.resetFeildName, '');
+      form && form?.setFieldValue?.(selectConfig?.resetFeildName, '');
     }
   };
 

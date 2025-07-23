@@ -92,7 +92,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         >
           {visible && (
             <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
-              {[...visible, ...visible, ...visible, ...visible].map((item: any) => {
+              {[...visible].map((item: any) => {
                 return (
                   <View className='mt-10' key={item.companyName}>
                     <Text className='text-hint mb-10'>类型: {getTextByDict(fullDict[''], item.type)}</Text>
@@ -104,7 +104,9 @@ const Component: React.FC<ComponentProps> = (props) => {
                       <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
                       <Text className='text-hint'>归属: {item.followUpName || ''}</Text>
                     </View>
-                    <View>最后跟进内容: {item.lastFollowContent || ''}</View>
+                    <View style={{ width: pxTransformNumber(430) }}>
+                      <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
+                    </View>
                   </View>
                 );
               })}
