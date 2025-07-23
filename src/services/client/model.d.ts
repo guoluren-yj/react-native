@@ -32,6 +32,8 @@ declare namespace API {
     }>;
 
     type QueryDetailReq = Partial<{
+      bizId?: string | number;
+      bizType: string;
       id: string | number;
       pageIndex?: number;
       pageSize?: number;

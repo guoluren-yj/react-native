@@ -204,7 +204,7 @@ const Page: React.FC<PageProps> = () => {
           {/* 资料详情 */}
           {activeIndex === '2' && detail?.id && <Materials moduleCode={1200000} detail={detail} />}
           {/* 任务记录 */}
-          {activeIndex === '3' && <MissionLog moduleCode={1200000} />}
+          {activeIndex === '3' && <MissionLog moduleCode={1200000} detailId={detail?.id} />}
           {/* 应用信息 */}
           {activeIndex === '4' && <ApplicationMessage moduleCode={1200000} />}
           {/* 联系人 */}
@@ -217,7 +217,7 @@ const Page: React.FC<PageProps> = () => {
       </ScrollView>
 
       {/* 操作栏 */}
-      <ActionBar />
+      <ActionBar detail={detail} loadDetail={loadDetail} />
     </View>
   );
 };

@@ -17,6 +17,13 @@ const TabView = (props: TProps) => {
 
   useEffect(() => {
     getMessageCategory(true);
+    Taro.eventCenter.on('MessageEvent', (data) => {
+      console.log('收到事件:', data);
+      getMessageCategory();
+    });
+    return () => {
+      Taro.eventCenter.off('MessageEvent');
+    };
   }, []);
 
   useDidShow(() => {
