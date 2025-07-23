@@ -69,6 +69,18 @@ const AddModal = (props: TProps) => {
           Taro.navigateTo({ url: '/pages/client/add-task/index' });
         }
         break;
+      case 4:
+        {
+          Taro.navigateTo({
+            url: `/pages/clue/follow/index`
+          });
+        }
+        break;
+      case 5:
+        {
+          Taro.navigateTo({ url: `/pages/client/add-follow/index` });
+        }
+        break;
 
       default:
         break;

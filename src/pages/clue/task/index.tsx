@@ -104,6 +104,8 @@ const Page: React.FC = () => {
       }
       newSchema.push(...fixedSchema);
 
+      console.log('newSchema', JSON.stringify(newSchema));
+
       setSchema(newSchema);
     } catch (error) {
       console.info(error);

@@ -65,7 +65,9 @@ export default (props: Tprops) => {
       });
       const res: any = await editTask({
         taskId: props?.taskInfo?.id,
-        taskStatus: newTaskStatus
+        taskStatus: newTaskStatus,
+        followContent: props?.taskInfo?.followContent,
+        followTime: props?.taskInfo?.followTime
       });
       if (res.result === 0) {
         setTimeout(() => {
@@ -136,9 +138,9 @@ export default (props: Tprops) => {
           <View
             className={`flex flex-col items-center ${[0].includes(taskStatus) ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if (![0].includes(taskStatus)) {
-                return;
-              }
+              // if (![0].includes(taskStatus)) {
+              //   return;
+              // }
               props.actionType(1);
             }}
           >
