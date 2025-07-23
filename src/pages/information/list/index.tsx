@@ -27,6 +27,16 @@ const Information = () => {
     handleRefresh();
   });
 
+  useEffect(() => {
+    Taro.eventCenter.on('MessageEvent', (data) => {
+      console.log('收到事件:', data);
+      handleRefresh();
+    });
+    return () => {
+      Taro.eventCenter.off('MessageEvent');
+    };
+  });
+
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
 

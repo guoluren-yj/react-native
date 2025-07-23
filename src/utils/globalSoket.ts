@@ -1,0 +1,117 @@
+import Taro from '@tarojs/taro';
+
+let isSocketClose = false; // 是否关闭socket
+let reconnectCount = 0; // 重连次数
+let heartbeatInterval = null as any; // 心跳定时器
+let socketTask = null as any; // websocket对象
+
+let againTimer = null as any; //断线重连定时器
+let getUrl = null as any;
+
+const reconnect = () => {
+  // 如果重连超过100次，则放弃重连
+  if (reconnectCount >= 100) {
+    return;
+  }
+  reconnectCount += 1;
+  console.log('进入断线重连', isSocketClose, reconnectCount);
+  clearInterval(againTimer); //断线重连定时器
+  clearInterval(heartbeatInterval);
+  socketTask && socketTask.close(); // 确保已经关闭后再重新打开
+  socketTask = null;
+  // 连接  重新调用创建websocet方法
+  againTimer = setInterval(() => {
+    console.log('在重新连接中...');
+    openWs(getUrl);
+  }, 1000 * 4);
+};
+
+//监测链接，若是断开就重连
+function checkWs() {
+  //心跳重连
+  if ([2, 3].includes(socketTask.readyState)) {
+    //closing 或 closed
+    console.log('心跳重连...');
+    socketTask.close();
+    socketTask = null;
+    openWs(getUrl);
+    return;
+  }
+  reconnectCount = 0;
+  socketTask.send({
+    data: JSON.stringify({ type: 1 })
+  });
+}
+
+const stop = (openWsFn?: any) => {
+  isSocketClose = true;
+  clearInterval(heartbeatInterval);
+  clearInterval(againTimer); //断线重连定时器
+  socketTask?.close(); // 确保已经关闭后再重新打开
+  socketTask = null;
+  openWsFn?.();
+  console.log('关闭Socket');
+};
+
+//socket建立和监听
+const openWs = (fn: Function) => {
+  //建立socketSocket和监听ws代码
+  getUrl = fn;
+  socketTask = Taro.connectSocket({
+    url: getUrl(),
+    success(data: any) {
+      console.log('websocket连接成功');
+      clearInterval(againTimer); //断线重连定时器
+    },
+    fail: (err) => {
+      console.log('连接报错', err);
+    }
+  });
+
+  // 连接打开
+  socketTask.onOpen((res: any) => {
+    // console.log('WebSocket打开');
+    clearInterval(againTimer); //断线重连定时器
+    heartbeatInterval && clearInterval(heartbeatInterval);
+    // 发送心跳
+    heartbeatInterval = setInterval(() => {
+      checkWs();
+    }, 1000 * 29);
+  });
+  // 监听连接失败
+  socketTask.onError((err: any) => {
+    console.log('WebSocket连接打开失败，请检查', err);
+    //停止发送心跳
+    clearInterval(heartbeatInterval);
+    //如果不是人为关闭的话，进行重连
+    if (!isSocketClose) {
+      reconnect();
+    }
+  });
+
+  // 监听连接关闭
+  socketTask.onClose((e: any) => {
+    // console.log('WebSocket连接关闭！');
+    // clearInterval(heartbeatInterval)
+    console.log(e);
+    // 如果token过期了，则不进行重连
+    if (e.code === 4001 || e.code === 4000) {
+      return;
+    }
+    if (!isSocketClose) {
+      reconnect();
+    }
+  });
+
+  // 监听收到信息
+  socketTask.onMessage((res: any) => {
+    let serverData = res.data ? JSON.parse(res.data) : {};
+    //与后端规定好返回值分别代表什么，写业务逻辑
+    // type=8 场景触发推送 type=9 场景消息已读未读状态发生改变
+    if (serverData.type === 8 || serverData.type === 9) {
+      Taro.eventCenter.trigger('MessageEvent', { data: serverData.type });
+    }
+  });
+};
+
+export { stop, openWs, socketTask };
