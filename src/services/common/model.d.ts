@@ -113,7 +113,9 @@ declare namespace API {
         | 'Input.Duplicate'
         | 'Switch'
         | 'Picker.Area'
-        | 'Select.Star';
+        | 'Select.Star'
+        | 'Dict.Single'
+        | 'Dict.Multi';
       /** 表单组件props */
       'x-component-props'?: Recordable;
       /** 表单组件内部ui库组件props */
