@@ -32,6 +32,8 @@ declare namespace API {
     }>;
 
     type QueryDetailReq = Partial<{
+      bizId?: string | number;
+      bizType: string;
       id: string | number;
       pageIndex?: number;
       pageSize?: number;
@@ -65,6 +67,7 @@ declare namespace API {
     >;
 
     type SaveOrUpdateReq = Partial<{
+      leadsId?: string;
       addCustomerCustomerVo: Partial<{
         companyName: string;
         mnemonicName: string;

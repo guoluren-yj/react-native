@@ -13,7 +13,7 @@ import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryDetail } from '@/services/clue';
 
-import ActionBar from './components/actionBar';
+import ActionBar from './components/action-bar';
 import FollowUpRecord from './components/follow-up-record';
 import Materials from './components/materials';
 import MissionLog from './components/mission-log';
@@ -204,7 +204,7 @@ const Page: React.FC = () => {
       </ScrollView>
 
       {/* 操作栏 */}
-      <ActionBar />
+      <ActionBar detail={detail} />
     </View>
   );
 };

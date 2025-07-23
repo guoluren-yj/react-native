@@ -21,7 +21,6 @@ export default (props: { search?: Boolean; row?: any }) => {
       className='flex flex-col'
       onClick={() => {
         console.log('点击了客户列表');
-
         Taro.navigateTo({
           url: `/pages/client/detail/index?detailId=${row?.id}`
         });
@@ -74,7 +73,16 @@ export default (props: { search?: Boolean; row?: any }) => {
               size='small'
               type='ghost'
               onPress={() => {
-                Taro.navigateTo({ url: '/pages/client/add-follow/index' });
+                const { id, companyName } = row;
+                const params = {
+                  sysIdentityConfigIds: [
+                    {
+                      dataKey: id,
+                      dataValue: companyName
+                    }
+                  ]
+                };
+                Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}` });
               }}
             >
               <View className='flex flex-row'>
@@ -94,7 +102,16 @@ export default (props: { search?: Boolean; row?: any }) => {
               size='small'
               type='ghost'
               onPress={() => {
-                Taro.navigateTo({ url: '/pages/client/add-task/index' });
+                const { id, companyName } = row;
+                const params = {
+                  sysIdentityConfigIds: [
+                    {
+                      dataKey: id,
+                      dataValue: companyName
+                    }
+                  ]
+                };
+                Taro.navigateTo({ url: `/pages/client/add-task/index?defaultValue=${JSON.stringify(params)}` });
               }}
             >
               <View className='flex flex-row'>

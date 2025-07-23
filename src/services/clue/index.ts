@@ -34,3 +34,8 @@ export const addTask = (data?: API.Clue.AddTaskReq) => {
 export const queryTaskRecord = (data?: API.Clue.QueryTaskRecordReq) => {
   return post<API.Clue.QueryTaskRecordRes>(`/tenantTask/queryTaskRecord`, data);
 };
+
+/** 线索-详情页面-转为客户 */
+export const convertCustomer = (data?: API.Client.SaveOrUpdateReq) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantLeads/convertCustomer`, data);
+};

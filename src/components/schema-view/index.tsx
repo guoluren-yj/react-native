@@ -1,54 +1,79 @@
+import type { RootState } from '@/store';
+import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import CardTitle from '@/components/card-title';
+import { formatToMinute } from '@/utils/date-util';
+import { getTextByDict } from '@/utils/tools';
+
 import StarRating from '@/components/star-rating';
 
 import styles from './index.module.scss';
 
-const Page = (props: { schema: any; noBorder?: Boolean; schemaValue?: any }) => {
-  const { schema, noBorder, schemaValue = {} } = props;
-
-  const renderFormItem = (schemaRow: any, index: number) => {
-    let formComponent = null;
-    const renderText = (data: any, customRender?: any) => {
-      return (
-        <View className={`${styles['component__list-item']} bg-white`}>
-          <View className={`flex flex-row justify-between ${noBorder ? '' : 'line-bottom'} items-center`}>
-            <Text className='text-tip'>{data.title}</Text>
-            <Text className='text-subtitle'>{customRender || schemaValue[schemaRow.name] || '-'}</Text>
-          </View>
-        </View>
-      );
-    };
-
-    switch (schemaRow['x-component']) {
-      case 'Input':
-        formComponent = renderText(schemaRow);
-        break;
-      case 'Input.TextArea':
-        formComponent = renderText(schemaRow);
-        break;
-      case 'Checkbox.Tag.Single':
-        formComponent = renderText(schemaRow);
-        break;
-      case 'DatePicker.Time':
-        formComponent = renderText(schemaRow);
-        break;
-    }
-
-    if (schemaRow.name === 'star_rating') {
-      formComponent = renderText(schemaRow, <StarRating disabled value={3} />);
-    }
-
-    return <View key={index}>{formComponent}</View>;
-  };
-
-  return (
-    <View className={`${styles['component']}`}>
-      {schema?.map((item: any, index: number) => renderFormItem(item, index))}
-    </View>
-  );
+type ComponentProps = {
+  schema: API.Common.SchemaConfig[];
+  noBorder?: Boolean;
+  schemaValue?: any;
 };
 
-export default Page;
+const Component: React.FC<ComponentProps> = (props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
+  const { schema, noBorder = false, schemaValue = {} } = props;
+
+  const renderFormItem = (schemaRow: API.Common.SchemaConfig) => {
+    let formComponent = null;
+
+    if (schemaRow['x-component']?.includes('Dict') && !formComponent) {
+      const isMulti = schemaRow['x-component']?.includes('Multi');
+      if (isMulti) {
+        formComponent = schemaValue[schemaRow.name]?.splti(',')?.((item: any) => {
+          return getTextByDict(fullDict[schemaRow['x-component-props']?.metaValue], `${item}`);
+        });
+      } else {
+        formComponent = getTextByDict(
+          fullDict[schemaRow['x-component-props']?.metaValue],
+          `${schemaValue[schemaRow.name]}`
+        );
+      }
+    }
+
+    if (schemaRow['x-component']?.includes('Select') && !formComponent) {
+      const isMulti = schemaRow['x-component']?.includes('Multi');
+      if (isMulti) {
+        formComponent = schemaValue[schemaRow.name]?.map((item: any) => {
+          return item[schemaRow['x-component-props']?.keyName || 'dataKey'];
+        });
+      } else {
+        formComponent = schemaValue[schemaRow.name][schemaRow['x-component-props']?.keyName || 'dataKey'];
+      }
+    }
+
+    if (schemaRow['x-component']?.includes('Input') && !formComponent) {
+      formComponent = schemaValue[schemaRow.name] || '-';
+    }
+
+    if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {
+      formComponent = schemaValue[schemaRow.name] ? formatToMinute(schemaValue[schemaRow.name]) : '-';
+    }
+
+    if (schemaRow['x-component-props']?.metaType === 'star') {
+      formComponent = <StarRating disabled value={3} />;
+    }
+
+    return (
+      <View className={`${styles['component__list-item']} bg-white`} key={schemaRow.name}>
+        <View className={`flex flex-row justify-between ${noBorder ? '' : 'line-bottom'} items-center`}>
+          <Text className='text-tip'>{schemaRow.title || ''}</Text>
+          <Text className='text-subtitle'>{formComponent}</Text>
+        </View>
+      </View>
+    );
+  };
+
+  return <View className={`${styles['component']}`}>{schema?.map((item) => renderFormItem(item))}</View>;
+};
+
+export default Component;

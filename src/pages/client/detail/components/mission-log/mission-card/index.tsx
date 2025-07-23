@@ -1,7 +1,11 @@
+import type { RootState } from '@/store';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import SchemaView from '@/components/schema-view';
 
@@ -10,6 +14,7 @@ import styles from './index.module.scss';
 export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () => void }) => {
   const { fillFeild, schemaValue, onClick } = props;
 
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   return (
     <View
       className={`${styles['page__list-item']}`}
@@ -24,7 +29,10 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
           </Text>
         </View>
         <View className='flex flex-row items-center'>
-          <Text className='text-red'>{!fillFeild?.includes('task_status') && schemaValue['task_status']}</Text>
+          <Text className='text-red'>
+            {!fillFeild?.includes('task_status') &&
+              getTextByDict(fullDict['crm.taskStatus'], `${schemaValue['task_status']}`)}
+          </Text>
         </View>
       </View>
       <View className='flex flex-row justify-between mb-10'>
@@ -34,7 +42,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
       </View>
       <View className='flex flex-row justify-between mb-10'>
         <View className='flex flex-row mb-10 flex-end flex-right'>
-          <Text>{schemaValue['task_name']}</Text>
+          <Text>{schemaValue['create_name']}</Text>
         </View>
       </View>
 

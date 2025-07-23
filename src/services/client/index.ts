@@ -29,3 +29,13 @@ export const addTenantCustomerFollow = (data?: API.Client.addTenantCustomerFollo
 export const addTenantCustomerTask = (data?: API.Client.addTenantCustomerTaskReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantTask/addTenantCustomerTask`, data);
 };
+
+/** 客户-任务-查询 */
+export const queryTaskRecord = (data?: API.Client.QueryDetailReq) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantTask/queryTaskRecord`, data);
+};
+
+/** 客户-变更阶段 */
+export const modifyTenantCustomerStage = (data?: { tenantCustomerId: string; stage: string }) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/modifyTenantCustomerStage`, data);
+};
