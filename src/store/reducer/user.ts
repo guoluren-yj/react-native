@@ -5,6 +5,7 @@ export interface UserState {
     userInfo: any;
     companyInfo: any;
   };
+  businessParameters: any;
 }
 
 export const UserSlice = createSlice({
@@ -13,15 +14,19 @@ export const UserSlice = createSlice({
     user: {
       userInfo: {},
       companyInfo: {}
-    }
+    },
+    businessParameters: {}
   } as UserState,
   reducers: {
     setUserInfo: (state, action: PayloadAction<any>) => {
       state.user = action.payload;
+    },
+    setBusinessParameters: (state, action: PayloadAction<any>) => {
+      state.businessParameters = action.payload;
     }
   }
 });
 
-export const { setUserInfo } = UserSlice.actions;
+export const { setUserInfo, setBusinessParameters } = UserSlice.actions;
 
 export default UserSlice.reducer;

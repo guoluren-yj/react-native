@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { blockToSchema } from '@/utils/schema';
 import { camelToSnake } from '@/utils/tools';
 
-import { queryTenantCustomerBase } from '@/services/client';
+import { queryTenantCustomerInfoDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
@@ -22,7 +22,8 @@ const Component: React.FC<Props> = (props) => {
   const { moduleCode, detail } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
-  const [values, setValues] = useState<API.Client.QueryDetailRow>({});
+  const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
+  const [sysInfo, setSysInfo] = useState<API.Client.QueryDetailRow>({});
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -50,14 +51,44 @@ const Component: React.FC<Props> = (props) => {
       'x-component': 'FormGrid',
       properties: [
         {
-          name: 'searchUserIds',
+          name: 'id',
           title: '系统编号',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'groupCodes',
+          name: 'createName',
           title: '创建人员',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        },
+        {
+          name: 'lastPrincial',
+          title: '前归属人',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        },
+        {
+          name: 'createTime',
+          title: '创建时间',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        },
+        {
+          name: 'updateTime',
+          title: '更新时间',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        },
+        {
+          name: 'lastFollowTime',
+          title: '最后跟进时间',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        },
+        {
+          name: 'nextFollowTime',
+          title: '下次跟进时间',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         }
@@ -69,14 +100,14 @@ const Component: React.FC<Props> = (props) => {
   const loadDetail = async () => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await queryTenantCustomerBase({ id: detail?.id });
+      const res = await queryTenantCustomerInfoDetail({ id: detail?.id });
       const result: any = res?.data ?? {};
-      const formatValue: any = {};
-      Object.keys(result).forEach((key) => {
-        formatValue[camelToSnake(key)] = result[key];
+      const formatBaseInfo: any = {};
+      Object.keys(result.baseInfo).forEach((key) => {
+        formatBaseInfo[camelToSnake(key)] = result.baseInfo[key];
       });
-      console.log('formatValue', formatValue);
-      setValues(formatValue);
+      setBaseInfo(formatBaseInfo);
+      setSysInfo(result.sysInfo);
     } catch (error) {
       console.info(error);
     } finally {
@@ -129,7 +160,7 @@ const Component: React.FC<Props> = (props) => {
         return (
           <View key={idx}>
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={schemaItem?.properties} schemaValue={values} />
+            <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo, ...sysInfo }} />
           </View>
         );
       })}

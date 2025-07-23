@@ -10,7 +10,7 @@ import { initLanguage } from '@/utils/i18n';
 import Trigger from '@/utils/trigger';
 
 import { SERVICE_WSS_DOMAIN } from './constants/application';
-import { initAreaDictionary, initDictionary } from './services/common/http';
+import { initAreaDictionary, initDictionary, initQueryConfig } from './services/common/http';
 import { setUserInfo } from './store/reducer/user';
 import { getCid, getToken, initAuth } from './utils/auth';
 import { openWs } from './utils/globalSoket';
@@ -52,6 +52,7 @@ const App = (props: PropsWithChildren) => {
     initAuth(() => {
       initDictionary();
       initAreaDictionary();
+      initQueryConfig();
       openWs(getStr);
     });
     initUserInfo();

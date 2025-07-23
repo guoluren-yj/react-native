@@ -1,6 +1,6 @@
 import type { RootState } from '@/store';
-import { Icon } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { Icon, Modal } from '@ant-design/react-native';
+import { Image, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
@@ -10,9 +10,16 @@ import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
-import { modifyTenantCustomerStage } from '@/services/client';
+import { claimTenantCustomer, modifyTenantCustomerStage, releaseTenantCustomer } from '@/services/client';
 
 import ModalPopupSelect from '@/components/modal-popup-select';
+
+import ClientFollow from '@/assets/images/client/follow.png';
+import ClientGetClient from '@/assets/images/client/get-client.png';
+import ClientMoveWaters from '@/assets/images/client/move-waters.png';
+import ClientStage from '@/assets/images/client/stage.png';
+import ClientTask from '@/assets/images/client/task.png';
+import ClientTransferCustomers from '@/assets/images/client/transfer-customers.png';
 
 import styles from './index.module.scss';
 
@@ -34,12 +41,14 @@ const Page: React.FC<PageProps> = (props) => {
   const { detail, loadDetail } = props;
   /** 选择弹窗 */
   const [modalVisible, setModalVisible] = useState<any>(null);
+  /** 选择弹窗 */
+  const [modalOpertionVisible, setModalOpertionVisible] = useState<any>(null);
   const metaValueRef = useRef<{
     dict?: string;
     type?: string;
   }>({});
 
-  const opertions = (type: string) => {
+  const opertions = async (type: string) => {
     if (type === 'follow') {
       const { id, companyName } = detail;
       const params = {
@@ -50,6 +59,7 @@ const Page: React.FC<PageProps> = (props) => {
           }
         ]
       };
+      setModalOpertionVisible(false);
       Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}` });
     }
 
@@ -63,6 +73,7 @@ const Page: React.FC<PageProps> = (props) => {
           }
         ]
       };
+      setModalOpertionVisible(false);
       Taro.navigateTo({ url: `/pages/client/add-task/index?defaultValue=${JSON.stringify(params)}` });
     }
 
@@ -71,22 +82,133 @@ const Page: React.FC<PageProps> = (props) => {
       metaValueRef.current.type = type;
       setModalVisible(true);
     }
+
+    if (type === 'getClient') {
+      Taro.showModal({
+        title: '是否确认领取该客户？',
+        content: '领取后X天后未跟进，客户将自动进入公海',
+        success: async (res) => {
+          if (res.confirm) {
+            await claimTenantCustomer({
+              tenantCustomerId: detail.id
+            });
+            Taro.showToast({
+              mask: true,
+              title: '操作成功',
+              duration: 2000
+            });
+            setModalOpertionVisible(false);
+            setTimeout(() => {
+              loadDetail();
+            }, 2000);
+          }
+        }
+      });
+    }
+
+    if (type === 'moveWaters') {
+      const callBack = async () => {
+        await releaseTenantCustomer({
+          tenantCustomerId: detail.id
+        });
+        Taro.showToast({
+          mask: true,
+          title: '操作成功',
+          duration: 2000
+        });
+        setModalOpertionVisible(false);
+        setTimeout(() => {
+          loadDetail();
+        }, 2000);
+      };
+      const fn = () => {
+        Taro.showModal({
+          title: '释放确认',
+          content: '确认要释放该客户吗？',
+          success: async (res) => {
+            if (res.confirm) {
+              callBack();
+            }
+          }
+        });
+      };
+      if (detail.principalIdValue) {
+        fn();
+      } else {
+        callBack();
+      }
+    }
+
+    if (type === 'transferCustomers') {
+      console.log('转移客户');
+    }
   };
 
   const confirmOpertions = async (type: string, data: any) => {
     if (type === 'stage') {
-      console.log('====>', type, data);
       await modifyTenantCustomerStage({
         tenantCustomerId: detail.id,
         stage: data && data[0]?.dataKey
       });
       Taro.showToast({
-        title: '变更成功',
-        duration: 2000
+        mask: true,
+        title: '操作成功',
+        duration: 1000
       });
-      loadDetail?.();
+      setModalOpertionVisible(false);
+      setTimeout(() => {
+        loadDetail();
+      }, 1000);
       metaValueRef.current = {};
     }
+  };
+
+  const Arr = [
+    {
+      title: '写新跟进',
+      type: 'follow',
+      icon: ClientFollow
+    },
+    {
+      title: '新建任务',
+      type: 'task',
+      icon: ClientTask
+    },
+    {
+      title: '变更阶段',
+      type: 'stage',
+      icon: ClientStage
+    },
+    {
+      title: '领取客户',
+      type: 'getClient',
+      icon: ClientGetClient
+    },
+    {
+      title: '移入公海',
+      type: 'moveWaters',
+      icon: ClientMoveWaters
+    },
+    {
+      title: '转移客户',
+      type: 'transferCustomers',
+      icon: ClientTransferCustomers
+    }
+  ];
+
+  const renderItem = (item: any, index: number) => {
+    return (
+      <View
+        key={index}
+        className={`${styles['modal__item']} items-center`}
+        onClick={() => {
+          opertions(item.type);
+        }}
+      >
+        <Image className={styles['modal__item-icon']} src={item.icon} />
+        <Text className={`${styles['modal__item-title']} text-center`}>{item.title}</Text>
+      </View>
+    );
   };
 
   return (
@@ -142,7 +264,12 @@ const Page: React.FC<PageProps> = (props) => {
             变更阶段
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            setModalOpertionVisible(true);
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -152,7 +279,54 @@ const Page: React.FC<PageProps> = (props) => {
         </View>
       </View>
 
-      {/* 弹框 */}
+      {/* 弹框操作 */}
+
+      {modalOpertionVisible && (
+        <Modal
+          modalType='portal'
+          visible
+          animationDuration={600}
+          popup
+          animationType='slide-up'
+          style={{
+            backgroundColor: 'transparent'
+          }}
+        >
+          <View className={`${styles.page}`} onClick={() => {}}>
+            <View
+              className={`${styles['page__content']}`}
+              onClick={(e) => {
+                e.stopPropagation?.();
+              }}
+            >
+              <View
+                className={`${styles['page__content__header']} flex flex-row justify-center items-center line-bottom`}
+              >
+                更多操作
+              </View>
+              <View className={`${styles['modal__list']} flex flex-col`}>
+                <View className='flex flex-row flex-wrap'>{Arr.map((item, index) => renderItem(item, index))}</View>
+              </View>
+              <View className={`${styles['page__content__container']}`}>
+                <View
+                  className={`${styles['page__content__container__item']} flex flex-col justify-center items-center`}
+                  onClick={() => {}}
+                >
+                  <View className={`${styles['page__content__container__underline']}`}></View>
+                  <View
+                    className={`${styles['page__content__header__cancel']} fs-28`}
+                    onClick={() => {
+                      setModalOpertionVisible(false);
+                    }}
+                  >
+                    取消
+                  </View>
+                </View>
+              </View>
+            </View>
+          </View>
+        </Modal>
+      )}
 
       {/* 单列选择弹框 */}
       {modalVisible && (

@@ -38,7 +38,7 @@ const Page = (props: { schema: any; noBorder?: Boolean; schemaValue?: any }) => 
     }
 
     if (schemaRow.name === 'star_rating') {
-      formComponent = renderText(schemaRow, <StarRating disabled value={3} />);
+      formComponent = renderText(schemaRow, <StarRating disabled value={schemaValue[schemaRow.name]} />);
     }
 
     return <View key={index}>{formComponent}</View>;
