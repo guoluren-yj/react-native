@@ -138,9 +138,9 @@ export default (props: Tprops) => {
           <View
             className={`flex flex-col items-center ${[0].includes(taskStatus) ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              // if (![0].includes(taskStatus)) {
-              //   return;
-              // }
+              if (![0].includes(taskStatus)) {
+                return;
+              }
               props.actionType(1);
             }}
           >

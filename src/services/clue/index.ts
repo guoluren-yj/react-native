@@ -15,6 +15,11 @@ export const queryDetail = (data?: API.Clue.QueryDetailReq) => {
   return get<API.Clue.QueryDetailRes>(`/tenantLeads/queryDetail/${data?.id || ''}`);
 };
 
+/** 线索-详情页面-详情-共享平台信息 */
+export const platformShareInfo = (customerId: string) => {
+  return get<API.Clue.QueryDetailRes>(`/tenantLeads/platformShareInfo/${customerId}`);
+};
+
 /** 线索-详情页面-tab跟进记录 */
 export const queryFollowUpRecord = (data?: API.Clue.QueryFollowUpRecordReq) => {
   return post<API.Clue.QueryFollowUpRecordRes>(`/tenantFollow/queryFollowUpRecord`, data);
@@ -48,4 +53,19 @@ export const updateStatus = (data?: API.Clue.UpdateStatusReq) => {
 /** 线索-详情页面-领取线索 */
 export const receive = (data?: API.Clue.ReceiveReq) => {
   return get(`/tenantLeads/receive/${data?.id}`);
+};
+
+/** 线索-详情页面-释放线索 */
+export const release = (data?: API.Clue.ReleaseReq) => {
+  return get(`/tenantLeads/release/${data?.id}`);
+};
+
+/** 线索-详情页面-删除线索 */
+export const deleteClue = (data?: API.Clue.DelReq) => {
+  return get(`/tenantLeads/delete/${data?.id}`);
+};
+
+/** 线索-详情页面-转移线索 */
+export const transferClue = (data?: API.Clue.TransferReq) => {
+  return post(`/tenantLeads/transfer`, data);
 };

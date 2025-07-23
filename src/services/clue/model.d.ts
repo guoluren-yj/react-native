@@ -182,5 +182,19 @@ declare namespace API {
     type ReceiveReq = Partial<{
       id: number;
     }>;
+
+    type ReleaseReq = Partial<{
+      id: number;
+    }>;
+
+    type DelReq = Partial<{
+      id: number;
+    }>;
+
+    type TransferReq = Partial<{
+      leadsId: number;
+      notifyPersonId: number;
+      notifyPersonName: number;
+    }>;
   }
 }
