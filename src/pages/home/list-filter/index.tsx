@@ -106,6 +106,9 @@ const Page: React.FC = () => {
           title: '日程状态筛选',
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Multi',
+          'x-component-props': {
+            allKey: null
+          },
           enum: [
             {
               dataValue: '全部',
@@ -119,6 +122,9 @@ const Page: React.FC = () => {
           title: '日程负责人筛选',
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Single',
+          'x-component-props': {
+            allKey: null
+          },
           enum: [
             {
               dataValue: '全部',
