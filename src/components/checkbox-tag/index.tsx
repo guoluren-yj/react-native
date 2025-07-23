@@ -4,7 +4,7 @@ import { Icon, Tag } from '@ant-design/react-native';
 import type { TagProps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
@@ -17,7 +17,8 @@ type ComponentProps = {
   defaultValue?: string[];
   options?: any[];
   isMultiple?: boolean;
-  fieldName?: { keyName: string; valueName: string };
+  allKey?: string;
+  fieldName?: { keyName: any; valueName: any };
   metaValue?: string;
   payload?: Recordable;
   uiProps?: TagProps;
@@ -30,6 +31,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   const {
     metaValue = '',
     isMultiple = false,
+    allKey = '-1',
     fieldName = { keyName: 'dataValue', valueName: 'dataKey' },
     options = [],
     uiProps = {},
@@ -41,9 +43,60 @@ const Component: React.FC<ComponentProps> = (props) => {
     defaultValue: props.defaultValue || []
   });
 
+  const mergeOptions = useMemo(() => {
+    const newOptions = [...(options?.length ? options : fullDict[metaValue])];
+    if (allKey && newOptions) {
+      newOptions.unshift({
+        [fieldName.keyName]: '全部',
+        [fieldName.valueName]: allKey
+      });
+    }
+    return newOptions;
+  }, [options, fullDict, metaValue]);
+
+  const handleChange = (selected: boolean, item: any[]) => {
+    if (item[fieldName.valueName] === allKey) {
+      if (selected) {
+        onChange?.([allKey]);
+        setValue([allKey]);
+      }
+      return;
+    }
+    let newValue: any = [];
+    if (isMultiple) {
+      if (selected) {
+        setValue((prev) => {
+          newValue = [...prev, item[fieldName.valueName]]?.filter((sub) => {
+            return sub[fieldName.valueName] !== allKey;
+          });
+          return newValue;
+        });
+        onChange?.([...newValue]);
+      } else {
+        setValue((prev) => {
+          return prev
+            ?.filter((v) => v !== item[fieldName.valueName])
+            ?.filter((sub) => {
+              return sub[fieldName.valueName] !== allKey;
+            });
+        });
+        onChange?.([...newValue]);
+      }
+    } else {
+      if (selected) {
+        newValue = [item[fieldName.valueName]];
+        setValue(newValue);
+        onChange?.([...newValue]);
+      } else {
+        setValue([]);
+        onChange?.([]);
+      }
+    }
+  };
+
   return (
     <View className={styles['component']}>
-      {(options?.length ? options : fullDict[metaValue])?.map((item) => {
+      {mergeOptions?.map((item) => {
         return (
           <View className={styles['component__wrapper']} key={item[fieldName.valueName]}>
             <Tag
@@ -68,24 +121,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               }}
               selected={value.includes(item[fieldName.valueName])}
               onChange={(selected: boolean) => {
-                let newValue: any = [];
-                if (isMultiple) {
-                  setValue((prev) => {
-                    newValue = selected
-                      ? [...prev, item[fieldName.valueName]]
-                      : prev.filter((v) => v !== item[fieldName.valueName]);
-                    return newValue;
-                  });
-                } else {
-                  if (item[fieldName.valueName] === value[0]) {
-                    newValue = [];
-                    setValue(newValue);
-                  } else {
-                    newValue = [item[fieldName.valueName]];
-                    setValue(newValue);
-                  }
-                }
-                onChange?.([...newValue]);
+                handleChange(selected, item);
               }}
               {...uiProps}
             >
