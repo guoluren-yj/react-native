@@ -3,7 +3,6 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
-import { formatToMinute, isValidDate } from '@/utils/date-util';
 import { blockToSchema } from '@/utils/schema';
 import { camelToSnake } from '@/utils/tools';
 
@@ -41,10 +40,10 @@ const Component: React.FC<ComponentProps> = (props) => {
       const res = await queryDetail({ id: detailId });
       const result: any = res?.data?.extra ?? {};
       const formatValue: any = {};
-      const tiemField = ['createTime', 'lastFollowTime', 'nextFollowTime', 'updateTime'];
       Object.keys(result).forEach((key) => {
-        formatValue[camelToSnake(key)] = tiemField.includes(key) ? formatToMinute(result[key]) : result[key];
+        formatValue[camelToSnake(key)] = result[key];
       });
+
       setValues(formatValue);
     } catch (error) {
       console.info(error);
@@ -53,11 +52,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
   };
 
-  // 需要新增的某个区块的字段
-  const customSchemaFeild: any = [];
-
-  // 新增自定义系统区块
-  const newBlock: API.Common.SchemaConfig[] = [
+  /** 固定Schema配置 */
+  const fixedSchema: API.Common.SchemaConfig[] = [
     {
       name: 'system',
       title: '系统信息',
@@ -114,30 +110,8 @@ const Component: React.FC<ComponentProps> = (props) => {
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isDetail: 1, blockCode: '1101000,1102000' });
-      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem', true) || [];
-      // 处理需要展示的区块
-      const newSchema = [
-        ...blockToSchemaArr.map((item: any, index) => {
-          // 筛选需要过滤的字段
-          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === item.name);
-          if (obj) {
-            return {
-              ...item,
-              properties: [
-                ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
-                  return obj?.filterFeild ? !obj?.filterFeild?.includes(feild.name) : true;
-                }) || []),
-                // 新增区块里面的自定义字段
-                ...obj?.feild
-              ]
-            };
-          }
-          return item;
-        }),
-        ...newBlock
-      ];
-
-      setSchema(newSchema);
+      const newSchema = blockToSchema(res.data.records, 'listItem', true);
+      setSchema([...newSchema, ...fixedSchema]);
     } catch (error) {
       console.log(error);
     }
@@ -145,11 +119,11 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={`${styles['page']}`}>
-      {schema.map?.((schemaItem: any, idx: number) => {
+      {schema.map?.((schemaItem) => {
         return (
-          <View key={idx}>
+          <View key={schemaItem.name}>
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={schemaItem?.properties} schemaValue={values} />
+            <SchemaView schema={schemaItem?.properties || []} schemaValue={values} />
           </View>
         );
       })}

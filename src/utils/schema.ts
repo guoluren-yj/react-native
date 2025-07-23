@@ -194,8 +194,8 @@ export const fieldToSchema = (
         enum: item.enum
       };
 
-      formatComponent(formatSchema, item, mode);
       formatComponentProps(formatSchema, item, mode);
+      formatComponent(formatSchema, item, mode);
       formatValidator(formatSchema, item, mode);
 
       return formatSchema;
@@ -248,4 +248,41 @@ export const getFieldSchemaMap = (schema: API.Common.SchemaConfig[]) => {
     formatSchema[item.name] = item;
   });
   return formatSchema;
+};
+
+export type ExtendSchema = {
+  /** 要修改的block(区块) */
+  blockCode: number;
+  /** 需要新增的field(字段) */
+  feild?: API.Common.SchemaConfig[];
+  /** 需要被筛选掉的(字段)  */
+  filterFeild?: string[];
+  /** 如果配置没有返回，则填充需要隐藏的字段名 */
+  fillFeild?: [];
+}[];
+
+/** 插入配置到Schema配置 */
+export const insertSchema = (schema: API.Common.SchemaConfig[], extendFields?: ExtendSchema) => {
+  const newSchema =
+    schema?.map((item) => {
+      // 拿到需要处理的配置
+      const target = extendFields?.find((feild) => feild.blockCode === item.name);
+      if (target) {
+        return {
+          ...item,
+          // 过滤字段
+          properties: [
+            ...(item.properties?.filter((feild) => {
+              return target?.filterFeild ? !target?.filterFeild?.includes(feild.name as string) : true;
+            }) ?? []),
+            // 新增区块里面的自定义字段
+            ...(target?.feild ?? [])
+          ]
+        };
+      } else {
+        return item;
+      }
+    }) ?? [];
+
+  return newSchema;
 };

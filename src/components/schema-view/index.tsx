@@ -44,10 +44,10 @@ const Component: React.FC<ComponentProps> = (props) => {
       const isMulti = schemaRow['x-component']?.includes('Multi');
       if (isMulti) {
         formComponent = schemaValue[schemaRow.name]?.map((item: any) => {
-          return item[schemaRow['x-component-props']?.keyName || 'dataKey'];
+          return item[schemaRow['x-component-props']?.keyName ?? 'dataKey'];
         });
       } else {
-        formComponent = schemaValue[schemaRow.name][schemaRow['x-component-props']?.keyName || 'dataKey'];
+        formComponent = schemaValue[schemaRow.name];
       }
     }
 
