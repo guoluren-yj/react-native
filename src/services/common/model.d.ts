@@ -74,6 +74,7 @@ declare namespace API {
       isNotNull: number;
       isEnable: number;
       invertBlockCode: string;
+      tenantId: string;
     }>;
     type QueryTenantFieldsByBlockRes = {
       records: QueryTenantFieldsByBlockRow[];
