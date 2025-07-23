@@ -57,7 +57,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               }
             }}
           >
-            <View className='flex flex-row items-center'>
+            <View className='flex flex-row items-center' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
               <Icon className='mr-10' name='edit' />
               <Text
                 className='text-btn'
@@ -89,7 +89,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               }
             }}
           >
-            <View className='flex flex-row items-center'>
+            <View className='flex flex-row items-center' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
               <Icon className='mr-10' name='folder-add' />
               <Text
                 className='text-btn'
@@ -121,7 +121,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               }
             }}
           >
-            <View className='flex flex-row items-center'>
+            <View className='flex flex-row items-center' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
               <Icon className='mr-10' name='phone' />
               <Text
                 className='text-btn'

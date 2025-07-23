@@ -1,3 +1,4 @@
+import { camelToSnake, getTextByDict } from '@/utils/tools';
 import { validatorEmail, validatorPhone, validatorStringMinMax } from '@/utils/validate';
 
 type ComponentType = API.Common.SchemaConfig['x-component'];
@@ -285,4 +286,34 @@ export const insertSchema = (schema: API.Common.SchemaConfig[], extendFields?: E
     }) ?? [];
 
   return newSchema;
+};
+
+/** 格式化接口值为Schema格式化值 */
+export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: any, fullDict: any) => {
+  const configMap = getFieldSchemaMap(schema);
+  const newValue: any = {};
+  Object.keys(values)?.forEach((item) => {
+    Object.keys(values[item])?.forEach((sub) => {
+      const name = camelToSnake(sub);
+      const fieldName = `${item},${name}`;
+      let fieldValue: any = values[item][sub];
+      if (configMap[fieldName]?.['x-component']?.includes('Select')) {
+        if (configMap[fieldName]?.['x-component-props']?.metaType === 'enum') {
+          fieldValue = [
+            {
+              dataKey: `${values[item][sub]}`,
+              dataValue: getTextByDict(
+                fullDict[configMap[fieldName]?.['x-component-props']?.metaValue],
+                `${values[item][sub]}`
+              )
+            }
+          ];
+        } else {
+          fieldValue = [values[item][sub]];
+        }
+      }
+      newValue[fieldName] = fieldValue;
+    });
+  });
+  return newValue;
 };
