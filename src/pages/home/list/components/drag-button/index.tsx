@@ -1,4 +1,5 @@
 import { Image, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import { Fragment, useState } from 'react';
 import { PanResponder, TouchableOpacity } from 'react-native';
 import { View as Interactable } from 'react-native-interactable';
@@ -54,7 +55,12 @@ const DragButton = () => {
 
   return (
     <>
-      <View className={styles['drag-button1']} onClick={() => setVisible(true)}>
+      <View
+        className={styles['drag-button1']}
+        onClick={() => {
+          setVisible(true);
+        }}
+      >
         <Image className={styles['drag-button1-image']} src={HomeAddIcon} />
       </View>
       <AddModal visible={visible} onClose={() => setVisible(false)} />

@@ -29,6 +29,8 @@ declare namespace NodeJS {
     TARO_APP_API: string;
     /** app文件服务域名 */
     TARO_APP_UPLOAD_API: string;
+    /** appwss域名 */
+    TARO_APP_WSS_API: string;
     /** appH5域名 */
     TARO_APP_H5_API: string;
   }

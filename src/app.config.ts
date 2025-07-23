@@ -13,6 +13,7 @@ export default defineAppConfig({
     'pages/clue/follow/index',
     'pages/clue/task/index',
     'pages/clue/detail/index',
+    'pages/clue/share-detail/index',
     'pages/information/list/index',
     'pages/information/detail/index',
     'pages/client/search/index',

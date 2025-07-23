@@ -3,6 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
+import { formatToMinute, isValidDate } from '@/utils/date-util';
 import { blockToSchema } from '@/utils/schema';
 import { camelToSnake } from '@/utils/tools';
 
@@ -40,8 +41,9 @@ const Component: React.FC<ComponentProps> = (props) => {
       const res = await queryDetail({ id: detailId });
       const result: any = res?.data?.extra ?? {};
       const formatValue: any = {};
+      const tiemField = ['createTime', 'lastFollowTime', 'nextFollowTime', 'updateTime'];
       Object.keys(result).forEach((key) => {
-        formatValue[camelToSnake(key)] = result[key];
+        formatValue[camelToSnake(key)] = tiemField.includes(key) ? formatToMinute(result[key]) : result[key];
       });
       setValues(formatValue);
     } catch (error) {

@@ -9,11 +9,11 @@ import { initDateUtil } from '@/utils/date-util';
 import { initLanguage } from '@/utils/i18n';
 import Trigger from '@/utils/trigger';
 
-import ModalPopupSelect from '@/components/modal-popup-select';
-
+import { SERVICE_WSS_DOMAIN } from './constants/application';
 import { initAreaDictionary, initDictionary } from './services/common/http';
 import { setUserInfo } from './store/reducer/user';
-import { initAuth } from './utils/auth';
+import { getCid, getToken, initAuth } from './utils/auth';
+import { openWs } from './utils/globalSoket';
 import { StorageKeys, getStorage } from './utils/storage';
 
 import './app.scss';
@@ -43,11 +43,16 @@ const App = (props: PropsWithChildren) => {
   /** 初始化更新程序 */
   const initUpdateProgram = () => {};
 
+  const getStr = (cid?: string, token?: string) => {
+    return `${SERVICE_WSS_DOMAIN}/ws/message/connect?cid=${cid || getCid()}&token=${token || getToken()}`;
+  };
+
   /** 应用启动 */
   useLaunch(() => {
     initAuth(() => {
       initDictionary();
       initAreaDictionary();
+      openWs(getStr);
     });
     initUserInfo();
     console.info('<==== app launched ====>');

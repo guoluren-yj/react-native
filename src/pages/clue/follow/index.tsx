@@ -152,7 +152,7 @@ const Page: React.FC = () => {
               title: '创建下次跟进任务',
               type: 'string',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
+              'x-decorator-props': {},
               'x-component': 'Switch',
               'x-component-props': {},
               'x-validator': [],
