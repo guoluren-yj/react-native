@@ -13,8 +13,8 @@ import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { queryFollowUpRecord } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
-import FollowCard from './components/follow-card';
 import SchemaView from '@/components/schema-view';
+import FollowCard from '@/pages/client/detail/components/followUpRecord/components/follow-card';
 
 import styles from './index.module.scss';
 
@@ -117,12 +117,11 @@ const Component = (props: ComponentProps) => {
             title={
               <View className='flex flex-col' style={{ width: pxTransformNumber(640) }}>
                 <FollowCard
-                  fillFeild={[]}
                   schemaValue={{
-                    follow_type: getTextByDict(fullDict['crm.followType'], `${item.followType}`),
+                    follow_type: item.followType,
                     follow_name: item.createName ?? '-',
                     follow_content: item.followContent ?? '-',
-                    follow_time: item.followTime ? formatToMinute(item.followTime) : '-',
+                    follow_time: item.followTime,
                     contacts_id: item.name ?? '-'
                   }}
                 />

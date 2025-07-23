@@ -174,7 +174,7 @@ const Page: React.FC<PageProps> = () => {
   return (
     <View className={`${styles['page']} line-top`}>
       <SchemaForm
-        defaultValue={{ isCreateLastFollow: false, ...(JSON.parse(defaultValue) || {}) }}
+        defaultValue={{ isCreateLastFollow: false, ...(defaultValue ? JSON.parse(defaultValue) : {}) }}
         schema={schema}
         onChange={handleSubmit}
       ></SchemaForm>

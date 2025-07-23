@@ -79,6 +79,9 @@ declare namespace API {
     type QueryTenantFieldsByBlockRes = {
       records: QueryTenantFieldsByBlockRow[];
     };
+    type QueryTenantFieldsByExtraRes = {
+      extra: QueryTenantFieldsByBlockRow[];
+    };
 
     /** 表单配置 */
     type SchemaConfig = {

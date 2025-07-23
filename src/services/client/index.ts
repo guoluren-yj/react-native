@@ -5,9 +5,19 @@ export const tenantLeadsList = (data?: API.Client.TenantLeadsListReq) => {
   return post<API.Clue.TenantLeadsListRes>(`/tenantCustomer/queryTenantCustomerPage`, data);
 };
 
-/** 线索-详情页面-详情 */
+/** 客户-详情页面-详情 */
 export const queryTenantCustomerBase = (data?: API.Client.QueryDetailReq) => {
   return get<API.Client.QueryDetailRow>(`/tenantCustomer/queryTenantCustomerBase/${data?.id || ''}`);
+};
+
+/** 客户-资料详情 */
+export const queryTenantCustomerInfoDetail = (data?: API.Client.QueryDetailReq) => {
+  return get<API.Client.QueryDetailRow>(`/tenantCustomer/queryTenantCustomerInfoDetail/${data?.id || ''}`);
+};
+
+/** 客户-应用信息详情 */
+export const queryCustomerAppInfo = (data?: API.Client.QueryDetailReq) => {
+  return get<API.Client.QueryDetailRow>(`/tenantCustomer/queryCustomerAppInfo?id=${data?.id || ''}`);
 };
 
 /** 客户-跟进记录-新增 */
@@ -38,4 +48,31 @@ export const queryTaskRecord = (data?: API.Client.QueryDetailReq) => {
 /** 客户-变更阶段 */
 export const modifyTenantCustomerStage = (data?: { tenantCustomerId: string; stage: string }) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/modifyTenantCustomerStage`, data);
+};
+
+/** 客户-认领客户 */
+export const claimTenantCustomer = (data?: { tenantCustomerId: string }) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/claimTenantCustomer`, data);
+};
+
+/** 客户-释放客户 */
+export const releaseTenantCustomer = (data?: { tenantCustomerId: string }) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/releaseTenantCustomer`, data);
+};
+
+/** 客户-转移客户 */
+export const transferTenantCustomer = (data?: {
+  tenantCustomerId: string;
+  targetUserId: string;
+  targetUserName: string;
+}) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/transferTenantCustomer`, data);
+};
+
+/** 客户-编辑协作 */
+export const modifyTenantCustomerAssistant = (data?: {
+  tenantCustomerId: string;
+  assistantList: { userId: string; userName: string }[];
+}) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/modifyTenantCustomerAssistant`, data);
 };

@@ -5,6 +5,7 @@ import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import SchemaView from '@/components/schema-view';
@@ -40,7 +41,10 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
         </View>
         <View className='flex flex-row justify-between'>
           <View className='flex flex-row justify-between'>
-            <Text>{!fillFeild?.includes('follow_time') && schemaValue['follow_time']}</Text>
+            <Text>
+              {!fillFeild?.includes('follow_time') &&
+                (schemaValue['follow_time'] ? formatToMinute(schemaValue['follow_time']) : '')}
+            </Text>
           </View>
         </View>
       </View>

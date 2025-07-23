@@ -109,7 +109,13 @@ const Component: React.FC<ComponentProps> = (props) => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1100000, isDetail: 1, blockCode: '1101000,1102000' });
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1100000,
+        isDetail: 1,
+        blockCode: '1101000,1102000',
+        isEnableBlock: 1,
+        isEnable: 1
+      });
       const newSchema = blockToSchema(res.data.records, 'listItem', true);
       setSchema([...newSchema, ...fixedSchema]);
     } catch (error) {

@@ -125,7 +125,7 @@ const Page: React.FC<PageProps> = () => {
               客户阶段
             </Text>
             <Text className='text-card-content'>
-              {detail?.status != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) : '-'}
+              {detail?.status != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
             </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
@@ -134,7 +134,7 @@ const Page: React.FC<PageProps> = () => {
             </Text>
             <Text className='text-card-content'>
               {detail?.companyType != null
-                ? getTextByDict(fullDict['crm.company.type'], `${detail?.companyType}`)
+                ? getTextByDict(fullDict['crm.customer.type'], `${detail?.companyType}`) || '-'
                 : '-'}
             </Text>
           </View>
@@ -154,7 +154,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               客户归属
             </Text>
-            <Text className='text-card-content'>{detail?.principalIdValue}</Text>
+            <Text className='text-card-content'>{detail?.principalIdValue || '-'}</Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>
@@ -206,7 +206,7 @@ const Page: React.FC<PageProps> = () => {
           {/* 任务记录 */}
           {activeIndex === '3' && <MissionLog moduleCode={1200000} detailId={detail?.id} />}
           {/* 应用信息 */}
-          {activeIndex === '4' && <ApplicationMessage moduleCode={1200000} />}
+          {activeIndex === '4' && <ApplicationMessage detail={detail} />}
           {/* 联系人 */}
           {activeIndex === '5' && <Contact moduleCode={1200000} />}
           {/* 财务 */}

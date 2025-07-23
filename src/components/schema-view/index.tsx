@@ -60,7 +60,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     if (schemaRow['x-component-props']?.metaType === 'star') {
-      formComponent = <StarRating disabled value={3} />;
+      formComponent = <StarRating disabled value={schemaValue[schemaRow.name]} />;
     }
 
     return (
