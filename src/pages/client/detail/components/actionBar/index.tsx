@@ -1,7 +1,7 @@
 import type { RootState } from '@/store';
 import { Icon, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,11 +9,19 @@ import { useDispatch, useSelector } from 'react-redux';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
+import { getData, resetData, setData } from '@/utils/transform';
 
-import { claimTenantCustomer, modifyTenantCustomerStage, releaseTenantCustomer } from '@/services/client';
+import {
+  claimTenantCustomer,
+  modifyTenantCustomerAssistant,
+  modifyTenantCustomerStage,
+  releaseTenantCustomer,
+  transferTenantCustomer
+} from '@/services/client';
 
 import ModalPopupSelect from '@/components/modal-popup-select';
 
+import ClientEditCooperation from '@/assets/images/client/edit-cooperation.png';
 import ClientFollow from '@/assets/images/client/follow.png';
 import ClientGetClient from '@/assets/images/client/get-client.png';
 import ClientMoveWaters from '@/assets/images/client/move-waters.png';
@@ -47,6 +55,70 @@ const Page: React.FC<PageProps> = (props) => {
     dict?: string;
     type?: string;
   }>({});
+
+  const confirmOpertions = async (type: string, data: any) => {
+    if (type === 'stage') {
+      await modifyTenantCustomerStage({
+        tenantCustomerId: detail.id,
+        stage: data && data[0]?.dataKey
+      });
+      Taro.showToast({
+        mask: true,
+        title: '操作成功',
+        duration: 1000
+      });
+      setModalOpertionVisible(false);
+      setTimeout(() => {
+        loadDetail();
+      }, 1000);
+      metaValueRef.current = {};
+    }
+
+    if (type === 'transferCustomers') {
+      setModalOpertionVisible(false);
+      console.log(data);
+      await transferTenantCustomer({
+        tenantCustomerId: detail.id,
+        targetUserId: data && data[0]?.dataKey,
+        targetUserName: data && data[0]?.dataValue
+      });
+
+      Taro.showToast({
+        mask: true,
+        title: '操作成功',
+        duration: 1000
+      });
+      setModalOpertionVisible(false);
+      setTimeout(() => {
+        loadDetail();
+      }, 1000);
+      metaValueRef.current = {};
+    }
+
+    if (type === 'editCooperation') {
+      setModalOpertionVisible(false);
+      console.log(data);
+      const assistantList = data.map((item: any) => ({
+        userId: item.dataKey,
+        userName: item.dataValue
+      }));
+      await modifyTenantCustomerAssistant({
+        tenantCustomerId: detail.id,
+        assistantList: assistantList
+      });
+
+      Taro.showToast({
+        mask: true,
+        title: '操作成功',
+        duration: 1000
+      });
+      setModalOpertionVisible(false);
+      setTimeout(() => {
+        loadDetail();
+      }, 1000);
+      metaValueRef.current = {};
+    }
+  };
 
   const opertions = async (type: string) => {
     if (type === 'follow') {
@@ -140,26 +212,33 @@ const Page: React.FC<PageProps> = (props) => {
     }
 
     if (type === 'transferCustomers') {
-      console.log('转移客户');
-    }
-  };
-
-  const confirmOpertions = async (type: string, data: any) => {
-    if (type === 'stage') {
-      await modifyTenantCustomerStage({
-        tenantCustomerId: detail.id,
-        stage: data && data[0]?.dataKey
-      });
-      Taro.showToast({
-        mask: true,
-        title: '操作成功',
-        duration: 1000
+      setData('selectPageData', {
+        defaultValue: [],
+        mode: 'single',
+        title: '选择人员',
+        url: '/employee/pages',
+        pageUrl: '/pages/common/select-personnel/index',
+        name: 'transferCustomers'
       });
       setModalOpertionVisible(false);
-      setTimeout(() => {
-        loadDetail();
-      }, 1000);
-      metaValueRef.current = {};
+      Taro.navigateTo({
+        url: '/pages/common/select-personnel/index'
+      });
+    }
+
+    if (type === 'editCooperation') {
+      setData('selectPageData', {
+        defaultValue: [],
+        mode: 'multiple',
+        title: '选择人员',
+        url: '/employee/pages',
+        pageUrl: '/pages/common/select-personnel/index',
+        name: 'editCooperation'
+      });
+      setModalOpertionVisible(false);
+      Taro.navigateTo({
+        url: '/pages/common/select-personnel/index'
+      });
     }
   };
 
@@ -193,8 +272,21 @@ const Page: React.FC<PageProps> = (props) => {
       title: '转移客户',
       type: 'transferCustomers',
       icon: ClientTransferCustomers
+    },
+    {
+      title: '编辑协作',
+      type: 'editCooperation',
+      icon: ClientEditCooperation
     }
   ];
+
+  useDidShow(() => {
+    console.log('useDidShow', getData('selectValue'));
+    const data = getData('selectValue');
+    if (data) {
+      confirmOpertions(data.selectPageData?.name, getData('selectValue').selectList);
+    }
+  });
 
   const renderItem = (item: any, index: number) => {
     return (

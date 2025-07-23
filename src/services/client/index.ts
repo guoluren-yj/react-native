@@ -59,3 +59,20 @@ export const claimTenantCustomer = (data?: { tenantCustomerId: string }) => {
 export const releaseTenantCustomer = (data?: { tenantCustomerId: string }) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/releaseTenantCustomer`, data);
 };
+
+/** 客户-转移客户 */
+export const transferTenantCustomer = (data?: {
+  tenantCustomerId: string;
+  targetUserId: string;
+  targetUserName: string;
+}) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/transferTenantCustomer`, data);
+};
+
+/** 客户-编辑协作 */
+export const modifyTenantCustomerAssistant = (data?: {
+  tenantCustomerId: string;
+  assistantList: { userId: string; userName: string }[];
+}) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/modifyTenantCustomerAssistant`, data);
+};

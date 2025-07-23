@@ -19,7 +19,7 @@ type PageProps = {
 
 const Page: React.FC = () => {
   const pageRouter = useRouter<PageProps>();
-  const { leadsId = '' } = pageRouter.params;
+  const { leadsId } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
