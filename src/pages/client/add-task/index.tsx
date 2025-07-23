@@ -1,6 +1,6 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
@@ -12,7 +12,12 @@ import SchemaForm from '@/components/schema-form';
 
 import styles from './index.module.scss';
 
-const Page: React.FC = () => {
+type PageProps = {
+  defaultValue: any;
+};
+const Page: React.FC<PageProps> = () => {
+  const pageRouter = useRouter<PageProps>();
+  const { defaultValue } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
   useLoad(() => {
@@ -168,7 +173,11 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm
+        defaultValue={{ isCreateLastFollow: false, ...(JSON.parse(defaultValue) || {}) }}
+        schema={schema}
+        onChange={handleSubmit}
+      ></SchemaForm>
     </View>
   );
 };

@@ -4,7 +4,9 @@ import Taro from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
+import { camelToSnake } from '@/utils/tools';
 
+import { queryTaskRecord } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
@@ -16,11 +18,13 @@ import styles from './index.module.scss';
 
 type Props = {
   moduleCode: number;
+  detailId: number | undefined;
 };
 const Component: React.FC<Props> = (props) => {
-  const { moduleCode } = props;
+  const { moduleCode, detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+  const [list, setList] = useState<API.Client.QueryDetailRow[]>([]);
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -29,12 +33,12 @@ const Component: React.FC<Props> = (props) => {
       blockCode: 1209000,
       // 需要新增的字段
       feild: [
-        {
-          name: 'searchUserIds1',
-          title: '自定义字段',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        }
+        // {
+        //   name: 'searchUserIds1',
+        //   title: '自定义字段',
+        //   'x-decorator': 'FormItem',
+        //   'x-component': 'Input'
+        // }
       ],
       // 需要被筛选掉的字段名
       filterFeild: ['task_status', 'task_content', 'follow_time'],
@@ -43,8 +47,29 @@ const Component: React.FC<Props> = (props) => {
     }
   ];
 
+  // 加载页面数据
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      console.log('detailId====>', detailId);
+      const res = await queryTaskRecord({
+        bizId: detailId,
+        bizType: '2',
+        pageIndex: 1,
+        pageSize: 99999
+      });
+      setList(res?.data?.records ?? null);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
   useEffect(() => {
     getSchemaConfig();
+    loadDetail();
   }, []);
 
   /** 加载页面配置 */
@@ -86,30 +111,29 @@ const Component: React.FC<Props> = (props) => {
         return (
           <View key={idx}>
             <CardTitle text={schemaItem.title} noPt />
-            {[1, 2, 3].map((item, key) => {
+            {list.map((item: any, key) => {
+              const formatValue: any = {};
+              Object.keys(item).forEach((keys: string) => {
+                formatValue[camelToSnake(keys)] = item[keys];
+              });
               return (
                 <View key={key} className='mb-10'>
                   <MissionCard
                     fillFeild={customSchemaFeild[0].fillFeild}
-                    schemaValue={{
-                      task_status: '到访',
-                      task_content: '客户对产品意向很高，但是希望价格能有优惠，有折扣或优惠套餐等',
-                      follow_time: '2025.12.12 12:12:12',
-                      task_name: '杨景'
-                    }}
+                    schemaValue={formatValue}
                     onClick={() => {
                       Taro.navigateTo({
                         url: `/pages/common/mission-log-detail/index?moduleCode=${moduleCode}`
                       });
                     }}
                   />
-                  <SchemaView
+                  {/* <SchemaView
                     schema={schemaItem?.properties}
                     schemaValue={{
                       searchUserIds: '123',
                       groupCodes: '456'
                     }}
-                  />
+                  /> */}
                 </View>
               );
             })}

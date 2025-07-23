@@ -142,7 +142,7 @@ export default (props: Props) => {
                     contacts_id: item.createName
                   }}
                 />
-                <View className={`${styles['component__list-item']}`}>
+                {/* <View className={`${styles['component__list-item']}`}>
                   {schema.map?.((schemaItem: any, idx: number) => {
                     return (
                       <View key={idx}>
@@ -156,7 +156,7 @@ export default (props: Props) => {
                       </View>
                     );
                   })}
-                </View>
+                </View> */}
               </View>
             }
             renderIcon={() => {
