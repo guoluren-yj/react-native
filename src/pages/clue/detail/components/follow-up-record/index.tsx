@@ -13,6 +13,7 @@ import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { queryFollowUpRecord } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
+import Empty from '@/components/empty';
 import SchemaView from '@/components/schema-view';
 import FollowCard from '@/pages/client/detail/components/followUpRecord/components/follow-card';
 
@@ -109,6 +110,7 @@ const Component = (props: ComponentProps) => {
 
   return (
     <View className={`${styles['component']}`}>
+      {recordData?.length === 0 && !recordLoading && <Empty />}
       <Steps size='small' current={0}>
         {recordData.map((item: any, index: any) => (
           <Step

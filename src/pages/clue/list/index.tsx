@@ -12,6 +12,7 @@ import { getData, resetData, setData } from '@/utils/transform';
 import { tenantLeadsList } from '@/services/clue';
 
 import ListItem from './components/list-item';
+import Empty from '@/components/empty';
 
 import styles from './index.module.scss';
 
@@ -147,6 +148,8 @@ const Page: React.FC = () => {
           <Text className='text-link ml-8'>线索</Text>
         </View>
       </View>
+
+      {clueData?.length === 0 && !clueLoading && <Empty />}
 
       <FlatList
         data={clueData}
