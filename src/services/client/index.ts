@@ -76,3 +76,8 @@ export const modifyTenantCustomerAssistant = (data?: {
 }) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/modifyTenantCustomerAssistant`, data);
 };
+
+/** 客户-重点关注 */
+export const focusOnTenantCustomer = (data?: { tenantCustomerId: string; focus: boolean }) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantUserFocus/focusOnTenantCustomer`, data);
+};

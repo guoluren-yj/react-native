@@ -44,3 +44,13 @@ export const queryTaskRecord = (data?: API.Clue.QueryTaskRecordReq) => {
 export const convertCustomer = (data?: API.Client.SaveOrUpdateReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantLeads/convertCustomer`, data);
 };
+
+/** 线索-详情页面-更新状态 */
+export const updateStatus = (data?: API.Clue.UpdateStatusReq) => {
+  return post(`/tenantLeads/updateStatus`, data);
+};
+
+/** 线索-详情页面-领取线索 */
+export const receive = (data?: API.Clue.ReceiveReq) => {
+  return get(`/tenantLeads/receive/${data?.id}`);
+};

@@ -173,5 +173,14 @@ declare namespace API {
     }>;
 
     type QueryTaskRecordRes = API.ListResult<QueryTaskRecordRow>;
+
+    type UpdateStatusReq = Partial<{
+      bizId: number;
+      status: number;
+    }>;
+
+    type ReceiveReq = Partial<{
+      id: number;
+    }>;
   }
 }

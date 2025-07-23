@@ -13,6 +13,7 @@ import { getData, resetData, setData } from '@/utils/transform';
 
 import {
   claimTenantCustomer,
+  focusOnTenantCustomer,
   modifyTenantCustomerAssistant,
   modifyTenantCustomerStage,
   releaseTenantCustomer,
@@ -21,11 +22,19 @@ import {
 
 import ModalPopupSelect from '@/components/modal-popup-select';
 
+import ClientAddInvoice from '@/assets/images/client/add-contract.png';
+import ClientAddContract from '@/assets/images/client/add-invoice.png';
+import ClientEditBankCard from '@/assets/images/client/edit-bank-card.png';
+import ClientEdit from '@/assets/images/client/edit-client.png';
+import ClientAddContact from '@/assets/images/client/edit-contact.png';
 import ClientEditCooperation from '@/assets/images/client/edit-cooperation.png';
+import ClientEditInvoice from '@/assets/images/client/edit-invoice.png';
+import ClientFocusOnTenantCustomer from '@/assets/images/client/focus-on-tenant-customer.png';
 import ClientFollow from '@/assets/images/client/follow.png';
 import ClientGetClient from '@/assets/images/client/get-client.png';
 import ClientMoveWaters from '@/assets/images/client/move-waters.png';
 import ClientStage from '@/assets/images/client/stage.png';
+import ClientStartClient from '@/assets/images/client/start-client.png';
 import ClientTask from '@/assets/images/client/task.png';
 import ClientTransferCustomers from '@/assets/images/client/transfer-customers.png';
 
@@ -46,7 +55,7 @@ type PageProps = {
 
 const Page: React.FC<PageProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-  const { detail, loadDetail } = props;
+  const { detail = {}, loadDetail } = props;
   /** 选择弹窗 */
   const [modalVisible, setModalVisible] = useState<any>(null);
   /** 选择弹窗 */
@@ -78,7 +87,7 @@ const Page: React.FC<PageProps> = (props) => {
       setModalOpertionVisible(false);
       console.log(data);
       await transferTenantCustomer({
-        tenantCustomerId: detail.id,
+        tenantCustomerId: detail?.id,
         targetUserId: data && data[0]?.dataKey,
         targetUserName: data && data[0]?.dataValue
       });
@@ -103,7 +112,7 @@ const Page: React.FC<PageProps> = (props) => {
         userName: item.dataValue
       }));
       await modifyTenantCustomerAssistant({
-        tenantCustomerId: detail.id,
+        tenantCustomerId: detail?.id,
         assistantList: assistantList
       });
 
@@ -240,6 +249,37 @@ const Page: React.FC<PageProps> = (props) => {
         url: '/pages/common/select-personnel/index'
       });
     }
+
+    if (type === 'focusOnTenantCustomer') {
+      if (detail.focusFlag == 0) {
+        await focusOnTenantCustomer({
+          tenantCustomerId: detail.id,
+          focus: true
+        });
+      } else {
+        Taro.showModal({
+          title: '取消关注？',
+          content: '确认取消对该客户的重点关注',
+          success: async (res) => {
+            if (res.confirm) {
+              await focusOnTenantCustomer({
+                tenantCustomerId: detail.id,
+                focus: false
+              });
+              Taro.showToast({
+                mask: true,
+                title: '操作成功',
+                duration: 2000
+              });
+              setModalOpertionVisible(false);
+              setTimeout(() => {
+                loadDetail();
+              }, 2000);
+            }
+          }
+        });
+      }
+    }
   };
 
   const Arr = [
@@ -261,12 +301,14 @@ const Page: React.FC<PageProps> = (props) => {
     {
       title: '领取客户',
       type: 'getClient',
-      icon: ClientGetClient
+      icon: ClientGetClient,
+      disabled: detail?.pond == 2 || detail?.pond == 3
     },
     {
       title: '移入公海',
       type: 'moveWaters',
-      icon: ClientMoveWaters
+      icon: ClientMoveWaters,
+      disabled: detail?.pond == 1
     },
     {
       title: '转移客户',
@@ -277,6 +319,46 @@ const Page: React.FC<PageProps> = (props) => {
       title: '编辑协作',
       type: 'editCooperation',
       icon: ClientEditCooperation
+    },
+    {
+      title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
+      type: 'focusOnTenantCustomer',
+      icon: ClientFocusOnTenantCustomer
+    },
+    {
+      title: '编辑客户',
+      type: 'editClient',
+      icon: ClientEdit
+    },
+    {
+      title: '编辑银行卡信息',
+      type: 'editBankCard',
+      icon: ClientEditBankCard
+    },
+    {
+      title: '编辑开票信息',
+      type: 'editInvoice',
+      icon: ClientEditInvoice
+    },
+    {
+      title: '添加联系人',
+      type: 'addContact',
+      icon: ClientAddContact
+    },
+    {
+      title: '启动客户',
+      type: 'startClient',
+      icon: ClientStartClient
+    },
+    {
+      title: '添加合同',
+      type: 'addInvoice',
+      icon: ClientAddInvoice
+    },
+    {
+      title: '添加发票',
+      type: 'addInvoice',
+      icon: ClientAddContract
     }
   ];
 
@@ -293,7 +375,11 @@ const Page: React.FC<PageProps> = (props) => {
       <View
         key={index}
         className={`${styles['modal__item']} items-center`}
+        style={{ opacity: item.disabled ? 0.5 : 1 }}
         onClick={() => {
+          if (item.disabled) {
+            return;
+          }
           opertions(item.type);
         }}
       >

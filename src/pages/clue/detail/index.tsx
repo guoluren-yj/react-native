@@ -204,7 +204,12 @@ const Page: React.FC = () => {
       </ScrollView>
 
       {/* 操作栏 */}
-      <ActionBar detail={detail} />
+      <ActionBar
+        detail={detail}
+        onChange={() => {
+          loadDetail();
+        }}
+      />
     </View>
   );
 };
