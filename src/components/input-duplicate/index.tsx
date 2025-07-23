@@ -46,8 +46,8 @@ const Component: React.FC<ComponentProps> = (props) => {
         [reqField]: value,
         ...reqParams
       });
-      if (res?.data?.extra) {
-        setVisible(res.data.extra);
+      if (res?.data?.records?.length) {
+        setVisible(res.data.records);
       } else {
         Taro.showToast({
           title: '未查询到相同客户',
@@ -91,18 +91,24 @@ const Component: React.FC<ComponentProps> = (props) => {
           ]}
         >
           {visible && (
-            <View className='mt-10'>
-              <Text className='text-hint mb-10'>类型: {getTextByDict(fullDict[''], visible.type)}</Text>
-              <View className='flex flex-row justify-between items-center mb-10'>
-                <Text className='text-btn'>{visible.companyName || ''}</Text>
-                <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${visible.status}`)}</Text>
-              </View>
-              <View className='flex flex-row justify-between items-center mb-10'>
-                <Text className='text-hint'>最后跟进: {formatToMinute(visible.lastFollowTime)}</Text>
-                <Text className='text-hint'>归属: {visible.followUpName || ''}</Text>
-              </View>
-              <View>最后跟进内容: {visible.lastFollowContent || ''}</View>
-            </View>
+            <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
+              {[...visible, ...visible, ...visible, ...visible].map((item: any) => {
+                return (
+                  <View className='mt-10' key={item.companyName}>
+                    <Text className='text-hint mb-10'>类型: {getTextByDict(fullDict[''], item.type)}</Text>
+                    <View className='flex flex-row justify-between items-center mb-10'>
+                      <Text className='text-btn'>{item.companyName || ''}</Text>
+                      <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
+                    </View>
+                    <View className='flex flex-row justify-between items-center mb-10'>
+                      <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
+                      <Text className='text-hint'>归属: {item.followUpName || ''}</Text>
+                    </View>
+                    <View>最后跟进内容: {item.lastFollowContent || ''}</View>
+                  </View>
+                );
+              })}
+            </ScrollView>
           )}
         </Modal>
       )}
