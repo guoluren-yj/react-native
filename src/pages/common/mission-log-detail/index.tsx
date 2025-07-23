@@ -71,7 +71,7 @@ const Component = () => {
           name: 'createTime',
           title: '创建时间',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'DatePicker.Time'
         }
       ],
       // 需要被筛选掉的字段名
@@ -133,12 +133,9 @@ const Component = () => {
       setTaskInfo(taskRes.data?.extra);
       setSchemaValue({
         ...taskRes.data?.extra,
-        createTime: formatToDateTime(taskRes.data?.extra?.createTime),
-        [`${PageConfig[bizType].blockCode},follow_time`]: formatToDateTime(taskRes.data?.extra?.followTime),
-        [`${PageConfig[bizType].blockCode},task_status`]: getTextByDict(
-          fullDict['crm.taskStatus'],
-          `${taskRes.data?.extra?.taskStatus}`
-        ),
+        createTime: taskRes.data?.extra?.createTime,
+        [`${PageConfig[bizType].blockCode},follow_time`]: taskRes.data?.extra?.followTime,
+        [`${PageConfig[bizType].blockCode},task_status`]: taskRes.data?.extra?.taskStatus,
         [`${PageConfig[bizType].blockCode},task_content`]: taskRes.data?.extra?.taskContent
       });
     }

@@ -58,7 +58,7 @@ export default (props: Tprops) => {
   }, [taskStatus]);
 
   const editTaskAction = async (item: any) => {
-    const { dataKey: newTaskStatus } = item;
+    const { dataKey: newTaskStatus } = item[0];
     try {
       Taro.showLoading({
         title: '操作中..'
@@ -93,6 +93,7 @@ export default (props: Tprops) => {
             title: '删除成功'
           });
         }, 500);
+        setDeleteModal(false);
         Taro.navigateBack();
       }
     } catch (error) {
