@@ -26,6 +26,28 @@ const Page: React.FC = () => {
     getSchemaConfig();
   });
 
+  const fixedSchema: API.Common.SchemaConfig[] = [
+    {
+      name: 'notifyPersons',
+      title: '通知人员',
+      'x-decorator': 'FormItem',
+      'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+      'x-component': 'Select.Multi',
+      'x-component-props': {
+        placeholder: '请选择',
+        selectMode: 'jump',
+        selectConfig: {
+          title: '选择',
+          url: '/employee/pages',
+          pageUrl: '/pages/common/select-personnel/index',
+          name: 'notifyPersons'
+        }
+      },
+      'x-validator': [],
+      'x-index': 2
+    }
+  ];
+
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
@@ -56,8 +78,9 @@ const Page: React.FC = () => {
           return schemaItem;
         }) ?? [];
 
-      const fixedSchema: API.Common.SchemaConfig[] = [
-        {
+      const newSchema: API.Common.SchemaConfig[] = [...taskSchema];
+      if (!clientId) {
+        newSchema.push({
           name: 'bizId',
           title: '关联业务',
           'x-decorator': 'FormItem',
@@ -77,29 +100,9 @@ const Page: React.FC = () => {
           },
           'x-validator': [],
           'x-index': 2
-        },
-        {
-          name: 'notifyPersons',
-          title: '通知人员',
-          'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
-          'x-component': 'Select.Multi',
-          'x-component-props': {
-            placeholder: '请选择',
-            selectMode: 'jump',
-            selectConfig: {
-              title: '选择',
-              url: '/employee/pages',
-              pageUrl: '/pages/common/select-personnel/index',
-              name: 'notifyPersons'
-            }
-          },
-          'x-validator': [],
-          'x-index': 2
-        }
-      ];
-
-      const newSchema: API.Common.SchemaConfig[] = [...taskSchema, ...fixedSchema];
+        });
+      }
+      newSchema.push(...fixedSchema);
 
       setSchema(newSchema);
     } catch (error) {
