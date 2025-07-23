@@ -10,6 +10,7 @@ import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import { queryDetail } from '@/services/clue';
 
@@ -206,7 +207,12 @@ const Page: React.FC = () => {
       {/* 操作栏 */}
       <ActionBar
         detail={detail}
-        onChange={() => {
+        onChange={(type) => {
+          if (type === 'back') {
+            setData('clueNeedRefresh', true);
+            Taro.navigateBack();
+            return;
+          }
           loadDetail();
         }}
       />

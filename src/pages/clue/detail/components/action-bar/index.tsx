@@ -1,7 +1,7 @@
 import type { RootState } from '@/store';
 import { Icon, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,8 +9,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
+import { getData, resetData, setData } from '@/utils/transform';
 
-import { receive, updateStatus } from '@/services/clue';
+import { deleteClue, receive, release, transferClue, updateStatus } from '@/services/clue';
 
 import ModalPopupSelect from '@/components/modal-popup-select';
 
@@ -37,7 +38,7 @@ const stylesSt = StyleSheet.create({
 
 type ComponentProps = {
   detail: any;
-  onChange?: () => void;
+  onChange?: (type?: string) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
@@ -68,7 +69,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     {
       title: '转为客户',
       type: 'change_client',
-      icon: clue_change_client
+      icon: clue_change_client,
+      disabled: detail?.leadsInfo?.pond == 1
     },
     {
       title: '变更状态',
@@ -78,7 +80,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     {
       title: '领取线索',
       type: 'clue_get',
-      icon: clue_get
+      icon: clue_get,
+      disabled: detail?.leadsInfo?.pond == 2
     },
     {
       title: '转移线索',
@@ -88,7 +91,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     {
       title: '释放线索',
       type: 'clue_release',
-      icon: clue_release
+      icon: clue_release,
+      disabled: detail?.leadsInfo?.pond == 1
     },
     {
       title: '拨打电话',
@@ -101,36 +105,68 @@ const Component: React.FC<ComponentProps> = (props) => {
       icon: clue_edit
     },
     {
-      title: '转移线索',
+      title: '删除线索',
       type: 'clue_del',
-      icon: clue_del
+      icon: clue_del,
+      disabled: detail?.leadsInfo?.pond == 1
     }
   ];
 
+  useDidShow(() => {
+    const data = getData('selectValue');
+    if (data) {
+      confirmOpertions(data.selectPageData?.name, getData('selectValue').selectList);
+      resetData('selectValue');
+    }
+  });
+
   /** 操作成功 */
-  const opertionSuccess = () => {
+  const opertionSuccess = (type?: string) => {
     Taro.showToast({
       mask: true,
-      title: '操作成功',
-      duration: 1000
+      icon: 'none',
+      title: '操作成功'
     });
     setMoreVisible(false);
     setTimeout(() => {
-      onChange?.();
+      onChange?.(type);
     }, 1500);
     metaValueRef.current = {};
   };
 
   /** 确认操作 */
-  const confirmOpertions = async (type: string, data: any) => {
+  const confirmOpertions = async (type: string, data?: any) => {
     try {
       if (type === 'clue_change_status') {
         await updateStatus({
           bizId: detail.id,
           status: data && data[0]?.dataKey
         });
+        opertionSuccess();
       }
-      opertionSuccess();
+
+      if (type === 'clue_transfer') {
+        await transferClue({
+          leadsId: detail?.id,
+          notifyPersonId: data && data[0]?.dataKey,
+          notifyPersonName: data && data[0]?.dataValue
+        });
+        opertionSuccess();
+      }
+
+      if (type === 'clue_release') {
+        await release({
+          id: detail.id
+        });
+        opertionSuccess('back');
+      }
+
+      if (type === 'clue_del') {
+        await deleteClue({
+          id: detail.id
+        });
+        opertionSuccess('back');
+      }
     } catch (error) {
       console.info(error);
     }
@@ -183,8 +219,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             });
             Taro.showToast({
               mask: true,
-              title: '操作成功',
-              duration: 2000
+              title: '操作成功'
             });
             opertionSuccess();
           }
@@ -192,64 +227,33 @@ const Component: React.FC<ComponentProps> = (props) => {
       });
     }
 
-    // if (type === 'getClient') {
-    //   Taro.showModal({
-    //     title: '是否确认领取该客户？',
-    //     content: '领取后X天后未跟进，客户将自动进入公海',
-    //     success: async (res) => {
-    //       if (res.confirm) {
-    //         await claimTenantCustomer({
-    //           tenantCustomerId: detail.id
-    //         });
-    //         Taro.showToast({
-    //           mask: true,
-    //           title: '操作成功',
-    //           duration: 2000
-    //         });
-    //         setModalOpertionVisible(false);
-    //         setTimeout(() => {
-    //           loadDetail();
-    //         }, 2000);
-    //       }
-    //     }
-    //   });
-    // }
+    if (type === 'clue_transfer') {
+      setData('selectPageData', {
+        defaultValue: [],
+        mode: 'single',
+        title: '选择人员',
+        url: '/employee/pages',
+        pageUrl: '/pages/common/select-personnel/index',
+        name: 'clue_transfer'
+      });
+      setMoreVisible(false);
+      Taro.navigateTo({
+        url: '/pages/common/select-personnel/index'
+      });
+    }
 
-    // if (type === 'moveWaters') {
-    //   const callBack = async () => {
-    //     await releaseTenantCustomer({
-    //       tenantCustomerId: detail.id
-    //     });
-    //     Taro.showToast({
-    //       mask: true,
-    //       title: '操作成功',
-    //       duration: 2000
-    //     });
-    //     setModalOpertionVisible(false);
-    //     setTimeout(() => {
-    //       loadDetail();
-    //     }, 2000);
-    //   };
-    //   const fn = () => {
-    //     Taro.showModal({
-    //       title: '释放确认',
-    //       content: '确认要释放该客户吗？',
-    //       success: async (res) => {
-    //         if (res.confirm) {
-    //           callBack();
-    //         }
-    //       }
-    //     });
-    //   };
-    //   if (detail.principalIdValue) {
-    //     fn();
-    //   } else {
-    //     callBack();
-    //   }
-    // }
+    if (type === 'clue_release') {
+      confirmOpertions('clue_release');
+    }
 
-    if (type === 'transferCustomers') {
-      console.log('转移客户');
+    if (type === 'clue_edit') {
+      Taro.navigateTo({
+        url: `/pages/clue/add/index?detailId=${detail.id}`
+      });
+    }
+
+    if (type === 'clue_del') {
+      confirmOpertions('clue_del');
     }
   };
 
@@ -259,7 +263,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View
         key={index}
         className={`${styles['modal__item']} items-center`}
+        style={{ opacity: item.disabled ? 0.5 : 1 }}
         onClick={() => {
+          if (item.disabled) {
+            return;
+          }
           handleOpertions(item.type);
         }}
       >
@@ -272,7 +280,12 @@ const Component: React.FC<ComponentProps> = (props) => {
   return (
     <View className={`${styles['component']}`}>
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            handleOpertions('follow');
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -281,7 +294,12 @@ const Component: React.FC<ComponentProps> = (props) => {
           </Text>
         </View>
 
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            handleOpertions('task');
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -290,7 +308,12 @@ const Component: React.FC<ComponentProps> = (props) => {
           </Text>
         </View>
 
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            handleOpertions('change_client');
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='user-switch' color={mergeTheme.colorGray10} size={iconSize} />
           </View>

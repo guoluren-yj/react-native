@@ -49,3 +49,18 @@ export const updateStatus = (data?: API.Clue.UpdateStatusReq) => {
 export const receive = (data?: API.Clue.ReceiveReq) => {
   return get(`/tenantLeads/receive/${data?.id}`);
 };
+
+/** 线索-详情页面-释放线索 */
+export const release = (data?: API.Clue.ReleaseReq) => {
+  return get(`/tenantLeads/release/${data?.id}`);
+};
+
+/** 线索-详情页面-删除线索 */
+export const deleteClue = (data?: API.Clue.DelReq) => {
+  return get(`/tenantLeads/delete/${data?.id}`);
+};
+
+/** 线索-详情页面-转移线索 */
+export const transferClue = (data?: API.Clue.TransferReq) => {
+  return post(`/tenantLeads/transfer`, data);
+};
