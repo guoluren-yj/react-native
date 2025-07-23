@@ -57,7 +57,6 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择人员',
-                  url: '/employee/pages',
                   pageUrl: '/pages/common/client-identity/index',
                   name: 'sysIdentityConfigIds'
                 }
@@ -83,7 +82,7 @@ const Page: React.FC = () => {
                 }
               },
               'x-validator': [],
-              'x-index': 2
+              'x-index': 3
             }
           ]
         }

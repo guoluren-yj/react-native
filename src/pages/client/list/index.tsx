@@ -130,6 +130,10 @@ const Page: React.FC = () => {
     cluePageChange(nextPage);
   };
 
+  useDidShow(() => {
+    clientReload(1, 25);
+  });
+
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
       <View className={styles['page__header']}>

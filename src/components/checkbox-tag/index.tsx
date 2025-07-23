@@ -44,14 +44,14 @@ const Component: React.FC<ComponentProps> = (props) => {
   });
 
   const mergeOptions = useMemo(() => {
-    const newOptions = [...(options?.length ? options : fullDict[metaValue])];
+    const newOptions = options?.length ? options : fullDict[metaValue];
     if (allKey && newOptions) {
       newOptions.unshift({
         [fieldName.keyName]: '全部',
         [fieldName.valueName]: allKey
       });
     }
-    return newOptions;
+    return newOptions || [];
   }, [options, fullDict, metaValue]);
 
   const handleChange = (selected: boolean, item: any[]) => {
