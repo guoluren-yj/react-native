@@ -1,7 +1,7 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { blockToSchema, flatSchema, getFieldSchemaMap } from '@/utils/schema';
 import { getData, resetData, setData } from '@/utils/transform';
@@ -14,6 +14,7 @@ import styles from './index.module.scss';
 
 const Page: React.FC = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const formRef = useRef<any>(null);
 
   useLoad(() => {
     getSchemaConfig();
@@ -33,7 +34,7 @@ const Page: React.FC = () => {
           name: 'classify',
           title: '线索分类',
           'x-decorator': 'FormItem',
-          'x-component': 'Checkbox.Tag.Single',
+          'x-component': 'Checkbox.Tag.Multi',
           'x-component-props': {
             metaType: 'enum',
             metaValue: 'crm.leads.classify'
@@ -58,7 +59,8 @@ const Page: React.FC = () => {
                 selectConfig: {
                   title: '指定人员',
                   pageUrl: '/pages/common/select-personnel/index',
-                  url: ''
+                  url: '/employee/pages',
+                  name: 'searchUserIds'
                 }
               }
             },
@@ -87,13 +89,27 @@ const Page: React.FC = () => {
         }
       ];
       setSchema(newSchema);
+      setTimeout(() => {
+        getDetail();
+      }, 500);
     } catch (error) {
       console.info(error);
     }
   };
 
+  const getDetail = () => {
+    const newValue: any = getData('clueFilter');
+    if (newValue) {
+      const copy = JSON.parse(JSON.stringify(newValue));
+      console.log(copy.values, 'copycopyvaluesvalues');
+      resetData('clueFilter');
+      formRef.current.setFieldsValue(copy.values);
+    }
+  };
+
   /** 提交 */
   const handleSubmit = async (result: any) => {
+    console.log(result, 'resultresult');
     try {
       setData('clueFilter', {
         values: result,
@@ -107,7 +123,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaFilter schema={schema} onChange={handleSubmit}></SchemaFilter>
+      <SchemaFilter schema={schema} onChange={handleSubmit} getRef={(ref) => (formRef.current = ref)}></SchemaFilter>
     </View>
   );
 };
