@@ -43,10 +43,14 @@ const Component: React.FC<ComponentProps> = (props) => {
       {hasBtn && (
         <View className='flex flex-row justify-between items-center'>
           <Button
+            disabled={row.isTransformCustomer === 1}
             type='ghost'
             styles={{
               ghostRawText: {
                 color: '#333'
+              },
+              ghostDisabledRaw: {
+                borderColor: '#fff'
               },
               ghostRaw: {
                 borderColor: '#fff'
@@ -58,6 +62,9 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Text
                 className='text-btn'
                 onClick={() => {
+                  if (row.isTransformCustomer === 1) {
+                    return;
+                  }
                   Taro.navigateTo({
                     url: `/pages/clue/follow/index?clientId=${row.id}&clientName=${row.companyName}&clientStatus=${row.status}`
                   });
@@ -68,10 +75,14 @@ const Component: React.FC<ComponentProps> = (props) => {
             </View>
           </Button>
           <Button
+            disabled={row.isTransformCustomer === 1}
             type='ghost'
             styles={{
               ghostRawText: {
                 color: '#333'
+              },
+              ghostDisabledRaw: {
+                borderColor: '#fff'
               },
               ghostRaw: {
                 borderColor: '#fff'
@@ -83,6 +94,9 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Text
                 className='text-btn'
                 onClick={() => {
+                  if (row.isTransformCustomer === 1) {
+                    return;
+                  }
                   Taro.navigateTo({
                     url: `/pages/clue/task/index?clientId=${row.id}`
                   });
@@ -93,10 +107,14 @@ const Component: React.FC<ComponentProps> = (props) => {
             </View>
           </Button>
           <Button
+            disabled={row.isTransformCustomer === 1}
             type='ghost'
             styles={{
               ghostRawText: {
                 color: '#333'
+              },
+              ghostDisabledRaw: {
+                borderColor: '#fff'
               },
               ghostRaw: {
                 borderColor: '#fff'
@@ -108,6 +126,9 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Text
                 className='text-btn'
                 onClick={() => {
+                  if (row.isTransformCustomer === 1) {
+                    return;
+                  }
                   Taro.navigateTo({
                     url: 'pages/client/contact/add/index'
                   });

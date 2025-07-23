@@ -17,9 +17,10 @@ import styles from './index.module.scss';
 type PageProps = {
   tenantCustomerId: string;
 };
+
 const Page = () => {
   const pageRouter = useRouter<PageProps>();
-  const { tenantCustomerId } = pageRouter.params;
+  const { tenantCustomerId = '' } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
 
@@ -62,6 +63,7 @@ const Page = () => {
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({
+        tenantId: tenantCustomerId,
         moduleCode: 1200000,
         isDetail: 1,
         isEnableBlock: 1,
