@@ -5,6 +5,7 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { formatToMinute } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import { blockToSchema, flatSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
@@ -70,7 +71,7 @@ const Component = (props: ComponentProps) => {
   const loadRecordList = async (params: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1 });
+      const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1, pageSize: 300 });
       const formatRecords = res?.data?.records?.map((item) => {
         const parseExtJson = item.extJson ? JSON.parse(item.extJson) : [];
         const extValue: any = {};
@@ -119,9 +120,9 @@ const Component = (props: ComponentProps) => {
                   fillFeild={[]}
                   schemaValue={{
                     follow_type: getTextByDict(fullDict['crm.followType'], `${item.followType}`),
-                    follow_name: item.followUpName ?? '-',
+                    follow_name: item.createName ?? '-',
                     follow_content: item.followContent ?? '-',
-                    follow_time: item.followTime ?? '-',
+                    follow_time: item.followTime ? formatToMinute(item.followTime) : '-',
                     contacts_id: item.name ?? '-'
                   }}
                 />

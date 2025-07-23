@@ -1,9 +1,12 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
+import { camelToSnake } from '@/utils/tools';
 
+import { queryTenantCustomerBase } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
@@ -13,11 +16,13 @@ import styles from './index.module.scss';
 
 type Props = {
   moduleCode: number;
+  detail: any;
 };
 const Component: React.FC<Props> = (props) => {
-  const { moduleCode } = props;
+  const { moduleCode, detail } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+  const [values, setValues] = useState<API.Client.QueryDetailRow>({});
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -26,12 +31,12 @@ const Component: React.FC<Props> = (props) => {
       blockCode: 1201000,
       // 需要新增的字段
       feild: [
-        {
-          name: 'searchUserIds1',
-          title: '自定义字段',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        }
+        // {
+        //   name: 'searchUserIds1',
+        //   title: '自定义字段',
+        //   'x-decorator': 'FormItem',
+        //   'x-component': 'Input'
+        // }
       ]
     }
   ];
@@ -60,15 +65,35 @@ const Component: React.FC<Props> = (props) => {
     }
   ];
 
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryTenantCustomerBase({ id: detail?.id });
+      const result: any = res?.data ?? {};
+      const formatValue: any = {};
+      Object.keys(result).forEach((key) => {
+        formatValue[camelToSnake(key)] = result[key];
+      });
+      console.log('formatValue', formatValue);
+      setValues(formatValue);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
   useEffect(() => {
     getSchemaConfig();
+    loadDetail();
   }, []);
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1201000 });
-      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
+      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem', true) || [];
 
       // 处理需要展示的区块
       const newSchema = [
@@ -104,13 +129,7 @@ const Component: React.FC<Props> = (props) => {
         return (
           <View key={idx}>
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView
-              schema={schemaItem?.properties}
-              schemaValue={{
-                searchUserIds: '123',
-                groupCodes: '456'
-              }}
-            />
+            <SchemaView schema={schemaItem?.properties} schemaValue={values} />
           </View>
         );
       })}

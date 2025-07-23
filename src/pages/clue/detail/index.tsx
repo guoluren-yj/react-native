@@ -134,10 +134,30 @@ const Page: React.FC = () => {
           <Text className='text-card-content'>{detail?.followUpName ?? '-'}</Text>
         </View>
 
-        {detail?.isTransformCustomer === 1 && <View className={`${styles['page__info-card-status']}`}>已转客户</View>}
+        {detail?.isTransformCustomer === 1 && (
+          <View
+            className={`${styles['page__info-card-status']}`}
+            onClick={() => {
+              Taro.navigateTo({
+                url: `/pages/clue/share-detail/index?detailId=${detail.id}&tenantCustomerId=${detail.tenantCustomerId}`
+              });
+            }}
+          >
+            已转客户
+          </View>
+        )}
 
         {detail?.isTransform === 1 && (
-          <View className={`${styles['page__info-card-btn']} text-card-content`}>平台共享信息 {'>'}</View>
+          <View
+            className={`${styles['page__info-card-btn']} text-card-content`}
+            onClick={() => {
+              Taro.navigateTo({
+                url: `/pages/clue/detail/index?detailId=${detail.id}&tenantCustomerId=${detail.tenantCustomerId}`
+              });
+            }}
+          >
+            平台共享信息 {'>'}
+          </View>
         )}
       </View>
 
@@ -179,7 +199,7 @@ const Page: React.FC = () => {
           {/* 资料详情 */}
           {activeIndex === '2' && <Materials detailId={detailId} />}
           {/* 任务记录 */}
-          {activeIndex === '3' && <MissionLog />}
+          {activeIndex === '3' && <MissionLog detailId={detailId} />}
         </WingBlank>
       </ScrollView>
 

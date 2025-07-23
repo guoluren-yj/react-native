@@ -7,16 +7,14 @@ import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
-export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: number }) => {
-  const { fillFeild, schemaValue, moduleCode } = props;
+export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () => void }) => {
+  const { fillFeild, schemaValue, onClick } = props;
 
   return (
     <View
       className={`${styles['page__list-item']}`}
       onClick={() => {
-        Taro.navigateTo({
-          url: `/pages/client/detail/secondlevel/mission-log-detail/index?moduleCode=${moduleCode}`
-        });
+        onClick?.();
       }}
     >
       <View className='flex flex-row mb-10 justify-between'>

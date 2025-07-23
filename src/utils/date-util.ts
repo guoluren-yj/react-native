@@ -15,7 +15,7 @@ export const initDateUtil = () => {
 };
 
 /** 是否是有效时间格式 */
-const isValidDate = (date?: any) => {
+export const isValidDate = (date?: any) => {
   if (!date) {
     return false;
   }
