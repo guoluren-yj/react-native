@@ -1,4 +1,10 @@
 .page {
   &__footer {
+    &-edit {
+      background-color: transparent;
+    }
+    &-no-edit {
+      background-color: rgba(1, 1, 1, 0.3);
+    }
   }
 }

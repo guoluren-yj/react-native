@@ -22,12 +22,13 @@ type ComponentProps = {
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { row } = props;
+  const { bizType } = row; // bizType1：线索；2：客户
   return (
     <View
       className={`${styles['home-item']} line-bottom`}
       onClick={() => {
         Taro.navigateTo({
-          url: `/pages/client/detail/secondlevel/mission-log-detail/index?moduleCode=${'moduleCode'}`
+          url: `/pages/common/mission-log-detail/index?bizType=${bizType}&id=${row?.id}`
         });
       }}
     >

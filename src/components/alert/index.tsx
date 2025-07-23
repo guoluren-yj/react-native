@@ -3,6 +3,7 @@ import { Text } from '@tarojs/components';
 
 type FooterButton = {
   text: string;
+  style?: any;
   onPress: () => void;
 };
 
