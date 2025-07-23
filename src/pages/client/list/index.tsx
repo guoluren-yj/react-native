@@ -1,6 +1,6 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import { useState } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 
@@ -79,6 +79,10 @@ const Page: React.FC = () => {
     }
     cluePageChange(nextPage);
   };
+
+  useDidShow(() => {
+    clientReload(1, 25);
+  });
 
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>

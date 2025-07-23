@@ -30,7 +30,34 @@ const Page = () => {
   }, []);
 
   // 需要新增的某个区块的字段
-  const customSchemaFeild: any = [];
+  const customSchemaFeild: any = [
+    {
+      // 对应区块的name
+      blockCode: 1201000,
+      // 需要新增的字段
+      feild: [
+        {
+          name: '1201000,identity_name',
+          title: '客户身份',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        }
+      ]
+    },
+    {
+      // 对应区块的name
+      blockCode: 1202000,
+      // 需要新增的字段
+      feild: [
+        {
+          name: '1202000,customer_additional',
+          title: '所在地区',
+          'x-decorator': 'FormItem',
+          'x-component': 'Input'
+        }
+      ]
+    }
+  ];
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -66,6 +93,7 @@ const Page = () => {
           return item;
         })
       ];
+      console.log('newSchema', JSON.stringify(newSchema));
       setSchema(newSchema);
     } catch (error) {
       console.log(error);
@@ -88,6 +116,15 @@ const Page = () => {
       Object.keys(result.extra.primaryContactsResp).forEach((key) => {
         formatBaseInfo[`1203000,${camelToSnake(key)}`] = result.extra.primaryContactsResp[key];
       });
+
+      // 客户身份
+      formatBaseInfo[`1201000,identity_name`] = result.extra.principalResp.principalIdValue;
+      // 所在地区
+      const { provinceName, cityName, districtName, relatedCustomerName } = result.extra.customerAdditionalResp;
+      formatBaseInfo[`1202000,customer_additional`] = `${provinceName}${cityName}${districtName || ''}`;
+      // 关联客户
+      formatBaseInfo[`1202000,related_customer_id`] = `${relatedCustomerName}`;
+
       setBaseInfo(formatBaseInfo);
     } catch (error) {
       console.info(error);

@@ -1,7 +1,7 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { FlatList } from 'react-native';
 
 import useSearchTable from '@/utils/hooks/search-table';
@@ -21,11 +21,13 @@ const Page: React.FC = () => {
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
+  const currentFilter = useRef();
 
   useDidShow(() => {
     const newValue: any = getData('clueFilter');
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));
+      currentFilter.current = copy;
       clueFilterChange(formatParams(copy));
       resetData('clueFilter');
     }
@@ -35,6 +37,17 @@ const Page: React.FC = () => {
     }
   });
 
+  const getFil = (item: any[]) => {
+    let newItem;
+    if (item) {
+      newItem = item?.join(',');
+      if (item.length === 1) {
+        newItem = item[0] === '-1' ? undefined : newItem;
+      }
+    }
+    return newItem;
+  };
+
   /** 格式化参数 */
   const formatParams = (result: any) => {
     const { values, schema } = result;
@@ -42,18 +55,23 @@ const Page: React.FC = () => {
 
     const extJson: any = [];
     const fixedField = ['classify', 'searchUserIds', 'groupCodes', 'lastFollow'];
+    let lastFollowTimeStart;
+    let lastFollowTimeEnd;
+    if (values.lastFollow) {
+      lastFollowTimeStart = values.lastFollow[0];
+      lastFollowTimeEnd = values.lastFollow[1];
+    }
     const params: any = {
-      classify: values['classify']?.join(','),
-      source: values['1101000,source']?.join(','),
-      status: values['1101000,status']?.join(','),
+      classify: getFil(values.classify),
+      source: getFil(values['1101000,source']),
+      status: getFil(values['1101000,status']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
+      lastFollowTimeStart,
+      lastFollowTimeEnd,
       extJson: JSON.stringify(extJson)
     };
-    if (values.lastFollow) {
-      params[`${values.lastFollow}Start`] = values.lastFollow[0];
-      params[`${values.lastFollow}End`] = values.lastFollow[1];
-    }
+
     return params;
   };
 
@@ -81,6 +99,7 @@ const Page: React.FC = () => {
     loading: clueLoading,
     tableData: clueData,
     pagination: cluePagination,
+    filterParams: clueFilterParams,
     onFilterChange: clueFilterChange,
     onReload: clueReload,
     onPageChange: cluePageChange,
@@ -128,6 +147,7 @@ const Page: React.FC = () => {
         <View
           className='page-header-side'
           onClick={() => {
+            setData('clueFilter', currentFilter.current);
             Taro.navigateTo({ url: '/pages/clue/list-filter/index' });
           }}
         >

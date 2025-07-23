@@ -118,6 +118,7 @@ const Page: React.FC = () => {
       </View>
       <View className={` ${styles['page__content']} flex`}>
         <CheckboxTag
+          allKey=''
           value={selectData.map((item: listType) => item.dataKey)}
           onChange={(val) => {
             const obj = list
