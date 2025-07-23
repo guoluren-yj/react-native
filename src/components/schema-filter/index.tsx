@@ -19,7 +19,7 @@ type ComponentProps = {
   schema: API.Common.SchemaConfig[];
   onChange?: (value: any) => void;
   getRef?: (ref: any) => void;
-  onFieldsChange: any;
+  onFieldsChange?: any;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {

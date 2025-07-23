@@ -1,17 +1,15 @@
 import { RootState } from '@/store';
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-import { formatToDateTime } from '@/utils/date-util';
-import { blockToSchema } from '@/utils/schema';
-import { getTextByDict } from '@/utils/tools';
+import { blockToSchema, filterEmptyBlock } from '@/utils/schema';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
-import { queryTaskDetail } from '@/services/home';
+import { editTask, queryTaskDetail } from '@/services/home';
 
+import SchemaFilter from '@/components/schema-filter';
 import SchemaView from '@/components/schema-view';
 
 import ActionBar from './actionBar';
@@ -36,11 +34,11 @@ type PageProps = {
 const Component = () => {
   const pageRouter = useRouter<PageProps>();
   const { bizType, id } = pageRouter.params;
-  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
   const [taskInfo, setTaskInfo] = useState<any>({ id, taskStatus: 0 });
   const [isEdit, setIsEdit] = useState<boolean>(false);
   const [schemaValue, setSchemaValue] = useState<any>({});
+  const formRef = useRef<any>(null);
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -82,8 +80,8 @@ const Component = () => {
   ];
 
   useEffect(() => {
-    getSchemaConfig();
-  }, []);
+    isEdit ? getEditSchemaConfig() : getSchemaConfig();
+  }, [isEdit]);
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -159,7 +157,72 @@ const Component = () => {
     }
   };
 
-  return (
+  /** 加载页面配置 */
+  const getEditSchemaConfig = async () => {
+    setSchema([
+      {
+        blockName: '任务',
+        isSystem: 1,
+        name: 'followContent',
+        title: '任务内容',
+        'x-decorator': 'FormItem',
+        'x-decorator-props': {},
+        'x-component': 'Input.TextArea',
+        'x-component-props': {
+          maxLength: 500
+        },
+        'x-validator': [],
+        'x-index': 0
+      },
+      {
+        blockName: '任务',
+        isSystem: 1,
+        name: 'followTime',
+        title: '跟进时间',
+        'x-decorator': 'FormItem',
+        'x-decorator-props': {},
+        'x-component': 'DatePicker.Time',
+        'x-component-props': {},
+        'x-validator': [],
+        'x-index': 0
+      }
+    ]);
+
+    setTimeout(() => {
+      formRef.current.setFieldsValue({
+        followContent: taskInfo?.taskContent,
+        followTime: taskInfo?.followTime
+      });
+    }, 500);
+  };
+
+  const handleSubmit = async (result: any) => {
+    try {
+      Taro.showLoading({
+        title: '操作中..'
+      });
+      const res: any = await editTask({
+        taskId: taskInfo.id,
+        taskStatus: taskInfo.taskStatus,
+        followContent: result.followContent,
+        followTime: result.followTime
+      });
+      if (res.result === 0) {
+        setTimeout(() => {
+          Taro.showToast({
+            title: '修改成功'
+          });
+        }, 500);
+        getDetail();
+        setIsEdit(false);
+      }
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
+  return !isEdit ? (
     <View className={`${styles['page']} page-container`}>
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
@@ -170,8 +233,13 @@ const Component = () => {
           </View>
         );
       })}
+
       {/* 操作栏 */}
       {taskInfo?.id && <ActionBar taskInfo={taskInfo} actionType={actionType} />}
+    </View>
+  ) : (
+    <View className={`${styles['page']} line-top`}>
+      <SchemaFilter schema={schema} onChange={handleSubmit} getRef={(ref) => (formRef.current = ref)} />
     </View>
   );
 };
