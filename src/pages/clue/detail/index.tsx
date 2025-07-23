@@ -153,7 +153,7 @@ const Page: React.FC = () => {
             className={`${styles['page__info-card-btn']} text-card-content`}
             onClick={() => {
               Taro.navigateTo({
-                url: `/pages/clue/detail/index?detailId=${detail.id}&tenantCustomerId=${detail.tenantCustomerId}`
+                url: `/pages/clue/share-detail/index?tenantCustomerId=${detail.tenantCustomerId}`
               });
             }}
           >

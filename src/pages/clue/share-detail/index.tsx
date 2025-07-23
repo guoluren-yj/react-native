@@ -4,25 +4,28 @@ import Taro, { useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
+import { camelToSnake } from '@/utils/tools';
 
+import { platformShareInfo } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
+import CardTitle from '@/components/card-title';
 import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
 type PageProps = {
-  moduleCode: string;
+  tenantCustomerId: string;
 };
 const Page = () => {
   const pageRouter = useRouter<PageProps>();
-  const { moduleCode } = pageRouter.params;
-
-  const [values, setValues] = useState<API.Clue.QueryDetailRow>({});
+  const { tenantCustomerId } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
 
   useEffect(() => {
     getSchemaConfig();
+    loadDetail();
   }, []);
 
   // 需要新增的某个区块的字段
@@ -61,10 +64,33 @@ const Page = () => {
           return item;
         })
       ];
-
       setSchema(newSchema);
     } catch (error) {
       console.log(error);
+    }
+  };
+
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await platformShareInfo(tenantCustomerId);
+      const result: any = res?.data ?? {};
+      const formatBaseInfo: any = {};
+      Object.keys(result.extra).forEach((key) => {
+        formatBaseInfo[`1201000,${camelToSnake(key)}`] = result.extra[key];
+      });
+      Object.keys(result.extra.customerAdditionalResp).forEach((key) => {
+        formatBaseInfo[`1202000,${camelToSnake(key)}`] = result.extra.customerAdditionalResp[key];
+      });
+      Object.keys(result.extra.primaryContactsResp).forEach((key) => {
+        formatBaseInfo[`1203000,${camelToSnake(key)}`] = result.extra.primaryContactsResp[key];
+      });
+      setBaseInfo(formatBaseInfo);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
     }
   };
 
@@ -73,9 +99,8 @@ const Page = () => {
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
           <View key={idx}>
-            <View className='mb-10'>
-              <SchemaView schema={schemaItem?.properties} schemaValue={values} />
-            </View>
+            <CardTitle text={schemaItem.title} noPt />
+            <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo }} />
           </View>
         );
       })}

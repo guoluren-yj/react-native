@@ -15,6 +15,11 @@ export const queryDetail = (data?: API.Clue.QueryDetailReq) => {
   return get<API.Clue.QueryDetailRes>(`/tenantLeads/queryDetail/${data?.id || ''}`);
 };
 
+/** 线索-详情页面-详情-共享平台信息 */
+export const platformShareInfo = (customerId: string) => {
+  return get<API.Clue.QueryDetailRes>(`/tenantLeads/platformShareInfo/${customerId}`);
+};
+
 /** 线索-详情页面-tab跟进记录 */
 export const queryFollowUpRecord = (data?: API.Clue.QueryFollowUpRecordReq) => {
   return post<API.Clue.QueryFollowUpRecordRes>(`/tenantFollow/queryFollowUpRecord`, data);
