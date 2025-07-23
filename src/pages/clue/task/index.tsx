@@ -101,6 +101,8 @@ const Page: React.FC = () => {
 
       const newSchema: API.Common.SchemaConfig[] = [...taskSchema, ...fixedSchema];
 
+      console.log('newSchema', JSON.stringify(newSchema));
+
       setSchema(newSchema);
     } catch (error) {
       console.info(error);
