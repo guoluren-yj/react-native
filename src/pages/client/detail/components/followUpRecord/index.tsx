@@ -9,9 +9,8 @@ import { pxTransformNumber } from '@/utils/tools';
 import { queryTenantCustomerFollowsPage } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
+import FollowCard from './components/follow-card';
 import SchemaView from '@/components/schema-view';
-
-import FollowCard from './follow-card';
 
 import styles from './index.module.scss';
 

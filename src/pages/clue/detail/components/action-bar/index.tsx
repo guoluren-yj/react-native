@@ -1,5 +1,6 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import { StyleSheet } from 'react-native';
 
 import { mergeTheme } from '@/theme/index';
@@ -16,22 +17,24 @@ const stylesSt = StyleSheet.create({
   }
 });
 
-export default () => {
+type ComponentProps = {
+  detail: any;
+};
+
+const Component: React.FC<ComponentProps> = (props) => {
+  const { detail } = props;
+
   return (
-    <View
-      className={`${styles['page__footer']} ps-pxTransformNumber(16)`}
-      style={{
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: '#fff',
-        zIndex: 999,
-        paddingBottom: pxTransformNumber(40)
-      }}
-    >
+    <View className={`${styles['component']}`}>
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            Taro.navigateTo({
+              url: `/pages/clue/follow/index?clientId=${detail.id}&clientName=${detail.companyName}&clientStatus=${detail.status}`
+            });
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -39,7 +42,15 @@ export default () => {
             写新跟进
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            Taro.navigateTo({
+              url: `/pages/clue/task/index?clientId=${detail.id}`
+            });
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -47,14 +58,30 @@ export default () => {
             新建任务
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            if (detail.isTransformCustomer === 1) {
+              Taro.showToast({
+                title: '已转为客户，无需操作',
+                icon: 'none'
+              });
+              return;
+            }
+            Taro.navigateTo({
+              url: `/pages/client/add/index?leadsId=${detail.id}`
+            });
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
+            <Icon name='user-switch' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
           <Text className='text-content' style={stylesSt.textDefault}>
-            变更阶段
+            转为客户
           </Text>
         </View>
+
         <View className='flex flex-col items-center'>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
@@ -67,3 +94,5 @@ export default () => {
     </View>
   );
 };
+
+export default Component;

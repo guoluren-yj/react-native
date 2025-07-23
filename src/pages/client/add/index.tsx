@@ -1,18 +1,26 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
 import { saveOrUpdate } from '@/services/client';
+import { convertCustomer } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
 
 import styles from './index.module.scss';
 
+type PageProps = {
+  leadsId?: string;
+};
+
 const Page: React.FC = () => {
+  const pageRouter = useRouter<PageProps>();
+  const { leadsId = '' } = pageRouter.params;
+
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
   useLoad(() => {
@@ -24,11 +32,12 @@ const Page: React.FC = () => {
     try {
       const res = await queryTenantFieldsByBlock({
         moduleCode: 1200000,
-        // blockCode: 1201000,
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1,
-        invertBlockCode: '1208000,1207000,1206000,1205000,1204000'
+        invertBlockCode: leadsId
+          ? '1209000,1208000,1207000,1206000,1205000,1204000'
+          : '1208000,1207000,1206000,1205000,1204000'
       });
       const customSchemaFeild: any[] = [
         {
@@ -171,94 +180,97 @@ const Page: React.FC = () => {
         ]
       });
 
-      newSchema.push({
-        name: 'follow',
-        title: '跟进任务',
-        type: 'void',
-        'x-decorator': 'FormItem',
-        'x-component': 'FormGrid',
-        properties: [
-          {
-            name: 'isCreateLastFollow',
-            title: '创建下次跟进任务',
-            type: 'string',
-            'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
-            'x-component': 'Switch',
-            'x-component-props': {},
-            'x-validator': [],
-            'x-index': 0
-          },
-          ...taskSchema,
-          {
-            name: 'taskFollowUserId',
-            title: '跟进人员',
-            type: 'Array<string | number>',
-            'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
-            'x-component': 'Select.Single',
-            'x-component-props': {
-              placeholder: '请选择',
-              selectMode: 'jump',
-              selectConfig: {
-                title: '选择',
-                url: '/employee/pages',
-                pageUrl: '/pages/common/select-personnel/index',
-                name: 'taskFollowUserId'
+      if (!leadsId) {
+        newSchema.push({
+          name: 'follow',
+          title: '跟进任务',
+          type: 'void',
+          'x-decorator': 'FormItem',
+          'x-component': 'FormGrid',
+          properties: [
+            {
+              name: 'isCreateLastFollow',
+              title: '创建下次跟进任务',
+              type: 'string',
+              'x-decorator': 'FormItem',
+              'x-decorator-props': { required: true },
+              'x-component': 'Switch',
+              'x-component-props': {},
+              'x-validator': [],
+              'x-index': 0
+            },
+            ...taskSchema,
+            {
+              name: 'taskFollowUserId',
+              title: '跟进人员',
+              type: 'Array<string | number>',
+              'x-decorator': 'FormItem',
+              'x-decorator-props': { required: true },
+              'x-component': 'Select.Single',
+              'x-component-props': {
+                placeholder: '请选择',
+                selectMode: 'jump',
+                selectConfig: {
+                  title: '选择',
+                  url: '/employee/pages',
+                  pageUrl: '/pages/common/select-personnel/index',
+                  name: 'taskFollowUserId'
+                }
+              },
+              'x-validator': [],
+              'x-index': 2,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
               }
             },
-            'x-validator': [],
-            'x-index': 2,
-            'x-reactions': {
-              dependencies: {
-                property: 'value',
-                source: 'isCreateLastFollow',
-                name: 'value'
+            {
+              name: 'notifyUserList',
+              title: '通知人员',
+              'x-decorator': 'FormItem',
+              'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+              'x-component': 'Select.Multi',
+              'x-component-props': {
+                placeholder: '请选择',
+                selectMode: 'jump',
+                selectConfig: {
+                  title: '选择',
+                  url: '/employee/pages',
+                  pageUrl: '/pages/common/select-personnel/index',
+                  name: 'notifyUserList'
+                }
               },
-              fulfill: {
-                state: {
-                  visible: (depValue: any) => {
-                    return depValue === true;
+              'x-validator': [],
+              'x-index': 2,
+              'x-reactions': {
+                dependencies: {
+                  property: 'value',
+                  source: 'isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
                   }
                 }
               }
             }
-          },
-          {
-            name: 'notifyUserList',
-            title: '通知人员',
-            'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
-            'x-component': 'Select.Multi',
-            'x-component-props': {
-              placeholder: '请选择',
-              selectMode: 'jump',
-              selectConfig: {
-                title: '选择',
-                url: '/employee/pages',
-                pageUrl: '/pages/common/select-personnel/index',
-                name: 'notifyUserList'
-              }
-            },
-            'x-validator': [],
-            'x-index': 2,
-            'x-reactions': {
-              dependencies: {
-                property: 'value',
-                source: 'isCreateLastFollow',
-                name: 'value'
-              },
-              fulfill: {
-                state: {
-                  visible: (depValue: any) => {
-                    return depValue === true;
-                  }
-                }
-              }
-            }
-          }
-        ]
-      });
+          ]
+        });
+      }
+
       setSchema([...newSchema]);
     } catch (error) {
       console.info(error);
@@ -288,6 +300,7 @@ const Page: React.FC = () => {
 
       const params = {
         addCustomerCustomerVo: {
+          leadsId: leadsId,
           companyName: result['1201000,company_name'],
           mnemonicName: result['1201000,mnemonic_name'],
           companyType: result['1201000,company_type'][0]?.dataKey,
@@ -316,22 +329,23 @@ const Page: React.FC = () => {
           areaName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
           extJson: '{}'
         },
-        addCustomerTaskVo: result['isCreateLastFollow']
-          ? {
-              taskContent: result['1209000,task_content'],
-              followTime: result['1209000,follow_time'],
-              taskFollowUserId: result['taskFollowUserId'][0].dataKey,
-              taskFollowUserName: result['taskFollowUserId'][0].dataValue,
-              isCreateLastFollow: result['isCreateLastFollow'],
-              notifyUserList: result['notifyUserList']?.map((item: any) => {
-                return {
-                  userId: item.dataKey || '',
-                  userName: item.dataValue || ''
-                };
-              }),
-              extJson: '{}'
-            }
-          : null,
+        addCustomerTaskVo:
+          result['isCreateLastFollow'] && !leadsId
+            ? {
+                taskContent: result['1209000,task_content'],
+                followTime: result['1209000,follow_time'],
+                taskFollowUserId: result['taskFollowUserId'][0].dataKey,
+                taskFollowUserName: result['taskFollowUserId'][0].dataValue,
+                isCreateLastFollow: result['isCreateLastFollow'],
+                notifyUserList: result['notifyUserList']?.map((item: any) => {
+                  return {
+                    userId: item.dataKey || '',
+                    userName: item.dataValue || ''
+                  };
+                }),
+                extJson: '{}'
+              }
+            : null,
         addCustomerContactVo: {
           name: result['1203000,name'],
           phone: result['1203000,phone'],
@@ -340,13 +354,13 @@ const Page: React.FC = () => {
           extJson: JSON.stringify(contactsInfoExtJson)
         }
       };
-      console.log('params===>', params);
-      // console.log('res', res);
-      const res = await saveOrUpdate(params);
+
+      const req = leadsId != null ? convertCustomer : saveOrUpdate;
+      const res = await req(params);
 
       if (res.data?.createCustomer && !res?.data?.shareLeads) {
         Taro.showToast({
-          title: '客户添加成功',
+          title: leadsId != null ? '转客户成功' : '客户添加成功',
           icon: 'none',
           duration: 2000
         });
@@ -360,7 +374,7 @@ const Page: React.FC = () => {
       }
       if (res.data?.createCustomer && res?.data?.shareLeads) {
         Taro.showToast({
-          title: '客户添加成功，已同步分享给指定公司服务',
+          title: leadsId != null ? '转客户成功，已同步分享给指定公司服务' : '客户添加成功，已同步分享给指定公司服务',
           icon: 'none',
           duration: 2000
         });

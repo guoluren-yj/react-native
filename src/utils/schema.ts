@@ -37,7 +37,8 @@ const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
   1: 'Input',
   2: 'Input',
   5: 'Input.TextArea',
-  20: 'Checkbox.Tag.Single',
+  20: 'Select.Single',
+  25: 'Select.Multi',
   35: 'Input',
   45: 'DatePicker.Time',
   90: 'Input',
@@ -57,45 +58,42 @@ const formatComponentProps = (
   item: API.Common.FieldsRespListRow,
   mode: keyof typeof COMPONENT_SET
 ) => {
-  // <================ 公共props处理 =================>
+  // <================ 公共 =================>
   if (item.metaCode && data['x-component-props']) {
     data['x-component-props'].metaType = item.metaCode?.split(':')?.[0] || '';
     data['x-component-props'].metaValue = item.metaCode?.split(':')?.[1] || '';
   }
+
   if (item.emptyText && data['x-component-props']) {
     data['x-component-props'].placeholder = item.emptyText;
   }
+
   if (item.fieldMax && data['x-component-props']) {
     data['x-component-props'].maxLength = item.fieldMax;
   }
 
-  // <================ 详情特殊处理 =================>
+  if ([20, 25].includes(item.fieldType) && data['x-component-props']?.metaType === 'url') {
+    data['x-component-props'].selectMode = 'jump';
+    data['x-component-props'].selectConfig = {
+      title: '选择',
+      url: data['x-component-props'].metaValue,
+      pageUrl: '/pages/common/select-personnel/index',
+      name: data.name
+    };
+  }
+
+  // <================ 详情 =================>
   if (mode === 'listItem' && data['x-component-props']) {
   }
 
-  // 筛选下拉单选需要跳转页面的特殊处理
-  if (data['x-component-props']) {
-    if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'url') {
-      data['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
-      data['x-component-props'].selectMode = 'jump';
-      data['x-component-props'].selectConfig = {
-        title: '选择',
-        url: data['x-component-props'].metaValue,
-        pageUrl: '/pages/common/select-personnel/index',
-        name: data.name
-      };
-    }
-  }
-
-  // <================ 筛选特殊处理 =================>
+  // <================ 筛选 =================>
   if (mode === 'filter' && data['x-component-props']) {
     if (item.fieldCode === 'follow_time') {
       data['x-component-props'].minDateQuick = 'Today';
     }
   }
 
-  // <================ 新建/编辑表单特殊处理 =================>
-  console.log(123);
+  // <================ 新建/编辑 =================>
   if (mode === 'form' && data['x-component-props']) {
     if (item.fieldCode.includes('company_name')) {
       data['x-component'] = 'Input.Duplicate';
@@ -115,7 +113,7 @@ const formatValidator = (
   item: API.Common.FieldsRespListRow,
   mode: keyof typeof COMPONENT_SET
 ) => {
-  // <================ 公共校验处理 =================>
+  // <================ 公共 =================>
   // 必填
   if (item.isNotNull && data['x-decorator-props']) {
     data['x-validator']?.push({
@@ -138,7 +136,7 @@ const formatValidator = (
     });
   }
 
-  // <================ 新建/编辑表单特殊处理 =================>
+  // <================ 新建/编辑 =================>
   if (mode === 'form' && data['x-validator']) {
     if (data['x-component'].includes('Input') && item.fieldMin && item.fieldMax) {
       const min = item.fieldMin;
@@ -146,6 +144,27 @@ const formatValidator = (
       data['x-validator']?.push({
         validator: validatorStringMinMax(min, max)
       });
+    }
+  }
+};
+
+/** 格式化组件 */
+const formatComponent = (
+  data: API.Common.SchemaConfig,
+  item: API.Common.FieldsRespListRow,
+  mode: keyof typeof COMPONENT_SET
+) => {
+  // <================ 筛选 =================>
+  if (mode === 'filter' && data['x-component-props']) {
+    if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'url') {
+      data['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
+    }
+  }
+
+  // <================ 详情 =================>
+  if (mode === 'listItem' && data['x-component-props']) {
+    if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'enum') {
+      data['x-component'] = item.fieldType === 20 ? 'Dict.Single' : 'Dict.Multi';
     }
   }
 };
@@ -174,8 +193,11 @@ export const fieldToSchema = (
         'x-index': item.sort,
         enum: item.enum
       };
+
       formatComponentProps(formatSchema, item, mode);
+      formatComponent(formatSchema, item, mode);
       formatValidator(formatSchema, item, mode);
+
       return formatSchema;
     }) ?? []
   );
@@ -226,4 +248,41 @@ export const getFieldSchemaMap = (schema: API.Common.SchemaConfig[]) => {
     formatSchema[item.name] = item;
   });
   return formatSchema;
+};
+
+export type ExtendSchema = {
+  /** 要修改的block(区块) */
+  blockCode: number;
+  /** 需要新增的field(字段) */
+  feild?: API.Common.SchemaConfig[];
+  /** 需要被筛选掉的(字段)  */
+  filterFeild?: string[];
+  /** 如果配置没有返回，则填充需要隐藏的字段名 */
+  fillFeild?: [];
+}[];
+
+/** 插入配置到Schema配置 */
+export const insertSchema = (schema: API.Common.SchemaConfig[], extendFields?: ExtendSchema) => {
+  const newSchema =
+    schema?.map((item) => {
+      // 拿到需要处理的配置
+      const target = extendFields?.find((feild) => feild.blockCode === item.name);
+      if (target) {
+        return {
+          ...item,
+          // 过滤字段
+          properties: [
+            ...(item.properties?.filter((feild) => {
+              return target?.filterFeild ? !target?.filterFeild?.includes(feild.name as string) : true;
+            }) ?? []),
+            // 新增区块里面的自定义字段
+            ...(target?.feild ?? [])
+          ]
+        };
+      } else {
+        return item;
+      }
+    }) ?? [];
+
+  return newSchema;
 };
