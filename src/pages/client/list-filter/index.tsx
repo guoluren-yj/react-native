@@ -1,9 +1,10 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { useLoad } from '@tarojs/taro';
-import React, { useState } from 'react';
+import Taro, { useLoad } from '@tarojs/taro';
+import React, { useRef, useState } from 'react';
 
 import { blockToSchema, flatSchema } from '@/utils/schema';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
 
@@ -13,6 +14,7 @@ import styles from './index.module.scss';
 
 const Page: React.FC = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const formRef = useRef<any>(null);
 
   useLoad(() => {
     getSchemaConfig();
@@ -26,32 +28,19 @@ const Page: React.FC = () => {
         isSearch: 1,
         isEnableBlock: 1,
         isEnable: 1,
-        invertBlockCode: '1209000,1208000,1207000,1206000,1205000,1204000'
+        blockCode: '1201000'
+        // invertBlockCode: '1209000,1208000,1207000,1206000,1205000,1204000'// 反向过滤
       });
       const newSchema: API.Common.SchemaConfig[] = [
         {
-          name: 'classify',
+          name: 'customerClass',
           title: '客户分类',
           'x-decorator': 'FormItem',
-          'x-component': 'Checkbox.Tag.Single',
-          enum: [
-            {
-              dataValue: '选项1',
-              dataKey: '1'
-            },
-            {
-              dataValue: '选项2',
-              dataKey: '2'
-            },
-            {
-              dataValue: '选项3',
-              dataKey: '3'
-            },
-            {
-              dataValue: '选项4',
-              dataKey: '4'
-            }
-          ]
+          'x-component': 'Checkbox.Tag.Multi',
+          'x-component-props': {
+            metaType: 'enum',
+            metaValue: 'crm.leads.classify'
+          }
         },
         ...flatSchema(blockToSchema(res.data.records, 'filter')),
         {
@@ -101,6 +90,31 @@ const Page: React.FC = () => {
         }
       ];
       setSchema(newSchema);
+      setTimeout(() => {
+        getDetail();
+      }, 500);
+    } catch (error) {
+      console.info(error);
+    }
+  };
+
+  const getDetail = () => {
+    const newValue: any = getData('clientFilter');
+    if (newValue) {
+      const copy = JSON.parse(JSON.stringify(newValue));
+      resetData('clientFilter');
+      formRef.current.setFieldsValue(copy.values);
+    }
+  };
+
+  /** 提交 */
+  const handleSubmit = async (result: any) => {
+    try {
+      setData('clientFilter', {
+        values: result,
+        schema: schema
+      });
+      Taro.navigateBack();
     } catch (error) {
       console.info(error);
     }
@@ -108,12 +122,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaFilter
-        schema={schema}
-        onChange={(data) => {
-          console.log('11111111', data);
-        }}
-      ></SchemaFilter>
+      <SchemaFilter schema={schema} onChange={handleSubmit}></SchemaFilter>
     </View>
   );
 };
