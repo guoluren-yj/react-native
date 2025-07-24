@@ -62,7 +62,7 @@ const Page: React.FC = () => {
       customerClass: getFil(values.customerClass),
       status: getFil(values.status),
       stage: getFil(values['1201000,stage']),
-      starRating: getFil(values['1201000,starRating']),
+      starRating: getFil(values['1201000,star_rating']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
       lastFollowTimeStart,
