@@ -19,11 +19,11 @@ type PageProps = {
 const Page: React.FC<PageProps> = () => {
   const pageRouter = useRouter<PageProps>();
   const { defaultValue } = pageRouter.params;
+  const value = defaultValue ? JSON.parse(defaultValue) : {};
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
   useLoad(() => {
     getSchemaConfig();
-    console.log('------', JSON.parse(defaultValue));
   });
 
   /** 加载页面配置 */
@@ -314,7 +314,7 @@ const Page: React.FC<PageProps> = () => {
   return (
     <View className={`${styles['page']} line-top`}>
       <SchemaForm
-        defaultValue={{ isCreateLastFollow: false, ...(defaultValue ? JSON.parse(defaultValue) : {}) }}
+        defaultValue={{ isCreateLastFollow: false, ...value }}
         schema={schema}
         onChange={handleSubmit}
       ></SchemaForm>

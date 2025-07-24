@@ -81,7 +81,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   const handleSelect = () => {
     if (selectMode === 'jump' && selectConfig?.pageUrl) {
       // 如果是客户联系人接口 需要拼接客户id
-      if (selectConfig?.url.includes('/tenantContacts/queryCustomerContacts')) {
+      if (selectConfig?.url?.includes('/tenantContacts/queryCustomerContacts')) {
         selectConfig.params = {
           ...(selectConfig.params || {}),
           id: form?.getFieldValue('sysIdentityConfigIds')?.[0]?.dataKey
@@ -90,7 +90,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         selectConfig.customService = 'Crm';
       }
       setData('selectPageData', {
-        defaultValue: value,
+        defaultValue: value || form?.getFieldValue(name),
         mode: isMultiple ? 'multiple' : 'single',
         ...selectConfig
       });
@@ -119,7 +119,6 @@ const Component: React.FC<ComponentProps> = (props) => {
   useDidShow(() => {
     const newValue: any = getData('selectValue');
     if (newValue) {
-      console.log('newValue===>', newValue, name);
       const copy = JSON.parse(JSON.stringify(newValue));
       if (copy.selectPageData.name === name) {
         onChange?.([...copy.selectList]);
@@ -132,8 +131,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   // 解析地区格式
   const parseArea = (arr: any) => {
     console.log(arr);
-    // let str = `${arr?.label}-${arr?.children[0]?.label}-${arr?.children[0]?.children[0]?.label}`;
-    return arr?.children[0]?.children[0]?.label;
+    return `${arr?.children[0]?.label}-${arr?.children[0]?.children[0]?.label}`;
   };
 
   return (

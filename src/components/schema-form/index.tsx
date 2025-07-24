@@ -81,7 +81,6 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     // 下拉 单选 多选 弹窗形式
     if (schemaRow['x-component']?.includes('Select') && !formComponent) {
-      console.log('sysIdentityConfigIds===>', form.getFieldValue('sysIdentityConfigIds'));
       formComponent = (
         <SelectTag
           form={form}

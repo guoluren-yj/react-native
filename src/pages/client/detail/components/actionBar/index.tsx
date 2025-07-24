@@ -292,9 +292,8 @@ const Page: React.FC<PageProps> = (props) => {
 
     if (type === 'editClient') {
       setModalOpertionVisible(false);
-      console.log('===>', detail?.id, `/pages/client/edit/index?id=${detail?.id}`);
       Taro.navigateTo({
-        url: `/pages/client/edit/index?id=${detail?.id}`
+        url: `/pages/client/add/index?clientId=${detail?.id}`
       });
     }
 

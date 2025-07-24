@@ -68,6 +68,7 @@ declare namespace API {
 
     type SaveOrUpdateReq = Partial<{
       leadsId?: string;
+      tenantCustomerId?: string;
       addCustomerCustomerVo: Partial<{
         companyName: string;
         mnemonicName: string;
