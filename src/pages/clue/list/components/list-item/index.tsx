@@ -3,10 +3,12 @@ import { mergeTheme } from '@/theme';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import React from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+
+import CallPhone from '@/components/call-phone/call-phone';
 
 import styles from './index.module.scss';
 
@@ -16,9 +18,9 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-
   const { row, hasBtn } = props;
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
 
   return (
     <View className={`${styles['component']} line-bottom `}>
@@ -126,6 +128,8 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Text
                 className='text-btn'
                 onClick={() => {
+                  setCallPhoneVisible(true);
+                  return;
                   if (row.isTransformCustomer === 1) {
                     return;
                   }
@@ -140,6 +144,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           </Button>
         </View>
       )}
+      <CallPhone visible={callPhoneVisible} phone={row.phone} onCancel={() => setCallPhoneVisible(false)} />
     </View>
   );
 };
