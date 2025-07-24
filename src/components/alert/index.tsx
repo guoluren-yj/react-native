@@ -10,10 +10,23 @@ type FooterButton = {
 type TProps = {
   content: string;
   title?: string;
-  footerButtons: FooterButton[];
+  footerButtons?: FooterButton[];
+  onCancel?: () => void;
+  onConfirm?: () => void;
 };
 const Alert = (props: TProps) => {
-  const { content, title = '提示', footerButtons } = props;
+  const { content, title = '提示', footerButtons, onCancel, onConfirm } = props;
+  const footerBts = [
+    {
+      text: '取消',
+      style: { color: '#999' },
+      onPress: onCancel
+    },
+    {
+      text: '确定',
+      onPress: onConfirm
+    }
+  ];
   return (
     <Modal
       styles={{
@@ -25,7 +38,7 @@ const Alert = (props: TProps) => {
       title={title}
       transparent
       visible
-      footer={footerButtons}
+      footer={footerButtons || footerBts}
     >
       <Text className=' text-subtitle mt-32 text-center'>{content}</Text>
     </Modal>
