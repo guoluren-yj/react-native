@@ -5,7 +5,13 @@ import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, formatValueToSchema } from '@/utils/schema';
+import {
+  blockToSchema,
+  filterEmptyBlock,
+  formatSchemaToValue,
+  formatValueToSchema,
+  getApiFieldByBlockCode
+} from '@/utils/schema';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { queryDetail, saveOrUpdate } from '@/services/clue';
@@ -19,6 +25,13 @@ type PageProps = {
   /** 编辑时入参 */
   detailId?: string;
 };
+
+/** 创建区块 */
+const CREATE_BLOCK = '1101000,1102000,1104000';
+/** 编辑区块 */
+const EDIT_BLOCK = '1101000,1102000';
+/** 固定字段 */
+const FIXED_FIELD = ['1104000,isCreateLastFollow', '1104000,notifyPersons'];
 
 const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
@@ -47,15 +60,12 @@ const Page: React.FC = () => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryDetail({ id: detailId });
-      const result = res?.data?.extra ?? {};
-      const newValue = formatValueToSchema(
-        schemaConfig,
-        {
-          '1101000': result.leadsInfo ?? {},
-          '1102000': result.contactsInfo ?? {}
-        },
-        fullDict
-      );
+      const result: any = res?.data?.extra ?? {};
+      const values: any = {};
+      EDIT_BLOCK.split(',').forEach((item) => {
+        values[item] = result[getApiFieldByBlockCode(item)] ?? {};
+      });
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
       setFormValue(newValue);
     } catch (error) {
       console.info(error);
@@ -69,7 +79,7 @@ const Page: React.FC = () => {
     try {
       const res = await queryTenantFieldsByBlock({
         moduleCode: 1100000,
-        blockCode: detailId ? '1101000,1102000,1104000' : '1101000,1102000',
+        blockCode: detailId ? EDIT_BLOCK : CREATE_BLOCK,
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1
@@ -129,7 +139,7 @@ const Page: React.FC = () => {
             }) ?? [];
 
         newSchema.push({
-          name: 'follow',
+          name: 1104000,
           title: '跟进任务',
           'x-decorator': 'FormItem',
           'x-component': 'FormGrid',
@@ -138,26 +148,28 @@ const Page: React.FC = () => {
               name: 'isCreateLastFollow',
               title: '创建下次跟进任务',
               'x-decorator': 'FormItem',
-              'x-decorator-props': {},
-              'x-component': 'Switch',
-              'x-component-props': {}
+              'x-component': 'Switch'
             },
             ...taskSchema,
             {
-              name: 'notifyPersons',
+              name: '1104000,notifyPersons',
               title: '通知人员',
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
               'x-component': 'Select.Multi',
               'x-component-props': {
+                metaType: 'url',
+                metaValue: '/employee/pages',
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择',
                   url: '/employee/pages',
                   pageUrl: '/pages/common/select-personnel/index',
-                  name: 'notifyPersons'
-                }
+                  name: '1104000,notifyPersons'
+                },
+                labelName: 'notifyPersonName',
+                valueName: 'notifyPersonId'
               },
               'x-reactions': {
                 dependencies: {
@@ -187,66 +199,7 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
-      const fixedField = ['isCreateLastFollow', 'notifyPersons'];
-      const leadsInfoExtJson: any = [];
-      const contactsInfoExtJson: any = [];
-      const followTaskInfoExtJson: any = [];
-      schema.forEach((item) => {
-        if (item.blockCode === 1101000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          leadsInfoExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
-        }
-        if (item.blockCode === 1102000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          contactsInfoExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
-        }
-        if (item.blockCode === 1103000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          followTaskInfoExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
-        }
-      });
-
-      const params = {
-        leadsInfo: {
-          id: detailId,
-          companyName: result['1101000,company_name'] || '',
-          source: result['1101000,source']?.[0]?.dataKey,
-          status: result['1101000,status']?.[0]?.dataKey,
-          extJson: JSON.stringify(leadsInfoExtJson)
-        },
-        contactsInfo: {
-          name: result['1102000,name'] || '',
-          roleType: result['1102000,role_type']?.[0]?.dataKey,
-          phone: result['1102000,phone'] || '',
-          email: result['1102000,email'] || '',
-          extJson: JSON.stringify(contactsInfoExtJson)
-        },
-        followTaskInfo: {}
-      };
-
-      if (result['isCreateLastFollow'] && !detailId) {
-        params.followTaskInfo = {
-          followContent: result['1104000,task_content'] || '',
-          followTime: result['1104000,follow_time'] || '',
-          followUpId: result['1104000,follow_up']?.[0]?.dataKey,
-          followUpName: result['1104000,follow_up']?.[0]?.dataValue,
-          isCreateLastFollow: result['isCreateLastFollow'] ? 1 : 0,
-          notifyPersons: result['notifyPersons']?.map((item: any) => {
-            return {
-              notifyPersonId: item.dataKey || '',
-              notifyPersonName: item.dataValue || ''
-            };
-          }),
-          extJson: JSON.stringify(followTaskInfoExtJson)
-        };
-      }
-
+      const params = formatSchemaToValue(schema, result, FIXED_FIELD);
       await saveOrUpdate(params);
       Taro.showToast({
         title: '保存成功',

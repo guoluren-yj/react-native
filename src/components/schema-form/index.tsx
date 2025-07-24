@@ -223,7 +223,8 @@ const Component: React.FC<ComponentProps> = (props) => {
                   borderBottomColor: mergeTheme.colorWhite
                 }
               }}
-              shouldUpdate={(prevValues, curValues) => prevValues[schemaRow.name] !== curValues[schemaRow.name]}
+              // shouldUpdate={(prevValues, curValues) => prevValues[schemaRow.name] !== curValues[schemaRow.name]}
+              shouldUpdate
             >
               {() => (
                 <Form.Item
