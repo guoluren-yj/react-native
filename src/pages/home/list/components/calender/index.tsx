@@ -8,7 +8,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import { useSelector } from 'react-redux';
 
+import { getTenantId } from '@/utils/auth';
 import { currentDateToUTC, formatToDate, getUtcTime } from '@/utils/date-util';
+import { StorageKeys, getStorage } from '@/utils/storage';
 
 import { queryTaskCalendarByHomePage } from '@/services/home';
 
@@ -73,8 +75,14 @@ const Calender = (props: TProps) => {
   const [tipDays, setTipDays] = useState<any>({});
 
   useDidShow(() => {
-    getTaskCalenda(INITIAL_DATE);
+    checkLogin();
   });
+
+  const checkLogin = async () => {
+    if (getTenantId()) {
+      getTaskCalenda(INITIAL_DATE);
+    }
+  };
 
   useEffect(() => {
     setWeekList(getCurrentWeekDates(selected));

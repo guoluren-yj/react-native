@@ -39,7 +39,7 @@ declare namespace API {
 
     type SaveOrUpdateReq = Partial<{
       leadsInfo: Partial<{
-        id: number;
+        id: string;
         companyName: string;
         source: number;
         status: number;

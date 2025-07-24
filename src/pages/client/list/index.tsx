@@ -47,8 +47,6 @@ const Page: React.FC = () => {
   /** 格式化参数 */
   const formatParams = (result: any) => {
     const { values, schema } = result;
-    //  const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
-
     const extJson: any = [];
     let lastFollowTimeStart;
     let lastFollowTimeEnd;
@@ -58,7 +56,8 @@ const Page: React.FC = () => {
     }
     const params: any = {
       customerClass: getFil(values.customerClass),
-      source: getFil(values['1201000,source']),
+      status: getFil(values.status),
+      stage: getFil(values['1201000,stage']),
       starRating: getFil(values['1201000,starRating']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
@@ -129,10 +128,6 @@ const Page: React.FC = () => {
     }
     cluePageChange(nextPage);
   };
-
-  useDidShow(() => {
-    clientReload(1, 25);
-  });
 
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>

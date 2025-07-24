@@ -160,6 +160,10 @@ const formatComponent = (
     if ([20, 25].includes(item.fieldType) && data['x-component-props'].metaType === 'url') {
       data['x-component'] = item.fieldType === 20 ? 'Select.Single' : 'Select.Multi';
     }
+
+    if ([20].includes(item.fieldType) && data['x-component-props'].metaType === 'enum') {
+      data['x-component'] = 'Checkbox.Tag.Multi';
+    }
   }
 
   // <================ 详情 =================>

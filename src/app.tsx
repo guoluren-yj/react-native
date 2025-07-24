@@ -24,6 +24,7 @@ initLanguage();
 initDateUtil();
 
 const App = (props: PropsWithChildren) => {
+  const [initApp, setInitApp] = useState(false);
   /** 初始化App配置 */
   const initAppConfig = () => {};
 
@@ -49,11 +50,14 @@ const App = (props: PropsWithChildren) => {
 
   /** 应用启动 */
   useLaunch(() => {
-    initAuth(() => {
-      initDictionary();
-      initAreaDictionary();
-      initQueryConfig();
-      openWs(getStr);
+    initAuth((isAuth: boolean) => {
+      if (isAuth) {
+        initDictionary();
+        initAreaDictionary();
+        initQueryConfig();
+        openWs(getStr);
+      }
+      setInitApp(true);
     });
     initUserInfo();
     console.info('<==== app launched ====>');
@@ -62,8 +66,7 @@ const App = (props: PropsWithChildren) => {
     <Provider store={store}>
       {/* 多语言、主题配置 */}
       <AntdProvider locale={store.getState()?.locale.language} theme={mergeTheme}>
-        {props.children}
-
+        {initApp ? props.children : null}
         {/* 全局弹框选择 */}
         <Trigger />
       </AntdProvider>

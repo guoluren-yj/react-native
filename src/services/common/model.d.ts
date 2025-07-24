@@ -85,11 +85,11 @@ declare namespace API {
 
     /** 表单配置 */
     type SchemaConfig = {
-      /** 字段名 */
+      /** 区块/字段 code */
       name: string | number;
-      /** 数据类型 'Array<string | number>' */
+      /** 区块/字段 数据类型 'Array<string | number>' */
       type?: string;
-      /** 字段标题 */
+      /** 区块/字段 名 */
       title?: string;
       /** 表单item */
       'x-decorator': 'FormItem';

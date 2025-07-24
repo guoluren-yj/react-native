@@ -10,8 +10,6 @@ import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
 import AreaPicker from '@/components/area-picker';
-import CheckboxTag from '@/components/checkbox-tag';
-import DatePickerRange from '@/components/date-picker-range';
 import InputDuplicate from '@/components/input-duplicate';
 import InputTextarea from '@/components/input-textarea';
 import SelectTag from '@/components/select-tag';
@@ -224,7 +222,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                   borderBottomColor: mergeTheme.colorWhite
                 }
               }}
-              shouldUpdate
+              shouldUpdate={(prevValues, curValues) => prevValues[schemaRow.name] !== curValues[schemaRow.name]}
             >
               {() => (
                 <Form.Item
