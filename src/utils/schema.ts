@@ -361,13 +361,15 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
       if (configMap[fieldSchema.name]?.['x-component-props']?.metaType === 'url') {
         const labelName = configMap[fieldSchema.name]?.['x-component-props']?.labelName ?? 'personName';
         const valueName = configMap[fieldSchema.name]?.['x-component-props']?.valueName ?? 'personId';
-        formatValue =
+        const formatSelect =
           values[fieldSchema.name]?.map((valueItem: any) => {
             return {
               [labelName]: valueItem.dataValue ?? '',
               [valueName]: valueItem.dataKey ?? ''
             };
           }) ?? [];
+
+        formatValue = configMap[fieldSchema.name]?.['x-component']?.includes('Single') ? formatSelect[0] : formatSelect;
       }
 
       if (configMap[fieldSchema.name]?.['x-component'] === 'Switch') {
@@ -376,7 +378,9 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
 
       // 处理 基础字段 和 自定义字段 存放
       if (fieldSchema.isSystem || fixedField.includes(fieldSchema.name as string)) {
-        const camelFieldName = snakeToCamel(apiFieldName);
+        const camelFieldName = fixedField.includes(fieldSchema.name as string)
+          ? fieldSchema.name
+          : snakeToCamel(apiFieldName);
         newFieldValue[camelFieldName] = formatValue ?? null;
       } else {
         if (!fixedField.includes(fieldSchema.name as string)) {

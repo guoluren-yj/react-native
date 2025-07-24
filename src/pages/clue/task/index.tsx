@@ -132,9 +132,11 @@ const Page: React.FC = () => {
         followTaskInfo: {
           followContent: result['1104000,task_content'] || '',
           followTime: result['1104000,follow_time'] || '',
-          followUpId: result['1104000,follow_up']?.[0]?.dataKey,
-          followUpName: result['1104000,follow_up']?.[0]?.dataValue,
           isCreateLastFollow: 1,
+          followUp: {
+            personId: result['1104000,follow_up']?.[0]?.dataKey,
+            personName: result['1104000,follow_up']?.[0]?.dataValue
+          },
           notifyPersons: result['notifyPersons']?.map((item: any) => {
             return {
               notifyPersonId: item.dataKey || '',

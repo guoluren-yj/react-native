@@ -36,7 +36,9 @@ export default defineAppConfig({
     'pages/common/client-identity/index',
     'pages/client/list-filter/index',
     'pages/client/add-follow/index',
-    'pages/client/add-task/index'
+    'pages/client/add-task/index',
+    'pages/client/edit-bank-card/index',
+    'pages/client/edit-make-invoice/index'
   ],
   window: {
     backgroundTextStyle: 'light',

@@ -241,8 +241,10 @@ const Page: React.FC = () => {
         params.followTaskInfo = {
           followContent: result['1104000,task_content'] || '',
           followTime: result['1104000,follow_time'] || '',
-          followUpId: result['1104000,follow_up']?.[0]?.dataKey,
-          followUpName: result['1104000,follow_up']?.[0]?.dataValue,
+          followUp: {
+            personId: result['1104000,follow_up']?.[0]?.dataKey,
+            personName: result['1104000,follow_up']?.[0]?.dataValue
+          },
           isCreateLastFollow: result['isCreateLastFollow'] ? 1 : 0,
           notifyPersons: result['notifyPersons']?.map((item: any) => {
             return {

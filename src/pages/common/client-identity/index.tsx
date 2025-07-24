@@ -1,14 +1,18 @@
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { Button, Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
-import { FlatList, RefreshControl, ScrollView } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { iconSize } from '@/utils/const';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { get, post } from '@/utils/http';
 import { pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
+
+import { queryCurrentTenantIdentity } from '@/services/client';
 
 import CheckboxTag from '@/components/checkbox-tag';
 import FooterBtn from '@/components/footer-btn';
@@ -22,7 +26,12 @@ type listType = {
 };
 
 const Page: React.FC = () => {
+  const user = useSelector((state: RootState) => state.user.user);
+
+  const { statusBarHeight } = useWindowInfo();
   const [value, setValue] = useState<string>('');
+  const [currentTenant, setCurrentTenant] = useState<any>('');
+
   const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
   const [selectData, setSelectData] = useState<listType[]>([]);
   const [list, setList] = useState<listType[]>([]);
@@ -42,7 +51,27 @@ const Page: React.FC = () => {
     // 接口数据
     getList();
     // setList(paramsData);
+
+    getTenantDetail();
   }, [selectPageData]);
+
+  useEffect(() => {
+    getTenantDetail();
+  }, [list]);
+
+  const getTenantDetail = async () => {
+    try {
+      const res = (await queryCurrentTenantIdentity()) || [];
+      const str = res.data
+        ?.map((item: any) => {
+          return list.find((sub: any) => sub.dataKey == item);
+        })
+        ?.map((item: any) => item?.dataValue)
+        ?.join(',');
+      console.log(str);
+      setCurrentTenant(str);
+    } catch (error) {}
+  };
 
   function renameKeys(data: any[]) {
     return data.map((item) => {
@@ -85,7 +114,7 @@ const Page: React.FC = () => {
   };
 
   return (
-    <View className={`${styles['page']} flex`}>
+    <View className={`${styles['page']} flex`} style={{ paddingTop: statusBarHeight }}>
       <View className={`${styles['page__header']} line-bottom`}>
         <View
           onClick={() => {
@@ -103,11 +132,11 @@ const Page: React.FC = () => {
       <View className={`${styles['page__container']} flex`}>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>当前所属公司：</Text>
-          <Text className='text-subtitle flex-1'>-</Text>
+          <Text className='text-subtitle flex-1'>{user?.companyInfo?.name}</Text>
         </View>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>服务客户身份：</Text>
-          <Text className='text-subtitle flex-1'>-</Text>
+          <Text className='text-subtitle flex-1'>{currentTenant || '-'}</Text>
         </View>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>请选择客户的实际身份（可多选），不在本公司服务范围则无法成为客户。</Text>
