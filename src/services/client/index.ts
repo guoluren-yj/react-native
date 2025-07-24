@@ -122,7 +122,17 @@ export const editCustomerContact = (data?: { id: string }) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantContacts/editCustomerContact/${data?.id}`, data);
 };
 
-/** 客户-编辑联系人 */
+/** 客户 */
 export const queryCurrentTenantIdentity = () => {
   return get<API.Client.SaveOrUpdateRes>(`/tenantIdentity/queryCurrentTenantIdentity`, {});
+};
+
+/** 客户-编辑或保存银行卡 */
+export const saveOrUpdateTenantCustomerBank = (data?: API.Client.QueryDetailReq) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomerBank/saveOrUpdateTenantCustomerBank`, data);
+};
+
+/** 客户-编辑或保存开票信息 */
+export const saveOrUpdateTenantCustomerInvoiceConfig = (data?: API.Client.QueryDetailReq) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomerInvoiceConfig/saveOrUpdateTenantCustomerInvoiceConfig`, data);
 };

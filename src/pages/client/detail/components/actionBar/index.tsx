@@ -303,6 +303,20 @@ const Page: React.FC<PageProps> = (props) => {
         url: `/pages/client/contact/add/index?tenantCustomerId=${detail?.id}`
       });
     }
+
+    if (type === 'editBankCard') {
+      setModalOpertionVisible(false);
+      Taro.navigateTo({
+        url: `/pages/client/edit-bank-card/index?id=${detail?.id}&tenantCustomerId=${detail?.id}`
+      });
+    }
+
+    if (type === 'editInvoice') {
+      setModalOpertionVisible(false);
+      Taro.navigateTo({
+        url: `/pages/client/edit-make-invoice/index?id=${detail?.id}&tenantCustomerId=${detail?.id}`
+      });
+    }
   };
 
   const Arr = [
