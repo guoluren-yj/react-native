@@ -26,20 +26,15 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { schema, onChange } = props;
+  const { defaultValue, schema, onChange } = props;
 
   const [form] = Form.useForm();
 
-  const [value, setValue] = usePropsValue({
-    // value: props.value,
-    defaultValue: props.defaultValue || {}
-  });
-
   useEffect(() => {
-    if (props.defaultValue) {
-      form.setFieldsValue(props.defaultValue);
+    if (defaultValue) {
+      form.setFieldsValue(defaultValue);
     }
-  }, [props.defaultValue]);
+  }, [defaultValue]);
 
   /** 提交 */
   const handleSubmit = async () => {

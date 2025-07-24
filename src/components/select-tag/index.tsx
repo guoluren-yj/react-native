@@ -152,49 +152,50 @@ const Component: React.FC<ComponentProps> = (props) => {
       ) : (
         <ScrollView className={styles['component__value']} scrollLeft={scrollLeft} scrollX scrollWithAnimation>
           <View className={`${textAlign === 'right' ? styles['component__value-wrapper--right'] : ''}`}>
-            {value?.map((item) => {
-              return (
-                <View
-                  className={`${textAlign ? styles['component__value--right'] : ''} mr-10`}
-                  key={item[fieldName.valueName]}
-                >
-                  <Tag
-                    small
-                    styles={{
-                      normalText: {
-                        color: mergeTheme.colorGray12,
-                        fontSize: pxTransformNumber(28)
-                      },
-                      wrapSmall: {
-                        height: pxTransformNumber(64),
-                        borderColor: mergeTheme.colorGray5,
-                        borderRadius: pxTransformNumber(8),
-                        paddingLeft: pxTransformNumber(20),
-                        paddingRight: pxTransformNumber(0)
-                      }
-                    }}
-                    {...uiProps}
+            {Array.isArray(value) &&
+              value?.map((item) => {
+                return (
+                  <View
+                    className={`${textAlign ? styles['component__value--right'] : ''} mr-10`}
+                    key={item[fieldName.valueName]}
                   >
-                    <Text className='text-subtitle'>
-                      {selectMode !== 'areaPicker' ? item[fieldName.keyName] : parseArea(item)}{' '}
-                    </Text>
-                    <View
-                      className={styles['component__icon']}
-                      onClick={(e) => {
-                        e.stopPropagation?.();
-                        setValue((prev) => {
-                          const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
-                          onChange?.([...newValue]);
-                          return newValue;
-                        });
+                    <Tag
+                      small
+                      styles={{
+                        normalText: {
+                          color: mergeTheme.colorGray12,
+                          fontSize: pxTransformNumber(28)
+                        },
+                        wrapSmall: {
+                          height: pxTransformNumber(64),
+                          borderColor: mergeTheme.colorGray5,
+                          borderRadius: pxTransformNumber(8),
+                          paddingLeft: pxTransformNumber(20),
+                          paddingRight: pxTransformNumber(0)
+                        }
                       }}
+                      {...uiProps}
                     >
-                      <Icon className='ml-20 fs-20' name='close' />
-                    </View>
-                  </Tag>
-                </View>
-              );
-            })}
+                      <Text className='text-subtitle'>
+                        {selectMode !== 'areaPicker' ? item[fieldName.keyName] : parseArea(item)}{' '}
+                      </Text>
+                      <View
+                        className={styles['component__icon']}
+                        onClick={(e) => {
+                          e.stopPropagation?.();
+                          setValue((prev) => {
+                            const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
+                            onChange?.([...newValue]);
+                            return newValue;
+                          });
+                        }}
+                      >
+                        <Icon className='ml-20 fs-20' name='close' />
+                      </View>
+                    </Tag>
+                  </View>
+                );
+              })}
           </View>
         </ScrollView>
       )}

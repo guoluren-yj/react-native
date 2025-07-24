@@ -101,7 +101,6 @@ const Page: React.FC = () => {
     const newValue: any = getData('clueFilter');
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));
-      console.log(copy.values, 'copycopyvaluesvalues');
       resetData('clueFilter');
       formRef.current.setFieldsValue(copy.values);
     }
@@ -109,7 +108,6 @@ const Page: React.FC = () => {
 
   /** 提交 */
   const handleSubmit = async (result: any) => {
-    console.log(result, 'resultresult');
     try {
       setData('clueFilter', {
         values: result,

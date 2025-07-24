@@ -29,9 +29,10 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (schemaRow['x-component']?.includes('Dict') && !formComponent) {
       const isMulti = schemaRow['x-component']?.includes('Multi');
       if (isMulti) {
-        formComponent = schemaValue[schemaRow.name]?.splti(',')?.((item: any) => {
-          return getTextByDict(fullDict[schemaRow['x-component-props']?.metaValue], `${item}`);
-        });
+        formComponent =
+          `${schemaValue[schemaRow.name]}`?.split(',')?.map((item: any, index) => {
+            return `${getTextByDict(fullDict[schemaRow['x-component-props']?.metaValue], `${item}`)}${index > 1 ? ',' : ''}`;
+          }) ?? '-';
       } else {
         formComponent = getTextByDict(
           fullDict[schemaRow['x-component-props']?.metaValue],
@@ -43,16 +44,17 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (schemaRow['x-component']?.includes('Select') && !formComponent) {
       const isMulti = schemaRow['x-component']?.includes('Multi');
       if (isMulti) {
-        formComponent = schemaValue[schemaRow.name]?.map((item: any) => {
-          return item[schemaRow['x-component-props']?.keyName ?? 'dataKey'];
-        });
+        formComponent =
+          schemaValue[schemaRow.name]?.map((item: any) => {
+            return item[schemaRow['x-component-props']?.keyName ?? 'dataKey'];
+          }) ?? '-';
       } else {
-        formComponent = schemaValue[schemaRow.name];
+        formComponent = schemaValue[schemaRow.name] ?? '-';
       }
     }
 
     if (schemaRow['x-component']?.includes('Input') && !formComponent) {
-      formComponent = schemaValue[schemaRow.name] || '-';
+      formComponent = schemaValue[schemaRow.name] ?? '-';
     }
 
     if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {

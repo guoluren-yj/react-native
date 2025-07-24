@@ -247,6 +247,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     if (type === 'clue_edit') {
+      setMoreVisible(false);
       Taro.navigateTo({
         url: `/pages/clue/add/index?detailId=${detail.id}`
       });

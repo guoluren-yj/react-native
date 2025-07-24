@@ -88,6 +88,8 @@ declare namespace API {
       isTransform: number;
       bizId: number;
       tenantCustomerId: number;
+      contactsInfo: any;
+      leadsInfo: any;
     }>;
 
     type QueryDetailReq = Partial<{

@@ -1,12 +1,13 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import { tenantLeadsList } from '@/services/client';
 
@@ -20,6 +21,54 @@ const Page: React.FC = () => {
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
+  const currentFilter = useRef();
+
+  useDidShow(() => {
+    const newValue: any = getData('clientFilter');
+    if (newValue) {
+      const copy = JSON.parse(JSON.stringify(newValue));
+      currentFilter.current = copy;
+      clientFilterChange(formatParams(copy));
+      resetData('clientFilter');
+    }
+  });
+
+  const getFil = (item: any[]) => {
+    let newItem;
+    if (item) {
+      newItem = item?.join(',');
+      if (item.length === 1) {
+        newItem = item[0] === '-1' ? undefined : newItem;
+      }
+    }
+    return newItem;
+  };
+
+  /** 格式化参数 */
+  const formatParams = (result: any) => {
+    const { values, schema } = result;
+    //  const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
+
+    const extJson: any = [];
+    let lastFollowTimeStart;
+    let lastFollowTimeEnd;
+    if (values.lastFollow) {
+      lastFollowTimeStart = values.lastFollow[0];
+      lastFollowTimeEnd = values.lastFollow[1];
+    }
+    const params: any = {
+      customerClass: getFil(values.customerClass),
+      source: getFil(values['1201000,source']),
+      starRating: getFil(values['1201000,starRating']),
+      searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
+      groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
+      lastFollowTimeStart,
+      lastFollowTimeEnd,
+      extJson: JSON.stringify(extJson)
+    };
+
+    return params;
+  };
 
   /** 加载客户列表 */
   const loadClueList = async (params: any) => {
@@ -49,6 +98,7 @@ const Page: React.FC = () => {
   const {
     loading: clientLoading,
     tableData: clientData,
+    onFilterChange: clientFilterChange,
     pagination: clientPagination,
     onReload: clientReload,
     onPageChange: cluePageChange,
@@ -101,6 +151,7 @@ const Page: React.FC = () => {
         <View
           className='h-full flex flex-row items-center'
           onClick={() => {
+            setData('clientFilter', currentFilter.current);
             Taro.navigateTo({ url: '/pages/client/list-filter/index' });
           }}
         >

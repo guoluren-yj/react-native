@@ -1,24 +1,67 @@
+import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
-import React, { useState } from 'react';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
+import { blockToSchema, filterEmptyBlock, formatValueToSchema } from '@/utils/schema';
 import { getData, resetData, setData } from '@/utils/transform';
 
-import { saveOrUpdate } from '@/services/clue';
+import { queryDetail, saveOrUpdate } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
 
 import styles from './index.module.scss';
 
+type PageProps = {
+  detailId?: string;
+};
+
 const Page: React.FC = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
+  const pageRouter = useRouter<PageProps>();
+  const { detailId = '' } = pageRouter.params;
+
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const [formValue, setFormValue] = useState<any>({});
 
   useLoad(() => {
     getSchemaConfig();
   });
+
+  useEffect(() => {
+    if (detailId && schema && fullDict) {
+      Taro.setNavigationBarTitle({
+        title: '编辑线索'
+      });
+      loadDetail(schema);
+    }
+  }, [schema, detailId, fullDict]);
+
+  /** 加载详情 */
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryDetail({ id: detailId });
+      const result = res?.data?.extra ?? {};
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1101000': result.leadsInfo ?? {},
+          '1102000': result.contactsInfo ?? {}
+        },
+        fullDict
+      );
+      setFormValue(newValue);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -123,7 +166,6 @@ const Page: React.FC = () => {
           }
         ]
       });
-
       setSchema(newSchema);
     } catch (error) {
       console.info(error);
@@ -133,7 +175,6 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
-      const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
       const fixedField = ['isCreateLastFollow', 'notifyPersons'];
       const leadsInfoExtJson: any = [];
       const contactsInfoExtJson: any = [];
@@ -207,7 +248,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

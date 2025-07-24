@@ -14,6 +14,7 @@ import { queryTaskRecord } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
+import Empty from '@/components/empty';
 import MissionCard from '@/pages/client/detail/components/mission-log/mission-card';
 
 import styles from './index.module.scss';
@@ -98,32 +99,34 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={`${styles['component']}`}>
-      {schema.map?.((schemaItem: any) => {
-        return (
-          <View key={schemaItem.name}>
-            <CardTitle text={schemaItem.title} noPt />
-            {recordData?.map((item) => {
-              return (
-                <View className='mb-10' key={item.id}>
-                  <MissionCard
-                    schemaValue={{
-                      task_status: item.taskStatus,
-                      task_content: item.taskContent,
-                      follow_time: item.followTime ? formatToMinute(item.followTime) : '',
-                      create_name: item.principalName
-                    }}
-                    onClick={() => {
-                      Taro.navigateTo({
-                        url: `/pages/common/mission-log-detail/index?bizType=1&id=${detailId}`
-                      });
-                    }}
-                  />
-                </View>
-              );
-            })}
-          </View>
-        );
-      })}
+      {recordData?.length === 0 && !recordLoading && <Empty />}
+      {!!recordData?.length &&
+        schema.map?.((schemaItem: any) => {
+          return (
+            <View key={schemaItem.name}>
+              <CardTitle text={schemaItem.title} noPt />
+              {recordData?.map((item) => {
+                return (
+                  <View className='mb-10' key={item.id}>
+                    <MissionCard
+                      schemaValue={{
+                        task_status: item.taskStatus,
+                        task_content: item.taskContent,
+                        follow_time: item.followTime ? formatToMinute(item.followTime) : '',
+                        create_name: item.principalName
+                      }}
+                      onClick={() => {
+                        Taro.navigateTo({
+                          url: `/pages/common/mission-log-detail/index?bizType=1&id=${item.id}`
+                        });
+                      }}
+                    />
+                  </View>
+                );
+              })}
+            </View>
+          );
+        })}
     </View>
   );
 };
