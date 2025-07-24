@@ -251,9 +251,9 @@ const Page: React.FC = () => {
                     >
                       {item.dataValue}
                     </Text>
-                    {/* {idx === 0 && (
+                    {item.isPrimary == 1 && (
                       <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
-                    )} */}
+                    )}
                   </View>
                   {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.colorBrand6} />}
                 </View>

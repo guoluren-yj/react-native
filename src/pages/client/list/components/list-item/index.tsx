@@ -102,16 +102,8 @@ export default (props: { search?: Boolean; row?: any }) => {
               size='small'
               type='ghost'
               onPress={() => {
-                const { id, companyName } = row;
-                const params = {
-                  sysIdentityConfigIds: [
-                    {
-                      dataKey: id,
-                      dataValue: companyName
-                    }
-                  ]
-                };
-                Taro.navigateTo({ url: `/pages/client/add-task/index?defaultValue=${JSON.stringify(params)}` });
+                const { id } = row;
+                Taro.navigateTo({ url: `/pages/client/add-task/index?id=${id}` });
               }}
             >
               <View className='flex flex-row'>

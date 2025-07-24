@@ -13,11 +13,11 @@ import SchemaForm from '@/components/schema-form';
 import styles from './index.module.scss';
 
 type PageProps = {
-  defaultValue: any;
+  id: string;
 };
 const Page: React.FC<PageProps> = () => {
   const pageRouter = useRouter<PageProps>();
-  const { defaultValue } = pageRouter.params;
+  const { id } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
   useLoad(() => {
@@ -50,76 +50,80 @@ const Page: React.FC<PageProps> = () => {
             return schemaItem;
           }) ?? [];
 
+      const feildArr: any = [
+        {
+          name: 'taskFollowUserId',
+          title: '跟进人员',
+          type: 'Array<string | number>',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Select.Single',
+          'x-component-props': {
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择',
+              url: '/employee/pages',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: 'taskFollowUserId'
+            }
+          },
+          'x-validator': [],
+          'x-index': 2
+        },
+        {
+          name: 'notifyUserList',
+          title: '通知人员',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+          'x-component': 'Select.Multi',
+          'x-component-props': {
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择',
+              url: '/employee/pages',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: 'notifyUserList'
+            }
+          },
+          'x-validator': [],
+          'x-index': 2
+        }
+      ];
+
+      if (!id) {
+        feildArr.push({
+          name: 'sysIdentityConfigIds',
+          title: '关联业务',
+          type: 'Array<string | number>',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Select.Single',
+          'x-component-props': {
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择客户',
+              url: '/tenantCustomer/queryTenantCustomerPage',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: 'sysIdentityConfigIds',
+              customHost: 'Local',
+              customService: 'Crm'
+            }
+          },
+          'x-validator': [],
+          'x-index': 2
+        });
+      }
+
       newSchema.push({
         name: 'follow',
         title: '跟进任务',
         type: 'void',
         'x-decorator': 'FormItem',
         'x-component': 'FormGrid',
-        properties: [
-          ...taskSchema,
-          {
-            name: 'taskFollowUserId',
-            title: '跟进人员',
-            type: 'Array<string | number>',
-            'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
-            'x-component': 'Select.Single',
-            'x-component-props': {
-              placeholder: '请选择',
-              selectMode: 'jump',
-              selectConfig: {
-                title: '选择',
-                url: '/employee/pages',
-                pageUrl: '/pages/common/select-personnel/index',
-                name: 'taskFollowUserId'
-              }
-            },
-            'x-validator': [],
-            'x-index': 2
-          },
-          {
-            name: 'notifyUserList',
-            title: '通知人员',
-            'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
-            'x-component': 'Select.Multi',
-            'x-component-props': {
-              placeholder: '请选择',
-              selectMode: 'jump',
-              selectConfig: {
-                title: '选择',
-                url: '/employee/pages',
-                pageUrl: '/pages/common/select-personnel/index',
-                name: 'notifyUserList'
-              }
-            },
-            'x-validator': [],
-            'x-index': 2
-          },
-          {
-            name: 'sysIdentityConfigIds',
-            title: '关联业务',
-            type: 'Array<string | number>',
-            'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
-            'x-component': 'Select.Single',
-            'x-component-props': {
-              placeholder: '请选择',
-              selectMode: 'jump',
-              selectConfig: {
-                title: '选择客户',
-                url: '/tenantCustomer/queryTenantCustomerPage',
-                pageUrl: '/pages/common/select-personnel/index',
-                name: 'sysIdentityConfigIds',
-                customHost: 'Local',
-                customService: 'Crm'
-              }
-            },
-            'x-validator': [],
-            'x-index': 2
-          }
-        ]
+        properties: [...taskSchema, ...feildArr]
       });
       setSchema(newSchema);
     } catch (error) {
@@ -141,7 +145,7 @@ const Page: React.FC<PageProps> = () => {
       console.log('result===>', result);
 
       const params = {
-        tenantCustomerId: result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey,
+        tenantCustomerId: (result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey) || id,
         taskContent: result['1209000,task_content'] || '',
         followTime: result['1209000,follow_time'] || '',
         taskFollowUserId: result['taskFollowUserId'] && result['taskFollowUserId'][0]?.dataKey,
@@ -155,17 +159,19 @@ const Page: React.FC<PageProps> = () => {
         extJson: '{}'
       };
       console.log('params===>', params);
-      const res = await addTenantCustomerTask(params);
-      console.log('res', res);
+      await addTenantCustomerTask(params);
       Taro.showToast({
         title: '新建任务成功',
         icon: 'none',
-        duration: 2000
+        mask: true,
+        duration: 1500
       });
 
-      Taro.navigateBack({
-        delta: 1
-      });
+      setTimeout(() => {
+        Taro.navigateBack({
+          delta: 1
+        });
+      }, 1500);
     } catch (error) {
       console.info(error);
     }
@@ -173,11 +179,7 @@ const Page: React.FC<PageProps> = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm
-        defaultValue={{ isCreateLastFollow: false, ...(defaultValue ? JSON.parse(defaultValue) : {}) }}
-        schema={schema}
-        onChange={handleSubmit}
-      ></SchemaForm>
+      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };
