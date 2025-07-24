@@ -141,7 +141,7 @@ const Page: React.FC<PageProps> = (props) => {
         ]
       };
       setModalOpertionVisible(false);
-      Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}` });
+      Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}` });
     }
 
     if (type === 'task') {

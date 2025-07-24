@@ -89,7 +89,7 @@ export default (props: Props) => {
                 }
               ]
             };
-            Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}` });
+            Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}` });
           }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
