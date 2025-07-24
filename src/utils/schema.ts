@@ -361,13 +361,15 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
       if (configMap[fieldSchema.name]?.['x-component-props']?.metaType === 'url') {
         const labelName = configMap[fieldSchema.name]?.['x-component-props']?.labelName ?? 'personName';
         const valueName = configMap[fieldSchema.name]?.['x-component-props']?.valueName ?? 'personId';
-        formatValue =
+        const formatSelect =
           values[fieldSchema.name]?.map((valueItem: any) => {
             return {
               [labelName]: valueItem.dataValue ?? '',
               [valueName]: valueItem.dataKey ?? ''
             };
           }) ?? [];
+
+        formatValue = configMap[fieldSchema.name]?.['x-component']?.includes('Single') ? formatSelect[0] : formatSelect;
       }
 
       if (configMap[fieldSchema.name]?.['x-component'] === 'Switch') {

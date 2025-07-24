@@ -190,6 +190,16 @@ const Page: React.FC = () => {
         });
       }
 
+      newSchema?.forEach((item) => {
+        item.properties?.forEach((sub) => {
+          if (detailId && sub.name === '1101000,company_name' && sub['x-component-props']) {
+            sub['x-component-props'].reqParams = {
+              leadsId: detailId
+            };
+          }
+        });
+      });
+
       setSchema(newSchema);
     } catch (error) {
       console.info(error);
@@ -200,6 +210,9 @@ const Page: React.FC = () => {
   const handleSubmit = async (result: any) => {
     try {
       const params = formatSchemaToValue(schema, result, FIXED_FIELD);
+      if (detailId && params?.leadsInfo) {
+        params.leadsInfo.id = detailId;
+      }
       await saveOrUpdate(params);
       Taro.showToast({
         title: '保存成功',
