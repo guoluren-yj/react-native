@@ -38,7 +38,6 @@ const Component: React.FC<ComponentProps> = (props) => {
   const handleSubmit = async () => {
     try {
       const res = await form.validateFields();
-      console.log('resres', res);
       if (res) {
         onChange?.(res);
       }

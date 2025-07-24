@@ -99,7 +99,12 @@ const Page: React.FC<PageProps> = () => {
                   resetFeildName: '1208000,contacts_id'
                 }
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择客户名称`
+                }
+              ],
               'x-index': 2
             },
             {
@@ -117,7 +122,12 @@ const Page: React.FC<PageProps> = () => {
 
                 selectConfig: {}
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择客户阶段`
+                }
+              ],
               'x-index': 2
             },
             {
@@ -125,7 +135,7 @@ const Page: React.FC<PageProps> = () => {
               title: '客户星级',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
+              'x-decorator-props': { required: false },
               'x-component': 'Select.Star',
               'x-component-props': {},
               'x-validator': [],
@@ -216,7 +226,12 @@ const Page: React.FC<PageProps> = () => {
                 name: 'taskFollowUserId'
               }
             },
-            'x-validator': [],
+            'x-validator': [
+              {
+                required: true,
+                message: `请选择跟进人员`
+              }
+            ],
             'x-index': 2,
             'x-reactions': {
               dependencies: {
@@ -249,7 +264,12 @@ const Page: React.FC<PageProps> = () => {
                 name: 'notifyUserList'
               }
             },
-            'x-validator': [],
+            'x-validator': [
+              {
+                required: true,
+                message: `请选择通知人员`
+              }
+            ],
             'x-index': 2,
             'x-reactions': {
               dependencies: {

@@ -121,3 +121,8 @@ export const addCustomerContact = (data?: { tenantCustomerId: string }) => {
 export const editCustomerContact = (data?: { id: string }) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantContacts/editCustomerContact/${data?.id}`, data);
 };
+
+/** 客户-编辑联系人 */
+export const queryCurrentTenantIdentity = () => {
+  return get<API.Client.SaveOrUpdateRes>(`/tenantIdentity/queryCurrentTenantIdentity`, {});
+};

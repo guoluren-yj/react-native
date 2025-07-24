@@ -71,7 +71,12 @@ const Page: React.FC<PageProps> = () => {
               name: 'taskFollowUserId'
             }
           },
-          'x-validator': [],
+          'x-validator': [
+            {
+              required: true,
+              message: `请选择跟进人员`
+            }
+          ],
           'x-index': 2
         },
         {
@@ -90,7 +95,12 @@ const Page: React.FC<PageProps> = () => {
               name: 'notifyUserList'
             }
           },
-          'x-validator': [],
+          'x-validator': [
+            {
+              required: true,
+              message: `请选择通知人员`
+            }
+          ],
           'x-index': 2
         }
       ];
