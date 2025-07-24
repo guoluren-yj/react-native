@@ -32,11 +32,10 @@ const Page: React.FC = () => {
 
   useLoad(() => {
     setDefaultValue({
-      '1101000,company_name': clientId != null ? [{ dataKey: clientId, dataValue: clientName }] : [],
-      '1101000,status':
-        clientStatus != null
-          ? [{ dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }]
-          : []
+      '1101000,company_name': clientId ? [{ dataKey: clientId, dataValue: clientName }] : [],
+      '1101000,status': clientStatus
+        ? [{ dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }]
+        : []
     });
     getSchemaConfig();
   });

@@ -29,7 +29,6 @@ const Page: React.FC = () => {
         isEnableBlock: 1,
         isEnable: 1,
         blockCode: '1201000'
-        // invertBlockCode: '1209000,1208000,1207000,1206000,1205000,1204000'// 反向过滤
       });
       const newSchema: API.Common.SchemaConfig[] = [
         {

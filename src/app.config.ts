@@ -4,8 +4,8 @@ export default defineAppConfig({
   /** 入口页面 */
   entryPagePath: 'pages/client/list/index',
   pages: [
-    'pages/client/list/index',
     'pages/clue/list/index',
+    'pages/client/list/index',
     'pages/home/list/index',
     'pages/home/list-filter/index',
     'pages/clue/add/index',
