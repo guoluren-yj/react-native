@@ -1,7 +1,7 @@
 import type { RootState } from '@/store';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, Picker, Text, View } from '@tarojs/components';
-import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import { Audio } from 'expo-av';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
@@ -92,6 +92,10 @@ const Page: React.FC<PageProps> = () => {
       setRefreshing(false);
     }, 1000);
   };
+
+  useDidShow(() => {
+    loadDetail();
+  });
 
   return (
     <View className={`${styles['page']} page-container`}>

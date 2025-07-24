@@ -145,17 +145,9 @@ const Page: React.FC<PageProps> = (props) => {
     }
 
     if (type === 'task') {
-      const { id, companyName } = detail;
-      const params = {
-        sysIdentityConfigIds: [
-          {
-            dataKey: id,
-            dataValue: companyName
-          }
-        ]
-      };
+      const { id } = detail;
       setModalOpertionVisible(false);
-      Taro.navigateTo({ url: `/pages/client/add-task/index?defaultValue=${JSON.stringify(params)}` });
+      Taro.navigateTo({ url: `/pages/client/add-task/index?id=${id || ''}` });
     }
 
     if (type === 'stage') {
