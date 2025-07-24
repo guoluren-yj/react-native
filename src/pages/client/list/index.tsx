@@ -25,12 +25,16 @@ const Page: React.FC = () => {
 
   useDidShow(() => {
     const newValue: any = getData('clientFilter');
+    console.log('newValue===>', newValue);
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));
       currentFilter.current = copy;
       clientFilterChange(formatParams(copy));
       resetData('clientFilter');
+      return;
     }
+
+    clientReload(1, 25);
   });
 
   const getFil = (item: any[]) => {
@@ -70,7 +74,7 @@ const Page: React.FC = () => {
   };
 
   /** 加载客户列表 */
-  const loadClueList = async (params: any) => {
+  const loadClientList = async (params: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await tenantLeadsList({ ...params });
@@ -100,10 +104,10 @@ const Page: React.FC = () => {
     onFilterChange: clientFilterChange,
     pagination: clientPagination,
     onReload: clientReload,
-    onPageChange: cluePageChange,
+    onPageChange: clientPageChange,
     onShowSizeChange: clientShowSizeChange
   } = useSearchTable({
-    service: loadClueList
+    service: loadClientList
   });
 
   /** 下拉刷新 */
@@ -114,7 +118,6 @@ const Page: React.FC = () => {
 
   /** 上拉加载 */
   const handleLoad = () => {
-    console.log('测试触发！！！123');
     if (clientLoading || clientPagination?.totalPages == 1) {
       return;
     }
@@ -126,7 +129,7 @@ const Page: React.FC = () => {
       });
       return;
     }
-    cluePageChange(nextPage);
+    clientPageChange(nextPage);
   };
 
   return (

@@ -105,7 +105,7 @@ const Home = () => {
 
   /** 上拉加载 */
   const handleLoad = () => {
-    if (loading || cluePagination?.totalPages == 1) {
+    if (loading || !cluePagination?.totalPages || cluePagination?.totalPages <= 1) {
       return;
     }
     const nextPage = (cluePagination.current ?? 0) + 1;

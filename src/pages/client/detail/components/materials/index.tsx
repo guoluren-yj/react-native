@@ -72,25 +72,25 @@ const Component: React.FC<Props> = (props) => {
           name: 'createTime',
           title: '创建时间',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'DatePicker.Time'
         },
         {
           name: 'updateTime',
           title: '更新时间',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'DatePicker.Time'
         },
         {
           name: 'lastFollowTime',
           title: '最后跟进时间',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'DatePicker.Time'
         },
         {
           name: 'nextFollowTime',
           title: '下次跟进时间',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'DatePicker.Time'
         }
       ]
     }

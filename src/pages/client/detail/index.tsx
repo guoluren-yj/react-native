@@ -62,8 +62,10 @@ const Page: React.FC<PageProps> = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryTenantCustomerBase({ id: detailId });
       setDetail(res?.data ?? null);
+      setRefreshing(false);
     } catch (error) {
       console.info(error);
+      setRefreshing(false);
     } finally {
       Taro.hideLoading();
       setRefreshing(false);
@@ -87,10 +89,7 @@ const Page: React.FC<PageProps> = () => {
 
   const onRefresh = async () => {
     setRefreshing(true);
-
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 1000);
+    loadDetail();
   };
 
   useDidShow(() => {
