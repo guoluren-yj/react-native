@@ -106,7 +106,7 @@ const Page: React.FC = () => {
     // 多选
     // 取原有数据比对，如果已经勾选了，则取消，反之勾选
     if (getCheck(data)) {
-      setSelectData(selectData.filter((item) => item.dataKey !== data.dataKey));
+      setSelectData(selectData.filter((item) => item.dataKey != data.dataKey));
     } else {
       setSelectData([...selectData, data]);
     }
@@ -114,14 +114,12 @@ const Page: React.FC = () => {
 
   // 查找当前数据是否选中
   const getCheck = (data: listType) => {
-    return selectData.find((item: listType) => item.dataKey === data.dataKey);
+    return selectData.find((item: listType) => item.dataKey == data.dataKey);
   };
 
   const goBack = () => {
     // 回到上一级
-    Taro.navigateBack({
-      delta: 1
-    });
+    Taro.navigateBack();
   };
 
   const handleScroll = (e: any) => {

@@ -340,8 +340,8 @@ const Page: React.FC = () => {
           provinceName: result['region'] && result['region'][0]?.label,
           cityId: result['region'] && result['region'][0]?.children[0]?.value,
           cityName: result['region'] && result['region'][0]?.children[0]?.label,
-          areaId: result['region'] && result['region'][0]?.children[0]?.children[0]?.value,
-          areaName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
+          districtId: result['region'] && result['region'][0]?.children[0]?.children[0]?.value,
+          districtName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
           extJson: '{}'
         },
         addCustomerTaskVo:
@@ -429,7 +429,7 @@ const Page: React.FC = () => {
         },
         fullDict
       );
-      setFormValue({
+      const values = {
         ...newValue,
         sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
           return {
@@ -448,8 +448,28 @@ const Page: React.FC = () => {
             dataKey: `${result?.customerAdditionalResp?.relatedCustomerId}`,
             dataValue: result?.customerAdditionalResp?.relatedCustomerName
           }
+        ],
+        region: [
+          {
+            children: [
+              {
+                children: [
+                  {
+                    label: result?.customerAdditionalResp?.districtName,
+                    value: result?.customerAdditionalResp?.districtId
+                  }
+                ],
+                label: result?.customerAdditionalResp?.cityName,
+                value: result?.customerAdditionalResp?.cityId
+              }
+            ],
+            label: result?.customerAdditionalResp?.provinceName,
+            value: result?.customerAdditionalResp?.provinceId
+          }
         ]
-      });
+      };
+      console.log(values);
+      setFormValue(values);
     } catch (error) {
       console.info(error);
     } finally {

@@ -1,6 +1,6 @@
 import { Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 
 import { pxTransformNumber } from '@/utils/tools';
@@ -51,7 +51,7 @@ type Props = {
   // 单选还是多选  -- 默认单选
   mode?: 'single' | 'multiple';
   // 默认选中数据  -- dataKey[]
-  defaultSelectData?: string[] | string;
+  defaultSelectData?: string[];
   // 顶部标题
   headerText?: string;
 };
@@ -78,7 +78,7 @@ const ModalPopup = (props: Props) => {
     // 默认选中
     if (Array.isArray(defaultSelectData) && mode === 'multiple') {
       const defaultSelectDataObj: any = defaultSelectData.map((dataKey: string) => {
-        const obj = list.find((item: listType) => item.dataKey === dataKey);
+        const obj = list.find((item: listType) => item.dataKey == dataKey);
         return {
           dataKey: obj?.dataKey,
           dataValue: obj?.dataValue,
@@ -86,9 +86,9 @@ const ModalPopup = (props: Props) => {
         };
       });
       setSelectData(defaultSelectDataObj);
-    } else if (typeof defaultSelectData === 'string' && mode === 'single') {
-      const defaultSelectDataObj: any = [defaultSelectData].map((dataKey: string) => {
-        const obj = list.find((item: listType) => item.dataKey === dataKey);
+    } else if (Array.isArray(defaultSelectData) && mode === 'single') {
+      const defaultSelectDataObj: any = defaultSelectData?.map((dataKey: string) => {
+        const obj = list.find((item: listType) => item.dataKey == dataKey);
         return {
           dataKey: obj?.dataKey,
           dataValue: obj?.dataValue,

@@ -114,11 +114,11 @@ const Page: React.FC = () => {
 
   /** 上拉加载 */
   const handleLoad = () => {
-    if (clientLoading) {
+    console.log('测试触发！！！123');
+    if (clientLoading || clientPagination?.totalPages == 1) {
       return;
     }
     const nextPage = (clientPagination.current ?? 0) + 1;
-    console.log('===>', nextPage, clientPagination);
     if (nextPage > (clientPagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',

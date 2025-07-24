@@ -201,6 +201,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       {/* 单列选择弹框 */}
       {modalVisible && (
         <ModalPopupSelect
+          defaultSelectData={Array.isArray(value) ? value.map((item) => item.dataKey) : []}
           list={fullDict[metaValue]}
           mode={isMultiple ? 'multiple' : 'single'}
           onConfirm={(data) => {
@@ -216,6 +217,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       {/* 树选择弹框 */}
       {treeModalVisible && (
         <ModalPopupOrganizationTreeSelect
+          defaultSelectData={Array.isArray(value) ? value.map((item) => item.dataKey) : []}
           mode={isMultiple ? 'multiple' : 'single'}
           onConfirm={(data) => {
             onChange?.([...data]);
@@ -231,6 +233,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       {treeAreaPickerModalVisible && (
         <AreaPicker
           onChange={(val) => {
+            console.log(val);
             onChange?.([...val]);
             setTreeAreaPickerModalVisible(false);
           }}
