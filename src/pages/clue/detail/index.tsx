@@ -1,7 +1,7 @@
 import type { RootState } from '@/store';
 import { Button, Icon, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
-import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -51,6 +51,13 @@ const Page: React.FC = () => {
 
   useLoad(() => {
     loadDetail();
+  });
+
+  useDidShow(() => {
+    if (getData('clueNeedRefresh')) {
+      onRefresh();
+      resetData('clueNeedRefresh');
+    }
   });
 
   const onRefresh = async () => {

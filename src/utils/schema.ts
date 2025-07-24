@@ -1,9 +1,17 @@
-import { camelToSnake, getTextByDict } from '@/utils/tools';
+import { camelToSnake, getTextByDict, snakeToCamel } from '@/utils/tools';
 import { validatorEmail, validatorPhone, validatorStringMinMax } from '@/utils/validate';
 
 type ComponentType = API.Common.SchemaConfig['x-component'];
 
-/** 筛选配置映射组件 */
+/** schema区块映射接口区块 */
+const SCHEMA_API_MAP: Recordable<string> = {
+  1101000: 'leadsInfo',
+  1102000: 'contactsInfo',
+  1103000: 'followRecord',
+  1104000: 'followTaskInfo'
+};
+
+/** 筛选 配置映射组件 */
 const FILTER_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   1: 'Input',
   5: 'Input.TextArea',
@@ -18,7 +26,7 @@ const FILTER_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   91: 'Input.Mail'
 };
 
-/** 新建/编辑表单配置映射组件 */
+/** 新建/编辑 配置映射组件 */
 const FORM_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   1: 'Input',
   5: 'Input.TextArea',
@@ -33,7 +41,7 @@ const FORM_CODE_COMPONENT_MAP: Recordable<ComponentType> = {
   91: 'Input.Mail'
 };
 
-/** 详情展示配置 */
+/** 详情 配置映射组件*/
 const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
   1: 'Input',
   2: 'Input',
@@ -320,4 +328,77 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
     });
   });
   return newValue;
+};
+
+/**
+ * 格式化Schema值为接口入参值
+ * @param schema 树结构的配置
+ * @param values 表单值
+ * @param fixedField 页面写死的固定配置(需要在自定义字段中过滤)
+ */
+export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: any, fixedField: string[] = []) => {
+  const configMap = getFieldSchemaMap(schema);
+  const newValue: any = {};
+  schema.forEach((item) => {
+    const newFieldValue: any = {};
+    const extJson: any = [];
+    item.properties?.forEach((fieldSchema) => {
+      const apiFieldName = (fieldSchema.name as string).replace(`${item.name},`, '');
+      let formatValue: any = values[fieldSchema.name];
+
+      // 处理 值数据转化
+
+      // 枚举选择
+      if (configMap[fieldSchema.name]?.['x-component-props']?.metaType === 'enum') {
+        formatValue = values[fieldSchema.name]
+          ?.map((valueItem: any) => {
+            return valueItem.dataKey ?? '';
+          })
+          ?.join(',');
+      }
+
+      // url选择
+      if (configMap[fieldSchema.name]?.['x-component-props']?.metaType === 'url') {
+        const labelName = configMap[fieldSchema.name]?.['x-component-props']?.labelName ?? 'personName';
+        const valueName = configMap[fieldSchema.name]?.['x-component-props']?.valueName ?? 'personId';
+        formatValue =
+          values[fieldSchema.name]?.map((valueItem: any) => {
+            return {
+              [labelName]: valueItem.dataValue ?? '',
+              [valueName]: valueItem.dataKey ?? ''
+            };
+          }) ?? [];
+      }
+
+      if (configMap[fieldSchema.name]?.['x-component'] === 'Switch') {
+        formatValue = values[fieldSchema.name] === true ? 1 : 0;
+      }
+
+      // 处理 基础字段 和 自定义字段 存放
+      if (fieldSchema.isSystem || fixedField.includes(fieldSchema.name as string)) {
+        const camelFieldName = snakeToCamel(apiFieldName);
+        newFieldValue[camelFieldName] = formatValue ?? null;
+      } else {
+        if (!fixedField.includes(fieldSchema.name as string)) {
+          extJson.push({
+            fieldCode: apiFieldName,
+            fieldValue: formatValue ?? null
+          });
+        }
+      }
+    });
+
+    newFieldValue.extJson = JSON.stringify(extJson);
+    newValue[getApiFieldByBlockCode(item.name)] = newFieldValue;
+  });
+
+  return newValue;
+};
+
+/** 通过区块code获取接口字段 */
+export const getApiFieldByBlockCode = (blockCode: number | string) => {
+  if (!blockCode) {
+    return '';
+  }
+  return SCHEMA_API_MAP[blockCode];
 };
