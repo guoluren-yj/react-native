@@ -23,6 +23,7 @@ type ComponentProps = {
   defaultValue?: ValueType;
   placeholder?: string;
   reqUrl?: string;
+  /** 查重字段 */
   reqField?: string;
   reqParams?: string;
   uiProps?: InputProps;
