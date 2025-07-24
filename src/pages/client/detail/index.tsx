@@ -117,10 +117,7 @@ const Page: React.FC<PageProps> = () => {
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
           <View className={`${styles['page__header-title']}`}>{detail?.companyName}</View>
-          <View className='flex flex-row'>
-            <Text className='text-line-1 fs-28 mr-10'></Text>
-            <Icon name='edit' color={mergeTheme.colorGray2} />
-          </View>
+          <View className='flex flex-row'></View>
         </View>
 
         {/* 客户信息卡片 */}

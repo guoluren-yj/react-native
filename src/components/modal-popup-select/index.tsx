@@ -165,6 +165,9 @@ const ModalPopup = (props: Props) => {
               className={`${styles['page__content__header__confirm']} fs-28`}
               style={{ opacity: mode === 'multiple' ? 1 : 0 }}
               onClick={() => {
+                if (mode !== 'multiple') {
+                  return;
+                }
                 if (selectData.length === 0) {
                   Taro.showToast({
                     icon: 'error',
