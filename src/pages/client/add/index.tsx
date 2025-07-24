@@ -74,7 +74,12 @@ const Page: React.FC = () => {
                   name: 'sysIdentityConfigIds'
                 }
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择客户身份`
+                }
+              ],
               'x-index': 2
             },
             {
@@ -94,7 +99,12 @@ const Page: React.FC = () => {
                   name: 'principalUserId'
                 }
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择归属人员`
+                }
+              ],
               'x-index': 3
             }
           ]
@@ -185,7 +195,12 @@ const Page: React.FC = () => {
                 valueName: 'value'
               }
             },
-            'x-validator': [],
+            'x-validator': [
+              {
+                required: true,
+                message: `请选择所在地区`
+              }
+            ],
             'x-index': 2
           },
           ...taskSchema2
@@ -229,7 +244,12 @@ const Page: React.FC = () => {
                   name: 'taskFollowUserId'
                 }
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择跟进人员`
+                }
+              ],
               'x-index': 2,
               'x-reactions': {
                 dependencies: {
@@ -262,7 +282,12 @@ const Page: React.FC = () => {
                   name: 'notifyUserList'
                 }
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择通知人员`
+                }
+              ],
               'x-index': 2,
               'x-reactions': {
                 dependencies: {
@@ -327,15 +352,17 @@ const Page: React.FC = () => {
           sysIdentityConfigIds: result['sysIdentityConfigIds']?.map((item: any) => {
             return item.dataKey || '';
           }),
-          sysIdentityConfigNames: result['sysIdentityConfigIds']?.map((item: any) => {
-            return item.dataValue || '';
-          }),
+          sysIdentityConfigNames:
+            result['sysIdentityConfigIds'] &&
+            result['sysIdentityConfigIds']?.map((item: any) => {
+              return item.dataValue || '';
+            }),
           extJson: JSON.stringify(addCustomerCustomerJson)
         },
         addCustomerAdditionalVo: {
           detailedAddress: result['1202000,detailed_address'],
           remark: result['1202000,remark'],
-          relatedCustomerId: result['1202000,related_customer_id'][0]?.dataKey,
+          relatedCustomerId: result['1202000,related_customer_id'] && result['1202000,related_customer_id'][0]?.dataKey,
           provinceId: result['region'] && result['region'][0]?.value,
           provinceName: result['region'] && result['region'][0]?.label,
           cityId: result['region'] && result['region'][0]?.children[0]?.value,

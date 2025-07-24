@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 
 import { tenantLeadsList as tenantLeadsListClient } from '@/services/client';
@@ -20,6 +21,7 @@ type PageProps = {
   pageCount: string;
 };
 const Page: React.FC<PageProps> = () => {
+  const { statusBarHeight } = useWindowInfo();
   const pageRouter = useRouter<PageProps>();
   const { pageCount } = pageRouter.params;
   const [refreshing, setRefreshing] = useState(false);
@@ -100,7 +102,7 @@ const Page: React.FC<PageProps> = () => {
   };
 
   return (
-    <View className={`${styles['page']} flex justify-between items-center`}>
+    <View className={`${styles['page']} flex justify-between items-center`} style={{ paddingTop: statusBarHeight }}>
       <View className={`${styles['page__header']} flex flex-row justify-between`}>
         {/* 返回箭头 */}
         <View

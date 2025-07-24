@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { get, post } from '@/utils/http';
 import { pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
@@ -22,6 +23,7 @@ type listType = {
 };
 
 const Page: React.FC = () => {
+  const { statusBarHeight } = useWindowInfo();
   const [value, setValue] = useState<string>('');
   const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
   const [selectData, setSelectData] = useState<listType[]>([]);
@@ -135,7 +137,7 @@ const Page: React.FC = () => {
   };
 
   return (
-    <View className={`${styles['page']} flex`}>
+    <View className={`${styles['page']} flex`} style={{ paddingTop: statusBarHeight }}>
       <View className={`${styles['page__header']} line-bottom`}>
         <View
           onClick={() => {

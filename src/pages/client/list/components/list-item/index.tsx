@@ -84,7 +84,9 @@ export default (props: { search?: Boolean; row?: any }) => {
                     }
                   ]
                 };
-                Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}` });
+                Taro.navigateTo({
+                  url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}`
+                });
               }}
             >
               <View className='flex flex-row'>

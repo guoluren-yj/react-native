@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
-import { addTenantCustomerFollow } from '@/services/client';
+import { addTenantCustomerFollow, queryCustomerContacts } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
@@ -14,16 +14,46 @@ import styles from './index.module.scss';
 
 type PageProps = {
   defaultValue: any;
+  id?: string;
 };
 const Page: React.FC<PageProps> = () => {
   const pageRouter = useRouter<PageProps>();
-  const { defaultValue } = pageRouter.params;
-  const value = defaultValue ? JSON.parse(defaultValue) : {};
+  const { defaultValue, id } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const [values, setValues] = useState<any>(defaultValue ? JSON.parse(defaultValue) : {});
 
   useLoad(() => {
     getSchemaConfig();
+    // 跟进的时候查询查询联系人
+    if (id) {
+      getContactList();
+    }
   });
+
+  const getContactList = async () => {
+    try {
+      const res = await queryCustomerContacts({
+        id
+      });
+      const person = res.data?.records?.find((item: any) => {
+        return item.isPrimary == 1;
+      });
+      if (person) {
+        setValues({
+          ...values,
+          '1208000,contacts_id': [
+            {
+              dataKey: person.id,
+              dataValue: person.name
+            }
+          ]
+        });
+      }
+      console.log(res);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -69,7 +99,12 @@ const Page: React.FC<PageProps> = () => {
                   resetFeildName: '1208000,contacts_id'
                 }
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择客户名称`
+                }
+              ],
               'x-index': 2
             },
             {
@@ -87,7 +122,12 @@ const Page: React.FC<PageProps> = () => {
 
                 selectConfig: {}
               },
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请选择客户阶段`
+                }
+              ],
               'x-index': 2
             },
             {
@@ -95,7 +135,7 @@ const Page: React.FC<PageProps> = () => {
               title: '客户星级',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
+              'x-decorator-props': { required: false },
               'x-component': 'Select.Star',
               'x-component-props': {},
               'x-validator': [],
@@ -186,7 +226,12 @@ const Page: React.FC<PageProps> = () => {
                 name: 'taskFollowUserId'
               }
             },
-            'x-validator': [],
+            'x-validator': [
+              {
+                required: true,
+                message: `请选择跟进人员`
+              }
+            ],
             'x-index': 2,
             'x-reactions': {
               dependencies: {
@@ -219,7 +264,12 @@ const Page: React.FC<PageProps> = () => {
                 name: 'notifyUserList'
               }
             },
-            'x-validator': [],
+            'x-validator': [
+              {
+                required: true,
+                message: `请选择通知人员`
+              }
+            ],
             'x-index': 2,
             'x-reactions': {
               dependencies: {
@@ -315,7 +365,7 @@ const Page: React.FC<PageProps> = () => {
   return (
     <View className={`${styles['page']} line-top`}>
       <SchemaForm
-        defaultValue={{ isCreateLastFollow: false, ...value }}
+        defaultValue={{ isCreateLastFollow: false, ...values }}
         schema={schema}
         onChange={handleSubmit}
       ></SchemaForm>

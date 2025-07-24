@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { blockToSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -40,6 +41,7 @@ type PageProps = {
 const Page: React.FC<PageProps> = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
+  const { statusBarHeight } = useWindowInfo();
   const { detailId } = pageRouter.params;
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
   const [refreshing, setRefreshing] = useState(false);
@@ -97,13 +99,13 @@ const Page: React.FC<PageProps> = () => {
   });
 
   return (
-    <View className={`${styles['page']} page-container`}>
+    <View className={`${styles['page']} page-container`} style={{ paddingTop: statusBarHeight }}>
       {/* 顶部信号区颜色 */}
       <StatusBar
-        backgroundColor='#2660FF' // 背景色
+        backgroundColor={mergeTheme.colorBrand6} // 背景色
       />
+      <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} />
       <View>
-        <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} />
         <View className={styles['page__header']}>
           <View
             onClick={() => {
