@@ -2,7 +2,6 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
-import { setTimeout } from 'timers/promises';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
@@ -264,7 +263,6 @@ const Page: React.FC<PageProps> = () => {
           followTaskInfoExtJson[item.name] = result[item.name] ?? null;
         }
       });
-      console.log('result===>', result);
 
       const params = {
         tenantCustomerId: result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey,
@@ -294,13 +292,16 @@ const Page: React.FC<PageProps> = () => {
             }
           : null
       };
+
       await addTenantCustomerFollow(params);
+
       Taro.showToast({
         title: '新建跟进成功',
         icon: 'none',
         mask: true,
         duration: 1500
       });
+
       setTimeout(() => {
         Taro.navigateBack({
           delta: 1
