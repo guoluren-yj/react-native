@@ -50,6 +50,11 @@ export const saveOrUpdate = (data?: API.Client.SaveOrUpdateReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/addTenantCustomer`, data);
 };
 
+/** 客户-列表页面-编辑 */
+export const editTenantCustomer = (data?: API.Client.SaveOrUpdateReq) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/editeTenantCustomer/${data?.tenantCustomerId}`, data);
+};
+
 /** 客户-跟进-新增 */
 export const addTenantCustomerFollow = (data?: API.Client.addTenantCustomerFollowReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantFollow/addTenantCustomerFollow`, data);

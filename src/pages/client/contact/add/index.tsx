@@ -58,8 +58,10 @@ const Page: React.FC = () => {
       roleType: res.role_type && res.role_type[0].dataKey
     };
     if (id) {
+      // 编辑联系人
       await editCustomerContact(params);
     } else {
+      // 根据客户tenantCustomerId添加客户联系人
       await addCustomerContact(params);
     }
     Taro.showToast({

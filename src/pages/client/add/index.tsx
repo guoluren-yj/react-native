@@ -1,11 +1,13 @@
+import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
+import { blockToSchema, filterEmptyBlock, formatValueToSchema, getFieldSchemaMap } from '@/utils/schema';
 
-import { saveOrUpdate } from '@/services/client';
+import { editTenantCustomer, queryTenantCustomerDetail, saveOrUpdate } from '@/services/client';
 import { convertCustomer } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
@@ -15,11 +17,14 @@ import styles from './index.module.scss';
 
 type PageProps = {
   leadsId?: string;
+  clientId: string;
 };
 
 const Page: React.FC = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const [formValue, setFormValue] = useState<any>({});
   const pageRouter = useRouter<PageProps>();
-  const { leadsId } = pageRouter.params;
+  const { leadsId, clientId } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
@@ -27,6 +32,14 @@ const Page: React.FC = () => {
     getSchemaConfig();
   });
 
+  useEffect(() => {
+    if (clientId && schema && fullDict) {
+      Taro.setNavigationBarTitle({
+        title: '编辑客户'
+      });
+      loadDetail(schema);
+    }
+  }, [schema, clientId, fullDict]);
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
@@ -179,7 +192,7 @@ const Page: React.FC = () => {
         ]
       });
 
-      if (!leadsId) {
+      if (!leadsId && !clientId) {
         newSchema.push({
           name: 'follow',
           title: '跟进任务',
@@ -298,6 +311,7 @@ const Page: React.FC = () => {
       console.log('result===>', result);
 
       const params = {
+        tenantCustomerId: clientId,
         addCustomerCustomerVo: {
           leadsId: leadsId,
           companyName: result['1201000,company_name'],
@@ -305,7 +319,9 @@ const Page: React.FC = () => {
           companyType: result['1201000,company_type'][0]?.dataKey,
           source: result['1201000,source'][0]?.dataKey,
           stage: result['1201000,stage'][0]?.dataKey,
-          starRating: result['1201000,star_rating'],
+          starRating: Array.isArray(result['1201000,star_rating'])
+            ? result['1201000,star_rating'][0]
+            : result['1201000,star_rating'],
           principalUserId: result['principalUserId'][0]?.dataKey,
           principalUserName: result['principalUserId'][0]?.dataValue,
           sysIdentityConfigIds: result['sysIdentityConfigIds']?.map((item: any) => {
@@ -324,12 +340,12 @@ const Page: React.FC = () => {
           provinceName: result['region'] && result['region'][0]?.label,
           cityId: result['region'] && result['region'][0]?.children[0]?.value,
           cityName: result['region'] && result['region'][0]?.children[0]?.label,
-          areaId: result['region'] && result['region'][0]?.children[0]?.children[0]?.value,
-          areaName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
+          districtId: result['region'] && result['region'][0]?.children[0]?.children[0]?.value,
+          districtName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
           extJson: '{}'
         },
         addCustomerTaskVo:
-          result['isCreateLastFollow'] && !leadsId
+          result['isCreateLastFollow'] && !leadsId && !clientId
             ? {
                 taskContent: result['1209000,task_content'],
                 followTime: result['1209000,follow_time'],
@@ -354,7 +370,7 @@ const Page: React.FC = () => {
         }
       };
 
-      const req = leadsId != null ? convertCustomer : saveOrUpdate;
+      const req = leadsId != null ? convertCustomer : clientId != null ? editTenantCustomer : saveOrUpdate;
       const res = await req(params);
 
       if (res.data?.createCustomer && !res?.data?.shareLeads) {
@@ -379,17 +395,95 @@ const Page: React.FC = () => {
         });
       }
 
-      Taro.navigateBack({
-        delta: 1
-      });
+      if (clientId) {
+        Taro.showToast({
+          title: '操作成功',
+          icon: 'none',
+          duration: 1500
+        });
+      }
+
+      setTimeout(() => {
+        Taro.navigateBack({
+          delta: 1
+        });
+      }, 1500);
     } catch (error) {
       console.info(error);
     }
   };
 
+  /** 加载详情 */
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryTenantCustomerDetail({ tenantCustomerId: clientId });
+      const result = res?.data ?? {};
+      console.log('result.customerAdditionalResp', schemaConfig[2]);
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1201000': result ?? {},
+          '1202000': result?.customerAdditionalResp ?? {},
+          '1203000': result?.primaryContactsResp ?? {}
+        },
+        fullDict
+      );
+      const values = {
+        ...newValue,
+        sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
+          return {
+            dataKey: Number(item?.identityId),
+            dataValue: item?.name
+          };
+        }),
+        principalUserId: [
+          {
+            dataKey: `${result?.principalResp?.principalId}`,
+            dataValue: result?.principalResp?.principalIdValue
+          }
+        ],
+        '1202000,related_customer_id': [
+          {
+            dataKey: `${result?.customerAdditionalResp?.relatedCustomerId}`,
+            dataValue: result?.customerAdditionalResp?.relatedCustomerName
+          }
+        ],
+        region: [
+          {
+            children: [
+              {
+                children: [
+                  {
+                    label: result?.customerAdditionalResp?.districtName,
+                    value: result?.customerAdditionalResp?.districtId
+                  }
+                ],
+                label: result?.customerAdditionalResp?.cityName,
+                value: result?.customerAdditionalResp?.cityId
+              }
+            ],
+            label: result?.customerAdditionalResp?.provinceName,
+            value: result?.customerAdditionalResp?.provinceId
+          }
+        ]
+      };
+      console.log(values);
+      setFormValue(values);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm
+        defaultValue={{ isCreateLastFollow: false, ...formValue }}
+        schema={schema}
+        onChange={handleSubmit}
+      ></SchemaForm>
     </View>
   );
 };
