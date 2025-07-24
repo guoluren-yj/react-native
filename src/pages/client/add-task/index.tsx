@@ -1,7 +1,9 @@
+import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
@@ -16,6 +18,7 @@ type PageProps = {
   id: string;
 };
 const Page: React.FC<PageProps> = () => {
+  const user = useSelector((state: RootState) => state.user.user);
   const pageRouter = useRouter<PageProps>();
   const { id } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
@@ -179,7 +182,14 @@ const Page: React.FC<PageProps> = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={{ isCreateLastFollow: false }} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm
+        defaultValue={{
+          isCreateLastFollow: false,
+          taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.realName }]
+        }}
+        schema={schema}
+        onChange={handleSubmit}
+      ></SchemaForm>
     </View>
   );
 };

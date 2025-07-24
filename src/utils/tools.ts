@@ -38,6 +38,17 @@ export const getTextByDictTree = (
 };
 
 /** 小驼峰转 _ 拼接 */
-export const camelToSnake = (camelCaseString: string) => {
-  return camelCaseString.replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase();
+export const camelToSnake = (data: string) => {
+  if (!data) {
+    return '';
+  }
+  return data.replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase();
+};
+
+/** _ 拼接 转 小驼峰 */
+export const snakeToCamel = (data: string) => {
+  if (!data) {
+    return '';
+  }
+  return data.toLowerCase().replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
 };

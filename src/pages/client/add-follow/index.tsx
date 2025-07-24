@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
-import { addTenantCustomerFollow } from '@/services/client';
+import { addTenantCustomerFollow, queryCustomerContacts } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
@@ -14,16 +14,46 @@ import styles from './index.module.scss';
 
 type PageProps = {
   defaultValue: any;
+  id?: string;
 };
 const Page: React.FC<PageProps> = () => {
   const pageRouter = useRouter<PageProps>();
-  const { defaultValue } = pageRouter.params;
-  const value = defaultValue ? JSON.parse(defaultValue) : {};
+  const { defaultValue, id } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const [values, setValues] = useState<any>(defaultValue ? JSON.parse(defaultValue) : {});
 
   useLoad(() => {
     getSchemaConfig();
+    // 跟进的时候查询查询联系人
+    if (id) {
+      getContactList();
+    }
   });
+
+  const getContactList = async () => {
+    try {
+      const res = await queryCustomerContacts({
+        id
+      });
+      const person = res.data?.records?.find((item: any) => {
+        return item.isPrimary == 1;
+      });
+      if (person) {
+        setValues({
+          ...values,
+          '1208000,contacts_id': [
+            {
+              dataKey: person.id,
+              dataValue: person.name
+            }
+          ]
+        });
+      }
+      console.log(res);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -315,7 +345,7 @@ const Page: React.FC<PageProps> = () => {
   return (
     <View className={`${styles['page']} line-top`}>
       <SchemaForm
-        defaultValue={{ isCreateLastFollow: false, ...value }}
+        defaultValue={{ isCreateLastFollow: false, ...values }}
         schema={schema}
         onChange={handleSubmit}
       ></SchemaForm>
