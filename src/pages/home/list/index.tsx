@@ -51,7 +51,6 @@ const Home = () => {
 
   useDidShow(() => {
     checkLogin();
-    handleRefresh(false);
   });
 
   /** 是否下拉loading */
@@ -106,7 +105,7 @@ const Home = () => {
 
   /** 上拉加载 */
   const handleLoad = () => {
-    if (loading) {
+    if (loading || !cluePagination?.totalPages || cluePagination?.totalPages <= 1) {
       return;
     }
     const nextPage = (cluePagination.current ?? 0) + 1;
@@ -129,8 +128,8 @@ const Home = () => {
     try {
       await getStorage(StorageKeys.AppFirst);
       try {
-        await getStorage(StorageKeys.Cid);
-        // await getStorage(StorageKeys.Token);
+        await getStorage(StorageKeys.TenantId);
+        handleRefresh(false);
       } catch {
         if (loginShowRef.current) {
           return;

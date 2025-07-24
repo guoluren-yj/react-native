@@ -573,10 +573,10 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.perkins.ios.rider.release;
+				PRODUCT_BUNDLE_IDENTIFIER = com.perkinscq.ios.rider.release;
 				PRODUCT_NAME = crm;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = devProfile;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = devScqProfile;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

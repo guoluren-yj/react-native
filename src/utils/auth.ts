@@ -14,11 +14,24 @@ let TOKEN_CODE = '';
 let CID_CODE = '';
 let TENANT_ID_CODE = '';
 
-export const initAuth = async (callback: () => void) => {
-  // TOKEN_CODE = await getStorage<string>(StorageKeys.Token);
-  // CID_CODE = await getStorage<string>(StorageKeys.Cid);
-  // TENANT_ID_CODE = await getStorage<string>(StorageKeys.TenantId);
-  callback();
+export const initAuth = async (callback: (isAuth: boolean) => void) => {
+  try {
+    if (process.env.TARO_APP_ENV !== 'development') {
+      const [token, cid, tenantId] = await Promise.all([
+        getStorage<string>(StorageKeys.Token),
+        getStorage<string>(StorageKeys.Cid),
+        getStorage<string>(StorageKeys.TenantId)
+      ]);
+      TOKEN_CODE = token;
+      CID_CODE = cid;
+      TENANT_ID_CODE = tenantId;
+    }
+    callback(true);
+  } catch (error) {
+    // console.log('初始化认证失败:', error);
+  } finally {
+    callback(false);
+  }
 };
 
 export const setToken = async (code: any) => {
@@ -27,7 +40,10 @@ export const setToken = async (code: any) => {
 };
 
 export const getToken = () => {
-  return localToken || TOKEN_CODE;
+  if (process.env.TARO_APP_ENV === 'development') {
+    return localToken;
+  }
+  return TOKEN_CODE;
 };
 
 export const setCid = async (code: any) => {
@@ -36,7 +52,10 @@ export const setCid = async (code: any) => {
 };
 
 export const getCid = () => {
-  return localCid || CID_CODE;
+  if (process.env.TARO_APP_ENV === 'development') {
+    return localCid;
+  }
+  return CID_CODE;
 };
 
 export const setTenantId = async (code: any) => {
@@ -45,7 +64,10 @@ export const setTenantId = async (code: any) => {
 };
 
 export const getTenantId = () => {
-  return localTenantId || TENANT_ID_CODE;
+  if (process.env.TARO_APP_ENV === 'development') {
+    return localTenantId;
+  }
+  return TENANT_ID_CODE;
 };
 
 /** 格式化用户信息 */

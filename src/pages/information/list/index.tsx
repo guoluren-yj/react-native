@@ -85,7 +85,7 @@ const Information = () => {
 
   /** 上拉加载 */
   const handleLoad = () => {
-    if (loading) {
+    if (loading || !cluePagination?.totalPages || cluePagination?.totalPages <= 1) {
       return;
     }
     const nextPage = (cluePagination.current ?? 0) + 1;

@@ -4,9 +4,9 @@ export default defineAppConfig({
   /** 入口页面 */
   entryPagePath: 'pages/client/list/index',
   pages: [
-    'pages/clue/list/index',
-    'pages/client/list/index',
     'pages/home/list/index',
+    'pages/client/list/index',
+    'pages/clue/list/index',
     'pages/home/list-filter/index',
     'pages/clue/add/index',
     'pages/clue/list-filter/index',
@@ -23,7 +23,6 @@ export default defineAppConfig({
     'pages/client/detail/secondlevel/invoice-detail/index',
     'pages/client/detail/secondlevel/contract-detail/index',
     'pages/client/add/index',
-    'pages/client/edit/index',
     'pages/client/contact/add/index',
     'pages/user/company/change/index',
     'pages/user/account/manger/index',

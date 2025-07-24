@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
+import { formatToMinute } from '@/utils/date-util';
 import { blockToSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -131,7 +132,9 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               创建时间
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.createTime}</Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+              {formatToMinute(detail?.createTime)}
+            </Text>
           </View>
         </View>
       </View>

@@ -7,6 +7,7 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
 import { formatToMinute } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import fetchApi from '@/utils/http';
@@ -94,15 +95,17 @@ const Component: React.FC<ComponentProps> = (props) => {
             <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
               {[...visible].map((item: any) => {
                 return (
-                  <View className='mt-10' key={item.companyName}>
-                    <Text className='text-hint mb-10'>类型: {getTextByDict(fullDict[''], item.type)}</Text>
+                  <View className='mt-10 line-bottom ps-16' key={item.companyName}>
+                    <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
                     <View className='flex flex-row justify-between items-center mb-10'>
                       <Text className='text-btn'>{item.companyName || ''}</Text>
                       <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
                     </View>
-                    <View className='flex flex-row justify-between items-center mb-10'>
+                    <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
                       <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
-                      <Text className='text-hint'>归属: {item.followUpName || ''}</Text>
+                    </View>
+                    <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
+                      <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
                     </View>
                     <View style={{ width: pxTransformNumber(430) }}>
                       <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>

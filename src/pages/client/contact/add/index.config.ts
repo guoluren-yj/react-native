@@ -1,4 +1,4 @@
 export default definePageConfig({
-  navigationBarTitleText: '联系人',
+  navigationBarTitleText: '添加联系人',
   disableScroll: true
 });

@@ -38,10 +38,33 @@ const Page: React.FC = () => {
           'x-component': 'Checkbox.Tag.Multi',
           'x-component-props': {
             metaType: 'enum',
-            metaValue: 'crm.leads.classify'
+            metaValue: 'crm.custoner.classify'
           }
         },
         ...flatSchema(blockToSchema(res.data.records, 'filter')),
+        {
+          name: 'status',
+          title: '客户状态',
+          'x-decorator': 'FormItem',
+          'x-component': 'Checkbox.Tag.Single',
+          'x-component-props': {
+            allKey: null
+          },
+          enum: [
+            {
+              dataValue: '全部',
+              dataKey: '-1'
+            },
+            {
+              dataValue: '未启动',
+              dataKey: '0'
+            },
+            {
+              dataValue: '已启动',
+              dataKey: '1'
+            }
+          ]
+        },
         {
           name: 'belonger',
           title: '归属人员',
@@ -121,7 +144,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaFilter schema={schema} onChange={handleSubmit}></SchemaFilter>
+      <SchemaFilter schema={schema} onChange={handleSubmit} getRef={(ref) => (formRef.current = ref)}></SchemaFilter>
     </View>
   );
 };

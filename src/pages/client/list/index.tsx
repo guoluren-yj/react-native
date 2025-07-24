@@ -25,12 +25,16 @@ const Page: React.FC = () => {
 
   useDidShow(() => {
     const newValue: any = getData('clientFilter');
+    console.log('newValue===>', newValue);
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));
       currentFilter.current = copy;
       clientFilterChange(formatParams(copy));
       resetData('clientFilter');
+      return;
     }
+
+    clientReload(1, 25);
   });
 
   const getFil = (item: any[]) => {
@@ -47,8 +51,6 @@ const Page: React.FC = () => {
   /** 格式化参数 */
   const formatParams = (result: any) => {
     const { values, schema } = result;
-    //  const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
-
     const extJson: any = [];
     let lastFollowTimeStart;
     let lastFollowTimeEnd;
@@ -58,7 +60,8 @@ const Page: React.FC = () => {
     }
     const params: any = {
       customerClass: getFil(values.customerClass),
-      source: getFil(values['1201000,source']),
+      status: getFil(values.status),
+      stage: getFil(values['1201000,stage']),
       starRating: getFil(values['1201000,starRating']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
@@ -71,7 +74,7 @@ const Page: React.FC = () => {
   };
 
   /** 加载客户列表 */
-  const loadClueList = async (params: any) => {
+  const loadClientList = async (params: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await tenantLeadsList({ ...params });
@@ -101,10 +104,10 @@ const Page: React.FC = () => {
     onFilterChange: clientFilterChange,
     pagination: clientPagination,
     onReload: clientReload,
-    onPageChange: cluePageChange,
+    onPageChange: clientPageChange,
     onShowSizeChange: clientShowSizeChange
   } = useSearchTable({
-    service: loadClueList
+    service: loadClientList
   });
 
   /** 下拉刷新 */
@@ -115,11 +118,10 @@ const Page: React.FC = () => {
 
   /** 上拉加载 */
   const handleLoad = () => {
-    if (clientLoading) {
+    if (clientLoading || clientPagination?.totalPages == 1) {
       return;
     }
     const nextPage = (clientPagination.current ?? 0) + 1;
-    console.log('===>', nextPage, clientPagination);
     if (nextPage > (clientPagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',
@@ -127,12 +129,8 @@ const Page: React.FC = () => {
       });
       return;
     }
-    cluePageChange(nextPage);
+    clientPageChange(nextPage);
   };
-
-  useDidShow(() => {
-    clientReload(1, 25);
-  });
 
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>

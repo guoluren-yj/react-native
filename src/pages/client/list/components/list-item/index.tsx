@@ -5,6 +5,8 @@ import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
+import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict } from '@/utils/tools';
 
 import StarRating from '@/components/star-rating';
@@ -27,14 +29,14 @@ export default (props: { search?: Boolean; row?: any }) => {
       }}
     >
       <View
-        className={`${styles['page__list-item']} rounded-16`}
+        className={`${styles['page__list-item']}`}
         style={{
           borderBottomWidth: 1,
           borderColor: '#e8e8e8'
         }}
       >
         <View className='flex flex-row justify-between mb-10'>
-          <View className='font-bold fs-32 text-line-1'>{row?.companyName}</View>
+          <View className='text-title'>{row?.companyName}</View>
           <View>
             <Text>{getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}</Text>
           </View>
@@ -42,10 +44,10 @@ export default (props: { search?: Boolean; row?: any }) => {
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row justify-between mb-10'>
             <Text>最后跟进：</Text>
-            <Text>{row?.lastFollowTime}</Text>
+            <Text>{formatToMinute(row?.lastFollowTime) || '-'}</Text>
           </View>
           <View className='mb-10'>
-            <Text>{getTextByDict(fullDict['crm.company.type'], `${row?.companyType || ''}`)}</Text>
+            <Text>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</Text>
           </View>
         </View>
         <View className='flex flex-row justify-between mb-10'>
