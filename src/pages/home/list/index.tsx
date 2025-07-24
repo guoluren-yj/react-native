@@ -51,7 +51,6 @@ const Home = () => {
 
   useDidShow(() => {
     checkLogin();
-    handleRefresh(false);
   });
 
   /** 是否下拉loading */
@@ -129,8 +128,8 @@ const Home = () => {
     try {
       await getStorage(StorageKeys.AppFirst);
       try {
-        await getStorage(StorageKeys.Cid);
-        // await getStorage(StorageKeys.Token);
+        await getStorage(StorageKeys.TenantId);
+        handleRefresh(false);
       } catch {
         if (loginShowRef.current) {
           return;

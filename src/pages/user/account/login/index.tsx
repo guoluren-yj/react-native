@@ -12,9 +12,9 @@ const webUrl = `${SERVICE_H5_DOMAIN}/#/pages/login/index`;
 const Login = () => {
   const onMessage = async (res: any) => {
     const loginData = JSON.parse(res.nativeEvent?.data);
-    console.info('loginData', loginData);
+    console.info('loginData', res.nativeEvent?.data);
     if (loginData) {
-      const { tenantCompanyInfoDTOList } = loginData;
+      const { tenantCompanyInfoRespList } = loginData;
       const userInfo = {
         loginAccount: loginData.loginAccount,
         userId: loginData.userId,
@@ -25,9 +25,9 @@ const Login = () => {
       await setStorage(StorageKeys.UserInfo, {
         userInfo
       });
-      if (tenantCompanyInfoDTOList.length > 0) {
-        if (tenantCompanyInfoDTOList.length === 1) {
-          const item = tenantCompanyInfoDTOList[0];
+      if (tenantCompanyInfoRespList.length > 0) {
+        if (tenantCompanyInfoRespList.length === 1) {
+          const item = tenantCompanyInfoRespList[0];
           checkOpenApp(userInfo, item);
           return;
         }
