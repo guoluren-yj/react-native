@@ -2,6 +2,7 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
+import { setTimeout } from 'timers/promises';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
@@ -293,18 +294,18 @@ const Page: React.FC<PageProps> = () => {
             }
           : null
       };
-      console.log('params===>', params);
-      const res = await addTenantCustomerFollow(params);
-      console.log('res', res);
+      await addTenantCustomerFollow(params);
       Taro.showToast({
         title: '新建跟进成功',
         icon: 'none',
-        duration: 2000
+        mask: true,
+        duration: 1500
       });
-
-      Taro.navigateBack({
-        delta: 1
-      });
+      setTimeout(() => {
+        Taro.navigateBack({
+          delta: 1
+        });
+      }, 1500);
     } catch (error) {
       console.info(error);
     }
