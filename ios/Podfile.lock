@@ -1200,11 +1200,15 @@ PODS:
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
+  - RNFS (2.20.0):
+    - React-Core
   - RNGestureHandler (2.14.1):
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
   - RNLocalize (3.4.2):
+    - React-Core
+  - RNPermissions (5.4.1):
     - React-Core
   - RNScreens (3.29.0):
     - glog
@@ -1329,8 +1333,10 @@ DEPENDENCIES:
   - "RNCPicker (from `../node_modules/@react-native-picker/picker`)"
   - RNDeviceInfo (from `../node_modules/react-native-device-info`)
   - "RNFlashList (from `../node_modules/@shopify/flash-list`)"
+  - RNFS (from `../node_modules/react-native-fs`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNLocalize (from `../node_modules/react-native-localize`)
+  - RNPermissions (from `../node_modules/react-native-permissions`)
   - RNScreens (from `../node_modules/react-native-screens`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
@@ -1512,10 +1518,14 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-device-info"
   RNFlashList:
     :path: "../node_modules/@shopify/flash-list"
+  RNFS:
+    :path: "../node_modules/react-native-fs"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
   RNLocalize:
     :path: "../node_modules/react-native-localize"
+  RNPermissions:
+    :path: "../node_modules/react-native-permissions"
   RNScreens:
     :path: "../node_modules/react-native-screens"
   RNSVG:
@@ -1616,8 +1626,10 @@ SPEC CHECKSUMS:
   RNCPicker: 7ea4c112b43a2033ddb1e5e2ecb2e826f222b897
   RNDeviceInfo: f632df5f5d9262794c03eac265e4a0f6dbb14f0a
   RNFlashList: 76b9c3b58c0d9ca5a1461e20905ed20e2f8cb740
+  RNFS: 89de7d7f4c0f6bafa05343c578f61118c8282ed8
   RNGestureHandler: 55447e4051459b0b7f5f5173567f92286d01cf88
   RNLocalize: 6a87f0490f1793d7a70042e4c55eb9a1ba6dd5b4
+  RNPermissions: ae51a0cb83a46773ac72aa9f37e777f646bc0ed8
   RNScreens: 8d1521c6e375a79dbd4525efaf21704cc64ac0cf
   RNSVG: 6d5ed33b6635ed6d6ecb50744dcf127580c39ed5
   RNVectorIcons: 36b9fb776f0d0722582af7c5cbde94a4157c6914
@@ -1626,6 +1638,6 @@ SPEC CHECKSUMS:
   Yoga: 4f53dc50008d626fa679c7a1cb4bed898f8c0bde
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: 098aaae1af13e5675ddbf16da50d23ea5bdfda71
+PODFILE CHECKSUM: 20534ff31c6230a30bdab637af0ceba9be306bc5
 
 COCOAPODS: 1.16.2
