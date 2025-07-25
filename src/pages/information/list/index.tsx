@@ -12,6 +12,7 @@ import { delMsg, queryByPageFromUser } from '@/services/information';
 import TabView from './components/tab';
 import Alert from '@/components/alert';
 import AreaPicker from '@/components/area-picker';
+import CallPhone from '@/components/call-phone/call-phone';
 import Empty from '@/components/empty';
 import PlayerButton from '@/components/player/player-button';
 import UploadButton from '@/components/upload/upload-button';
@@ -22,9 +23,11 @@ const Information = () => {
   const [selectedCategoryId, setSelectedCategoryId] = useState<number>(0);
   const [deleteAlertVisible, setDeleteAlertVisible] = useState(false);
   const currentItem = useRef<any>(null);
+  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(true);
 
   useDidShow(() => {
     handleRefresh();
+    setCallPhoneVisible(true);
   });
 
   useEffect(() => {
@@ -209,6 +212,7 @@ const Information = () => {
         />
       )}
       {/* <AreaPicker /> */}
+      <CallPhone visible={callPhoneVisible} phone='15871810395' onCancel={() => setCallPhoneVisible(false)} />
     </View>
   );
 };

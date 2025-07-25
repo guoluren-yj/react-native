@@ -8,6 +8,7 @@ import ModalPopup from '@/components/modal-popup-select';
 
 import ConsumeCount from '../consume-count';
 import PrivacyPhone from '../privacy-phone';
+import SelectCity from '../select-city';
 
 import styles from './index.module.scss';
 
@@ -26,14 +27,12 @@ export default (props: TProps) => {
   const currentPhone = useRef<string>(phone);
   const [isShowPivacyPhone, setShowPivacyPhone] = useState<boolean>(false); // 是否30天内
   const [isShowCity, setShowCity] = useState<boolean>(false); // 选择城市
-
+  const [type, setType] = useState<number>(0); // 0 生成虚拟号 1拨打虚拟号
   const checkPermiss = async () => {
     if (Platform.OS === 'ios') {
       return;
     }
-
     const res1 = await check(PERMISSIONS.ANDROID.CALL_PHONE);
-    console.log(res1, 'checkPermiss');
     if (res1 === RESULTS.DENIED) {
       console.log('没有权限');
       setPermission(true);
@@ -113,8 +112,10 @@ export default (props: TProps) => {
       )}
       {privacyVisible && (
         <PrivacyPhone
+          type={type}
           phone={phone}
           loadPrivacyPhone={() => {
+            setPrivacyVisible(false);
             setShowPivacyPhone(true);
           }}
           calllAction={(newPhone: string) => {
@@ -128,11 +129,24 @@ export default (props: TProps) => {
       )}
       {isShowPivacyPhone && (
         <ConsumeCount
-          selectCity={() => {
+          confirm={() => {
+            setShowPivacyPhone(false);
             setShowCity(true);
           }}
           onCancel={() => {
             setShowPivacyPhone(false);
+          }}
+        />
+      )}
+      {isShowCity && (
+        <SelectCity
+          onConfirm={() => {
+            setShowCity(false);
+            setPrivacyVisible(true);
+            setType(1);
+          }}
+          onCancel={() => {
+            setShowCity(false);
           }}
         />
       )}
