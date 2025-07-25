@@ -10,9 +10,10 @@ const localCid = '288572';
 /** 本地cid */
 const localTenantId = '1';
 
-let TOKEN_CODE = '';
-let CID_CODE = '';
-let TENANT_ID_CODE = '';
+let TOKEN_CODE =
+  '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo';
+let CID_CODE = '288572';
+let TENANT_ID_CODE = '288572';
 
 export const initAuth = async (callback: (isAuth: boolean) => void) => {
   try {
@@ -64,10 +65,7 @@ export const setTenantId = async (code: any) => {
 };
 
 export const getTenantId = () => {
-  // if (process.env.TARO_APP_ENV === 'development') {
-  //   return localTenantId;
-  // }
-  return TENANT_ID_CODE;
+  return localTenantId;
 };
 
 /** 格式化用户信息 */
