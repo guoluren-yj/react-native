@@ -53,11 +53,6 @@ export const fetchApi = <T>(
       data,
       ...opts,
       success: (res) => {
-        // if (process.env.TARO_APP_ENV === 'development') {
-        //   console.log('请求头headers', headers);
-        //   console.log(`${url}请求参数`, JSON.stringify(data));
-        //   console.log(`${url}数据响应`, JSON.stringify(res.data));
-        // }
         // http服务异常
         if (res.statusCode !== HTTP_CODE.SUCCESS) {
           setTimeout(() => {

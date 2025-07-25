@@ -21,6 +21,7 @@ type PageProps = {
 const Page = () => {
   const pageRouter = useRouter<PageProps>();
   const { tenantCustomerId = '' } = pageRouter.params;
+
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
 
@@ -93,7 +94,6 @@ const Page = () => {
           return item;
         })
       ];
-      console.log('newSchema', JSON.stringify(newSchema));
       setSchema(newSchema);
     } catch (error) {
       console.log(error);
@@ -139,7 +139,7 @@ const Page = () => {
         return (
           <View key={idx}>
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo }} />
+            <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
           </View>
         );
       })}

@@ -8,7 +8,7 @@ const localToken =
 const localCid = '288572';
 
 /** 本地cid */
-const localTenantId = '11';
+const localTenantId = '1';
 
 let TOKEN_CODE = '';
 let CID_CODE = '';
@@ -40,9 +40,9 @@ export const setToken = async (code: any) => {
 };
 
 export const getToken = () => {
-  // if (process.env.TARO_APP_ENV === 'development') {
-  //   return localToken;
-  // }
+  if (process.env.TARO_APP_ENV === 'development') {
+    return localToken;
+  }
   return TOKEN_CODE;
 };
 
@@ -52,9 +52,9 @@ export const setCid = async (code: any) => {
 };
 
 export const getCid = () => {
-  // if (process.env.TARO_APP_ENV === 'development') {
-  //   return localCid;
-  // }
+  if (process.env.TARO_APP_ENV === 'development') {
+    return localCid;
+  }
   return CID_CODE;
 };
 
@@ -64,9 +64,9 @@ export const setTenantId = async (code: any) => {
 };
 
 export const getTenantId = () => {
-  // if (process.env.TARO_APP_ENV === 'development') {
-  //   return localTenantId;
-  // }
+  if (process.env.TARO_APP_ENV === 'development') {
+    return localTenantId;
+  }
   return TENANT_ID_CODE;
 };
 
