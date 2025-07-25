@@ -1,26 +1,17 @@
 import { Button, Icon } from '@ant-design/react-native';
-import DocumentPicker, { pick, types } from '@react-native-documents/picker';
-import { viewDocument } from '@react-native-documents/viewer';
 import { Text, View } from '@tarojs/components';
-import Taro, { chooseImage, pxTransform } from '@tarojs/taro';
+import Taro, { pxTransform } from '@tarojs/taro';
 import { useState } from 'react';
-import { Alert, Linking, Platform } from 'react-native';
-import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 
-import { uploadFile } from '@/utils/uploadFile';
-
-import FileList, { FileListType } from '../file-list';
+import FileList from '../file-list';
 import SelectPhotoModal from '../select-photo';
-import { handleDownload } from './down';
-
-const RNFS = require('react-native-fs');
 
 // todo 未完成工作，1、选择相册ios权限未处理，2下载批量，ios未验证，3，图片预览，4、批量下载封装
 type ComponentProps = {
   data?: any[];
   disabled?: boolean;
   deleteSubTitle?: string;
-  onChange?: (data: FileListType[]) => void;
+  onChange?: (data: any[]) => void;
 };
 
 const Component = (props: ComponentProps) => {
@@ -58,7 +49,6 @@ const Component = (props: ComponentProps) => {
             setFiles(list);
             onChange?.(list);
           }}
-          isFile
         />
       )}
     </>
