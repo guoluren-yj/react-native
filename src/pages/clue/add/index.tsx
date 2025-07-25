@@ -1,10 +1,12 @@
 import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
+import { formatToMinute } from '@/utils/date-util';
 import {
   blockToSchema,
   filterEmptyBlock,
@@ -12,6 +14,7 @@ import {
   formatValueToSchema,
   getApiFieldByBlockCode
 } from '@/utils/schema';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { queryDetail, saveOrUpdate } from '@/services/clue';
@@ -41,6 +44,7 @@ const Page: React.FC = () => {
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<any>({});
+  const [visible, setVisible] = useState<any>(null);
 
   useLoad(() => {
     getSchemaConfig();
@@ -213,12 +217,16 @@ const Page: React.FC = () => {
       if (detailId && params?.leadsInfo) {
         params.leadsInfo.id = detailId;
       }
-      await saveOrUpdate(params);
-      Taro.showToast({
-        title: '保存成功',
-        icon: 'none'
-      });
-      setData('clueNeedRefresh', {});
+      const res = await saveOrUpdate(params);
+      if (res?.data?.records?.length) {
+        setVisible(res.data.records);
+      } else {
+        Taro.showToast({
+          title: '保存成功',
+          icon: 'none'
+        });
+        setData('clueNeedRefresh', {});
+      }
       Taro.navigateBack();
     } catch (error) {
       console.info(error);
@@ -228,6 +236,31 @@ const Page: React.FC = () => {
   return (
     <View className={`${styles['page']} line-top`}>
       <SchemaForm defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
+
+      {visible && (
+        <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
+          {[...visible].map((item: any) => {
+            return (
+              <View className='mt-10 line-bottom ps-16' key={item.companyName}>
+                <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
+                <View className='flex flex-row justify-between items-center mb-10'>
+                  <Text className='text-btn'>{item.companyName || ''}</Text>
+                  <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
+                </View>
+                <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
+                  <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
+                </View>
+                <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
+                  <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
+                </View>
+                <View style={{ width: pxTransformNumber(430) }}>
+                  <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
+                </View>
+              </View>
+            );
+          })}
+        </ScrollView>
+      )}
     </View>
   );
 };
