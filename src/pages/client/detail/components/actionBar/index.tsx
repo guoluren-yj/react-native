@@ -317,6 +317,13 @@ const Page: React.FC<PageProps> = (props) => {
         url: `/pages/client/edit-make-invoice/index?id=${detail?.id}&tenantCustomerId=${detail?.id}`
       });
     }
+
+    if (type === 'startClient') {
+      setModalOpertionVisible(false);
+      Taro.navigateTo({
+        url: `/pages/client/activate-customer-personage/index?id=${detail?.id}&tenantCustomerId=${detail?.id}`
+      });
+    }
   };
 
   const Arr = [
