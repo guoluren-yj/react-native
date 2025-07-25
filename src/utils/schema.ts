@@ -8,7 +8,8 @@ const SCHEMA_API_MAP: Recordable<string> = {
   1101000: 'leadsInfo',
   1102000: 'contactsInfo',
   1103000: 'followRecord',
-  1104000: 'followTaskInfo'
+  1104000: 'followTaskInfo',
+  1205000: 'maskInvoice'
 };
 
 /** 筛选 配置映射组件 */

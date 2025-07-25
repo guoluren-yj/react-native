@@ -136,3 +136,8 @@ export const saveOrUpdateTenantCustomerBank = (data?: API.Client.QueryDetailReq)
 export const saveOrUpdateTenantCustomerInvoiceConfig = (data?: API.Client.QueryDetailReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomerInvoiceConfig/saveOrUpdateTenantCustomerInvoiceConfig`, data);
 };
+
+/** 客户-启动 */
+export const activeTenantCustome = (data?: any) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/activeTenantCustome/${data?.tenantCustomerId}`, data);
+};

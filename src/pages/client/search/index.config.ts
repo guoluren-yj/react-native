@@ -1,5 +1,6 @@
 export default definePageConfig({
   navigationBarTitleText: '客户',
   enableShareAppMessage: true,
-  navigationStyle: 'custom'
+  navigationStyle: 'custom',
+  disableScroll: true
 });

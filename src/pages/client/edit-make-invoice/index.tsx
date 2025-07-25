@@ -1,9 +1,9 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-import { blockToSchema, filterEmptyBlock, flatSchema } from '@/utils/schema';
+import { blockToSchema, filterEmptyBlock, flatSchema, formatSchemaToValue } from '@/utils/schema';
 import { snakeToCamel } from '@/utils/tools';
 
 import { saveOrUpdateTenantCustomerInvoiceConfig } from '@/services/client';
@@ -16,11 +16,12 @@ import styles from './index.module.scss';
 type PageProps = {
   id: string; // 联系人id
   tenantCustomerId: string; // 客户id
+  tenantCustomerName: string; // 客户名称
 };
 
 const Page: React.FC = () => {
   const pageRouter = useRouter<PageProps>();
-  const { id, tenantCustomerId } = pageRouter.params;
+  const { id, tenantCustomerId, tenantCustomerName } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
@@ -38,9 +39,7 @@ const Page: React.FC = () => {
         isEnableBlock: 1,
         isEnable: 1
       });
-      const newSchema: API.Common.SchemaConfig[] = [
-        ...flatSchema(filterEmptyBlock(blockToSchema(res.data.records, 'form', true)))
-      ];
+      const newSchema: API.Common.SchemaConfig[] = [...filterEmptyBlock(blockToSchema(res.data.records, 'form'))];
 
       setSchema(newSchema);
     } catch (error) {
@@ -50,19 +49,16 @@ const Page: React.FC = () => {
 
   /** 提交 */
   const handleSubmit = async (res: any) => {
+    console.log(res);
+    const formatSchemaToValueObj = formatSchemaToValue(schema, res, []) || {};
     const params = {
       tenantCustomerId: tenantCustomerId,
       id: id,
-      ...res
+      ...formatSchemaToValueObj.maskInvoice
     };
     // 编辑联系人
     console.log('params', params);
-    let values = {};
-    // for (let index = 0; index < array.length; index++) {
-    //   const element = array[index];
-
-    // }
-    await saveOrUpdateTenantCustomerInvoiceConfig();
+    await saveOrUpdateTenantCustomerInvoiceConfig(params);
     Taro.showToast({
       title: '操作成功',
       icon: 'none',
@@ -75,7 +71,11 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm schema={schema} onChange={handleSubmit} defaultValue={{}}></SchemaForm>
+      <SchemaForm
+        schema={schema}
+        onChange={handleSubmit}
+        defaultValue={{ '1205000,invoice_header': tenantCustomerName }}
+      ></SchemaForm>
     </View>
   );
 };

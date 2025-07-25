@@ -2,8 +2,8 @@ import { mergeTheme } from '@/theme';
 import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
@@ -32,77 +32,107 @@ const Page: React.FC<PageProps> = () => {
   });
   const [isHistory, setIsHistory] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | undefined>(0);
+  const activeRef = useRef<number>(0);
   const [historyData, setHistoryData] = useState<string[]>([]);
   const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
     borderWidth: 1,
     borderColor: '#e8e8e8'
   });
 
+  const pageIndex = useRef<number>(1);
+
   /** 加载线索列表 */
-  const loadList = async (searchKey: string) => {
+  const loadList = async (searchKey: string, isRefresh?: boolean) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res2 = await tenantLeadsListClue({ companyName: searchKey, pageIndex: 1, pageSize: 9999 });
-      const res1 = await tenantLeadsListClient({ searchKey: searchKey, pageIndex: 1, pageSize: 9999 });
-      console.log('=====>', res2.data?.records);
-      setList({
-        client: res1.data?.records,
-        clue: res2.data?.records
-      });
+      if (activeRef.current == 1) {
+        const res1 = await tenantLeadsListClient({ searchKey: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
+        if (!isRefresh && !res1.data?.records?.length) {
+          Taro.showToast({
+            title: '没有更多',
+            icon: 'none',
+            duration: 1500
+          });
+          return;
+        }
+        Taro.hideLoading();
+        setRefreshing(false);
+        setList({
+          client: isRefresh ? res1.data?.records : [...list.client, ...res1.data?.records],
+          clue: list.clue
+        });
+      } else {
+        const res2 = await tenantLeadsListClue({ companyName: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
+        if (!isRefresh && !res2.data?.records?.length) {
+          Taro.showToast({
+            title: '没有更多',
+            icon: 'none',
+            duration: 1500
+          });
+          return;
+        }
+        Taro.hideLoading();
+        setRefreshing(false);
+        setList({
+          client: list.client,
+          clue: isRefresh ? res2.data?.records : [...list.clue, ...res2.data?.records]
+        });
+      }
     } catch (error) {
-      console.info(error);
+      setRefreshing(false);
       return Promise.reject();
     } finally {
-      Taro.hideLoading();
-      setRefreshing(false);
     }
   };
 
   useEffect(() => {
     setActiveIndex(Number(pageCount));
-    loadList('');
+    activeRef.current = Number(pageCount);
+    pageIndex.current = 1;
+    loadList('', true);
   }, [pageCount]);
 
   const tabs2 = [{ title: '线索' }, { title: '客户' }];
 
-  const onRefresh = async () => {
-    setRefreshing(true);
+  const onEndReached = async () => {
+    pageIndex.current += 1;
+    loadList(value, false);
+  };
 
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 1000);
+  const onRefresh = () => {
+    setRefreshing(true);
+    pageIndex.current = 1;
+    loadList(value, true);
   };
 
   const renderClientContent = () => {
     return (
-      <ScrollView
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-        key={activeIndex}
-        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
-      >
-        {list?.client?.map((item: any, idx: number) => {
-          return <ListItemClient row={item} key={idx} search />;
-        })}
-      </ScrollView>
+      <FlatList
+        data={list?.client}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <ListItemClient row={item} key={item.id} search />}
+        refreshing={refreshing}
+        onEndReached={onEndReached}
+        onRefresh={onRefresh}
+      />
     );
   };
 
   const renderClueContent = () => {
     return (
-      <ScrollView
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-        key={activeIndex}
-        style={{ backgroundColor: '#fff', height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(230) }}
-      >
-        {list?.clue?.map((item: any, idx: number) => {
-          return <ListItemClue row={item} key={idx} />;
-        })}
-      </ScrollView>
+      <FlatList
+        data={list?.clue}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => <ListItemClue row={item} key={item.id} />}
+        refreshing={refreshing}
+        onEndReached={onEndReached}
+        onRefresh={onRefresh}
+      />
     );
   };
 
   return (
-    <View className={`${styles['page']} flex justify-between items-center`} style={{ paddingTop: statusBarHeight }}>
+    <View className={`${styles['page']} flex items-center`} style={{ paddingTop: statusBarHeight }}>
       <View className={`${styles['page__header']} flex flex-row justify-between`}>
         {/* 返回箭头 */}
         <View
@@ -144,6 +174,8 @@ const Page: React.FC<PageProps> = () => {
                     borderColor: mergeTheme.border_color_thin,
                     color: mergeTheme.color_text_caption
                   });
+                  pageIndex.current = 1;
+                  loadList('', true);
                 }}
               >
                 <Icon name='close' color='#fff' size={pxTransformNumber(28)} />
@@ -168,7 +200,8 @@ const Page: React.FC<PageProps> = () => {
               mask: true
             });
 
-            loadList(value);
+            pageIndex.current = 1;
+            loadList(value, true);
           }}
           onChangeText={(val) => {
             setValue(val);
@@ -255,8 +288,11 @@ const Page: React.FC<PageProps> = () => {
           )}
         </View>
       ) : (
-        <View style={{ width: '100%' }}>
-          <View style={{ width: '30%' }} className='ml-24'>
+        <View
+          style={{ width: '100%', paddingBottom: pxTransformNumber(280), backgroundColor: mergeTheme.colorWhite }}
+          className='flex flex-start'
+        >
+          <View style={{ width: '30%', height: 40 }} className='ml-24'>
             <Tabs
               tabs={tabs2}
               page={Number(pageCount)}
@@ -271,14 +307,18 @@ const Page: React.FC<PageProps> = () => {
                 marginLeft: pxTransformNumber(35)
               }}
               tabBarActiveTextColor='#2660FF'
+              tabBarBackgroundColor='transparent'
               styles={{
                 topTabBarSplitLine: {
                   borderBottomWidth: 0
                 }
               }}
               onChange={(tabData, index) => {
-                console.log('indexindex', tabData, index);
+                pageIndex.current = 1;
+                activeRef.current = Number(index);
+                console.log(index);
                 setActiveIndex(index);
+                loadList(value, true);
               }}
             />
           </View>
