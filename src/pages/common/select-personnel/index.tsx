@@ -2,7 +2,7 @@ import { mergeTheme } from '@/theme';
 import { Button, Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
 import { iconSize } from '@/utils/const';
@@ -28,6 +28,7 @@ const Page: React.FC = () => {
   const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
   const [selectData, setSelectData] = useState<listType[]>([]);
   const [list, setList] = useState<any[]>([]);
+  const pageIndexRef = useRef<number>(1);
 
   const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
     borderWidth: 1,
@@ -35,16 +36,10 @@ const Page: React.FC = () => {
   });
   const [refreshing, setRefreshing] = useState(false);
 
-  const fetchData = () => {
-    // 模拟网络请求
-    return new Promise((resolve) => {
-      setTimeout(() => {}, 1500);
-    });
-  };
-
   const onRefresh = async () => {
     setRefreshing(true);
-    getList(value);
+    pageIndexRef.current = 1;
+    getList(value, true);
   };
   useLoad(() => {
     // 页面数据
@@ -59,7 +54,8 @@ const Page: React.FC = () => {
 
   useEffect(() => {
     // 接口数据
-    selectPageData && getList();
+    pageIndexRef.current = 1;
+    selectPageData && getList('', true);
   }, [selectPageData]);
 
   function renameKeys(data: any[]) {
@@ -74,7 +70,7 @@ const Page: React.FC = () => {
     });
   }
 
-  const getList = async (keyWord?: string) => {
+  const getList = async (keyWord?: string, isRefresh?: boolean) => {
     try {
       Taro.showLoading({
         title: '加载中',
@@ -82,13 +78,21 @@ const Page: React.FC = () => {
       });
       const res = await post<API.Common.QueryTenantFieldsByBlockRes>(
         selectPageData?.url,
-        { ...selectPageData?.params, keyWord },
+        { ...selectPageData?.params, keyWord, pageIndex: pageIndexRef.current, pageSize: 25 },
         {
           customHost: selectPageData?.customHost ? selectPageData?.customHost : 'MossRecruit',
           customService: selectPageData?.customService ? selectPageData?.customService : 'MossRecruit'
         }
       );
-      setList(renameKeys(res?.data?.records) || []);
+      if ((!isRefresh && !res.data?.records?.length) || !res.data?.records) {
+        Taro.showToast({
+          title: '没有更多',
+          icon: 'none',
+          duration: 1500
+        });
+        return;
+      }
+      setList(renameKeys(isRefresh ? res?.data?.records || [] : [...list, ...res?.data?.records]));
       Taro.hideLoading();
       setRefreshing(false);
     } catch (error) {
@@ -124,20 +128,79 @@ const Page: React.FC = () => {
     Taro.navigateBack();
   };
 
-  const handleScroll = (e: any) => {
-    const { layoutMeasurement, contentOffset, contentSize } = e?.nativeEvent;
-
-    // 判断是否滚动到底部（允许 10px 的误差）
-    const isBottom = layoutMeasurement.height + contentOffset.y >= contentSize.height - 10;
-
-    if (isBottom) {
-      console.log('已滚动到底部');
-      // 触发加载更多逻辑
+  const onEndReached = async () => {
+    // 如果当前数据不超过25条，证明没有更多数据
+    if (list.length < 25) {
+      return;
     }
+    pageIndexRef.current += 1;
+    getList(value, false);
+  };
+
+  const cardRender = (item: any) => {
+    const phone = item.workMobile || item.phone;
+    const realName = item.realName || item.roleType;
+    return (
+      <View
+        key={item.dataKey}
+        className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-col justify-between items-center line-bottom ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''}`}
+        onClick={() => {
+          if (item.disabled) {
+            return;
+          }
+          handleClickItem(item);
+        }}
+      >
+        <View className='flex flex-row justify-between items-center' style={{ width: '100%' }}>
+          <View className='flex flex-row'>
+            <Text
+              className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+            >
+              {item.dataValue}
+            </Text>
+            {item.isPrimary == 1 && (
+              <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
+            )}
+          </View>
+          {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.colorBrand6} />}
+        </View>
+        {(realName || phone) && (
+          <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
+            <View className='flex flex-row items-center'>
+              <Text
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+              >
+                手机号码：
+              </Text>
+              <Text
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+              >
+                {phone}
+              </Text>
+            </View>
+            <View className='flex flex-row items-center'>
+              <Text
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+              >
+                角色：
+              </Text>
+              <Text
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+              >
+                {realName}
+              </Text>
+            </View>
+          </View>
+        )}
+      </View>
+    );
   };
 
   return (
-    <View className={`${styles['page']} flex`} style={{ paddingTop: statusBarHeight }}>
+    <View
+      className={`${styles['page']} flex`}
+      style={{ paddingTop: statusBarHeight, paddingBottom: pxTransformNumber(350) }}
+    >
       <View className={`${styles['page__header']} line-bottom`}>
         <View
           onClick={() => {
@@ -162,7 +225,7 @@ const Page: React.FC = () => {
               marginRight: 10
             }
           }}
-          placeholder='搜索词'
+          placeholder='请输入'
           prefix={
             <Icon name='search' color={border.color ? border.color : mergeTheme.color_icon_base} size={iconSize} />
           }
@@ -177,7 +240,8 @@ const Page: React.FC = () => {
                     borderColor: '#e8e8e8',
                     color: '#999999'
                   });
-                  getList();
+                  pageIndexRef.current = 1;
+                  getList('', true);
                 }}
               >
                 <Icon name='close' color='#fff' size={pxTransformNumber(28)} />
@@ -194,7 +258,8 @@ const Page: React.FC = () => {
             color: border.color
           }}
           onSubmitEditing={() => {
-            getList(value);
+            pageIndexRef.current = 1;
+            getList(value, true);
           }}
           onChangeText={(val) => {
             setValue(val);
@@ -221,79 +286,27 @@ const Page: React.FC = () => {
       {/* 内容区 */}
 
       <View className={`${styles['page__content__container']}`}>
-        <ScrollView
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-          style={{
-            height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(330)
-          }}
-          onScroll={handleScroll}
-          scrollEventThrottle={5}
-        >
-          {list.map((item: listType, idx: number) => {
-            const phone = item.workMobile || item.phone;
-            const realName = item.realName || item.roleType;
-            return (
-              <View
-                key={item.dataKey}
-                style={{}}
-                className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-col justify-between items-center ${idx != list.length - 1 ? 'line-bottom' : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''}`}
-                onClick={() => {
-                  if (item.disabled) {
-                    return;
-                  }
-                  handleClickItem(item);
-                }}
-              >
-                <View className='flex flex-row justify-between items-center' style={{ width: '100%' }}>
-                  <View className='flex flex-row'>
-                    <Text
-                      className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                    >
-                      {item.dataValue}
-                    </Text>
-                    {item.isPrimary == 1 && (
-                      <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
-                    )}
-                  </View>
-                  {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.colorBrand6} />}
-                </View>
-                {(realName || phone) && (
-                  <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
-                    <View className='flex flex-row items-center'>
-                      <Text
-                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                      >
-                        手机号码：
-                      </Text>
-                      <Text
-                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                      >
-                        {phone}
-                      </Text>
-                    </View>
-                    <View className='flex flex-row items-center'>
-                      <Text
-                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                      >
-                        角色：
-                      </Text>
-                      <Text
-                        className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                      >
-                        {realName}
-                      </Text>
-                    </View>
-                  </View>
-                )}
-              </View>
-            );
-          })}
-        </ScrollView>
+        <FlatList
+          data={list}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => cardRender(item)}
+          refreshing={refreshing}
+          onEndReached={onEndReached}
+          onRefresh={onRefresh}
+        />
       </View>
 
       <FooterBtn
         onConfirm={() => {
           console.log('selectData', selectData);
+          if (selectData.length === 0) {
+            Taro.showToast({
+              title: '请至少选择一条数据',
+              icon: 'none',
+              duration: 1500
+            });
+            return;
+          }
           setData('selectValue', {
             selectPageData: selectPageData,
             selectList: selectData

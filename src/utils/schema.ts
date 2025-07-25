@@ -9,7 +9,8 @@ const SCHEMA_API_MAP: Recordable<string> = {
   1102000: 'contactsInfo',
   1103000: 'followRecord',
   1104000: 'followTaskInfo',
-  1205000: 'maskInvoice'
+  1205000: 'maskInvoice',
+  1204000: 'bankCard'
 };
 
 /** 筛选 配置映射组件 */
@@ -49,6 +50,7 @@ const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
   5: 'Input.TextArea',
   20: 'Select.Single',
   25: 'Select.Multi',
+  30: 'Input',
   35: 'Input',
   45: 'DatePicker.Time',
   90: 'Input',
@@ -105,7 +107,7 @@ const formatComponentProps = (
 
   // <================ 新建/编辑 =================>
   if (mode === 'form' && data['x-component-props']) {
-    if (item.fieldCode.includes('company_name')) {
+    if (item.fieldCode?.includes('company_name')) {
       data['x-component'] = 'Input.Duplicate';
       data['x-component-props'].reqUrl = '/tenantLeads/checkDuplicate';
       data['x-component-props'].reqField = 'companyName';
@@ -128,7 +130,7 @@ const formatValidator = (
   if (item.isNotNull && data['x-decorator-props']) {
     data['x-validator']?.push({
       required: true,
-      message: `${data['x-component'].includes('Input') ? '请输入' : '请选择'}${item.fieldName}`
+      message: `${data['x-component']?.includes('Input') ? '请输入' : '请选择'}${item.fieldName}`
     });
   }
 
@@ -345,7 +347,7 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
     const extJson: any = [];
     item.properties?.forEach((fieldSchema) => {
       const apiFieldName = (fieldSchema.name as string).replace(`${item.name},`, '');
-      const camelFieldName = fixedField.includes(fieldSchema.name as string)
+      const camelFieldName = fixedField?.includes(fieldSchema.name as string)
         ? apiFieldName
         : snakeToCamel(apiFieldName);
 
@@ -382,10 +384,10 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
       }
 
       // 处理 基础字段 和 自定义字段 存放
-      if (fieldSchema.isSystem || fixedField.includes(fieldSchema.name as string)) {
+      if (fieldSchema.isSystem || fixedField?.includes(fieldSchema.name as string)) {
         newFieldValue[camelFieldName] = formatValue ?? null;
       } else {
-        if (!fixedField.includes(fieldSchema.name as string)) {
+        if (!fixedField?.includes(fieldSchema.name as string)) {
           extJson.push({
             fieldCode: apiFieldName,
             fieldValue: formatValue ?? null

@@ -54,7 +54,12 @@ type PageProps = {
 };
 
 const Page: React.FC<PageProps> = (props) => {
-  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const { fullDict, user } = useSelector((state: RootState) => {
+    return {
+      fullDict: state.dict.fullDict,
+      user: state.user.user
+    };
+  });
   const { detail = {}, loadDetail } = props;
   /** 选择弹窗 */
   const [modalVisible, setModalVisible] = useState<any>(null);
@@ -307,7 +312,7 @@ const Page: React.FC<PageProps> = (props) => {
     if (type === 'editBankCard') {
       setModalOpertionVisible(false);
       Taro.navigateTo({
-        url: `/pages/client/edit-bank-card/index?id=${detail?.id}&tenantCustomerId=${detail?.id}`
+        url: `/pages/client/edit-bank-card/index?tenantCustomerId=${detail?.id}&tenantCustomerName=${detail?.companyName}`
       });
     }
 
@@ -367,7 +372,8 @@ const Page: React.FC<PageProps> = (props) => {
     {
       title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
       type: 'focusOnTenantCustomer',
-      icon: ClientFocusOnTenantCustomer
+      icon: ClientFocusOnTenantCustomer,
+      disabled: detail?.principalIdValue != user?.userInfo?.realName
     },
     {
       title: '编辑客户',

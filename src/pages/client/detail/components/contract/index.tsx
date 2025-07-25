@@ -98,13 +98,6 @@ const Component: React.FC<Props> = (props) => {
                       task_name: '杨景'
                     }}
                   />
-                  <SchemaView
-                    schema={schemaItem?.properties}
-                    schemaValue={{
-                      searchUserIds: '123',
-                      groupCodes: '456'
-                    }}
-                  />
                 </View>
               );
             })}

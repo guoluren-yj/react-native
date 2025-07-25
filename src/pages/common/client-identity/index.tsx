@@ -1,15 +1,11 @@
 import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
-import { Button, Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
-import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { get, post } from '@/utils/http';
-import { pxTransformNumber } from '@/utils/tools';
+import { post } from '@/utils/http';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
 import { queryCurrentTenantIdentity } from '@/services/client';
@@ -29,7 +25,6 @@ const Page: React.FC = () => {
   const user = useSelector((state: RootState) => state.user.user);
 
   const { statusBarHeight } = useWindowInfo();
-  const [value, setValue] = useState<string>('');
   const [currentTenant, setCurrentTenant] = useState<any>('');
 
   const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
@@ -50,7 +45,6 @@ const Page: React.FC = () => {
   useEffect(() => {
     // 接口数据
     getList();
-    // setList(paramsData);
 
     getTenantDetail();
   }, [selectPageData]);
@@ -115,19 +109,6 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} flex`} style={{ paddingTop: statusBarHeight }}>
-      <View className={`${styles['page__header']} line-bottom`}>
-        <View
-          onClick={() => {
-            goBack();
-          }}
-        >
-          <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
-        </View>
-        <View className={`${styles['page__header-title']} text-center`}>{selectPageData?.title}</View>
-        <View style={{ opacity: 0 }}>
-          <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
-        </View>
-      </View>
       {/* 内容区 */}
       <View className={`${styles['page__container']} flex`}>
         <View className='flex flex-row mb-20'>

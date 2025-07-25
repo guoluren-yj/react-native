@@ -1,4 +1,4 @@
 export default definePageConfig({
-  enableShareAppMessage: true,
-  navigationStyle: 'custom'
+  navigationBarTitleText: '选择客户身份',
+  enableShareAppMessage: true
 });
