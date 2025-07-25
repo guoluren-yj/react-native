@@ -314,14 +314,14 @@ const Page: React.FC<PageProps> = (props) => {
     if (type === 'editInvoice') {
       setModalOpertionVisible(false);
       Taro.navigateTo({
-        url: `/pages/client/edit-make-invoice/index?id=${detail?.id}&tenantCustomerId=${detail?.id}`
+        url: `/pages/client/edit-make-invoice/index?tenantCustomerId=${detail?.id}&tenantCustomerName=${detail?.companyName}`
       });
     }
 
     if (type === 'startClient') {
       setModalOpertionVisible(false);
       Taro.navigateTo({
-        url: `/pages/client/activate-customer-personage/index?id=${detail?.id}&tenantCustomerId=${detail?.id}`
+        url: `/pages/client/activate-customer-personage/index?id=${detail?.id}&type=${detail?.companyType}`
       });
     }
   };
@@ -392,7 +392,8 @@ const Page: React.FC<PageProps> = (props) => {
     {
       title: '启动客户',
       type: 'startClient',
-      icon: ClientStartClient
+      icon: ClientStartClient,
+      disabled: detail?.status == 1
     },
     {
       title: '添加合同',

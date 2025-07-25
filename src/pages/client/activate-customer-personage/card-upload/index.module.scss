@@ -1,0 +1,28 @@
+.page-card {
+  &__container {
+  }
+  &__id-card {
+    position: relative;
+    background-color: #fafafa;
+    padding: 100px 40px;
+  }
+  &__header {
+  }
+  &__avatar {
+    width: 250px;
+    height: 176px;
+  }
+  &__text {
+  }
+  &__portrait {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    z-index: 999;
+    padding: 10px 20px;
+    color: $color-white;
+    border-width: 1px;
+    border-color: $color-white;
+    border-radius: 32px;
+  }
+}

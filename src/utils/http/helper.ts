@@ -1,4 +1,5 @@
 import Taro from '@tarojs/taro';
+import { useRequest } from 'ahooks';
 
 import { setCid, setTenantId, setToken } from '../auth';
 import { CustomHost, CustomService, SERVICE_DOMAIN } from './constants';
@@ -58,7 +59,6 @@ export const loginErr = () => {
     }
   });
 };
-
 // 跳转首页
 export const goLogin = (jump = '', skipRegister = false) => {
   let path = getCurrentPageUrl();
