@@ -23,11 +23,11 @@ const Information = () => {
   const [selectedCategoryId, setSelectedCategoryId] = useState<number>(0);
   const [deleteAlertVisible, setDeleteAlertVisible] = useState(false);
   const currentItem = useRef<any>(null);
-  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(true);
+  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
 
   useDidShow(() => {
     handleRefresh();
-    setCallPhoneVisible(true);
+    // setCallPhoneVisible(true);
   });
 
   useEffect(() => {
@@ -173,13 +173,13 @@ const Information = () => {
         time={45}
         url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
       /> */}
-      <UploadButton
-      // data={[
-      //   { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
-      //   { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
-      // ]}
-      // disabled
-      />
+      {/* <UploadButton
+      data={[
+        { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
+        { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
+      ]}
+      disabled
+      /> */}
       <TabView selectedAction={selectedAction} selectedCategoryId={selectedCategoryId} />
       <View className='flex flex-col'>
         <FlatList

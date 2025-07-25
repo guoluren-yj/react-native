@@ -82,6 +82,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
                 if (res.confirm) {
                   removeStorage(StorageKeys.Token);
                   removeStorage(StorageKeys.Cid);
+                  removeStorage(StorageKeys.TenantId);
                   removeStorage(StorageKeys.UserInfo);
                   Taro.redirectTo({
                     url: '/pages/user/account/login/index'

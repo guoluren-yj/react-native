@@ -1,9 +1,9 @@
 import Taro from '@tarojs/taro';
 
-import { getCid, getTenantId, getToken, setCid, setToken } from '@/utils/auth';
+import { getCid, getFirst, getTenantId, getToken } from '@/utils/auth';
 
 import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, HttpMethods, MAIN_MIME } from './constants';
-import { getUrl, goLogin, putLog } from './helper';
+import { getUrl, loginErr, putLog } from './helper';
 import { FetchOpts } from './type';
 
 // import interceptors from './interceptors';
@@ -45,6 +45,13 @@ export const fetchApi = <T>(
 
   // 发出请求
   return new Promise((resolve, reject) => {
+    if (!getToken()) {
+      putLog('error', 'request', `接口地址：${Full_URL}, 错误信息：用户未登录`);
+      return reject({
+        result: BUSINESS_CODE.UNKNOWN_ERROR,
+        detail: BUSINESS_MESSAGE[BUSINESS_CODE.UNKNOWN_ERROR]
+      });
+    }
     Taro.request({
       url: Full_URL,
       method,
@@ -93,17 +100,9 @@ export const fetchApi = <T>(
           if (!opts?.customError) {
             // 权限失效交互
             if (res.data.result === BUSINESS_CODE.AUTHENTICATE) {
-              setToken('');
-              setCid('');
-              Taro.showModal({
-                title: '提示',
-                content: '登录已失效请重新登录',
-                showCancel: false,
-                confirmText: '去登录',
-                success() {
-                  goLogin();
-                }
-              });
+              if (getFirst() && getToken()) {
+                loginErr();
+              }
             } else {
               if (!opts?.notShowMsg) {
                 // 通用异常交互

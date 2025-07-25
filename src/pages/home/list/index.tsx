@@ -14,6 +14,7 @@ import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
 
+import { queryConfig } from '@/services/common';
 import { queryTaskRecordByHomePage } from '@/services/home';
 
 import CalendarView from '../list/components/calender';
@@ -59,9 +60,6 @@ const Home = () => {
   /** 加载列表 */
   const loadHomeList = async (params: any) => {
     try {
-      if (!getCid()) {
-        return Promise.reject();
-      }
       Taro.showLoading({ title: '加载中...', mask: true });
 
       const res = await queryTaskRecordByHomePage({

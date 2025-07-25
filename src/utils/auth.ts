@@ -1,31 +1,42 @@
+import { SERVICE_WSS_DOMAIN } from '@/constants/application';
 import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 
+// /** 本地token */
+// const localToken =
+//   '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo';
+
+// /** 本地cid */
+// const localCid = '288572';
+
+// /** 本地cid */
+// const localTenantId = '1';
+
 /** 本地token */
-const localToken =
-  '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo';
+const localToken = '';
 
 /** 本地cid */
-const localCid = '288572';
+const localCid = '';
 
 /** 本地cid */
-const localTenantId = '1';
+const localTenantId = '';
 
 let TOKEN_CODE = '';
 let CID_CODE = '';
 let TENANT_ID_CODE = '';
+let APP_FIRST = '';
 
 export const initAuth = async (callback: (isAuth: boolean) => void) => {
   try {
-    if (process.env.TARO_APP_ENV !== 'development') {
-      const [token, cid, tenantId] = await Promise.all([
-        getStorage<string>(StorageKeys.Token),
-        getStorage<string>(StorageKeys.Cid),
-        getStorage<string>(StorageKeys.TenantId)
-      ]);
-      TOKEN_CODE = token;
-      CID_CODE = cid;
-      TENANT_ID_CODE = tenantId;
-    }
+    const [appFirst, token, cid, tenantId] = await Promise.all([
+      getStorage<string>(StorageKeys.AppFirst),
+      getStorage<string>(StorageKeys.Token),
+      getStorage<string>(StorageKeys.Cid),
+      getStorage<string>(StorageKeys.TenantId)
+    ]);
+    APP_FIRST = appFirst;
+    TOKEN_CODE = token;
+    CID_CODE = cid;
+    TENANT_ID_CODE = tenantId;
     callback(true);
   } catch (error) {
     // console.log('初始化认证失败:', error);
@@ -34,13 +45,17 @@ export const initAuth = async (callback: (isAuth: boolean) => void) => {
   }
 };
 
+export const getFirst = () => {
+  return APP_FIRST;
+};
+
 export const setToken = async (code: any) => {
   TOKEN_CODE = code;
   await setStorage(StorageKeys.Token, code);
 };
 
 export const getToken = () => {
-  if (process.env.TARO_APP_ENV === 'development') {
+  if (localToken) {
     return localToken;
   }
   return TOKEN_CODE;
@@ -52,7 +67,7 @@ export const setCid = async (code: any) => {
 };
 
 export const getCid = () => {
-  if (process.env.TARO_APP_ENV === 'development') {
+  if (localCid) {
     return localCid;
   }
   return CID_CODE;
@@ -64,7 +79,7 @@ export const setTenantId = async (code: any) => {
 };
 
 export const getTenantId = () => {
-  if (process.env.TARO_APP_ENV === 'development') {
+  if (localTenantId) {
     return localTenantId;
   }
   return TENANT_ID_CODE;
@@ -108,4 +123,8 @@ export const formatCompanyInfo = (info: any) => {
     /** 公司类型 */
     companyType: info.companyType
   };
+};
+
+export const getWSStr = (cid?: string, token?: string) => {
+  return `${SERVICE_WSS_DOMAIN}/ws/message/connect?cid=${cid || getCid()}&token=${token || getToken()}`;
 };
