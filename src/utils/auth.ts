@@ -8,7 +8,7 @@ const localToken =
 const localCid = '288572';
 
 /** 本地cid */
-const localTenantId = '11';
+const localTenantId = '1';
 
 let TOKEN_CODE = '';
 let CID_CODE = '';
