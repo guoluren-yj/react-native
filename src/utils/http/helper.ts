@@ -1,5 +1,6 @@
 import Taro from '@tarojs/taro';
 
+import { setCid, setTenantId, setToken } from '../auth';
 import { CustomHost, CustomService, SERVICE_DOMAIN } from './constants';
 import { FetchOpts } from './type';
 import { getCurrentPageUrl } from './utils';
@@ -40,6 +41,22 @@ export const putLog = (name: string, action: string, info: any) => {
   // 日志自动上报
   // fundebug.notify(name, action, info || '');
   // fundebug.notifyError(info || '', { name, action, device, time })
+};
+
+// 处理403
+export const loginErr = () => {
+  setToken('');
+  setCid('');
+  setTenantId('');
+  Taro.showModal({
+    title: '提示',
+    content: '登录已失效请重新登录',
+    showCancel: false,
+    confirmText: '去登录',
+    success() {
+      goLogin();
+    }
+  });
 };
 
 // 跳转首页

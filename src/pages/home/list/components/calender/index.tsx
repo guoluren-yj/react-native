@@ -75,14 +75,8 @@ const Calender = (props: TProps) => {
   const [tipDays, setTipDays] = useState<any>({});
 
   useDidShow(() => {
-    checkLogin();
+    getTaskCalenda(INITIAL_DATE);
   });
-
-  const checkLogin = async () => {
-    if (getTenantId()) {
-      getTaskCalenda(INITIAL_DATE);
-    }
-  };
 
   useEffect(() => {
     setWeekList(getCurrentWeekDates(selected));

@@ -345,6 +345,10 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
     const extJson: any = [];
     item.properties?.forEach((fieldSchema) => {
       const apiFieldName = (fieldSchema.name as string).replace(`${item.name},`, '');
+      const camelFieldName = fixedField.includes(fieldSchema.name as string)
+        ? apiFieldName
+        : snakeToCamel(apiFieldName);
+
       let formatValue: any = values[fieldSchema.name];
 
       // 处理 值数据转化
@@ -379,9 +383,6 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
 
       // 处理 基础字段 和 自定义字段 存放
       if (fieldSchema.isSystem || fixedField.includes(fieldSchema.name as string)) {
-        const camelFieldName = fixedField.includes(fieldSchema.name as string)
-          ? fieldSchema.name
-          : snakeToCamel(apiFieldName);
         newFieldValue[camelFieldName] = formatValue ?? null;
       } else {
         if (!fixedField.includes(fieldSchema.name as string)) {

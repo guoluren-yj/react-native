@@ -2,13 +2,14 @@ import { store } from '@/store';
 import Taro from '@tarojs/taro';
 
 import { APP_ID } from '@/constants/application';
-import { setCid, setTenantId } from '@/utils/auth';
+import { getWSStr, setCid, setTenantId } from '@/utils/auth';
+import { openWs } from '@/utils/globalSoket';
 import fetchApi from '@/utils/http';
 import { StorageKeys, setStorage } from '@/utils/storage';
 
 import { setUserInfo } from '@/store/reducer/user';
 
-import { initAreaDictionary, initDictionary } from '@/services/common/http';
+import { initAreaDictionary, initDictionary, initQueryConfig } from '@/services/common/http';
 
 export const checkOpenApp = async (userInfo: any, item: any) => {
   if (!item.tenant) {
@@ -56,12 +57,13 @@ export const checkOpenApp = async (userInfo: any, item: any) => {
       };
       await setStorage(StorageKeys.UserInfo, user);
       store.dispatch(setUserInfo(user));
-
-      initDictionary();
-      initAreaDictionary();
       Taro.reLaunch({
         url: `pages/home/list/index`
       });
+      initDictionary();
+      initQueryConfig();
+      initAreaDictionary();
+      openWs(getWSStr);
     }
   } catch (error) {
     console.log('error', error);

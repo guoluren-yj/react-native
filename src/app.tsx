@@ -12,7 +12,7 @@ import Trigger from '@/utils/trigger';
 import { SERVICE_WSS_DOMAIN } from './constants/application';
 import { initAreaDictionary, initDictionary, initQueryConfig } from './services/common/http';
 import { setUserInfo } from './store/reducer/user';
-import { getCid, getToken, initAuth } from './utils/auth';
+import { getCid, getToken, getWSStr, initAuth } from './utils/auth';
 import { openWs } from './utils/globalSoket';
 import { StorageKeys, getStorage } from './utils/storage';
 
@@ -44,10 +44,6 @@ const App = (props: PropsWithChildren) => {
   /** 初始化更新程序 */
   const initUpdateProgram = () => {};
 
-  const getStr = (cid?: string, token?: string) => {
-    return `${SERVICE_WSS_DOMAIN}/ws/message/connect?cid=${cid || getCid()}&token=${token || getToken()}`;
-  };
-
   /** 应用启动 */
   useLaunch(() => {
     initAuth((isAuth: boolean) => {
@@ -55,7 +51,7 @@ const App = (props: PropsWithChildren) => {
         initDictionary();
         initAreaDictionary();
         initQueryConfig();
-        openWs(getStr);
+        getToken() && openWs(getWSStr);
       }
       setInitApp(true);
     });
