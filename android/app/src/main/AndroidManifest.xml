@@ -29,6 +29,7 @@
     </queries>
 
     <application
+      android:usesCleartextTraffic="true"
       android:requestLegacyExternalStorage="true"
       android:preserveLegacyExternalStorage="true"
       android:name=".MainApplication"
