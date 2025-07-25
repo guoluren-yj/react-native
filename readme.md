@@ -32,6 +32,7 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 | ├── config 业务配置
 | ├── components 公共组件（不区业务组件和 ui 组件）
 | ├── constants 业务常量（包含公共枚举值和公共静态值）
+| ├── router 路由配置
 | ├── locales 多语言翻译文件
 | ├── store redux
 | ├── styles 公共样式、iconfont类

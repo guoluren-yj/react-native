@@ -9,7 +9,8 @@ const SCHEMA_API_MAP: Recordable<string> = {
   1102000: 'contactsInfo',
   1103000: 'followRecord',
   1104000: 'followTaskInfo',
-  1205000: 'maskInvoice'
+  1205000: 'maskInvoice',
+  1206000: 'invoice'
 };
 
 /** 筛选 配置映射组件 */
@@ -264,34 +265,67 @@ export const getFieldSchemaMap = (schema: API.Common.SchemaConfig[]) => {
   return formatSchema;
 };
 
-export type ExtendSchema = {
-  /** 要修改的block(区块) */
+export type MergeSchema = {
+  /** 需要合并的区块 */
   blockCode: number;
-  /** 需要新增的field(字段) */
-  feild?: API.Common.SchemaConfig[];
-  /** 需要被筛选掉的(字段)  */
+  /** 需要往头部新增的字段 */
+  unshiftFeild?: API.Common.SchemaConfig[];
+  /** 需要往尾部新增的字段 */
+  pushFeild?: API.Common.SchemaConfig[];
+  /** 需要合并的字段 */
+  editFeild?: API.Common.SchemaConfig[];
+  /** 需要被过滤的字段  */
   filterFeild?: string[];
-  /** 如果配置没有返回，则填充需要隐藏的字段名 */
-  fillFeild?: [];
-}[];
+};
 
-/** 插入配置到Schema配置 */
-export const insertSchema = (schema: API.Common.SchemaConfig[], extendFields?: ExtendSchema) => {
+/** 合并自定义配置到Schema配置 */
+export const mergeSchema = (schema: API.Common.SchemaConfig[], merge: MergeSchema[]) => {
   const newSchema =
     schema?.map((item) => {
-      // 拿到需要处理的配置
-      const target = extendFields?.find((feild) => feild.blockCode === item.name);
+      // 需要处理的配置
+      const target = merge?.find((mergeItem) => mergeItem.blockCode === item.name);
       if (target) {
+        let newProperties = [...(item.properties ?? [])];
+        if (target?.filterFeild?.length) {
+          newProperties = newProperties?.filter((fieldItem) => {
+            return !target.filterFeild?.includes(fieldItem.name as string);
+          });
+        }
+        if (target?.editFeild?.length) {
+          newProperties = newProperties.map((fieldItem) => {
+            const needEditFeild = target?.editFeild?.find((editFeildItem) => editFeildItem.name === fieldItem.name);
+            if (needEditFeild) {
+              const mergeComponentProps = { ...fieldItem['x-component-props'], ...needEditFeild['x-component-props'] };
+              const mergeDecoratorProps = { ...fieldItem['x-decorator-props'], ...needEditFeild['x-decorator-props'] };
+              const mergeUiComponentProps = {
+                ...fieldItem['ui-component-props'],
+                ...needEditFeild['ui-component-props']
+              };
+              const mergeValidator = [...(fieldItem['x-validator'] ?? []), ...(needEditFeild['x-validator'] ?? [])];
+              const mergeReactions = { ...fieldItem['x-reactions'], ...needEditFeild['x-reactions'] };
+              return {
+                ...fieldItem,
+                ...needEditFeild,
+                'x-component-props': mergeComponentProps,
+                'x-decorator-props': mergeDecoratorProps,
+                'x-validator': mergeValidator,
+                'ui-component-props': mergeUiComponentProps,
+                'x-reactions': mergeReactions
+              };
+            } else {
+              return fieldItem;
+            }
+          });
+        }
+        if (target?.unshiftFeild?.length) {
+          newProperties.unshift(...target?.unshiftFeild);
+        }
+        if (target?.pushFeild?.length) {
+          newProperties.push(...target?.pushFeild);
+        }
         return {
           ...item,
-          // 过滤字段
-          properties: [
-            ...(item.properties?.filter((feild) => {
-              return target?.filterFeild ? !target?.filterFeild?.includes(feild.name as string) : true;
-            }) ?? []),
-            // 新增区块里面的自定义字段
-            ...(target?.feild ?? [])
-          ]
+          properties: newProperties
         };
       } else {
         return item;

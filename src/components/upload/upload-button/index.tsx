@@ -8,15 +8,15 @@ import SelectPhotoModal from '../select-photo';
 
 // todo 未完成工作，1、选择相册ios权限未处理，2下载批量，ios未验证，3，图片预览，4、批量下载封装
 type ComponentProps = {
-  data?: any[];
+  value?: any[];
   disabled?: boolean;
   deleteSubTitle?: string;
-  onChange?: (data: any[]) => void;
+  onChange?: (value: any[]) => void;
 };
 
 const Component = (props: ComponentProps) => {
-  const { data = [], onChange, disabled } = props;
-  const [files, setFiles] = useState([...data]);
+  const { value = [], onChange, disabled } = props;
+  const [files, setFiles] = useState([...value]);
   const [showModal, setShowModal] = useState(false);
 
   return (

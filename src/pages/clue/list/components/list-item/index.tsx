@@ -128,13 +128,11 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Text
                 className='text-btn'
                 onClick={() => {
-                  setCallPhoneVisible(true);
-                  return;
                   if (row.isTransformCustomer === 1) {
                     return;
                   }
                   Taro.navigateTo({
-                    url: 'pages/client/contact/add/index'
+                    url: 'pages/client/invoice/add/index'
                   });
                 }}
               >

@@ -141,3 +141,18 @@ export const saveOrUpdateTenantCustomerInvoiceConfig = (data?: API.Client.QueryD
 export const activeTenantCustome = (data?: any) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/activeTenantCustome/${data?.tenantCustomerId}`, data);
 };
+
+/** 客户-发票详情-发票信息 */
+export const getTenantCustomerInvoiceDetail = (data: API.Client.GetTenantCustomerInvoiceDetailReq) => {
+  return post<API.Client.GetTenantCustomerInvoiceDetailRes>(
+    `/tenantCustomerInvoice/getTenantCustomerInvoiceDetail/${data.id}`
+  );
+};
+
+/** 客户-发票详情-编辑发票 */
+export const saveOrUpdateTenantCustomerInvoice = (data?: API.Client.SaveOrUpdateTenantCustomerInvoiceRes) => {
+  return post<API.Client.SaveOrUpdateTenantCustomerInvoiceRes>(
+    `/tenantCustomerInvoice/saveOrUpdateTenantCustomerInvoice`,
+    data
+  );
+};

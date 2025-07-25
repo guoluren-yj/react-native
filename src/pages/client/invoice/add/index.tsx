@@ -12,12 +12,13 @@ import {
   filterEmptyBlock,
   formatSchemaToValue,
   formatValueToSchema,
-  getApiFieldByBlockCode
+  getApiFieldByBlockCode,
+  mergeSchema
 } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
-import { queryDetail, saveOrUpdate } from '@/services/clue';
+import { getTenantCustomerInvoiceDetail, saveOrUpdate } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
@@ -25,48 +26,79 @@ import SchemaForm from '@/components/schema-form';
 import styles from './index.module.scss';
 
 type PageProps = {
-  /** 编辑时入参 */
+  /** 客户详情id */
   detailId?: string;
+  /** 编辑时入参 */
+  invoiceId?: string;
 };
 
-/** 创建区块 */
-const CREATE_BLOCK = '1101000,1102000,1104000';
-/** 编辑区块 */
-const EDIT_BLOCK = '1101000,1102000';
+/** 发票区块 */
+const CREATE_BLOCK = '1206000';
 /** 固定字段 */
-const FIXED_FIELD = ['1104000,isCreateLastFollow', '1104000,notifyPersons'];
+const FIXED_FIELD = ['1206000,attachmentVOList'];
 
 const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
-  const { detailId = '' } = pageRouter.params;
+  const { detailId = '', invoiceId = '' } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<any>({});
-  const [visible, setVisible] = useState<any>(null);
+
+  const mergeSchemaConfig: any = [
+    {
+      blockCode: 1206000,
+      editFeild: [
+        {
+          name: '1206000,handled_by_id',
+          'x-component-props': {
+            metaType: 'url',
+            metaValue: '/employee/pages',
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择人员',
+              url: '/employee/pages',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: '1206000,handled_by_id'
+            }
+          }
+        }
+      ],
+      pushFeild: [
+        {
+          name: '1206000,attachmentVOList',
+          title: '发票附件',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Upload'
+        }
+      ]
+    }
+  ];
 
   useLoad(() => {
     getSchemaConfig();
   });
 
   useEffect(() => {
-    if (detailId && schema && fullDict) {
+    if (invoiceId && schema && fullDict) {
       Taro.setNavigationBarTitle({
-        title: '编辑线索'
+        title: '编辑发票'
       });
       loadDetail(schema);
     }
-  }, [schema, detailId, fullDict]);
+  }, [schema, invoiceId, fullDict]);
 
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await queryDetail({ id: detailId });
-      const result: any = res?.data?.extra ?? {};
+      const res = await getTenantCustomerInvoiceDetail({ id: invoiceId });
+      const result: any = res?.data ?? {};
       const values: any = {};
-      EDIT_BLOCK.split(',').forEach((item) => {
+      CREATE_BLOCK.split(',').forEach((item) => {
         values[item] = result[getApiFieldByBlockCode(item)] ?? {};
       });
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
@@ -78,131 +110,21 @@ const Page: React.FC = () => {
     }
   };
 
-  /** 加载页面配置 */
+  /** 加载配置 */
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({
-        moduleCode: 1100000,
-        blockCode: detailId ? EDIT_BLOCK : CREATE_BLOCK,
+        moduleCode: 1200000,
+        blockCode: CREATE_BLOCK,
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1
       });
 
-      const sourceSchema: API.Common.SchemaConfig[] = [...filterEmptyBlock(blockToSchema(res.data.records, 'form'))];
-
-      const newSchema: API.Common.SchemaConfig[] =
-        sourceSchema
-          .filter((item) => item.name !== 1104000)
-          ?.map((item) => {
-            const schemaItem = { ...item };
-            if (item.name === '1104000,follow_content') {
-              schemaItem.title = '';
-              schemaItem['x-component-props']!.reqParams = {
-                leadsId: detailId
-              };
-            }
-            return schemaItem;
-          }) ?? [];
-
-      if (!detailId) {
-        const taskSchema =
-          sourceSchema
-            .find((item) => item.name === 1104000)
-            ?.properties?.filter((item) => item.blockCode === 1104000 && item.name !== '1104000,task_status')
-            ?.map((item) => {
-              const schemaItem = { ...item };
-              if (item.name === '1104000,follow_content') {
-                schemaItem.title = '';
-                schemaItem['x-component-props']!.placeholder = '跟进任务内容';
-              }
-              if (item.name === '1104000,follow_up') {
-                schemaItem['x-component-props']!.selectMode = 'jump';
-                schemaItem['x-component-props']!.selectConfig = {
-                  title: '选择跟进人员',
-                  url: '/employee/pages',
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: '1104000,follow_up'
-                };
-              }
-              schemaItem['x-reactions'] = {
-                dependencies: {
-                  property: 'value',
-                  source: '1104000,isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              };
-              return schemaItem;
-            }) ?? [];
-
-        newSchema.push({
-          name: 1104000,
-          title: '跟进任务',
-          'x-decorator': 'FormItem',
-          'x-component': 'FormGrid',
-          properties: [
-            {
-              name: '1104000,isCreateLastFollow',
-              title: '创建下次跟进任务',
-              'x-decorator': 'FormItem',
-              'x-component': 'Switch'
-            },
-            ...taskSchema,
-            {
-              name: '1104000,notifyPersons',
-              title: '通知人员',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
-              'x-component': 'Select.Multi',
-              'x-component-props': {
-                metaType: 'url',
-                metaValue: '/employee/pages',
-                placeholder: '请选择',
-                selectMode: 'jump',
-                selectConfig: {
-                  title: '选择',
-                  url: '/employee/pages',
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: '1104000,notifyPersons'
-                },
-                labelName: 'notifyPersonName',
-                valueName: 'notifyPersonId'
-              },
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: '1104000,isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        });
-      }
-
-      newSchema?.forEach((item) => {
-        item.properties?.forEach((sub) => {
-          if (detailId && sub.name === '1101000,company_name' && sub['x-component-props']) {
-            sub['x-component-props'].reqParams = {
-              leadsId: detailId
-            };
-          }
-        });
-      });
+      const newSchema: API.Common.SchemaConfig[] = mergeSchema(
+        blockToSchema(res.data.records, 'form'),
+        mergeSchemaConfig
+      );
 
       setSchema(newSchema);
     } catch (error) {
@@ -213,20 +135,20 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
-      const params = formatSchemaToValue(schema, result, FIXED_FIELD);
-      if (detailId && params?.leadsInfo) {
-        params.leadsInfo.id = detailId;
-      }
-      const res = await saveOrUpdate(params);
-      if (res?.data?.records?.length) {
-        setVisible(res.data.records);
-      } else {
-        Taro.showToast({
-          title: '保存成功',
-          icon: 'none'
-        });
-        setData('clueNeedRefresh', {});
-      }
+      const { invoice } = formatSchemaToValue(schema, result, FIXED_FIELD);
+      const parmas: any = {
+        id: invoiceId ?? '',
+        tenantCustomerId: detailId,
+        ...invoice,
+        handledById: invoice?.handledById?.personId,
+        handledByName: invoice?.handledById?.personName
+      };
+      await saveOrUpdate(parmas);
+      Taro.showToast({
+        title: '保存成功',
+        icon: 'none'
+      });
+      setData('clueNeedRefresh', {});
       Taro.navigateBack();
     } catch (error) {
       console.info(error);
@@ -236,31 +158,6 @@ const Page: React.FC = () => {
   return (
     <View className={`${styles['page']} line-top`}>
       <SchemaForm defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
-
-      {visible && (
-        <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
-          {[...visible].map((item: any) => {
-            return (
-              <View className='mt-10 line-bottom ps-16' key={item.companyName}>
-                <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
-                <View className='flex flex-row justify-between items-center mb-10'>
-                  <Text className='text-btn'>{item.companyName || ''}</Text>
-                  <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
-                </View>
-                <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                  <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
-                </View>
-                <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                  <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
-                </View>
-                <View style={{ width: pxTransformNumber(430) }}>
-                  <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
-                </View>
-              </View>
-            );
-          })}
-        </ScrollView>
-      )}
     </View>
   );
 };

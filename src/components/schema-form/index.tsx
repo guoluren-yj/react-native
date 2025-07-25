@@ -2,7 +2,7 @@ import { mergeTheme } from '@/theme';
 import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 import { formatToDateTime, getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
@@ -14,6 +14,7 @@ import InputDuplicate from '@/components/input-duplicate';
 import InputTextarea from '@/components/input-textarea';
 import SelectTag from '@/components/select-tag';
 import StarRating from '@/components/star-rating';
+import UploadButton from '@/components/upload/upload-button';
 
 import styles from './index.module.scss';
 
@@ -27,12 +28,58 @@ const Component: React.FC<ComponentProps> = (props) => {
   const { defaultValue, schema, onChange } = props;
 
   const [form] = Form.useForm();
+  const [needFilterField, setNeedFilterField] = useState<any>([]);
 
   useEffect(() => {
     if (defaultValue) {
       form.setFieldsValue(defaultValue);
     }
   }, [defaultValue]);
+
+  const fieldDep = useMemo(() => {
+    const depMap: any = {};
+    schema?.forEach((item) => {
+      item?.properties?.forEach((sub) => {
+        const deepName = sub['x-reactions']?.dependencies?.source;
+        if (deepName) {
+          depMap[deepName] = [
+            ...(depMap[deepName] || []),
+            {
+              fieldCode: sub.name,
+              dependencies: sub['x-reactions']?.dependencies ?? {},
+              fulfill: sub['x-reactions']?.fulfill ?? {}
+            }
+          ];
+        }
+      });
+    });
+    return depMap;
+  }, [schema]);
+
+  /** 计算依赖结果 */
+  const caclDep = (hasChange: boolean, fieldCode: number | string, curValue: any) => {
+    if (hasChange && fieldDep[fieldCode]) {
+      fieldDep[fieldCode].forEach((deepItem: any) => {
+        if (deepItem?.fulfill?.state?.visible) {
+          const isVisible = deepItem?.fulfill?.state?.visible?.(curValue);
+          setNeedFilterField((oldValue: any) => {
+            return isVisible
+              ? oldValue.filter((oldValueItem: any) => oldValueItem === deepItem.fieldCode)
+              : [...oldValue, deepItem.fieldCode];
+          });
+        }
+      });
+    }
+  };
+
+  useEffect(() => {
+    const deps = Object.keys(fieldDep) ?? [];
+    if (deps.length) {
+      deps.forEach((item) => {
+        caclDep(true, item, defaultValue?.[item]);
+      });
+    }
+  }, [fieldDep, defaultValue]);
 
   /** 提交 */
   const handleSubmit = async () => {
@@ -59,6 +106,10 @@ const Component: React.FC<ComponentProps> = (props) => {
   };
 
   const renderFormItem = (schemaRow: API.Common.SchemaConfig, parentSchema?: API.Common.SchemaConfig) => {
+    if (needFilterField.includes(schemaRow.name)) {
+      return null;
+    }
+
     let formComponent = null;
     let normalizeFn = (currentValue: any) => {
       return currentValue;
@@ -134,11 +185,17 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     // 查重输入
     if (schemaRow['x-component']?.includes('Input.Duplicate') && !formComponent) {
+      normalizeFn = (currentValue: any) => {
+        return currentValue?.trim() ?? '';
+      };
       formComponent = <InputDuplicate {...schemaRow['x-component-props']} uiProps={schemaRow['ui-component-props']} />;
     }
 
     // 多行文本
     if (schemaRow['x-component']?.includes('Input.TextArea') && !formComponent) {
+      normalizeFn = (currentValue: any) => {
+        return currentValue?.trim() ?? '';
+      };
       formComponent = (
         <InputTextarea
           title={schemaRow.title}
@@ -165,15 +222,18 @@ const Component: React.FC<ComponentProps> = (props) => {
       const COMPONENT_TO_MAX_LENGTH: any = {
         'Input.Phone': 11
       };
+      normalizeFn = (currentValue: any) => {
+        return currentValue?.trim() ?? '';
+      };
       if (schemaRow['x-component'] === 'Input.Integer') {
         normalizeFn = (currentValue) => {
-          return currentValue.replace(NOT_NUMBER, '');
+          return currentValue.replace(NOT_NUMBER, '')?.trim() ?? '';
         };
       }
 
       if (schemaRow['x-component'] === 'Input.Decimals') {
         normalizeFn = (currentValue) => {
-          return currentValue.replace(NOT_NUMBER_AND_POINT, '');
+          return currentValue.replace(NOT_NUMBER_AND_POINT, '')?.trim() ?? '';
         };
       }
       formComponent = (
@@ -206,6 +266,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       formComponent = <AreaPicker {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }} />;
     }
 
+    // 上传
+    if (schemaRow['x-component']?.includes('Upload') && !formComponent) {
+      formComponent = <UploadButton {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }} />;
+    }
+
     return (
       <View key={schemaRow.name}>
         {!!schemaRow.title && schemaRow?.['x-component'] === 'FormGrid' && (
@@ -221,8 +286,11 @@ const Component: React.FC<ComponentProps> = (props) => {
                   borderBottomColor: mergeTheme.colorWhite
                 }
               }}
-              // shouldUpdate={(prevValues, curValues) => prevValues[schemaRow.name] !== curValues[schemaRow.name]}
-              shouldUpdate
+              shouldUpdate={(prevValues, curValues) => {
+                const hasChange = prevValues[schemaRow.name] !== curValues[schemaRow.name];
+                caclDep(hasChange, schemaRow.name, curValues[schemaRow.name]);
+                return hasChange;
+              }}
             >
               {() => (
                 <Form.Item
@@ -240,11 +308,6 @@ const Component: React.FC<ComponentProps> = (props) => {
                       textAlign: 'right'
                     }
                   }}
-                  // dependencies={
-                  //   schemaRow['x-reactions']?.dependencies?.source
-                  //     ? [schemaRow['x-reactions']?.dependencies?.source]
-                  //     : undefined
-                  // }
                   label={schemaRow.title}
                   labelStyle={{
                     marginRight: pxTransformNumber(20)
@@ -264,7 +327,6 @@ const Component: React.FC<ComponentProps> = (props) => {
                   align='top'
                   noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
                   normalize={normalizeFn}
-                  hidden={middlewareReactionsVisible(schemaRow) ?? false}
                   {...schemaRow?.['x-decorator-props']}
                   help={undefined}
                 >

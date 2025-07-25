@@ -153,5 +153,42 @@ declare namespace API {
     }>;
 
     type SaveOrUpdateRes = any;
+
+    type GetTenantCustomerInvoiceDetailReq = {
+      id: string;
+    };
+
+    type GetTenantCustomerInvoiceDetailRes = Partial<{
+      id: number;
+      tenantCustomerId: number;
+      invoiceDate: string;
+      amount: number;
+      billType: number;
+      billContent: string;
+      invoiceCode: string;
+      handledById: number;
+      handledByName: string;
+      extJson: string;
+      attachmentList: {
+        id: number;
+        fileName: string;
+        fileUrl: string;
+        fileType: number;
+      }[];
+    }>;
+
+    type SaveOrUpdateTenantCustomerInvoiceReq = Partial<{
+      id: number;
+      tenantCustomerId: number;
+      invoiceDate: string;
+      amount: number;
+      billType: number;
+      handledById: number;
+      handledByName: string;
+      extJson: string;
+      attachmentVOList: { fileName: string; fileUrl: string; fileType: number }[];
+    }>;
+
+    type SaveOrUpdateTenantCustomerInvoiceRes = any;
   }
 }
