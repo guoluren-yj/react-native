@@ -29,7 +29,7 @@ export enum CustomService {
 /** 业务 code */
 export const BUSINESS_CODE: Recordable<number> = {
   SUCCESS: 0,
-  AUTHENTICATE: 403,
+  AUTHENTICATE: 401,
   UNKNOWN_ERROR: 997,
   NETWORK_OUTAGE: 998,
   MAINTENANCE: 999,
