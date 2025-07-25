@@ -124,7 +124,7 @@ const Page: React.FC = () => {
               schemaItem['x-reactions'] = {
                 dependencies: {
                   property: 'value',
-                  source: 'isCreateLastFollow',
+                  source: '1104000,isCreateLastFollow',
                   name: 'value'
                 },
                 fulfill: {
@@ -145,7 +145,7 @@ const Page: React.FC = () => {
           'x-component': 'FormGrid',
           properties: [
             {
-              name: 'isCreateLastFollow',
+              name: '1104000,isCreateLastFollow',
               title: '创建下次跟进任务',
               'x-decorator': 'FormItem',
               'x-component': 'Switch'
@@ -174,7 +174,7 @@ const Page: React.FC = () => {
               'x-reactions': {
                 dependencies: {
                   property: 'value',
-                  source: 'isCreateLastFollow',
+                  source: '1104000,isCreateLastFollow',
                   name: 'value'
                 },
                 fulfill: {
