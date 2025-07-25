@@ -1,14 +1,13 @@
 import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 
 /** 本地token */
-const localToken =
-  '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo';
+const localToken = '';
 
 /** 本地cid */
-const localCid = '288572';
+const localCid = '';
 
 /** 本地cid */
-const localTenantId = '1';
+const localTenantId = '';
 
 let TOKEN_CODE = '';
 let CID_CODE = '';
