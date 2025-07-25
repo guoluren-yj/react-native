@@ -148,11 +148,10 @@ export default (props: Props) => {
                 <FollowCard
                   fillFeild={customSchemaFeild[0].fillFeild}
                   schemaValue={{
-                    follow_type: item.followType,
-                    follow_name: item.contactsName,
+                    follow_name: item.createName,
                     follow_content: item.followContent,
                     follow_time: item.createTime,
-                    contacts_id: item.createName
+                    contactsName: item.contactsName
                   }}
                 />
                 {/* <View className={`${styles['component__list-item']}`}>

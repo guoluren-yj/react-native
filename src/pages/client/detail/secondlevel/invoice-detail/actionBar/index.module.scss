@@ -1,4 +1,10 @@
 .page {
   &__footer {
+    &-edit {
+      opacity: 1;
+    }
+    &-no-edit {
+      opacity: 0.5;
+    }
   }
 }

@@ -82,6 +82,7 @@ const Page: React.FC = () => {
               ],
               'x-index': 2
             },
+            // !clientId &&
             {
               name: 'principalUserId',
               title: '归属人员',
@@ -107,7 +108,7 @@ const Page: React.FC = () => {
               ],
               'x-index': 3
             }
-          ]
+          ]?.filter((item) => item)
         }
       ];
       const filterEmptyBlockSchema = [
@@ -341,17 +342,19 @@ const Page: React.FC = () => {
           leadsId: leadsId,
           companyName: result['1201000,company_name'],
           mnemonicName: result['1201000,mnemonic_name'],
-          companyType: result['1201000,company_type'][0]?.dataKey,
-          source: result['1201000,source'][0]?.dataKey,
-          stage: result['1201000,stage'][0]?.dataKey,
+          companyType: result['1201000,company_type'] && result['1201000,company_type'][0]?.dataKey,
+          source: result['1201000,source'] && result['1201000,source'][0]?.dataKey,
+          stage: result['1201000,stage'] && result['1201000,stage'][0]?.dataKey,
           starRating: Array.isArray(result['1201000,star_rating'])
             ? result['1201000,star_rating'][0]
             : result['1201000,star_rating'],
-          principalUserId: result['principalUserId'][0]?.dataKey,
-          principalUserName: result['principalUserId'][0]?.dataValue,
-          sysIdentityConfigIds: result['sysIdentityConfigIds']?.map((item: any) => {
-            return item.dataKey || '';
-          }),
+          principalUserId: result['principalUserId'] && result['principalUserId'][0]?.dataKey,
+          principalUserName: result['principalUserId'] && result['principalUserId'][0]?.dataValue,
+          sysIdentityConfigIds:
+            result['sysIdentityConfigIds'] &&
+            result['sysIdentityConfigIds']?.map((item: any) => {
+              return item.dataKey || '';
+            }),
           sysIdentityConfigNames:
             result['sysIdentityConfigIds'] &&
             result['sysIdentityConfigIds']?.map((item: any) => {

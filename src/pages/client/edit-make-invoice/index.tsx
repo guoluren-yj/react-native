@@ -1,12 +1,14 @@
+import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, flatSchema, formatSchemaToValue } from '@/utils/schema';
-import { snakeToCamel } from '@/utils/tools';
+import { blockToSchema, filterEmptyBlock, flatSchema, formatSchemaToValue, formatValueToSchema } from '@/utils/schema';
+import { camelToSnake, snakeToCamel } from '@/utils/tools';
 
-import { saveOrUpdateTenantCustomerInvoiceConfig } from '@/services/client';
+import { queryInvoiceConfigByTenantCustomerId, saveOrUpdateTenantCustomerInvoiceConfig } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
@@ -20,14 +22,48 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { id, tenantCustomerId, tenantCustomerName } = pageRouter.params;
+  const [baseInfo, setBaseInfo] = useState<any>({});
+  const detailId = useRef<any>(null);
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
   useLoad(() => {
     getSchemaConfig();
   });
+
+  /** 加载详情 */
+  const loadDetail = async (newSchema: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryInvoiceConfigByTenantCustomerId({ tenantCustomerId: tenantCustomerId });
+      if (!res?.data?.id) {
+        return;
+      }
+      const result: any = res?.data ?? {};
+      console.log('result', result, newSchema);
+      const formatValue: any = {};
+      Object.keys(result).forEach((key) => {
+        formatValue[camelToSnake(key)] = result[key];
+      });
+
+      const newValue = formatValueToSchema(
+        newSchema,
+        {
+          '1205000': formatValue ?? {}
+        },
+        fullDict
+      );
+      detailId.current = result?.id;
+      setBaseInfo(newValue);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -42,6 +78,7 @@ const Page: React.FC = () => {
       const newSchema: API.Common.SchemaConfig[] = [...filterEmptyBlock(blockToSchema(res.data.records, 'form'))];
 
       setSchema(newSchema);
+      loadDetail(newSchema);
     } catch (error) {
       console.info(error);
     }
@@ -51,12 +88,13 @@ const Page: React.FC = () => {
   const handleSubmit = async (res: any) => {
     console.log(res);
     const formatSchemaToValueObj = formatSchemaToValue(schema, res, []) || {};
+    console.log(detailId.current);
     const params = {
       tenantCustomerId: tenantCustomerId,
-      id: id,
+      id: detailId.current || '',
       ...formatSchemaToValueObj.maskInvoice
     };
-    // 编辑联系人
+    // 编辑
     console.log('params', params);
     await saveOrUpdateTenantCustomerInvoiceConfig(params);
     Taro.showToast({
@@ -74,7 +112,7 @@ const Page: React.FC = () => {
       <SchemaForm
         schema={schema}
         onChange={handleSubmit}
-        defaultValue={{ '1205000,invoice_header': tenantCustomerName }}
+        defaultValue={{ '1205000,invoice_header': tenantCustomerName, ...baseInfo }}
       ></SchemaForm>
     </View>
   );

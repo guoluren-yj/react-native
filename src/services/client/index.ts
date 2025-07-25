@@ -156,3 +156,16 @@ export const saveOrUpdateTenantCustomerInvoice = (data?: API.Client.SaveOrUpdate
     data
   );
 };
+/** 客户-开票信息 */
+export const queryInvoiceConfigByTenantCustomerId = (data?: { tenantCustomerId: string }) => {
+  return get<API.Client.QueryDetailRow>(
+    `/tenantCustomerInvoiceConfig/queryInvoiceConfigByTenantCustomerId/${data?.tenantCustomerId}`
+  );
+};
+
+/** 客户-银行卡 */
+export const queryTenantBankByTenantCustomerId = (data?: { tenantCustomerId: string }) => {
+  return get<API.Client.QueryDetailRow>(
+    `/tenantCustomerBank/queryTenantBankByTenantCustomerId/${data?.tenantCustomerId}`
+  );
+};

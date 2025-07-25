@@ -86,15 +86,14 @@ const Component: React.FC<Props> = (props) => {
         return (
           <View key={idx}>
             <CardTitle text={schemaItem.title} noPt />
-            {[1, 2, 3].map((item, key) => {
+            {[1, 2, 3].map((item: any, key) => {
               return (
                 <View
                   key={key}
                   className='mb-10'
                   onClick={() => {
-                    console.log(moduleCode);
                     Taro.navigateTo({
-                      url: `/pages/client/detail/secondlevel/invoice-detail/index?moduleCode=${moduleCode}`
+                      url: `/pages/client/detail/secondlevel/invoice-detail/index?id=${item.id}`
                     });
                   }}
                 >
@@ -106,13 +105,6 @@ const Component: React.FC<Props> = (props) => {
                       task_content: '客户对产品意向很高，但是希望价格能有优惠，有折扣或优惠套餐等',
                       follow_time: '2025.12.12 12:12:12',
                       task_name: '杨景'
-                    }}
-                  />
-                  <SchemaView
-                    schema={schemaItem?.properties}
-                    schemaValue={{
-                      searchUserIds: '123',
-                      groupCodes: '456'
                     }}
                   />
                 </View>

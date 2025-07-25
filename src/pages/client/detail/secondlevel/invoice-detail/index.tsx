@@ -1,56 +1,48 @@
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { RootState } from '@/store';
+import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { blockToSchema } from '@/utils/schema';
+import { blockToSchema, filterEmptyBlock } from '@/utils/schema';
 
+import { getTenantCustomerInvoiceDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
-import CardTitle from '@/components/card-title';
+import SchemaFilter from '@/components/schema-filter';
 import SchemaView from '@/components/schema-view';
-import MissionCard from '@/pages/client/detail/components/mission-log/mission-card';
 
 import ActionBar from './actionBar';
 
 import styles from './index.module.scss';
 
 type PageProps = {
-  moduleCode: string;
+  id: string; // 任务id
 };
 const Component = () => {
   const pageRouter = useRouter<PageProps>();
-  const { moduleCode } = pageRouter.params;
+  const { id } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+  const [isEdit, setIsEdit] = useState<boolean>(false);
+  const [schemaValue, setSchemaValue] = useState<any>({});
+  const formRef = useRef<any>(null);
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
     {
       // 对应区块的name
-      blockCode: 1209000,
+      blockCode: 1206000,
       // 需要新增的字段
       feild: [
         {
-          name: 'searchUserIds144',
-          title: '关联业务',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        },
-        {
-          name: 'searchUserIds133',
-          title: '负责人员',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        },
-        {
-          name: 'searchUserIds111',
-          title: '创建人',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        },
-        {
-          name: 'searchUserIds122',
+          name: 'createTime',
           title: '创建时间',
+          'x-decorator': 'FormItem',
+          'x-component': 'DatePicker.Time'
+        },
+        {
+          name: 'createName',
+          title: '发票文件',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         }
@@ -63,13 +55,20 @@ const Component = () => {
   ];
 
   useEffect(() => {
-    getSchemaConfig();
-  }, []);
+    isEdit ? getEditSchemaConfig() : getSchemaConfig();
+  }, [isEdit]);
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: Number(moduleCode), isDetail: 1, blockCode: 1206000 });
+      Taro.showLoading({
+        title: '加载中..'
+      });
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1200000,
+        isDetail: 1,
+        blockCode: 1206000
+      });
       const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
 
       // 处理需要展示的区块
@@ -92,11 +91,73 @@ const Component = () => {
           return item;
         })
       ];
-
       setSchema(newSchema);
+      getDetail();
     } catch (error) {
       console.log(error);
+    } finally {
+      Taro.hideLoading();
     }
+  };
+
+  const getDetail = async () => {
+    const taskRes = await getTenantCustomerInvoiceDetail({ id: id });
+    if (taskRes.result === 0) {
+      // setTaskInfo(taskRes.data?.extra);
+      // setSchemaValue({
+      //   ...taskRes.data?.extra,
+      // });
+    }
+  };
+
+  const actionType = (type: number) => {
+    switch (type) {
+      case 1:
+        {
+          setIsEdit(true);
+        }
+        break;
+      case 2:
+        {
+          getDetail();
+        }
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  /** 加载页面配置 */
+  const getEditSchemaConfig = async () => {
+    setSchema([
+      {
+        blockName: '任务',
+        isSystem: 1,
+        name: 'followContent',
+        title: '任务内容',
+        'x-decorator': 'FormItem',
+        'x-decorator-props': {},
+        'x-component': 'Input.TextArea',
+        'x-component-props': {
+          maxLength: 500
+        },
+        'x-validator': [],
+        'x-index': 0
+      },
+      {
+        blockName: '任务',
+        isSystem: 1,
+        name: 'followTime',
+        title: '跟进时间',
+        'x-decorator': 'FormItem',
+        'x-decorator-props': {},
+        'x-component': 'DatePicker.Time',
+        'x-component-props': {},
+        'x-validator': [],
+        'x-index': 0
+      }
+    ]);
   };
 
   return (
@@ -105,19 +166,14 @@ const Component = () => {
         return (
           <View key={idx}>
             <View className='mb-10'>
-              <SchemaView
-                schema={schemaItem?.properties}
-                schemaValue={{
-                  searchUserIds: '123',
-                  groupCodes: '456'
-                }}
-              />
+              <SchemaView schema={schemaItem?.properties} schemaValue={schemaValue} />
             </View>
           </View>
         );
       })}
+
       {/* 操作栏 */}
-      <ActionBar />
+      <ActionBar info={{}} />
     </View>
   );
 };

@@ -29,7 +29,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
           </View>
           <View className='flex flex-row items-center '>
             <Text>联系人：</Text>
-            <Text>{!fillFeild?.includes('contacts_id') && schemaValue['contacts_id']}</Text>
+            <Text>{!fillFeild?.includes('contactsName') && schemaValue['contactsName']}</Text>
           </View>
         </View>
         <View className='flex mb-10'>

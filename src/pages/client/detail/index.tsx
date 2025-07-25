@@ -61,6 +61,9 @@ const Page: React.FC<PageProps> = () => {
   /** 加载详情 */
   const loadDetail = async () => {
     try {
+      if (!detailId) {
+        return;
+      }
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryTenantCustomerBase({ id: detailId });
       setDetail(res?.data ?? null);
@@ -99,7 +102,10 @@ const Page: React.FC<PageProps> = () => {
   });
 
   return (
-    <View className={`${styles['page']} page-container`} style={{ paddingTop: statusBarHeight }}>
+    <View
+      className={`${styles['page']} page-container`}
+      style={{ paddingTop: statusBarHeight, paddingBottom: pxTransformNumber(80) }}
+    >
       {/* 顶部信号区颜色 */}
       <StatusBar
         backgroundColor={mergeTheme.colorBrand6} // 背景色
@@ -151,7 +157,7 @@ const Page: React.FC<PageProps> = () => {
               客户状态
             </Text>
             <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {detail?.status === 0 ? '初始状态' : '启动'}
+              {detail?.status === 0 ? '未启动' : '已启动'}
             </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
@@ -203,7 +209,7 @@ const Page: React.FC<PageProps> = () => {
       {/* tab内容区 */}
       <ScrollView
         key={activeIndex}
-        style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}
+        style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1000) }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       >
         <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
@@ -218,7 +224,7 @@ const Page: React.FC<PageProps> = () => {
           {/* 联系人 */}
           {activeIndex === '5' && <Contact moduleCode={1200000} detail={detail} />}
           {/* 财务 */}
-          {activeIndex === '6' && <Finance moduleCode={1200000} />}
+          {activeIndex === '6' && <Finance moduleCode={1200000} detail={detail} />}
           {/* 合同 */}
           {activeIndex === '7' && <Contract moduleCode={1200000} />}
         </WingBlank>

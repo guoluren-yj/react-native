@@ -1,11 +1,12 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { pxTransform } from '@tarojs/taro';
+import Taro, { useDidShow, useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
-import { blockToSchema } from '@/utils/schema';
-import { pxTransformNumber } from '@/utils/tools';
+import { blockToSchema, formatSchemaToValue, formatValueToSchema, getApiFieldByBlockCode } from '@/utils/schema';
+import { camelToSnake, pxTransformNumber } from '@/utils/tools';
 
+import { queryInvoiceConfigByTenantCustomerId, queryTenantBankByTenantCustomerId } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
@@ -17,11 +18,13 @@ import styles from './index.module.scss';
 
 type Props = {
   moduleCode: number;
+  detail: any;
 };
 const Component: React.FC<Props> = (props) => {
-  const { moduleCode } = props;
+  const { moduleCode, detail } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+  const [baseInfo, setBaseInfo] = useState<any>({});
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -31,10 +34,10 @@ const Component: React.FC<Props> = (props) => {
       // 需要新增的字段
       feild: [
         {
-          name: 'searchUserIds122',
+          name: 'create_time',
           title: '录入时间',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'DatePicker'
         }
       ]
     },
@@ -44,16 +47,16 @@ const Component: React.FC<Props> = (props) => {
       // 需要新增的字段
       feild: [
         {
-          name: 'searchUserIds12211',
+          name: 'mobile',
           title: '电话',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'searchUserIds122',
+          name: 'create_time',
           title: '录入时间',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'DatePicker'
         }
       ]
     }
@@ -61,15 +64,41 @@ const Component: React.FC<Props> = (props) => {
 
   useEffect(() => {
     getSchemaConfig();
+    loadDetail();
   }, []);
 
+  useDidShow(() => {
+    loadDetail();
+  });
+
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res1 = await queryInvoiceConfigByTenantCustomerId({ tenantCustomerId: detail?.id });
+      const res2 = await queryTenantBankByTenantCustomerId({ tenantCustomerId: detail?.id });
+      const result1: any = res1?.data ?? {};
+      const result2: any = res2?.data ?? {};
+      const result = { ...result1, ...result2 };
+      const formatValue: any = {};
+      Object.keys(result).forEach((key) => {
+        formatValue[camelToSnake(key)] = result[key];
+      });
+      console.log('values', formatValue);
+      setBaseInfo(formatValue);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
       const res1 = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1204000 });
       const res2 = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1205000 });
 
-      const blockToSchemaArr = blockToSchema([...res1.data.records, ...res2.data.records], 'listItem') || [];
+      const blockToSchemaArr = blockToSchema([...res1.data.records, ...res2.data.records], 'listItem', true) || [];
 
       // 处理需要展示的区块
       const newSchema = [
@@ -92,6 +121,7 @@ const Component: React.FC<Props> = (props) => {
         })
       ];
 
+      console.log('jhhhhhhhhhhhhh', newSchema[0]);
       setSchema(newSchema);
     } catch (error) {
       console.log(error);
@@ -104,13 +134,7 @@ const Component: React.FC<Props> = (props) => {
         return (
           <View key={idx} style={{ paddingBottom: pxTransformNumber(40) }}>
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView
-              schema={schemaItem?.properties}
-              schemaValue={{
-                searchUserIds: '123',
-                groupCodes: '456'
-              }}
-            />
+            <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo }} />
           </View>
         );
       })}
