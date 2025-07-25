@@ -11,7 +11,10 @@ const routes = [
   'pages/client/contact/add/index',
   'pages/client/search/index',
   'pages/client/detail/index',
-  'pages/client/list/index'
+  'pages/client/list/index',
+  'pages/client/edit-bank-card/index',
+  'pages/client/edit-make-invoice/index',
+  'pages/client/activate-customer-personage/index'
 ];
 
 export default routes;
