@@ -6,6 +6,7 @@ import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 import AlertModal from '@/components/alert';
 import ModalPopup from '@/components/modal-popup-select';
 
+import ConsumeCount from '../consume-count';
 import PrivacyPhone from '../privacy-phone';
 
 import styles from './index.module.scss';
@@ -23,6 +24,8 @@ export default (props: TProps) => {
   const [isPermission, setPermission] = useState<boolean>(false); // 是否显示获取权限弹窗
   const [privacyVisible, setPrivacyVisible] = useState<boolean>(false); // 是否显示获取权限弹窗
   const currentPhone = useRef<string>(phone);
+  const [isShowPivacyPhone, setShowPivacyPhone] = useState<boolean>(false); // 是否30天内
+  const [isShowCity, setShowCity] = useState<boolean>(false); // 选择城市
 
   const checkPermiss = async () => {
     if (Platform.OS === 'ios') {
@@ -68,7 +71,7 @@ export default (props: TProps) => {
     switch (Number(index)) {
       case 0: // 隐私号外呼
         {
-          // setPrivacyVisible(true);
+          setPrivacyVisible(true);
         }
         break;
       case 1: // 直接外呼
@@ -111,12 +114,25 @@ export default (props: TProps) => {
       {privacyVisible && (
         <PrivacyPhone
           phone={phone}
+          loadPrivacyPhone={() => {
+            setShowPivacyPhone(true);
+          }}
           calllAction={(newPhone: string) => {
             currentPhone.current = newPhone;
             call();
           }}
           onCancel={() => {
             setPrivacyVisible(false);
+          }}
+        />
+      )}
+      {isShowPivacyPhone && (
+        <ConsumeCount
+          selectCity={() => {
+            setShowCity(true);
+          }}
+          onCancel={() => {
+            setShowPivacyPhone(false);
           }}
         />
       )}

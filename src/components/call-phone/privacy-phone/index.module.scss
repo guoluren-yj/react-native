@@ -1,0 +1,18 @@
+.component {
+  &-right {
+    padding: 10px;
+  }
+
+  &-icon {
+    width: 192px;
+    height: 192px;
+  }
+
+  &-input-box {
+    height: 100px;
+    background: #f5f5f5;
+    border-radius: 12px;
+    margin-top: 16px;
+    margin-bottom: 32px;
+  }
+}
