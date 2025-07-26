@@ -1,4 +1,3 @@
-import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
@@ -6,42 +5,42 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
+import type { RootState } from '@/store';
 import { formatToMinute } from '@/utils/date-util';
 import {
   blockToSchema,
-  filterEmptyBlock,
   formatSchemaToValue,
   formatValueToSchema,
   getApiFieldByBlockCode,
   mergeSchema
 } from '@/utils/schema';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getExtFromPathParam, getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
-import { getTenantCustomerInvoiceDetail, saveOrUpdate } from '@/services/client';
+import { getTenantCustomerInvoiceDetail, saveOrUpdateTenantCustomerInvoice } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
 
 import styles from './index.module.scss';
 
-type PageProps = {
-  /** 客户详情id */
-  detailId?: string;
-  /** 编辑时入参 */
-  invoiceId?: string;
-};
-
 /** 发票区块 */
 const CREATE_BLOCK = '1206000';
 /** 固定字段 */
 const FIXED_FIELD = ['1206000,attachmentVOList'];
 
+type PageProps = {
+  /** 客户详情id */
+  tenantCustomerId: string;
+  /** 编辑时传发票id */
+  invoiceId?: string;
+};
+
 const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
-  const { detailId = '', invoiceId = '' } = pageRouter.params;
+  const { tenantCustomerId = '', invoiceId = '' } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<any>({});
@@ -136,20 +135,21 @@ const Page: React.FC = () => {
   const handleSubmit = async (result: any) => {
     try {
       const { invoice } = formatSchemaToValue(schema, result, FIXED_FIELD);
-      const parmas: any = {
+      const params: any = {
         id: invoiceId ?? '',
-        tenantCustomerId: detailId,
+        tenantCustomerId: tenantCustomerId,
         ...invoice,
         handledById: invoice?.handledById?.personId,
         handledByName: invoice?.handledById?.personName
       };
-      await saveOrUpdate(parmas);
+      await saveOrUpdateTenantCustomerInvoice(params);
       Taro.showToast({
         title: '保存成功',
         icon: 'none'
       });
-      setData('clueNeedRefresh', {});
-      Taro.navigateBack();
+      setTimeout(() => {
+        Taro.navigateBack();
+      }, 1500);
     } catch (error) {
       console.info(error);
     }
@@ -157,7 +157,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm hideBlock defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

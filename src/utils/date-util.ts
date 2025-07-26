@@ -84,3 +84,11 @@ export const getDateTiem = (date?: any) => {
 export const currentDateToUTC = (localTime: any, format = DATE_TIME_FORMAT) => {
   return dayjs(localTime, format).utc().format();
 };
+
+/** 检查开始时间是否超过结束时间 */
+export const isStartTimeLimitEndTime = (startDate: dayjs.ConfigType, endDate: dayjs.ConfigType) => {
+  if (!isValidDate(startDate) || !isValidDate(endDate)) {
+    return 'invalid';
+  }
+  return dayjs(startDate).isAfter(dayjs(endDate));
+};

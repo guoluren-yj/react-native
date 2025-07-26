@@ -1,4 +1,4 @@
-import { camelToSnake, getTextByDict, snakeToCamel } from '@/utils/tools';
+import { camelToSnake, getExtFromPathParam, getTextByDict, snakeToCamel } from '@/utils/tools';
 import { validatorEmail, validatorPhone, validatorStringMinMax } from '@/utils/validate';
 
 type ComponentType = API.Common.SchemaConfig['x-component'];
@@ -9,9 +9,15 @@ const SCHEMA_API_MAP: Recordable<string> = {
   1102000: 'contactsInfo',
   1103000: 'followRecord',
   1104000: 'followTaskInfo',
+  1201000: 'addCustomerCustomerVo',
+  1202000: 'addCustomerAdditionalVo',
+  1203000: 'addCustomerContactVo',
+  1204000: 'bankCard',
   1205000: 'maskInvoice',
   1206000: 'invoice',
-  1204000: 'bankCard'
+  1207000: 'contract',
+  1208000: 'follow',
+  1209000: 'addCustomerTaskVo'
 };
 
 /** 筛选 配置映射组件 */
@@ -389,7 +395,7 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
 
       // 处理 值数据转化
 
-      // 枚举选择
+      // 枚举选择value处理
       if (configMap[fieldSchema.name]?.['x-component-props']?.metaType === 'enum') {
         formatValue = values[fieldSchema.name]
           ?.map((valueItem: any) => {
@@ -398,26 +404,41 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
           ?.join(',');
       }
 
-      // url选择
+      // url选择value处理
       if (configMap[fieldSchema.name]?.['x-component-props']?.metaType === 'url') {
-        const labelName = configMap[fieldSchema.name]?.['x-component-props']?.labelName ?? 'personName';
-        const valueName = configMap[fieldSchema.name]?.['x-component-props']?.valueName ?? 'personId';
+        const labelKey = configMap[fieldSchema.name]?.['x-component-props']?.labelKey ?? 'personName';
+        const valueKey = configMap[fieldSchema.name]?.['x-component-props']?.valueKey ?? 'personId';
         const formatSelect =
           values[fieldSchema.name]?.map((valueItem: any) => {
             return {
-              [labelName]: valueItem.dataValue ?? '',
-              [valueName]: valueItem.dataKey ?? ''
+              [labelKey]: valueItem.dataValue ?? '',
+              [valueKey]: valueItem.dataKey ?? ''
             };
           }) ?? [];
 
         formatValue = configMap[fieldSchema.name]?.['x-component']?.includes('Single') ? formatSelect[0] : formatSelect;
       }
 
+      // 上传文件value处理
+      if (configMap[fieldSchema.name]?.['x-component']?.includes('Upload')) {
+        const fileUrlKey = configMap[fieldSchema.name]?.['x-component-props']?.fileUrlKey ?? 'fileUrl';
+        const fileTypeKey = configMap[fieldSchema.name]?.['x-component-props']?.fileTypeKey ?? 'fileType';
+        const fileNameKey = configMap[fieldSchema.name]?.['x-component-props']?.fileNameKey ?? 'fileName';
+        formatValue = values[fieldSchema.name]?.map((fileItem: any) => {
+          return {
+            [fileNameKey]: fileItem.name ?? '',
+            [fileUrlKey]: fileItem.url ?? '',
+            [fileTypeKey]: getExtFromPathParam(fileItem.url) ?? ''
+          };
+        });
+      }
+
+      // 开关value处理
       if (configMap[fieldSchema.name]?.['x-component'] === 'Switch') {
         formatValue = values[fieldSchema.name] === true ? 1 : 0;
       }
 
-      // 处理 基础字段 和 自定义字段 存放
+      // 处理 基础字段 和 自定义字段 分开存放
       if (fieldSchema.isSystem || fixedField?.includes(fieldSchema.name as string)) {
         newFieldValue[camelFieldName] = formatValue ?? null;
       } else {

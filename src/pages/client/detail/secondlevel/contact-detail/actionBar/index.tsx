@@ -1,10 +1,10 @@
-import type { RootState } from '@/store';
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
@@ -58,7 +58,7 @@ export default (props: Props) => {
               ]
             };
             Taro.navigateTo({
-              url: `/pages/client/contact/add/index?id=${detail?.id}&defaultValue=${JSON.stringify(params)}`
+              url: `/pages/client/contact/add/index?contactId=${detail?.id}&defaultValue=${JSON.stringify(params)}`
             });
           }}
         >

@@ -6,7 +6,7 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 
 ## 导航
 
-[框架](#1) [目录](#2) [环境](#3) [启动](#4) [规范](#5) [注意](#6) [文档](#7)
+[框架](#1) [目录](#2) [环境](#3) [启动](#4) [规范](#5) [注意](#6) [常见问题](#7) [文档](#8)
 
 ## 1. 框架{#1}
 
@@ -87,8 +87,8 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 
 | 变量        | 解释              |
 | ----------- | ----------------- |
-| development | 测试环境-测试接口 |
-| staging     | 测试环境-生产接口 |
+| development | 开发环境-测试接口 |
+| staging     | 测试环境-测试接口 |
 | production  | 生产环境-生产接口 |
 
 ### 环境依赖
@@ -112,31 +112,6 @@ Saas 平台-招聘业务线-Crm 服务-App 产品
 ```base
 yarn install
 yarn upgradePeerdeps
-```
-
-- 0.73.1 ios 真机报错
-
-```
-https://github.com/facebook/react-native/issues/42112
-
-手动修改node_modules/react-native/scripts/react-native-xcode.sh
-
-注释
-if [[ ! "$SKIP_BUNDLING_METRO_IP" && "$CONFIGURATION" = *Debug* && ! "$PLATFORM_NAME" == *simulator ]]; then
-  # for num in 0 1 2 3 4 5 6 7 8; do
-  #   IP=$(ipconfig getifaddr en${num})
-  #   if [ ! -z "$IP" ]; then
-  #     break
-  #   fi
-  # done
-
-添加
-
-err_report() {
-    echo "Error on line $1"
-}
-
-trap 'err_report $LINENO' ERR
 ```
 
 - 真机开发调试
@@ -246,7 +221,32 @@ git commit --no-verify
 
 ---
 
-## 文档{#7}
+## 常见问题{#7}
+
+- 0.73.1 ios 真机报错 [详情](https://github.com/facebook/react-native/issues/42112)
+
+> 手动修改node_modules/react-native/scripts/react-native-xcode.sh
+
+```bash
+注释
+if [[ ! "$SKIP_BUNDLING_METRO_IP" && "$CONFIGURATION" = *Debug* && ! "$PLATFORM_NAME" == *simulator ]]; then
+  # for num in 0 1 2 3 4 5 6 7 8; do
+  #   IP=$(ipconfig getifaddr en${num})
+  #   if [ ! -z "$IP" ]; then
+  #     break
+  #   fi
+  # done
+
+添加
+err_report() {
+    echo "Error on line $1"
+}
+trap 'err_report $LINENO' ERR
+```
+
+---
+
+## 文档{#8}
 
 - [设计图](https://lanhuapp.com/web/#/item/project/detailDetach?pid=a5ac6dff-b0b5-47fd-a2a4-28dd2a970171&image_id=4116c6be-262a-4c7b-990b-133c4661f620&tid=80eb586d-58e6-4ec4-b552-4c2d127649f6&project_id=a5ac6dff-b0b5-47fd-a2a4-28dd2a970171&fromEditor=true&type=image)
 - [iconfont](https://www.iconfont.cn/manage/index?spm=a313x.home_index.i3.23.1e113a818B3J5U&manage_type=myprojects&projectId=4381539)

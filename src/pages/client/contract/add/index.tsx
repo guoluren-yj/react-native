@@ -1,0 +1,199 @@
+import { Button } from '@ant-design/react-native';
+import { Text, View } from '@tarojs/components';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import type { RootState } from '@/store';
+import { isStartTimeLimitEndTime } from '@/utils/date-util';
+import {
+  blockToSchema,
+  formatSchemaToValue,
+  formatValueToSchema,
+  getApiFieldByBlockCode,
+  mergeSchema
+} from '@/utils/schema';
+
+import { addCustomerContract, editCustomerContract, queryCustomerContractDetail } from '@/services/client';
+import { queryTenantFieldsByBlock } from '@/services/common';
+
+import SchemaForm from '@/components/schema-form';
+
+import styles from './index.module.scss';
+
+/** 合同区块 */
+const CREATE_BLOCK = '1207000';
+/** 固定字段 */
+const FIXED_FIELD: string[] = ['1207000,attachments'];
+
+type PageProps = {
+  /** 合同id */
+  contactsId?: string;
+  /** 客户id */
+  tenantCustomerId: string;
+  /** 客户名称 */
+  tenantCustomerName: string;
+};
+
+const Page: React.FC = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
+  const pageRouter = useRouter<PageProps>();
+  const { tenantCustomerId = '', tenantCustomerName = '', contactsId = '' } = pageRouter.params;
+
+  const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const [formValue, setFormValue] = useState<any>({});
+
+  const mergeSchemaConfig: any = [
+    {
+      blockCode: 1207000,
+      editFeild: [
+        {
+          name: '1207000,contracting_party_id',
+          'x-component-props': {
+            metaType: 'url',
+            metaValue: '/employee/pages',
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择人员',
+              url: '/employee/pages',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: '1207000,contracting_party_id'
+            }
+          }
+        }
+      ],
+      pushFeild: [
+        {
+          name: '1207000,attachments',
+          title: '合同附件',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Upload'
+        }
+      ]
+    }
+  ];
+
+  useLoad(() => {
+    setFormValue({
+      '1201000,company_name': tenantCustomerName
+    });
+    getSchemaConfig();
+  });
+
+  useEffect(() => {
+    if (contactsId && schema && fullDict) {
+      Taro.setNavigationBarTitle({
+        title: '编辑合同'
+      });
+      loadDetail(schema);
+    }
+  }, [schema, contactsId, fullDict]);
+
+  /** 加载详情 */
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryCustomerContractDetail({ id: contactsId });
+      const result: any = res?.data ?? {};
+      const values: any = {};
+      CREATE_BLOCK.split(',').forEach((item) => {
+        values[item] = result[getApiFieldByBlockCode(item)] ?? {};
+      });
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      setFormValue({
+        '1201000,company_name': tenantCustomerName,
+        ...newValue
+      });
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
+  /** 加载配置 */
+  const getSchemaConfig = async () => {
+    try {
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1200000,
+        blockCode: CREATE_BLOCK,
+        isEditor: 1,
+        isEnableBlock: 1,
+        isEnable: 1
+      });
+
+      const newSchema: API.Common.SchemaConfig[] = mergeSchema(
+        blockToSchema(res.data.records, 'form'),
+        mergeSchemaConfig
+      );
+
+      setSchema([
+        {
+          name: 1201000,
+          title: '基本信息',
+          'x-decorator': 'FormItem',
+          'x-component': 'FormGrid',
+          properties: [
+            {
+              name: '1201000,company_name',
+              title: '客户名称',
+              'x-decorator': 'FormItem',
+              'x-decorator-props': {
+                required: true
+              },
+              'x-component': 'Input',
+              'x-component-props': {
+                disabled: true
+              }
+            }
+          ]
+        },
+        ...newSchema
+      ]);
+    } catch (error) {
+      console.info(error);
+    }
+  };
+
+  /** 提交 */
+  const handleSubmit = async (result: any) => {
+    try {
+      const { contract } = formatSchemaToValue(schema, result, FIXED_FIELD);
+      const isValidContractTime = isStartTimeLimitEndTime(contract.startDate, contract.endDate);
+      if (isValidContractTime === 'invalid' || isValidContractTime === false) {
+        Taro.showToast({
+          title: '结束日期不可小于开始日期',
+          icon: 'none'
+        });
+        return;
+      }
+      const params: any = {
+        id: tenantCustomerId,
+        ...contract
+      };
+      if (tenantCustomerId) {
+        await editCustomerContract(params);
+      } else {
+        await addCustomerContract(params);
+      }
+      Taro.showToast({
+        title: '保存成功',
+        icon: 'none'
+      });
+      Taro.navigateBack();
+    } catch (error) {
+      console.info(error);
+    }
+  };
+
+  return (
+    <View className={`${styles['page']} line-top`}>
+      <SchemaForm hideBlock defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
+    </View>
+  );
+};
+
+export default Page;

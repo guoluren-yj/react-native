@@ -1,9 +1,9 @@
-import { mergeTheme } from '@/theme';
 import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useMemo, useState } from 'react';
 
+import { mergeTheme } from '@/theme';
 import { formatToDateTime, getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
@@ -21,11 +21,12 @@ import styles from './index.module.scss';
 type ComponentProps = {
   defaultValue?: Recordable;
   schema: API.Common.SchemaConfig[];
+  hideBlock?: boolean;
   onChange?: (value: any) => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { defaultValue, schema, onChange } = props;
+  const { defaultValue, hideBlock = false, schema, onChange } = props;
 
   const [form] = Form.useForm();
   const [needFilterField, setNeedFilterField] = useState<any>([]);
@@ -273,7 +274,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     return (
       <View key={schemaRow.name}>
-        {!!schemaRow.title && schemaRow?.['x-component'] === 'FormGrid' && (
+        {!!schemaRow.title && schemaRow?.['x-component'] === 'FormGrid' && !hideBlock && (
           <View className={`${styles['component__block-title']} text-tip`}>{schemaRow.title}</View>
         )}
         {schemaRow?.['x-component'] === 'FormGrid' ? (

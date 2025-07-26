@@ -52,3 +52,13 @@ export const snakeToCamel = (data: string) => {
   }
   return data.toLowerCase().replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
 };
+
+/** 提取文件地址中文件类型 */
+export const getExtFromPathParam = (url: string) => {
+  try {
+    const match = url.match(/(?:\/|=)([^/?#]+?\.(\w+))(?:\?|#|$)/);
+    return match ? match[2].toLowerCase() : '';
+  } catch (e) {
+    return '';
+  }
+};

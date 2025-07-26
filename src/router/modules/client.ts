@@ -9,6 +9,7 @@ const routes = [
   'pages/client/detail/secondlevel/contract-detail/index',
   'pages/client/add/index',
   'pages/client/contact/add/index',
+  'pages/client/contract/add/index',
   'pages/client/search/index',
   'pages/client/detail/index',
   'pages/client/list/index',

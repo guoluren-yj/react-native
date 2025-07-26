@@ -190,5 +190,46 @@ declare namespace API {
     }>;
 
     type SaveOrUpdateTenantCustomerInvoiceRes = any;
+
+    type QueryCustomerContractDetailReq = {
+      id: string;
+    };
+
+    type QueryCustomerContractDetailRes = Partial<{
+      id: number;
+      contractingPartyId: number;
+      contractingPartyIdValue: string;
+      contractCode: string;
+      startDate: string;
+      endDate: string;
+      signDate: string;
+      contractStatus: number;
+      attachments: {
+        id: number;
+        fileName: string;
+        fileUrl: string;
+        fileType: number;
+      }[];
+      productIds: any[];
+      extJson: string;
+      createTime: string;
+    }>;
+
+    type AddCustomerContractReq = Partial<{
+      id: string;
+      contractingPartyId: number;
+      contractingPartyIdValue: string;
+      contractCode: string;
+      startDate: string;
+      endDate: string;
+      signDate: string;
+      attachments: {
+        fileName: string;
+        fileUrl: string;
+        fileType: number;
+      }[];
+      productIds: any[];
+      extJson: string;
+    }>;
   }
 }

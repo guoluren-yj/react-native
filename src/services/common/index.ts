@@ -1,6 +1,6 @@
 import { get, post } from '@/utils/http';
 
-/** 公共-筛选-获取筛选配置 */
+/** 公共-获取 区块-字段 配置 */
 export const queryTenantFieldsByBlock = (data?: API.Common.QueryTenantFieldsByBlockReq) => {
   return post<API.Common.QueryTenantFieldsByBlockRes>('/tenantFieldsBlock/queryTenantFieldsByBlock', data);
 };

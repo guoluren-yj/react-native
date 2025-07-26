@@ -1,4 +1,3 @@
-import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
@@ -6,6 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
+import type { RootState } from '@/store';
 import { formatToMinute } from '@/utils/date-util';
 import {
   blockToSchema,
@@ -172,8 +172,8 @@ const Page: React.FC = () => {
                   pageUrl: '/pages/common/select-personnel/index',
                   name: '1104000,notifyPersons'
                 },
-                labelName: 'notifyPersonName',
-                valueName: 'notifyPersonId'
+                labelKey: 'notifyPersonName',
+                valueKey: 'notifyPersonId'
               },
               'x-reactions': {
                 dependencies: {

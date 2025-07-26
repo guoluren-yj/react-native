@@ -1,4 +1,3 @@
-import type { RootState } from '@/store';
 import { Icon, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
@@ -6,6 +5,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
@@ -329,6 +329,20 @@ const Page: React.FC<PageProps> = (props) => {
         url: `/pages/client/activate-customer-personage/index?id=${detail?.id}&type=${detail?.companyType}`
       });
     }
+
+    if (type === 'addContract') {
+      setModalOpertionVisible(false);
+      Taro.navigateTo({
+        url: `/pages/client/contract/add/index?tenantCustomerId=${detail?.id}&tenantCustomerName=${detail?.companyName}`
+      });
+    }
+
+    if (type === 'addInvoice') {
+      setModalOpertionVisible(false);
+      Taro.navigateTo({
+        url: `/pages/client/invoice/add/index?tenantCustomerId=${detail?.id}`
+      });
+    }
   };
 
   const Arr = [
@@ -403,7 +417,7 @@ const Page: React.FC<PageProps> = (props) => {
     },
     {
       title: '添加合同',
-      type: 'addInvoice',
+      type: 'addContract',
       icon: ClientAddInvoice
     },
     {

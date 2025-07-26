@@ -1,11 +1,11 @@
-import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import CallPhone from '@/components/call-phone/call-phone';
@@ -132,7 +132,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                     return;
                   }
                   Taro.navigateTo({
-                    url: 'pages/client/invoice/add/index'
+                    url: 'pages/client/contract/add/index'
                   });
                 }}
               >

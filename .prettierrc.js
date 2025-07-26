@@ -11,9 +11,8 @@ module.exports = {
   endOfLine: 'lf', // 保持各平台换行符统一为lf
   importOrder: [
     '<THIRD_PARTY_MODULES>',
-    '^@/(utils|config|constants|locales|theme)/(.*)$',
-    '^@/store/(.*)$',
-    '^@/services/(.*)$',
+    '^@/(utils|config|constants|locales|theme|store)(\/.*)?$',
+    '^@/services(\/.*)?$',
     '/components/(.*)$',
     '^[./](?!.*\.(scss|sass|gif|png|jpg|jpeg|webp|svg|psd|bmp|tif)$)',
     '\.(gif|png|jpg|jpeg|webp|svg|psd|bmp|tif)$',

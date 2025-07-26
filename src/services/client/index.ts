@@ -132,7 +132,7 @@ export const saveOrUpdateTenantCustomerBank = (data?: API.Client.QueryDetailReq)
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomerBank/saveOrUpdateTenantCustomerBank`, data);
 };
 
-/** 客户-编辑或保存开票信息 */
+/** 客户-开票-编辑或保存开票信息 */
 export const saveOrUpdateTenantCustomerInvoiceConfig = (data?: API.Client.QueryDetailReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomerInvoiceConfig/saveOrUpdateTenantCustomerInvoiceConfig`, data);
 };
@@ -149,13 +149,14 @@ export const getTenantCustomerInvoiceDetail = (data: API.Client.GetTenantCustome
   );
 };
 
-/** 客户-发票详情-编辑发票 */
+/** 客户-发票-编辑发票 */
 export const saveOrUpdateTenantCustomerInvoice = (data?: API.Client.SaveOrUpdateTenantCustomerInvoiceRes) => {
   return post<API.Client.SaveOrUpdateTenantCustomerInvoiceRes>(
     `/tenantCustomerInvoice/saveOrUpdateTenantCustomerInvoice`,
     data
   );
 };
+
 /** 客户-开票信息 */
 export const queryInvoiceConfigByTenantCustomerId = (data?: { tenantCustomerId: string }) => {
   return get<API.Client.QueryDetailRow>(
@@ -168,4 +169,22 @@ export const queryTenantBankByTenantCustomerId = (data?: { tenantCustomerId: str
   return get<API.Client.QueryDetailRow>(
     `/tenantCustomerBank/queryTenantBankByTenantCustomerId/${data?.tenantCustomerId}`
   );
+};
+
+/** 客户-合同-合同详情 */
+export const queryCustomerContractDetail = (data: API.Client.QueryCustomerContractDetailReq) => {
+  return get<API.Client.QueryCustomerContractDetailRes>(
+    `/tenantCustomerInvoice/queryCustomerContractDetail/${data.id}`,
+    data
+  );
+};
+
+/** 客户-合同-添加 */
+export const addCustomerContract = (data: API.Client.AddCustomerContractReq) => {
+  return post(`/tenantCustomerContract/addCustomerContract/${data?.id}`, data);
+};
+
+/** 客户-合同-编辑 */
+export const editCustomerContract = (data: API.Client.AddCustomerContractReq) => {
+  return post(`/tenantContacts/editCustomerContract/${data?.id}`, data);
 };
