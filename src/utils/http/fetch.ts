@@ -3,14 +3,14 @@ import Taro from '@tarojs/taro';
 import { getCid, getFirst, getTenantId, getToken } from '@/utils/auth';
 
 import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, HttpMethods, MAIN_MIME } from './constants';
-import { getUrl, loginErr, putLog } from './helper';
+import { getUrl, loginAuthInvalid, putLog } from './helper';
 import { FetchOpts } from './type';
 
 // import interceptors from './interceptors';
 
 // interceptors.forEach((interceptorItem) => Taro.addInterceptor(interceptorItem));
 
-export const fetchApi = <T>(
+export const fetchApi = <T = any>(
   method: ToUnion<typeof HttpMethods>,
   url: string,
   data?: any,
@@ -48,8 +48,8 @@ export const fetchApi = <T>(
     if (!getToken()) {
       putLog('error', 'request', `接口地址：${Full_URL}, 错误信息：用户未登录`);
       return reject({
-        result: BUSINESS_CODE.UNKNOWN_ERROR,
-        detail: BUSINESS_MESSAGE[BUSINESS_CODE.UNKNOWN_ERROR]
+        result: BUSINESS_CODE.AUTHENTICATE,
+        detail: BUSINESS_MESSAGE[BUSINESS_CODE.AUTHENTICATE]
       });
     }
     Taro.request({
@@ -101,7 +101,7 @@ export const fetchApi = <T>(
             // 权限失效交互
             if (res.data.result === BUSINESS_CODE.AUTHENTICATE) {
               if (getFirst() && getToken()) {
-                loginErr();
+                loginAuthInvalid();
               }
             } else {
               if (!opts?.notShowMsg) {

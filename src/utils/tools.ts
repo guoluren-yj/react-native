@@ -62,3 +62,17 @@ export const getExtFromPathParam = (url: string) => {
     return '';
   }
 };
+
+/** 格式化树字典 */
+export const formatTreeField = (data: any) => {
+  return data?.map((item: any) => {
+    const newItem: any = {
+      value: item.dataKey,
+      label: item.dataValue
+    };
+    if (item.items && item.items.length > 0) {
+      newItem.children = formatTreeField(item.items);
+    }
+    return newItem;
+  });
+};

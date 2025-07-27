@@ -1,5 +1,4 @@
 import Taro from '@tarojs/taro';
-import { useRequest } from 'ahooks';
 
 import { setCid, setTenantId, setToken } from '../auth';
 import { CustomHost, CustomService, SERVICE_DOMAIN } from './constants';
@@ -44,8 +43,8 @@ export const putLog = (name: string, action: string, info: any) => {
   // fundebug.notifyError(info || '', { name, action, device, time })
 };
 
-// 处理403
-export const loginErr = () => {
+/** 登录失效 */
+export const loginAuthInvalid = () => {
   setToken('');
   setCid('');
   setTenantId('');
@@ -59,12 +58,16 @@ export const loginErr = () => {
     }
   });
 };
-// 跳转首页
-export const goLogin = (jump = '', skipRegister = false) => {
+
+/**
+ * 跳转登录
+ * @param loginRedirect 登陆后需要重定向的地址
+ */
+export const goLogin = (loginRedirect = '') => {
   let path = getCurrentPageUrl();
   if (!path?.includes('login')) {
     Taro.reLaunch({
-      url: `/pages/user/account/login/index?${jump ? 'jump=' + encodeURIComponent(jump) : ''}&register=${skipRegister ? '1' : '0'}`
+      url: `/pages/user/account/login/index?${loginRedirect ? 'jump=' + encodeURIComponent(loginRedirect) : ''}`
     });
   }
 };

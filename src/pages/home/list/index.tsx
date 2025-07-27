@@ -1,5 +1,4 @@
 // 新建一个函数组件
-import { mergeTheme } from '@/theme';
 import { Button, Drawer, Icon, Tabs } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
@@ -8,13 +7,13 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, StyleSheet } from 'react-native';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
+import { mergeTheme } from '@/theme';
 import { getCid } from '@/utils/auth';
 import { currentDateToUTC } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
 
-import { queryConfig } from '@/services/common';
 import { queryTaskRecordByHomePage } from '@/services/home';
 
 import CalendarView from '../list/components/calender';

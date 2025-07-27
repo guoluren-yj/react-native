@@ -4,6 +4,7 @@ import { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useRef } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import usePropsValue from '@/utils/hooks/use-props-value';
 
 import styles from './index.module.scss';
@@ -55,10 +56,6 @@ const findTreePath = (treeData: any, pathValues: any) => {
   return result;
 };
 
-const mapStateToProps = ({ area }: any) => ({
-  area: area.areaDict
-});
-
 type ComponentProps = {
   placeholder?: string;
   value?: any[];
@@ -68,18 +65,16 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { area } = useSelector(mapStateToProps, shallowEqual);
+  const { areaDict } = useSelector((state: RootState) => state.dict, shallowEqual);
+
   const { onChange, disabled } = props;
+
   const pickerRef = useRef<any>(null);
 
   const [value, setValue] = usePropsValue({
     value: props.value,
     defaultValue: props.defaultValue || []
   });
-
-  // useDidShow(() => {
-  //   pickerRef.current?.toggle();
-  // });
 
   useEffect(() => {
     pickerRef.current?.toggle();
@@ -88,25 +83,17 @@ const Component: React.FC<ComponentProps> = (props) => {
   return (
     <View className={styles['component']}>
       <Picker
-        data={area}
+        data={areaDict}
         cols={3}
         value={value}
         onChange={(res) => {
-          const items = findTreePath(area, res);
+          const items = findTreePath(areaDict, res);
           onChange?.(items);
         }}
         ref={(ref) => {
           pickerRef.current = ref;
         }}
-      >
-        {/* {({ extra, value: a, toggle }) =>
-          value?.length ? (
-            <View className={styles['component__value-text']}>{extra}</View>
-          ) : (
-            <View className={`${styles['component__placeholder']} text-placeholder`}>{placeholder}</View>
-          )
-        } */}
-      </Picker>
+      ></Picker>
     </View>
   );
 };

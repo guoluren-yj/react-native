@@ -1,15 +1,17 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-export interface UserState {
+import { getClientUserInfo, queryConfig } from '@/services/user';
+
+type UserState = {
   user: {
     userInfo: any;
     companyInfo: any;
   };
   businessParameters: any;
-}
+};
 
-export const UserSlice = createSlice({
-  name: 'userInfo',
+export const userSlice = createSlice({
+  name: 'user',
   initialState: {
     user: {
       userInfo: {},
@@ -19,14 +21,39 @@ export const UserSlice = createSlice({
   } as UserState,
   reducers: {
     setUserInfo: (state, action: PayloadAction<any>) => {
-      state.user = action.payload;
+      state.user = action.payload || {};
+    },
+    resetUserInfo: (state) => {
+      state.user.userInfo = {};
+      state.user.companyInfo = {};
+      state.businessParameters = {};
     },
     setBusinessParameters: (state, action: PayloadAction<any>) => {
-      state.businessParameters = action.payload;
+      state.businessParameters = action.payload || {};
     }
+  },
+  extraReducers: (builder) => {
+    builder.addCase(getUserInfo.fulfilled, (state, action) => {
+      state.user.userInfo = action.payload || {};
+    });
+    builder.addCase(getQueryConfig.fulfilled, (state, action) => {
+      state.businessParameters = action.payload || {};
+    });
   }
 });
 
-export const { setUserInfo, setBusinessParameters } = UserSlice.actions;
+/** 获取用户信息 */
+export const getUserInfo = createAsyncThunk('user/getUserInfo', async () => {
+  const res = await getClientUserInfo();
+  return res?.data ?? {};
+});
 
-export default UserSlice.reducer;
+/** 获取用户业务配置 */
+export const getQueryConfig = createAsyncThunk('user/getQueryConfig', async () => {
+  const res = await queryConfig();
+  return res?.data?.extra ?? {};
+});
+
+export const { resetUserInfo, setUserInfo, setBusinessParameters } = userSlice.actions;
+
+export default userSlice.reducer;

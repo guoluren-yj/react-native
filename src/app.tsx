@@ -1,20 +1,13 @@
-import { store } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Provider as AntdProvider } from '@ant-design/react-native';
 import Taro, { useLaunch } from '@tarojs/taro';
-import { PropsWithChildren, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Provider } from 'react-redux';
 
+import { store } from '@/store';
+import { mergeTheme } from '@/theme';
 import { initDateUtil } from '@/utils/date-util';
+import useLogin from '@/utils/hooks/use-login';
 import { initLanguage } from '@/utils/i18n';
-import Trigger from '@/utils/trigger';
-
-import { SERVICE_WSS_DOMAIN } from './constants/application';
-import { initAreaDictionary, initDictionary, initQueryConfig } from './services/common/http';
-import { setUserInfo } from './store/reducer/user';
-import { getCid, getToken, getWSStr, initAuth } from './utils/auth';
-import { openWs } from './utils/globalSoket';
-import { StorageKeys, getStorage } from './utils/storage';
 
 import './app.scss';
 
@@ -23,48 +16,49 @@ initLanguage();
 // 初始化时间工具
 initDateUtil();
 
-const App = (props: PropsWithChildren) => {
-  const [initApp, setInitApp] = useState(false);
-  /** 初始化App配置 */
-  const initAppConfig = () => {};
+type AppProps = {
+  children?: React.ReactNode;
+};
 
-  /** 初始化用户信息 */
-  const initUserInfo = async () => {
-    try {
-      const res = await getStorage(StorageKeys.UserInfo);
-      store.dispatch(setUserInfo(res));
-    } catch (error) {
-      console.log(error, 'initUserInfoError');
-    }
-  };
+const App: React.FC<AppProps> = (props) => {
+  const { children } = props;
 
-  /** 初始化用户App配置 */
-  const initUserAppConfig = () => {};
+  const { initUserInfo, initDictionary, initSoket, initUserAuth, initUserAppConfig } = useLogin();
 
-  /** 初始化更新程序 */
-  const initUpdateProgram = () => {};
+  /** 权限是否初始化完成 */
+  const [isInitAuth, setIsInitAuth] = useState(false);
+  /** 当前语言 */
+  const lang = store.getState()?.locale.language;
 
   /** 应用启动 */
-  useLaunch(() => {
-    initAuth((isAuth: boolean) => {
-      if (isAuth) {
-        initDictionary();
-        initAreaDictionary();
-        initQueryConfig();
-        getToken() && openWs(getWSStr);
-      }
-      setInitApp(true);
-    });
+  useLaunch(async () => {
+    console.info('<==== app launched start ====>');
+    initAppConfig();
+    await initUserAuth();
+    setIsInitAuth(true);
     initUserInfo();
-    console.info('<==== app launched ====>');
+    initDictionary();
+    initSoket();
+    initUserAppConfig();
+    initUpdateProgram();
+    console.info('<==== app launched end ====>');
   });
+
+  /** 初始化App配置 */
+  const initAppConfig = () => {
+    // todo
+  };
+
+  /** 初始化更新程序 */
+  const initUpdateProgram = () => {
+    // todo
+  };
+
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
-      <AntdProvider locale={store.getState()?.locale.language} theme={mergeTheme}>
-        {initApp ? props.children : null}
-        {/* 全局弹框选择 */}
-        <Trigger />
+      <AntdProvider locale={lang} theme={mergeTheme}>
+        {isInitAuth ? children : null}
       </AntdProvider>
     </Provider>
   );

@@ -4,7 +4,7 @@ import Taro, { chooseImage } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, Platform } from 'react-native';
 
-import { uploadFile } from '@/utils/uploadFile';
+import { uploadFile } from '@/utils/upload';
 
 import ModalPopup from '@/components/modal-popup-select';
 
@@ -78,9 +78,7 @@ const Component = (props: ComponentProps) => {
         return;
       }
       uploadFilesList(res.tempFiles, Platform.OS === 'ios' ? 'size' : 'filesize');
-    } catch (error: any) {
-      console.log(error, 'errorerror');
-    }
+    } catch (error: any) {}
   };
   /**
    * 带权限检查的文件选择方法
@@ -116,7 +114,6 @@ const Component = (props: ComponentProps) => {
       }
       return result;
     } catch (err) {
-      console.log(err, 'errerrerr');
       return [];
     }
   };
@@ -179,7 +176,6 @@ const Component = (props: ComponentProps) => {
   const selectFiles = async () => {
     try {
       const oldTempFiles: any = await pickFilesWithPermission(5, [types.pdf, types.docx, types.images, types.doc]);
-      console.log(oldTempFiles, 'oldTempFilesoldTempFiles');
       if (oldTempFiles.length > 0) {
         const tempFiles = await Promise.all(
           oldTempFiles.map(async (item: any) => {
@@ -198,9 +194,7 @@ const Component = (props: ComponentProps) => {
 
         uploadFilesList(tempFiles, 'size');
       }
-    } catch (error) {
-      console.log(error, 'ssss');
-    }
+    } catch (error) {}
   };
 
   const showActionSheet = (buttonIndex: number) => {
@@ -230,9 +224,7 @@ const Component = (props: ComponentProps) => {
         {
           // 打开需要下载 wps
           const uriToOpen = 'file:///data/user/0/com.crm/files/a89cc9e9749f4846ae0401ddf43b404f.pdf';
-          viewDocument({ uri: uriToOpen }).catch((error) => {
-            console.log(error, 'viewDocumentErr');
-          });
+          viewDocument({ uri: uriToOpen }).catch((error) => {});
         }
         break;
 

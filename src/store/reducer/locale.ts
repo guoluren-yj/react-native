@@ -2,11 +2,11 @@ import enUS from '@ant-design/react-native/lib/locale-provider/en_US';
 import zhCN from '@ant-design/react-native/lib/locale-provider/zh_CN';
 import { createSlice } from '@reduxjs/toolkit';
 
-export interface LocaleState {
+type LocaleState = {
   language: any;
-}
+};
 
-export const LocaleSlice = createSlice({
+export const localeSlice = createSlice({
   name: 'locale',
   initialState: {
     language: zhCN
@@ -14,6 +14,6 @@ export const LocaleSlice = createSlice({
   reducers: {}
 });
 
-export const {} = LocaleSlice.actions;
+export const {} = localeSlice.actions;
 
-export default LocaleSlice.reducer;
+export default localeSlice.reducer;

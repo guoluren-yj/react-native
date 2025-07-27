@@ -1,9 +1,12 @@
 import Taro from '@tarojs/taro';
 
+import { SERVICE_WSS_DOMAIN } from '@/constants/application';
+import { getCid, getToken } from '@/utils/auth';
+
 let isSocketClose = false; // 是否关闭socket
 let reconnectCount = 0; // 重连次数
-let heartbeatInterval = null as any; // 心跳定时器
-let socketTask = null as any; // websocket对象
+let heartbeatInterval: any = null; // 心跳定时器
+let socketTask: any = null; // websocket对象
 
 let againTimer = null as any; //断线重连定时器
 let getUrl = null as any;
@@ -14,14 +17,14 @@ const reconnect = () => {
     return;
   }
   reconnectCount += 1;
-  console.log('进入断线重连', isSocketClose, reconnectCount);
+  console.info('进入断线重连 ====>', isSocketClose, reconnectCount);
   clearInterval(againTimer); //断线重连定时器
   clearInterval(heartbeatInterval);
   socketTask && socketTask.close(); // 确保已经关闭后再重新打开
   socketTask = null;
   // 连接  重新调用创建websocet方法
   againTimer = setInterval(() => {
-    console.log('在重新连接中...');
+    console.info('在重新连接中...');
     openWs(getUrl);
   }, 1000 * 4);
 };
@@ -31,7 +34,7 @@ function checkWs() {
   //心跳重连
   if ([2, 3].includes(socketTask.readyState)) {
     //closing 或 closed
-    console.log('心跳重连...');
+    console.info('心跳重连...');
     socketTask.close();
     socketTask = null;
     openWs(getUrl);
@@ -50,7 +53,7 @@ const stop = (openWsFn?: any) => {
   socketTask?.close(); // 确保已经关闭后再重新打开
   socketTask = null;
   openWsFn?.();
-  console.log('关闭Socket');
+  console.info('关闭Socket');
 };
 
 //socket建立和监听
@@ -60,17 +63,16 @@ const openWs = (fn: Function) => {
   socketTask = Taro.connectSocket({
     url: getUrl(),
     success(data: any) {
-      console.log('websocket连接成功');
+      console.info('websocket连接成功');
       clearInterval(againTimer); //断线重连定时器
     },
     fail: (err) => {
-      console.log('连接报错', err);
+      console.info('连接报错', err);
     }
   });
 
   // 连接打开
   socketTask.onOpen((res: any) => {
-    // console.log('WebSocket打开');
     clearInterval(againTimer); //断线重连定时器
     heartbeatInterval && clearInterval(heartbeatInterval);
     // 发送心跳
@@ -80,7 +82,7 @@ const openWs = (fn: Function) => {
   });
   // 监听连接失败
   socketTask.onError((err: any) => {
-    console.log('WebSocket连接打开失败，请检查', err);
+    console.info('WebSocket连接打开失败，请检查', err);
     //停止发送心跳
     clearInterval(heartbeatInterval);
     //如果不是人为关闭的话，进行重连
@@ -91,9 +93,8 @@ const openWs = (fn: Function) => {
 
   // 监听连接关闭
   socketTask.onClose((e: any) => {
-    // console.log('WebSocket连接关闭！');
+    console.info('WebSocket连接关闭 ====>', e);
     // clearInterval(heartbeatInterval)
-    console.log(e);
     // 如果token过期了，则不进行重连
     if (e.code === 4001 || e.code === 4000) {
       return;
@@ -112,6 +113,11 @@ const openWs = (fn: Function) => {
       Taro.eventCenter.trigger('MessageEvent', { data: serverData.type });
     }
   });
+};
+
+/** 获取ws连接 */
+export const getWSStr = (cid?: string, token?: string) => {
+  return `${SERVICE_WSS_DOMAIN}/ws/message/connect?cid=${cid || getCid()}&token=${token || getToken()}`;
 };
 
 export { stop, openWs, socketTask };

@@ -24,8 +24,6 @@ const Page: React.FC = () => {
   const currentFilter = useRef();
 
   useDidShow(() => {
-    console.log(11111);
-
     const newValue: any = getData('clueFilter');
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));

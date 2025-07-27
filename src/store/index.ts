@@ -1,20 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import AreaReducer from './reducer/area';
-import DictReducer from './reducer/dict';
-import HomeReducer from './reducer/home';
-import LocaleReducer from './reducer/locale';
-import ModalReducer from './reducer/modal-popup';
-import UserReducer from './reducer/user';
+import dictReducer from './reducer/dict';
+import homeReducer from './reducer/home';
+import localeSlice from './reducer/locale';
+import userReducer from './reducer/user';
 
 export const store = configureStore({
   reducer: {
-    user: UserReducer, // 全局用户信息
-    locale: LocaleReducer, // 多语言
-    modalState: ModalReducer,
-    dict: DictReducer, // 字典
-    area: AreaReducer, // 地区
-    home: HomeReducer // 首页筛选
+    user: userReducer, // 全局用户信息
+    locale: localeSlice, // 多语言
+    dict: dictReducer, // 字典
+    home: homeReducer // 首页
   }
 });
 

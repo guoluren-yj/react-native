@@ -1,15 +1,4 @@
-import { SERVICE_WSS_DOMAIN } from '@/constants/application';
 import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
-
-// /** 本地token */
-// const localToken =
-//   '209157.eyJhbGciOiJIUzI1NiJ9.eyJhcHBpZCI6IjEzMDAxIiwiZXhwIjoxNzU0MTgzMjUzLCJ1c2VyaWQiOiIyMDkxNTcifQ.gq6mnUeB7WqBaR405ImjSEyOw2EUtLR6ijI70owrvDo';
-
-// /** 本地cid */
-// const localCid = '288572';
-
-// /** 本地cid */
-// const localTenantId = '1';
 
 /** 本地token */
 const localToken = '';
@@ -25,7 +14,7 @@ let CID_CODE = '';
 let TENANT_ID_CODE = '';
 let APP_FIRST = '';
 
-export const initAuth = async (callback: (isAuth: boolean) => void) => {
+export const initAuth = async () => {
   try {
     const [appFirst, token, cid, tenantId] = await Promise.all([
       getStorage<string>(StorageKeys.AppFirst),
@@ -37,11 +26,14 @@ export const initAuth = async (callback: (isAuth: boolean) => void) => {
     TOKEN_CODE = token;
     CID_CODE = cid;
     TENANT_ID_CODE = tenantId;
-    callback(true);
+    return {
+      appFirst,
+      token,
+      cid,
+      tenantId
+    };
   } catch (error) {
-    // console.log('初始化认证失败:', error);
-  } finally {
-    callback(false);
+    return Promise.reject();
   }
 };
 
@@ -123,8 +115,4 @@ export const formatCompanyInfo = (info: any) => {
     /** 公司类型 */
     companyType: info.companyType
   };
-};
-
-export const getWSStr = (cid?: string, token?: string) => {
-  return `${SERVICE_WSS_DOMAIN}/ws/message/connect?cid=${cid || getCid()}&token=${token || getToken()}`;
 };

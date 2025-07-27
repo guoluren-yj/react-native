@@ -1,19 +1,25 @@
 declare namespace API {
   namespace Common {
-    /** 通用字典每项 */
+    /** 序列化字典 */
     type DictItemSerialization = {
       label: string;
       value: string;
     };
-    /** 通用字典每项 */
+
+    /** 序列化树字典 */
+    type DictTreeSerialization = {
+      label: string;
+      value: string;
+      children?: DictTreeSerialization[];
+    };
+
+    /** 接口字典 */
     type DictItem = {
       dataKey: string;
       dataValue: string;
     };
-    /** 通用字典出参 */
-    type DictRes = Recordable<DictItem[]>;
 
-    /** 树字典每项 */
+    /** 接口树字典 */
     type DictTreeItem = {
       dataKey: string;
       dataValue: string;
@@ -21,11 +27,16 @@ declare namespace API {
       parentDataKey: string;
       items?: DictTreeItem[];
     };
-    /** 树字典入参 */
+
+    /** 接口字典出参 */
+    type DictRes = Recordable<DictItem[]>;
+
+    /** 接口树字典入参 */
     type DictTreeReq = {
       params: { dataTypeCode: string; level: number }[];
     };
-    /** 树字典出参 */
+
+    /** 接口树字典出参 */
     type DictTreeRes = DictTreeItem[];
 
     type FieldsRespListRow = {
@@ -51,6 +62,8 @@ declare namespace API {
       isEnable: number;
       enum?: DictItem[];
     };
+
+    /** 区块/字段配置项 */
     type QueryTenantFieldsByBlockRow = {
       id: number;
       moduleCode: number;
@@ -61,6 +74,8 @@ declare namespace API {
       isEnable: number;
       fieldsRespList: FieldsRespListRow[];
     };
+
+    /** 区块/字段配置入参 */
     type QueryTenantFieldsByBlockReq = Partial<{
       moduleCode: number;
       blockCode: number | string;
@@ -76,11 +91,10 @@ declare namespace API {
       invertBlockCode: string;
       tenantId: string;
     }>;
+
+    /** 区块/字段配置出参 */
     type QueryTenantFieldsByBlockRes = {
       records: QueryTenantFieldsByBlockRow[];
-    };
-    type QueryTenantFieldsByExtraRes = {
-      extra: QueryTenantFieldsByBlockRow[];
     };
 
     /** 表单配置 */

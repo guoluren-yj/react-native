@@ -1,5 +1,3 @@
-import { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Icon } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
@@ -8,7 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { Modal } from 'react-native';
 import { shallowEqual, useSelector } from 'react-redux';
 
-import { StorageKeys, removeStorage } from '@/utils/storage';
+import { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
+import useLogin from '@/utils/hooks/use-login';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 import AccountIcon from '@/assets/images/info_account.png';
@@ -58,6 +58,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
 
   const { visible, onClose } = props;
   const [selectedItem, setSelectedItem] = useState(itemArr[0]);
+  const { loginOut } = useLogin();
   const { t } = useTranslation();
 
   const renderItem = (item: any) => {
@@ -80,15 +81,8 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
               confirmColor: mergeTheme.colorBrand6,
               success: function (res) {
                 if (res.confirm) {
-                  removeStorage(StorageKeys.Token);
-                  removeStorage(StorageKeys.Cid);
-                  removeStorage(StorageKeys.TenantId);
-                  removeStorage(StorageKeys.UserInfo);
-                  Taro.redirectTo({
-                    url: '/pages/user/account/login/index'
-                  });
+                  loginOut();
                 } else if (res.cancel) {
-                  console.log('用户点击取消');
                 }
               }
             });

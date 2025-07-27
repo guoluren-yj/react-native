@@ -1,18 +1,22 @@
-import { mergeTheme } from '@/theme';
 import { Button, Icon } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { getCid } from '@/utils/auth';
+import useLogin from '@/utils/hooks/use-login';
 import fetchApi from '@/utils/http';
-import { StorageKeys, getStorage } from '@/utils/storage';
-
-import { checkOpenApp } from './modle';
 
 import styles from './index.module.scss';
 
 const ChangCompanyList = () => {
+  const { checkOpenApp } = useLogin();
+
+  const { userInfo: storeUserInfo } = useSelector((state: RootState) => state.user.user);
+
   const [selectedCompany, setSelectedCompany] = useState(-1);
   const [companyList, setCompanyList] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -38,7 +42,6 @@ const ChangCompanyList = () => {
         }
       }
     } catch (error) {
-      console.log('error', error);
     } finally {
       setLoading(false);
       Taro.hideLoading();
@@ -52,17 +55,10 @@ const ChangCompanyList = () => {
       });
       return;
     }
-
     const item: any = companyList[selectedCompany];
-    let newUserInfo = {};
     try {
-      const user = await getStorage(StorageKeys.UserInfo);
-      const { userInfo } = user;
-      newUserInfo = userInfo;
-      checkOpenApp(newUserInfo, item);
-    } catch (error) {
-      console.log(error, 'userInfoError');
-    }
+      checkOpenApp(storeUserInfo, item);
+    } catch (error) {}
   };
 
   const renderItem = (item: any, index: number) => {
@@ -71,7 +67,6 @@ const ChangCompanyList = () => {
         key={index}
         className={`line-top ${styles['page-item']}`}
         onClick={async () => {
-          console.log('item', item);
           setSelectedCompany(index);
         }}
       >

@@ -1,0 +1,183 @@
+import Taro from '@tarojs/taro';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { APP_ID } from '@/constants/application';
+import { store } from '@/store';
+import { getAreaDictionary, getDictionary } from '@/store/reducer/dict';
+import { getQueryConfig, getUserInfo as getStoreUserInfo, resetUserInfo, setUserInfo } from '@/store/reducer/user';
+import { mergeTheme } from '@/theme';
+import { getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
+import { goLogin } from '@/utils/http/helper';
+import { getWSStr, openWs } from '@/utils/soket';
+
+import { getUserAppAuth } from '@/services/user';
+
+type LoginProps = {};
+
+const useLogin = (props?: LoginProps) => {
+  /** 点击校验是否登录 */
+  const checkLogin = (isTip = true, loginRedirect = '') => {
+    if (getToken()) {
+      return true;
+    } else {
+      if (isTip) {
+        Taro.showModal({
+          title: '提示',
+          content: '该服务需要登录',
+          confirmText: '去登录',
+          confirmColor: mergeTheme.colorBrand6,
+          success: (res) => {
+            if (res.confirm) {
+              goLogin(loginRedirect);
+            }
+          }
+        });
+      }
+      return false;
+    }
+  };
+
+  /** 退出登录 */
+  const loginOut = () => {
+    clearLogin();
+    goLogin();
+  };
+
+  /** 获取用户信息 */
+  const getUserInfo = () => {
+    return store.dispatch(getStoreUserInfo()).unwrap();
+  };
+
+  /** 获取用户业务配置 */
+  const getUserConfig = () => {
+    return store.dispatch(getQueryConfig()).unwrap();
+  };
+
+  /** 清除登录信息 */
+  const clearLogin = () => {
+    store.dispatch(resetUserInfo());
+    setToken('');
+    setCid('');
+    setTenantId('');
+  };
+
+  /** 初始化用户权限 */
+  const initUserAuth = async () => {
+    try {
+      console.info('<==== 初始化用户权限开始 ====>');
+      await initAuth();
+    } catch (error) {
+      console.info('初始化用户权限错误 ====>', error);
+    } finally {
+      console.info('<==== 初始化用户权限结束 ====>');
+    }
+  };
+
+  /** 初始化用户信息 */
+  const initUserInfo = async () => {
+    try {
+      console.info('<==== 初始化用户信息开始 ====>');
+      getUserInfo();
+      getUserConfig();
+    } catch (error) {
+      console.info('init user info error ====>', error);
+    } finally {
+      console.info('<==== 初始化用户权限结束 ====>');
+    }
+  };
+
+  /** 初始化字典 */
+  const initDictionary = async () => {
+    try {
+      console.info('<==== 初始化字典开始 ====>');
+      store.dispatch(getDictionary());
+      store.dispatch(getAreaDictionary());
+    } catch (error) {
+      console.info('初始化字典错误 ====>', error);
+    } finally {
+      console.info('<==== 初始化字典结束 ====>');
+    }
+  };
+
+  /** 初始化Soket */
+  const initSoket = () => {
+    console.info('<==== 初始化Soket开始 ====>');
+    getToken() && openWs(getWSStr);
+    console.info('<==== 初始化Soket结束 ====>');
+  };
+
+  /** 初始化用户App配置 */
+  const initUserAppConfig = () => {
+    // todo
+  };
+
+  /** 校验app权限 */
+  const checkOpenApp = async (userInfo: any, item: any) => {
+    try {
+      if (!item.tenant) {
+        Taro.showToast({
+          title: '当前公司不是平台租户，请联系平台管理员！'
+        });
+        return;
+      }
+
+      const { status, id } = item.tenant;
+      if (status === 2) {
+        Taro.showToast({
+          title: '当前公司已禁用，暂时无法登录！请联系平台管理员！'
+        });
+        return;
+      }
+
+      await setCid(item.companyVo.companyId);
+      await setTenantId(id);
+
+      Taro.showLoading({
+        title: '加载中'
+      });
+      const res = await getUserAppAuth();
+      if (res.result === 0) {
+        const isHas = res.data.records.find((i: any) => i.appId === APP_ID);
+        if (isHas) {
+          Taro.showToast({
+            title: '登录失败，您暂无当前应用权限，请联系贵司管理员！'
+          });
+          return;
+        }
+
+        const user = {
+          userInfo: userInfo,
+          companyInfo: item.companyVo
+        };
+        store.dispatch(setUserInfo(user));
+        Taro.reLaunch({
+          url: `pages/home/list/index`
+        });
+        initUserInfo();
+        initSoket();
+        initDictionary();
+      }
+    } catch (error) {
+      console.log('error', error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
+  return {
+    checkLogin,
+    getUserInfo,
+    clearLogin,
+    getUserConfig,
+    loginOut,
+    initUserInfo,
+    initDictionary,
+    initSoket,
+    checkOpenApp,
+    initUserAuth,
+    initUserAppConfig
+  };
+};
+
+export default useLogin;
