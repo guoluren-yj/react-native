@@ -3,7 +3,7 @@ import { WebView } from 'react-native-webview';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { SERVICE_H5_DOMAIN } from '@/constants/application';
-import { setUserInfo } from '@/store/reducer/user';
+import { setCompanyInfo, setUserInfo } from '@/store/reducer/user';
 import { setToken } from '@/utils/auth';
 import useLogin from '@/utils/hooks/use-login';
 
@@ -17,18 +17,19 @@ const Login = () => {
     const loginData = JSON.parse(res.nativeEvent?.data);
     if (loginData) {
       const { tenantCompanyInfoRespList } = loginData;
-      const userInfo = {
+      const newUserInfo: any = {
         loginAccount: loginData.loginAccount,
         userId: loginData.userId,
         realName: loginData.realName,
         nickName: loginData.nickName
       };
       await setToken(loginData.token);
-      dispatch(setUserInfo(userInfo));
+      dispatch(setUserInfo(newUserInfo));
+      dispatch(setCompanyInfo(newUserInfo?.companyInfo));
       if (tenantCompanyInfoRespList.length > 0) {
         if (tenantCompanyInfoRespList.length === 1) {
           const item = tenantCompanyInfoRespList[0];
-          checkOpenApp(userInfo, item);
+          checkOpenApp(newUserInfo, item);
           return;
         }
         Taro.navigateTo({

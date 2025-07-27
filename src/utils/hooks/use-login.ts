@@ -5,7 +5,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { APP_ID } from '@/constants/application';
 import { store } from '@/store';
 import { getAreaDictionary, getDictionary } from '@/store/reducer/dict';
-import { getQueryConfig, getUserInfo as getStoreUserInfo, resetUserInfo, setUserInfo } from '@/store/reducer/user';
+import {
+  getQueryConfig,
+  getUserInfo as getStoreUserInfo,
+  resetUserInfo,
+  setCompanyInfo,
+  setUserInfo
+} from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
 import { getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
 import { goLogin } from '@/utils/http/helper';
@@ -113,7 +119,7 @@ const useLogin = (props?: LoginProps) => {
   };
 
   /** 校验app权限 */
-  const checkOpenApp = async (userInfo: any, item: any) => {
+  const checkOpenApp = async (newUserInfo: any, item: any) => {
     try {
       if (!item.tenant) {
         Taro.showToast({
@@ -145,12 +151,8 @@ const useLogin = (props?: LoginProps) => {
           });
           return;
         }
-
-        const user = {
-          userInfo: userInfo,
-          companyInfo: item.companyVo
-        };
-        store.dispatch(setUserInfo(user));
+        store.dispatch(setUserInfo(newUserInfo));
+        store.dispatch(setCompanyInfo(item.companyVo));
         Taro.reLaunch({
           url: `pages/home/list/index`
         });

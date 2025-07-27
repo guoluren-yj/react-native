@@ -34,13 +34,13 @@ export const dictSlice = createSlice({
 });
 
 /** 获取全局字典 */
-export const getDictionary = createAsyncThunk('dict/getDictionary', async () => {
+export const getDictionary = createAsyncThunk<DictState['fullDict']>('dict/getDictionary', async () => {
   const res = await queryExtraMetaMapList();
   return res?.data ?? {};
 });
 
 /** 获取全局字典 */
-export const getAreaDictionary = createAsyncThunk('dict/getAreaDictionary', async () => {
+export const getAreaDictionary = createAsyncThunk<DictState['areaDict']>('dict/getAreaDictionary', async () => {
   const res = await queryAreaDictionary();
   return res?.data ?? {};
 });

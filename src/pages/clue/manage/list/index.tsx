@@ -53,7 +53,6 @@ const Page: React.FC = () => {
     const { values, schema } = result;
 
     const extJson: any = [];
-    const fixedField = ['classify', 'searchUserIds', 'groupCodes', 'lastFollow'];
     let lastFollowTimeStart;
     let lastFollowTimeEnd;
     if (values.lastFollow) {

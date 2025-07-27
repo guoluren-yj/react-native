@@ -15,7 +15,7 @@ import styles from './index.module.scss';
 const ChangCompanyList = () => {
   const { checkOpenApp } = useLogin();
 
-  const { userInfo: storeUserInfo } = useSelector((state: RootState) => state.user.user);
+  const { userInfo: storeUserInfo } = useSelector((state: RootState) => state.user);
 
   const [selectedCompany, setSelectedCompany] = useState(-1);
   const [companyList, setCompanyList] = useState([]);

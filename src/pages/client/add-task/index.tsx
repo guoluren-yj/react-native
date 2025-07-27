@@ -1,10 +1,10 @@
-import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
 
 import { addTenantCustomerTask } from '@/services/client';
@@ -18,7 +18,7 @@ type PageProps = {
   id: string;
 };
 const Page: React.FC<PageProps> = () => {
-  const user = useSelector((state: RootState) => state.user.user);
+  const user = useSelector((state: RootState) => state.user);
   const pageRouter = useRouter<PageProps>();
   const { id } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
@@ -155,7 +155,6 @@ const Page: React.FC<PageProps> = () => {
           addCustomerCustomerJson[item.name] = result[item.name] ?? null;
         }
       });
-      console.log('result===>', result);
 
       const params = {
         tenantCustomerId: (result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey) || id,
@@ -171,7 +170,6 @@ const Page: React.FC<PageProps> = () => {
         }),
         extJson: '{}'
       };
-      console.log('params===>', params);
       await addTenantCustomerTask(params);
       Taro.showToast({
         title: '新建任务成功',

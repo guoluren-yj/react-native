@@ -106,11 +106,11 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
     return (
       <View className={`${styles['modal__top']} flex flex-row  items-center`}>
         <View className={styles['modal__top-image-box']}>
-          <Image className={styles['modal__top-image']} src={user.user?.companyInfo?.companyLogo || HomeCompanyIcon} />
+          <Image className={styles['modal__top-image']} src={user?.companyInfo?.companyLogo || HomeCompanyIcon} />
         </View>
         <View className='flex flex-col'>
-          <Text className={styles['modal__top-title']}>{user.user?.userInfo?.realName || '-'}</Text>
-          <Text className={styles['modal__top-des']}>{user.user?.companyInfo?.name}</Text>
+          <Text className={styles['modal__top-title']}>{user?.userInfo?.realName || '-'}</Text>
+          <Text className={styles['modal__top-des']}>{user?.companyInfo?.name}</Text>
         </View>
       </View>
     );

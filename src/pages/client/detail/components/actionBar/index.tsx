@@ -57,7 +57,7 @@ const Page: React.FC<PageProps> = (props) => {
   const { fullDict, user } = useSelector((state: RootState) => {
     return {
       fullDict: state.dict.fullDict,
-      user: state.user.user
+      user: state.user
     };
   });
   const { detail = {}, loadDetail } = props;
@@ -90,7 +90,6 @@ const Page: React.FC<PageProps> = (props) => {
 
     if (type === 'transferCustomers') {
       setModalOpertionVisible(false);
-      console.log(data);
       await transferTenantCustomer({
         tenantCustomerId: detail?.id,
         targetUserId: data && data[0]?.dataKey,
@@ -111,7 +110,6 @@ const Page: React.FC<PageProps> = (props) => {
 
     if (type === 'editCooperation') {
       setModalOpertionVisible(false);
-      console.log(data);
       const assistantList = data.map((item: any) => ({
         userId: item.dataKey,
         userName: item.dataValue
@@ -240,7 +238,6 @@ const Page: React.FC<PageProps> = (props) => {
           dataValue: collaboratePersons[index]
         };
       });
-      console.log('detail?.collaborateIds', defaultValue);
       setData('selectPageData', {
         defaultValue,
         mode: 'multiple',
@@ -428,7 +425,6 @@ const Page: React.FC<PageProps> = (props) => {
   ];
 
   useDidShow(() => {
-    console.log('useDidShow', getData('selectValue'));
     const data = getData('selectValue');
     if (data) {
       confirmOpertions(data.selectPageData?.name, getData('selectValue').selectList);
@@ -584,7 +580,6 @@ const Page: React.FC<PageProps> = (props) => {
           mode='single'
           onConfirm={(data) => {
             setModalVisible(false);
-            console.log('hh', metaValueRef.current?.type || '', data);
             confirmOpertions(metaValueRef.current?.type || '', data);
           }}
           onCancel={() => {

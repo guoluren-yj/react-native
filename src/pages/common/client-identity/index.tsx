@@ -1,9 +1,9 @@
-import type { RootState } from '@/store';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { post } from '@/utils/http';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
@@ -22,7 +22,7 @@ type listType = {
 };
 
 const Page: React.FC = () => {
-  const user = useSelector((state: RootState) => state.user.user);
+  const user = useSelector((state: RootState) => state.user);
 
   const { statusBarHeight } = useWindowInfo();
   const [currentTenant, setCurrentTenant] = useState<any>('');
@@ -62,7 +62,6 @@ const Page: React.FC = () => {
         })
         ?.map((item: any) => item?.dataValue)
         ?.join(',');
-      console.log(str);
       setCurrentTenant(str);
     } catch (error) {}
   };
@@ -95,9 +94,7 @@ const Page: React.FC = () => {
       setList(renameKeys(res?.data?.records) || []);
       Taro.hideLoading();
       // setRefreshing(false);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   const goBack = () => {
@@ -139,7 +136,6 @@ const Page: React.FC = () => {
                   dataValue: item.dataValue
                 };
               });
-            console.log('list', obj);
             setSelectData(obj);
           }}
           fieldName={{

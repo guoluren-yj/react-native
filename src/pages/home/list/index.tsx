@@ -152,10 +152,10 @@ const Home = () => {
         <View className={`${styles['page-box__header-image']}`} onClick={() => setVisible(true)}>
           <Image
             className={`${styles['page-box__header-image']}`}
-            src={user.user?.companyInfo?.companyLogo || HomeCompanyIcon}
+            src={user?.companyInfo?.companyLogo || HomeCompanyIcon}
           />
         </View>
-        <View className={styles['page-box__header-title']}>{user.user?.companyInfo?.name}</View>
+        <View className={styles['page-box__header-title']}>{user?.companyInfo?.name}</View>
         <View className={styles['page-box__header-image']} />
       </View>
     );
