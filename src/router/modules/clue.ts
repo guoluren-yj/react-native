@@ -1,10 +1,10 @@
 const routes = [
-  'pages/clue/list/index',
-  'pages/clue/add/index',
-  'pages/clue/list-filter/index',
+  'pages/clue/manage/list/index',
+  'pages/clue/manage/add/index',
+  'pages/clue/manage/list-filter/index',
   'pages/clue/follow/index',
   'pages/clue/task/index',
-  'pages/clue/detail/index',
+  'pages/clue/manage/detail/index',
   'pages/clue/share-detail/index'
 ];
 

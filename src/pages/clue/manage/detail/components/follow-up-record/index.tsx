@@ -1,10 +1,10 @@
-import type { RootState } from '@/store';
 import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { formatToMinute } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import { blockToSchema, flatSchema } from '@/utils/schema';

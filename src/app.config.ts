@@ -1,4 +1,5 @@
 import routes from '@/router/index';
+
 import { mergeTheme } from '@/theme';
 
 export default defineAppConfig({
@@ -27,7 +28,7 @@ export default defineAppConfig({
         selectedIconPath: './assets/images/tab_home_active@2x.png'
       },
       {
-        pagePath: 'pages/clue/list/index',
+        pagePath: 'pages/clue/manage/list/index',
         text: '线索',
         iconPath: './assets/images/tab_clue@2x.png',
         selectedIconPath: './assets/images/tab_clue_active@2x.png'

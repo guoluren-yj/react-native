@@ -1,10 +1,10 @@
-import { mergeTheme } from '@/theme';
 import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
+import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
@@ -12,8 +12,8 @@ import { pxTransformNumber } from '@/utils/tools';
 import { tenantLeadsList as tenantLeadsListClient } from '@/services/client';
 import { tenantLeadsList as tenantLeadsListClue } from '@/services/clue';
 
-import ListItemClue from '../../clue/list/components/list-item';
 import ListItemClient from '../list/components/list-item';
+import ListItemClue from '@/pages/clue/manage/list/components/list-item';
 
 import styles from './index.module.scss';
 
@@ -193,7 +193,6 @@ const Page: React.FC<PageProps> = () => {
             color: border.color
           }}
           onSubmitEditing={() => {
-            console.log(value);
             setIsHistory(false);
             Taro.showLoading({
               title: '加载中',
@@ -239,9 +238,7 @@ const Page: React.FC<PageProps> = () => {
                   success: function (res) {
                     if (res.confirm) {
                       setHistoryData([]);
-                      console.log('用户点击确定');
                     } else if (res.cancel) {
-                      console.log('用户点击取消');
                     }
                   }
                 });
@@ -316,7 +313,6 @@ const Page: React.FC<PageProps> = () => {
               onChange={(tabData, index) => {
                 pageIndex.current = 1;
                 activeRef.current = Number(index);
-                console.log(index);
                 setActiveIndex(index);
                 loadList(value, true);
               }}

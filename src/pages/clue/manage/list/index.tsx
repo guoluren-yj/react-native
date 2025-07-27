@@ -147,7 +147,7 @@ const Page: React.FC = () => {
           className='page-header-side'
           onClick={() => {
             setData('clueFilter', currentFilter.current);
-            Taro.navigateTo({ url: '/pages/clue/list-filter/index' });
+            Taro.navigateTo({ url: '/pages/clue/manage/list-filter/index' });
           }}
         >
           <Text className='text-btn'>筛选</Text>
@@ -160,7 +160,7 @@ const Page: React.FC = () => {
         <View
           className='flex flex-row items-center'
           onClick={() => {
-            Taro.navigateTo({ url: '/pages/clue/add/index' });
+            Taro.navigateTo({ url: '/pages/clue/manage/add/index' });
           }}
         >
           <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />

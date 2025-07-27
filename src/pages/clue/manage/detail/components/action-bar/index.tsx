@@ -1,4 +1,3 @@
-import type { RootState } from '@/store';
 import { Icon, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
@@ -6,6 +5,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
@@ -249,7 +249,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (type === 'clue_edit') {
       setMoreVisible(false);
       Taro.navigateTo({
-        url: `/pages/clue/add/index?detailId=${detail.id}`
+        url: `/pages/clue/manage/add/index?detailId=${detail.id}`
       });
     }
 

@@ -51,7 +51,7 @@ const AddModal = (props: TProps) => {
     switch (index) {
       case 0:
         {
-          Taro.navigateTo({ url: '/pages/clue/add/index' });
+          Taro.navigateTo({ url: '/pages/clue/manage/add/index' });
         }
         break;
       case 1:

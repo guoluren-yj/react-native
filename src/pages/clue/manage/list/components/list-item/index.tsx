@@ -26,7 +26,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     <View className={`${styles['component']} line-bottom `}>
       <View
         onClick={() => {
-          Taro.navigateTo({ url: `/pages/clue/detail/index?detailId=${row.id}` });
+          Taro.navigateTo({ url: `/pages/clue/manage/detail/index?detailId=${row.id}` });
         }}
       >
         <View className='flex flex-row justify-between mb-10'>

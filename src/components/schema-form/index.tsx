@@ -355,7 +355,21 @@ const Component: React.FC<ComponentProps> = (props) => {
       </ScrollView>
 
       <View className={`${styles['component__action']} line-top`}>
-        <Button className='flex-1' style={{ borderRadius: 999 }} onPress={() => {}}>
+        <Button
+          className='flex-1'
+          style={{ borderRadius: 999 }}
+          onPress={() => {
+            Taro.showModal({
+              title: '退出确认',
+              content: '资料尚未保存，是否取消编辑?',
+              success: async (res) => {
+                if (res.confirm) {
+                  Taro.navigateBack();
+                }
+              }
+            });
+          }}
+        >
           取消
         </Button>
         <View style={{ width: pxTransformNumber(24) }}></View>
