@@ -24,6 +24,8 @@ const Page: React.FC = () => {
   const currentFilter = useRef();
 
   useDidShow(() => {
+    console.log(11111);
+
     const newValue: any = getData('clueFilter');
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));
@@ -51,7 +53,6 @@ const Page: React.FC = () => {
   /** 格式化参数 */
   const formatParams = (result: any) => {
     const { values, schema } = result;
-    //  const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
 
     const extJson: any = [];
     const fixedField = ['classify', 'searchUserIds', 'groupCodes', 'lastFollow'];
