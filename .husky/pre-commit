@@ -2,20 +2,24 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 # 去除打印
-echo 清除console开始
-FILES=$(git diff-index --name-only --diff-filter=d HEAD)
-if echo "$FILES" | grep -q "\.tsx$"; then
-  TSX_FILES=$(echo "$FILES" | grep "\.tsx$")
-  for FILE in $TSX_FILES; do
-    sed -i 's/console\.log\([^)]*\);//g' "$FILE"
-  done
-  git add .
+echo "🔍 清除 console.log 开始"
+FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.tsx$' || true)
+if [ -z "$FILES" ]; then
+  echo "✅ 没有需要处理的 tsx 文件"
 else
-  echo "没有console清除"
+  for FILE in $FILES; do
+    echo "📁 处理文件: $FILE"
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+      sed -i '' '/console\.log\s*(.*);*/d' "$FILE"
+    else
+      sed -i '/console\.log\s*(.*);*/d' "$FILE"
+    fi
+  done
+  echo "$FILES" | xargs git add
+  echo "✅ 清除 console.log 完成"
 fi
-echo 清除console结束
 
 # 格式化
-echo lint和prettier格式化开始
+echo "🧹 lint 和 prettier 格式化开始"
 yarn run lint-staged
-echo lint和prettier格式化结束
+echo "✅ 格式化完成"

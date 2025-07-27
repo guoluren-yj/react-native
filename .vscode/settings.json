@@ -6,5 +6,6 @@
     "mariusalchimavicius.json-to-ts",
     "editorconfig.editorconfig",
     "jasonhzq.vscode-pont"
-  ]
+  ],
+  "postman.settings.dotenv-detection-notification-visibility": false
 }

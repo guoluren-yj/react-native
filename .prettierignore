@@ -10,6 +10,9 @@ LICENSE
 .prettierignore
 .gitignore
 .eslintcache
+.sh
+.bash
+.bats
 
 docker
 Dockerfile*
