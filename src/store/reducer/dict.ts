@@ -39,11 +39,14 @@ export const getDictionary = createAsyncThunk<DictState['fullDict']>('dict/getDi
   return res?.data ?? {};
 });
 
-/** 获取全局字典 */
-export const getAreaDictionary = createAsyncThunk<DictState['areaDict']>('dict/getAreaDictionary', async () => {
-  const res = await queryAreaDictionary();
-  return res?.data ?? {};
-});
+/** 获取地区字典 */
+export const getAreaDictionary = createAsyncThunk<DictState['areaDict'], any>(
+  'dict/getAreaDictionary',
+  async (data) => {
+    const res = await queryAreaDictionary(data);
+    return res?.data ?? {};
+  }
+);
 
 export const { setFullDict, setAreaDict } = dictSlice.actions;
 

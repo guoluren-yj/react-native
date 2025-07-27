@@ -276,6 +276,8 @@ export const getFieldSchemaMap = (schema: API.Common.SchemaConfig[]) => {
 export type MergeSchema = {
   /** 需要合并的区块 */
   blockCode: number;
+  /** 需要合并的区块名 */
+  title?: string;
   /** 需要往头部新增的字段 */
   unshiftFeild?: API.Common.SchemaConfig[];
   /** 需要往尾部新增的字段 */
@@ -333,6 +335,7 @@ export const mergeSchema = (schema: API.Common.SchemaConfig[], merge: MergeSchem
         }
         return {
           ...item,
+          title: target.title ?? item.title,
           properties: newProperties
         };
       } else {

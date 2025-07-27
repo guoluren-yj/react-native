@@ -1,10 +1,10 @@
-import { mergeTheme } from '@/theme';
 import { Button, Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
+import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { get, post } from '@/utils/http';
@@ -76,14 +76,19 @@ const Page: React.FC = () => {
         title: '加载中',
         mask: true
       });
-      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(
-        selectPageData?.url,
-        { ...selectPageData?.params, keyWord, pageIndex: pageIndexRef.current, pageSize: 25 },
-        {
-          customHost: selectPageData?.customHost ? selectPageData?.customHost : 'MossRecruit',
-          customService: selectPageData?.customService ? selectPageData?.customService : 'MossRecruit'
-        }
-      );
+      const params = {
+        ...selectPageData?.params,
+        keyWord,
+        pageIndex: pageIndexRef.current,
+        pageSize: 25
+      };
+      if (selectPageData?.searchKey) {
+        params[selectPageData.searchKey] = keyWord;
+      }
+      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(selectPageData?.url, params, {
+        customHost: selectPageData?.customHost ? selectPageData?.customHost : 'MossRecruit',
+        customService: selectPageData?.customService ? selectPageData?.customService : 'MossRecruit'
+      });
       if ((!isRefresh && !res.data?.records?.length) || !res.data?.records) {
         Taro.showToast({
           title: '没有更多',
@@ -95,9 +100,7 @@ const Page: React.FC = () => {
       setList(renameKeys(isRefresh ? res?.data?.records || [] : [...list, ...res?.data?.records]));
       Taro.hideLoading();
       setRefreshing(false);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   // 点击item
@@ -178,18 +181,20 @@ const Page: React.FC = () => {
                 {phone}
               </Text>
             </View>
-            <View className='flex flex-row items-center'>
-              <Text
-                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-              >
-                角色：
-              </Text>
-              <Text
-                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-              >
-                {realName}
-              </Text>
-            </View>
+            {selectPageData?.hideRole !== true && (
+              <View className='flex flex-row items-center'>
+                <Text
+                  className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                >
+                  角色：
+                </Text>
+                <Text
+                  className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                >
+                  {realName}
+                </Text>
+              </View>
+            )}
           </View>
         )}
       </View>
@@ -298,7 +303,6 @@ const Page: React.FC = () => {
 
       <FooterBtn
         onConfirm={() => {
-          console.log('selectData', selectData);
           if (selectData.length === 0) {
             Taro.showToast({
               title: '请至少选择一条数据',

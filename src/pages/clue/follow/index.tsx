@@ -1,11 +1,12 @@
-import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import { title } from 'process';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, flatSchema } from '@/utils/schema';
+import type { RootState } from '@/store';
+import { blockToSchema, formatSchemaToValue, mergeSchema } from '@/utils/schema';
 import { getTextByDict } from '@/utils/tools';
 
 import { addFollowUpRecord } from '@/services/clue';
@@ -14,6 +15,11 @@ import { queryTenantFieldsByBlock } from '@/services/common';
 import SchemaForm from '@/components/schema-form';
 
 import styles from './index.module.scss';
+
+/** 创建区块 */
+const CREATE_BLOCK = '1101000,1102000,1104000';
+/** 固定字段 */
+const FIXED_FIELD = ['1101000,companyName', '1101000,status', '1104000,isCreateLastFollow', '1104000,notifyPersons'];
 
 type PageProps = {
   clientId?: string;
@@ -30,94 +36,36 @@ const Page: React.FC = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [defaultValue, setDefaultValue] = useState({});
 
-  useLoad(() => {
-    setDefaultValue({
-      '1101000,company_name': clientId ? [{ dataKey: clientId, dataValue: clientName }] : [],
-      '1101000,status': clientStatus
-        ? [{ dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }]
-        : []
-    });
-    getSchemaConfig();
-  });
-
-  /** 加载页面配置 */
-  const getSchemaConfig = async () => {
-    try {
-      const followRes = await queryTenantFieldsByBlock({
-        moduleCode: 1100000,
-        blockCode: 1103000,
-        isEditor: 1,
-        isEnableBlock: 1,
-        isEnable: 1
-      });
-      const taskRes = await queryTenantFieldsByBlock({
-        moduleCode: 1100000,
-        blockCode: 1104000,
-        isEditor: 1,
-        isEnableBlock: 1,
-        isEnable: 1
-      });
-
-      const followSchema =
-        flatSchema(blockToSchema(followRes.data.records, 'form'))?.filter((item) => {
-          return !['1103000,contacts_id', '1103000,follow_up'].includes(item.name as string);
-        }) ?? [];
-
-      const taskSchema =
-        flatSchema(blockToSchema(taskRes.data.records, 'form'))
-          ?.filter((item) => !['1104000,task_status'].includes(item.name as string))
-          ?.map((item) => {
-            const schemaItem = { ...item };
-            if (item.name === '1104000,follow_content') {
-              schemaItem.title = '';
-              schemaItem['x-component-props']!.placeholder = '跟进任务内容';
-            }
-            if (item.name === '1104000,follow_up') {
-              schemaItem['x-component-props']!.selectMode = 'jump';
-              schemaItem['x-component-props']!.selectConfig = {
-                title: '选择跟进人员',
-                url: '/employee/pages',
-                pageUrl: '/pages/common/select-personnel/index',
-                name: '1104000,follow_up'
-              };
-            }
-            schemaItem['x-reactions'] = {
-              dependencies: {
-                property: 'value',
-                source: 'isCreateLastFollow',
-                name: 'value'
-              },
-              fulfill: {
-                state: {
-                  visible: (depValue: any) => {
-                    return depValue === true;
-                  }
-                }
-              }
-            };
-            return schemaItem;
-          }) ?? [];
-
-      const fixedSchema: API.Common.SchemaConfig[] = [
+  const fixedSchema: API.Common.SchemaConfig[] = [
+    {
+      name: 1101000,
+      title: '',
+      type: 'void',
+      'x-decorator': 'FormItem',
+      'x-component': 'FormGrid',
+      properties: [
         {
-          name: '1101000,company_name',
+          name: '1101000,companyName',
           title: '客户名称',
           'x-decorator': 'FormItem',
           'x-decorator-props': { required: true },
           'x-component': 'Select.Single',
           'x-component-props': {
+            metaType: 'url',
+            metaValue: '/tenantLeads/pageList',
             placeholder: '请选择',
             selectMode: 'jump',
             selectConfig: {
+              hideRole: true,
+              searchKey: 'companyName',
               title: '选择客户',
               url: '/tenantLeads/pageList',
               pageUrl: '/pages/common/select-personnel/index',
-              name: '1101000,company_name',
+              name: '1101000,companyName',
               customHost: 'Local',
               customService: 'Crm'
             }
-          },
-          'x-validator': []
+          }
         },
         {
           name: '1101000,status',
@@ -131,56 +79,147 @@ const Page: React.FC = () => {
             selectMode: 'modal',
             metaType: 'enum',
             metaValue: 'crm.customer.stage'
-          },
-          'x-validator': [],
-          'x-index': 2
+          }
         }
-      ];
+      ]
+    }
+  ];
 
-      const newSchema: API.Common.SchemaConfig[] = [
-        ...followSchema,
-        ...fixedSchema,
+  const mergeSchemaConfig: any = [
+    {
+      blockCode: 1103000,
+      title: '',
+      filterFeild: ['1103000,contacts_id'],
+      pushFeild: []
+    },
+    {
+      blockCode: 1104000,
+      filterFeild: ['1104000,task_status'],
+      unshiftFeild: [
         {
-          name: 'follow',
-          title: '跟进任务',
-          type: 'void',
+          name: '1104000,isCreateLastFollow',
+          title: '创建下次跟进任务',
+          type: 'string',
           'x-decorator': 'FormItem',
-          'x-component': 'FormGrid',
-          properties: [
-            {
-              name: 'isCreateLastFollow',
-              title: '创建下次跟进任务',
-              type: 'string',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': {},
-              'x-component': 'Switch',
-              'x-component-props': {},
-              'x-validator': [],
-              'x-index': 0
+          'x-component': 'Switch'
+        }
+      ],
+      editFeild: [
+        {
+          name: '1104000,task_content',
+          title: '',
+          'x-component-props': {
+            title: '',
+            placeholder: '跟进任务内容'
+          }
+        },
+        {
+          name: '1104000,follow_time',
+          'x-component-props': {
+            minDateQuick: 'Today',
+            precision: 'minute'
+          }
+        },
+        {
+          name: '1104000,follow_up',
+          'x-decorator-props': { required: true },
+          'x-component-props': {
+            metaType: 'url',
+            metaValue: '/employee/pages',
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择跟进人员',
+              url: '/employee/pages',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: '1104000,follow_up'
+            }
+          }
+        }
+      ],
+      pushFeild: [
+        {
+          name: '1104000,notifyPersons',
+          title: '通知人员',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
+          'x-component': 'Select.Multi',
+          'x-component-props': {
+            metaType: 'url',
+            metaValue: '/employee/pages',
+            labelKey: 'notifyPersonName',
+            valueKey: 'notifyPersonId',
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择通知人员',
+              url: '/employee/pages',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: '1104000,notifyPersons'
+            }
+          },
+          'x-reactions': {
+            dependencies: {
+              property: 'value',
+              source: '1104000,isCreateLastFollow',
+              name: 'value'
             },
-            ...taskSchema,
-            {
-              name: 'notifyPersons',
-              title: '通知人员',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
-              'x-component': 'Select.Multi',
-              'x-component-props': {
-                placeholder: '请选择',
-                selectMode: 'jump',
-                selectConfig: {
-                  title: '选择',
-                  url: '/employee/pages',
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: 'notifyPersons'
+            fulfill: {
+              state: {
+                visible: (depValue: any) => {
+                  return depValue === true;
                 }
-              },
-              'x-validator': [],
-              'x-index': 2,
-              'x-reactions': {
+              }
+            }
+          }
+        }
+      ]
+    }
+  ];
+
+  useLoad(() => {
+    setDefaultValue({
+      '1101000,companyName': clientId ? [{ dataKey: clientId, dataValue: clientName }] : [],
+      '1101000,status': clientStatus
+        ? [{ dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }]
+        : []
+    });
+    getSchemaConfig();
+  });
+
+  /** 加载页面配置 */
+  const getSchemaConfig = async () => {
+    try {
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1100000,
+        blockCode: '1103000,1104000',
+        isEditor: 1,
+        isEnableBlock: 1,
+        isEnable: 1
+      });
+
+      const newSchema: API.Common.SchemaConfig[] =
+        mergeSchema(blockToSchema(res.data.records, 'form'), mergeSchemaConfig) ?? [];
+
+      newSchema?.splice(1, 0, ...fixedSchema);
+
+      newSchema?.forEach((item) => {
+        if (item.name === 1101000) {
+          if (clientId) {
+            item?.properties?.forEach((sub) => {
+              if (sub.name === '1101000,companyName' && sub['x-component-props']) {
+                sub['x-component-props'].disabled = true;
+              }
+            });
+          }
+        }
+        if (item.name === 1104000) {
+          item?.properties?.forEach((sub) => {
+            if (sub.name !== '1104000,isCreateLastFollow') {
+              sub['x-reactions'] = {
                 dependencies: {
                   property: 'value',
-                  source: 'isCreateLastFollow',
+                  source: '1104000,isCreateLastFollow',
                   name: 'value'
                 },
                 fulfill: {
@@ -190,11 +229,11 @@ const Page: React.FC = () => {
                     }
                   }
                 }
-              }
+              };
             }
-          ]
+          });
         }
-      ];
+      });
 
       setSchema(newSchema);
     } catch (error) {
@@ -205,55 +244,18 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
-      const fixedField = ['isCreateLastFollow', 'notifyPersons'];
-      const followRecordExtJson: any = [];
-      const followTaskInfoExtJson: any = [];
-
-      schema.forEach((item) => {
-        if (item.blockCode === 1103000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          followRecordExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
-        }
-        if (item.blockCode === 1104000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          followTaskInfoExtJson.push({
-            fieldCode: item.name,
-            fieldValue: result[item.name] ?? null
-          });
-        }
-      });
+      const formatValues = formatSchemaToValue(schema, result, FIXED_FIELD);
 
       const params: any = {
+        ...formatValues,
         leadsInfo: {
-          id: result['1101000,company_name']?.[0]?.dataKey,
-          companyName: result['1101000,company_name']?.[0]?.dataValue,
-          status: result['1101000,status']?.[0]?.dataKey
-        },
-        followRecord: {
-          followType: result['1103000,follow_type']?.[0]?.dataKey,
-          followTime: result['1103000,follow_time'] || '',
-          followContent: result['1103000,follow_content'] || '',
-          extJson: JSON.stringify(followRecordExtJson)
+          ...formatValues.leadsInfo,
+          id: formatValues.leadsInfo['companyName']?.personId ?? '',
+          companyName: formatValues.leadsInfo['companyName']?.personName ?? ''
         }
       };
-      if (result['isCreateLastFollow']) {
-        params.followTaskInfo = {
-          followContent: result['1104000,task_content'] || '',
-          followTime: result['1104000,follow_time'] || '',
-          followUp: {
-            personId: result['1104000,follow_up']?.[0]?.dataKey,
-            personName: result['1104000,follow_up']?.[0]?.dataValue
-          },
-          isCreateLastFollow: result['isCreateLastFollow'] ? 1 : 0,
-          notifyPersons: result['notifyPersons']?.map((item: any) => {
-            return {
-              notifyPersonId: item.dataKey || '',
-              notifyPersonName: item.dataValue || ''
-            };
-          }),
-          extJson: JSON.stringify(followTaskInfoExtJson)
-        };
+      if (formatValues.followTaskInfo['isCreateLastFollow'] !== 1) {
+        params.followTaskInfo = null;
       }
       await addFollowUpRecord(params);
       Taro.showToast({

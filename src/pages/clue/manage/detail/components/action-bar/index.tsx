@@ -243,7 +243,15 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     if (type === 'clue_release') {
-      confirmOpertions('clue_release');
+      Taro.showModal({
+        title: '释放确认',
+        content: '确定要释放该条线索吗？',
+        success: async (res) => {
+          if (res.confirm) {
+            confirmOpertions('clue_release');
+          }
+        }
+      });
     }
 
     if (type === 'clue_edit') {

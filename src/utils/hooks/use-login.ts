@@ -98,7 +98,12 @@ const useLogin = (props?: LoginProps) => {
     try {
       console.info('<==== 初始化字典开始 ====>');
       store.dispatch(getDictionary());
-      store.dispatch(getAreaDictionary());
+      store.dispatch(
+        getAreaDictionary({
+          dataTypeCode: 'common.district',
+          level: 3
+        })
+      );
     } catch (error) {
       console.info('初始化字典错误 ====>', error);
     } finally {

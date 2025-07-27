@@ -159,7 +159,7 @@ const Page: React.FC = () => {
               name: '1104000,notifyPersons',
               title: '通知人员',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+              'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
               'x-component': 'Select.Multi',
               'x-component-props': {
                 metaType: 'url',

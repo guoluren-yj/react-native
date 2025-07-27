@@ -1,5 +1,3 @@
-import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Icon, Tag } from '@ant-design/react-native';
 import type { TagProps } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
@@ -7,6 +5,8 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
@@ -34,6 +34,7 @@ type ComponentProps = {
   selectConfig?: Recordable & { pageUrl: string; url: string };
   payload?: Recordable;
   uiProps?: TagProps;
+  disabled?: boolean;
   onChange?: (value: ValueType) => void;
   form?: any;
 };
@@ -54,6 +55,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     selectMode = 'modal',
     selectConfig,
     form,
+    disabled = false,
     onChange
   } = props;
 
@@ -79,6 +81,9 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   /** 选择 */
   const handleSelect = () => {
+    if (disabled) {
+      return;
+    }
     if (selectMode === 'jump' && selectConfig?.pageUrl) {
       // 如果是客户联系人接口 需要拼接客户id
       if (selectConfig?.url?.includes('/tenantContacts/queryCustomerContacts')) {
@@ -130,7 +135,6 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   // 解析地区格式
   const parseArea = (arr: any) => {
-    console.log(arr);
     return `${arr?.children[0]?.label}-${arr?.children[0]?.children[0]?.label}`;
   };
 
@@ -169,7 +173,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                           borderColor: mergeTheme.colorGray5,
                           borderRadius: pxTransformNumber(8),
                           paddingLeft: pxTransformNumber(20),
-                          paddingRight: pxTransformNumber(0)
+                          paddingRight: pxTransformNumber(10)
                         }
                       }}
                       {...uiProps}
@@ -177,19 +181,21 @@ const Component: React.FC<ComponentProps> = (props) => {
                       <Text className='text-subtitle'>
                         {selectMode !== 'areaPicker' ? item[fieldName.keyName] : parseArea(item)}{' '}
                       </Text>
-                      <View
-                        className={styles['component__icon']}
-                        onClick={(e) => {
-                          e.stopPropagation?.();
-                          setValue((prev) => {
-                            const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
-                            onChange?.([...newValue]);
-                            return newValue;
-                          });
-                        }}
-                      >
-                        <Icon className='ml-20 fs-20' name='close' />
-                      </View>
+                      {!disabled && !uiProps.disabled && (
+                        <View
+                          className={styles['component__icon']}
+                          onClick={(e) => {
+                            e.stopPropagation?.();
+                            setValue((prev) => {
+                              const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
+                              onChange?.([...newValue]);
+                              return newValue;
+                            });
+                          }}
+                        >
+                          <Icon className='ml-20 fs-20' name='close' />
+                        </View>
+                      )}
                     </Tag>
                   </View>
                 );
@@ -233,7 +239,6 @@ const Component: React.FC<ComponentProps> = (props) => {
       {treeAreaPickerModalVisible && (
         <AreaPicker
           onChange={(val) => {
-            console.log(val);
             onChange?.([...val]);
             setTreeAreaPickerModalVisible(false);
           }}
