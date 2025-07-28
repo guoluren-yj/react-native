@@ -100,7 +100,8 @@ export default (props: Tprops) => {
           const start = `${res.data.telphone?.slice(0, 3)} `;
           const center = `${res.data.telphone?.slice(3, 7)}`;
           const end = ` ${res.data.telphone?.slice(7, 11)}`;
-          setInputPhone(`${start}${center}${end}`);
+          const newInputPhone = `${start}${center}${end}`;
+          setInputPhone(inputPhone);
 
           if (res.data.phoneX) {
             // 有隐私号时，显示隐私号界面
@@ -115,7 +116,7 @@ export default (props: Tprops) => {
             setBindedRevertCity(res.data.revertCity ?? '');
           } else {
             // 工作手机号存在，且无隐私号时，才去检查号码是否已绑定
-            res.data.telphone && checkPhoneIsBinded();
+            res.data.telphone && checkPhoneIsBinded(newInputPhone);
           }
         } else {
           setLoading(false);
@@ -130,8 +131,8 @@ export default (props: Tprops) => {
    * 检查号码是否已绑定，及处理相关逻辑
    * 若工作号被使用过（如：已绑定过虚拟号），则出现modal
    */
-  const checkPhoneIsBinded = async () => {
-    const workPhone = inputPhone.replaceAll(' ', '');
+  const checkPhoneIsBinded = async (newInputPhone: string) => {
+    const workPhone = newInputPhone.replaceAll(' ', '');
 
     try {
       const res = await fetchApi(
@@ -316,7 +317,7 @@ export default (props: Tprops) => {
     setInputPhone(newPhone);
     if (validResult) {
       // 手机号实时校验成功后，校验是否已绑定虚拟号
-      checkPhoneIsBinded();
+      checkPhoneIsBinded(newPhone);
     }
   };
 
