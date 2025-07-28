@@ -1,12 +1,11 @@
-import { mergeTheme } from '@/theme';
 import { Button, Icon, Input } from '@ant-design/react-native';
 import type { TextAreaProps } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React from 'react';
 
+import { mergeTheme } from '@/theme';
 import usePropsValue from '@/utils/hooks/use-props-value';
-import fetchApi from '@/utils/http';
 import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData } from '@/utils/transform';
 

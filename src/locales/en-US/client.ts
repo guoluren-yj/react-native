@@ -1,3 +1,9 @@
 export default {
-  'pages.client.text': 'English'
+  pages: {
+    client: {
+      add: {
+        title: 'Client'
+      }
+    }
+  }
 };

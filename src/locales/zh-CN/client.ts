@@ -1,3 +1,9 @@
 export default {
-  'pages.client.text': '客户'
+  pages: {
+    client: {
+      add: {
+        title: '客户'
+      }
+    }
+  }
 };

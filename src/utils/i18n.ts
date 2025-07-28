@@ -1,10 +1,12 @@
-import { ModuleType, changeLanguage as i18ChangeLanguage, use as i18Use } from 'i18next';
+/* eslint import/no-named-as-default-member: "off" */
+import i18n, { changeLanguage } from 'i18next';
+import type { ModuleType } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import enUS from '../locales/en-US.ts';
-import zhCN from '../locales/zh-CN.ts';
-import { StorageKeys, getStorage, setStorage } from './storage';
-import { getSystemLanguage } from './system';
+import enUS from '@/locales/en-US.ts';
+import zhCN from '@/locales/zh-CN.ts';
+import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
+import { getSystemLanguage } from '@/utils/system';
 
 enum LangEnum {
   EN = 'en',
@@ -15,7 +17,7 @@ enum LangEnum {
 const languageDetector = {
   type: 'languageDetector' as ModuleType,
   async: true,
-  detect: function (callback: any) {
+  detect: (callback: any) => {
     // 持久化当前选择
     getStorage(StorageKeys.Lang, (value) => {
       if (value.lang === LangEnum.LOCALE) {
@@ -28,8 +30,10 @@ const languageDetector = {
 };
 
 /** 初始化i18next配置 */
+
 export const initLanguage = () => {
-  i18Use(languageDetector)
+  i18n
+    .use(languageDetector)
     .use(initReactI18next)
     .init({
       fallbackLng: 'zh', // 切换语言失败时的使用的语言
@@ -53,9 +57,11 @@ export const initLanguage = () => {
  * 切换语言
  * @param lang
  */
-export const changeLanguage = async (lang?: ToUnion<typeof LangEnum>) => {
+export const onChangeLanguage = async (lang?: ToUnion<typeof LangEnum>) => {
   // 切换语言
-  await i18ChangeLanguage(lang === LangEnum.LOCALE ? getSystemLanguage() : lang);
+  await changeLanguage(lang === LangEnum.LOCALE ? getSystemLanguage() : lang);
   // 持久化当前选择
   setStorage(StorageKeys.Lang, { lang: lang });
 };
+
+export default i18n;
