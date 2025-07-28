@@ -155,7 +155,7 @@ const Home = () => {
             src={user?.companyInfo?.companyLogo || HomeCompanyIcon}
           />
         </View>
-        <View className={styles['page-box__header-title']}>{user?.companyInfo?.name}</View>
+        <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View>
         <View className={styles['page-box__header-image']} />
       </View>
     );

@@ -10,12 +10,13 @@ import {
   getUserInfo as getStoreUserInfo,
   resetUserInfo,
   setCompanyInfo,
+  setTenantInfo,
   setUserInfo
 } from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
 import { getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
 import { goLogin } from '@/utils/http/helper';
-import { getWSStr, openWs } from '@/utils/soket';
+import { getWSStr, openWs, stop } from '@/utils/soket';
 
 import { getUserAppAuth } from '@/services/user';
 
@@ -156,19 +157,18 @@ const useLogin = (props?: LoginProps) => {
           });
           return;
         }
-        store.dispatch(setUserInfo(newUserInfo));
-        store.dispatch(setCompanyInfo(item.companyVo));
+        initUserInfo();
+        initDictionary();
         Taro.reLaunch({
           url: `pages/home/list/index`
         });
-        initUserInfo();
-        initSoket();
-        initDictionary();
+        stop();
+        setTimeout(() => {
+          initSoket(); // 放最后会抛异常
+        }, 500);
       }
     } catch (error) {
       console.log('error', error);
-    } finally {
-      Taro.hideLoading();
     }
   };
 
