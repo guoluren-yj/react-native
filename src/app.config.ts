@@ -7,18 +7,18 @@ export default defineAppConfig({
   entryPagePath: 'pages/client/list/index',
   pages: routes,
   window: {
-    backgroundTextStyle: 'light',
-    navigationBarBackgroundColor: '#fff',
-    navigationBarTitleText: 'WeChat',
-    navigationBarTextStyle: 'black',
-    backgroundColor: mergeTheme.fill_body
+    backgroundTextStyle: mergeTheme.taroBackgroundTextStyle,
+    navigationBarBackgroundColor: mergeTheme.taroNavigationBarBackgroundColor,
+    navigationBarTitleText: '',
+    navigationBarTextStyle: mergeTheme.taroNavigationBarTextStyle,
+    backgroundColor: mergeTheme.taroBackgroundColor
   },
   /** tabBar配置 */
   tabBar: {
-    color: '#969799',
-    selectedColor: mergeTheme.colorBrand6,
-    backgroundColor: '#fff',
-    borderStyle: 'white',
+    color: mergeTheme.taroTabBarColor,
+    selectedColor: mergeTheme.taroTabBarSelectedColor,
+    backgroundColor: mergeTheme.taroTabBarBackgroundColor,
+    borderStyle: mergeTheme.taroTabBarBorderStyle,
     custom: false,
     list: [
       {

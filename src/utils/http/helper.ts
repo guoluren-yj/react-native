@@ -30,7 +30,7 @@ export const getUrl = (url?: string, opts?: FetchOpts) => {
  * @param info
  */
 export const putLog = (name: string, action: string, info: any) => {
-  console.info('错误日志 =============>', name, action, info);
+  console.info('接口错误日志 =============>', name, action, info);
   // try {
   //   let deviceInfo = Taro.getSystemInfoSync(); // 这替换成 taro的
   //   var device = JSON.stringify(deviceInfo);

@@ -34,7 +34,7 @@ const Page: React.FC = () => {
           name: 'classify',
           title: '线索分类',
           'x-decorator': 'FormItem',
-          'x-component': 'Checkbox.Tag.Multi',
+          'x-component': 'Checkbox.Tag.Single',
           'x-component-props': {
             metaType: 'enum',
             metaValue: 'crm.leads.classify'
