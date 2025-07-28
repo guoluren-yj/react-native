@@ -425,7 +425,7 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
       // 上传文件value处理
       if (configMap[fieldSchema.name]?.['x-component']?.includes('Upload')) {
         const fileUrlKey = configMap[fieldSchema.name]?.['x-component-props']?.fileUrlKey ?? 'fileUrl';
-        const fileTypeKey = configMap[fieldSchema.name]?.['x-component-props']?.fileTypeKey ?? 'fileType';
+        const fileTypeKey = configMap[fieldSchema.name]?.['x-component-props']?.fileTypeKey ?? 'fileTypeDesc';
         const fileNameKey = configMap[fieldSchema.name]?.['x-component-props']?.fileNameKey ?? 'fileName';
         formatValue = values[fieldSchema.name]?.map((fileItem: any) => {
           return {

@@ -90,5 +90,5 @@ export const isStartTimeLimitEndTime = (startDate: dayjs.ConfigType, endDate: da
   if (!isValidDate(startDate) || !isValidDate(endDate)) {
     return 'invalid';
   }
-  return dayjs(startDate).isAfter(dayjs(endDate));
+  return dayjs(endDate).isAfter(dayjs(startDate));
 };

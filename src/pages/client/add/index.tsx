@@ -1,10 +1,10 @@
-import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { blockToSchema, filterEmptyBlock, formatValueToSchema, getFieldSchemaMap } from '@/utils/schema';
 
 import { editTenantCustomer, queryTenantCustomerDetail, saveOrUpdate } from '@/services/client';
@@ -17,6 +17,7 @@ import styles from './index.module.scss';
 
 type PageProps = {
   leadsId?: string;
+  fromTenantId?: string;
   clientId: string;
 };
 
@@ -24,7 +25,7 @@ const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const [formValue, setFormValue] = useState<any>({});
   const pageRouter = useRouter<PageProps>();
-  const { leadsId, clientId } = pageRouter.params;
+  const { leadsId, clientId, fromTenantId = '' } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
 
@@ -48,6 +49,7 @@ const Page: React.FC = () => {
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1,
+        tenantId: fromTenantId || '',
         invertBlockCode: leadsId
           ? '1209000,1208000,1207000,1206000,1205000,1204000'
           : '1208000,1207000,1206000,1205000,1204000'
@@ -334,7 +336,6 @@ const Page: React.FC = () => {
           followTaskInfoExtJson[item.name] = result[item.name] ?? null;
         }
       });
-      console.log('result===>', result);
 
       const params = {
         tenantCustomerId: clientId,
@@ -449,7 +450,6 @@ const Page: React.FC = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryTenantCustomerDetail({ tenantCustomerId: clientId });
       const result = res?.data ?? {};
-      console.log('result.customerAdditionalResp', schemaConfig[2]);
       const newValue = formatValueToSchema(
         schemaConfig,
         {
@@ -498,7 +498,6 @@ const Page: React.FC = () => {
           }
         ]
       };
-      console.log(values);
       setFormValue(values);
     } catch (error) {
       console.info(error);

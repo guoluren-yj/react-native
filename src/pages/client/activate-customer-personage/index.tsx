@@ -1,12 +1,13 @@
-import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Button, Form, Icon, Input } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
+import { camelToSnake, getExtFromPathParam, getTextByDict, snakeToCamel } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { activeTenantCustome, queryCustomerContacts } from '@/services/client';
@@ -36,7 +37,6 @@ const Page = (props: PageProps) => {
 
   const onSubmit = async () => {
     const values = await form.validateFields();
-    console.log(id);
     if (isCompany) {
       if (!values.uploadAvatarCard.idCard) {
         Taro.showToast({
@@ -68,13 +68,13 @@ const Page = (props: PageProps) => {
         {
           fileName: values.uploadAvatarCard.idCard?.fileName,
           fileUrl: values.uploadAvatarCard.idCard?.url,
-          fileType: values.uploadAvatarCard.idCard?.type
+          fileTypeDesc: getExtFromPathParam(values.uploadAvatarCard.idCard?.url)
         },
         !isCompany
           ? {
               fileName: values.uploadAvatarCard.idNational?.fileName,
               fileUrl: values.uploadAvatarCard.idNational?.url,
-              fileType: values.uploadAvatarCard.idNational?.type
+              fileTypeDesc: getExtFromPathParam(values.uploadAvatarCard.idNational?.url)
             }
           : null
       ].filter((item: any) => item)
@@ -122,9 +122,7 @@ const Page = (props: PageProps) => {
         };
         form.setFieldValue('person', person.name);
       }
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (

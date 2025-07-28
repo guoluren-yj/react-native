@@ -1,4 +1,3 @@
-import type { RootState } from '@/store';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, Picker, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
@@ -7,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
@@ -87,9 +87,7 @@ const Page: React.FC<PageProps> = () => {
       const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1 });
       const newSchema: API.Common.SchemaConfig[] = [];
       setSchema([...newSchema, ...blockToSchema(res.data.records, 'listItem')]);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   const onRefresh = async () => {
@@ -199,7 +197,6 @@ const Page: React.FC<PageProps> = () => {
               }
             }}
             onTabClick={(tabData, index) => {
-              console.log(tabData.index);
               setActiveIndex(tabData.index);
             }}
           />
@@ -226,7 +223,7 @@ const Page: React.FC<PageProps> = () => {
           {/* 财务 */}
           {activeIndex === '6' && <Finance moduleCode={1200000} detail={detail} />}
           {/* 合同 */}
-          {activeIndex === '7' && <Contract moduleCode={1200000} />}
+          {activeIndex === '7' && <Contract moduleCode={1200000} detail={detail} />}
         </WingBlank>
       </ScrollView>
 

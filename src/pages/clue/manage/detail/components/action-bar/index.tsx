@@ -198,7 +198,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       }
       setMoreVisible(false);
       Taro.navigateTo({
-        url: `/pages/client/add/index?leadsId=${detail.id}`
+        url: `/pages/client/add/index?leadsId=${detail.leadsInfo?.id ?? ''}&fromTenantId=${detail.leadsInfo?.fromTenantId ?? ''}`
       });
     }
 

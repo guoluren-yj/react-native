@@ -52,14 +52,23 @@ const Page: React.FC = () => {
           name: '1207000,contracting_party_id',
           'x-component-props': {
             metaType: 'url',
-            metaValue: '/employee/pages',
+            metaValue: '/companyOrg/queryPage/relevanceCompany',
             placeholder: '请选择',
             selectMode: 'jump',
             selectConfig: {
-              title: '选择人员',
-              url: '/employee/pages',
+              title: '选择签约主体',
+              url: '/companyOrg/queryPage/relevanceCompany',
               pageUrl: '/pages/common/select-personnel/index',
-              name: '1207000,contracting_party_id'
+              name: '1207000,contracting_party_id',
+              customHost: 'MossGroup',
+              customService: 'MossUserCenter',
+              searchKey: 'companyName',
+              dataKey: 'memberCid',
+              dataValue: 'name',
+              params: {
+                orgCid: '288572',
+                orgId: '114'
+              }
             }
           }
         }
@@ -70,7 +79,10 @@ const Page: React.FC = () => {
           title: '合同附件',
           'x-decorator': 'FormItem',
           'x-decorator-props': { required: true },
-          'x-component': 'Upload'
+          'x-component': 'Upload',
+          'x-component-props': {
+            fileTypeKey: 'fileTypeDesc'
+          }
         }
       ]
     }
@@ -172,18 +184,25 @@ const Page: React.FC = () => {
       }
       const params: any = {
         id: tenantCustomerId,
-        ...contract
+        ...contract,
+        extJson: contract?.extJson,
+        contractingPartyId: contract?.contractingPartyId?.personId,
+        contractingPartyIdValue: contract?.contractingPartyId?.personName,
+        productIds: contract?.productIds && contract?.productIds?.split(',')
       };
-      if (tenantCustomerId) {
-        await editCustomerContract(params);
-      } else {
-        await addCustomerContract(params);
-      }
+      // if (tenantCustomerId) {
+      //   await editCustomerContract(params);
+      // } else {
+      await addCustomerContract(params);
+      // }
       Taro.showToast({
         title: '保存成功',
-        icon: 'none'
+        icon: 'none',
+        duration: 1500
       });
-      Taro.navigateBack();
+      setTimeout(() => {
+        Taro.navigateBack();
+      }, 1500);
     } catch (error) {
       console.info(error);
     }

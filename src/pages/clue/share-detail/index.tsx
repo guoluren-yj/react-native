@@ -16,11 +16,12 @@ import styles from './index.module.scss';
 
 type PageProps = {
   tenantCustomerId: string;
+  fromTenantId: string;
 };
 
 const Page = () => {
   const pageRouter = useRouter<PageProps>();
-  const { tenantCustomerId = '' } = pageRouter.params;
+  const { tenantCustomerId = '', fromTenantId = '' } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
@@ -64,7 +65,7 @@ const Page = () => {
   const getSchemaConfig = async () => {
     try {
       const res = await queryTenantFieldsByBlock({
-        tenantId: tenantCustomerId,
+        tenantId: fromTenantId,
         moduleCode: 1200000,
         isDetail: 1,
         isEnableBlock: 1,
@@ -95,16 +96,16 @@ const Page = () => {
         })
       ];
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   /** 加载详情 */
   const loadDetail = async () => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await platformShareInfo(tenantCustomerId);
+      const res = await platformShareInfo({
+        tenantCustomerId
+      });
       const result: any = res?.data ?? {};
       const formatBaseInfo: any = {};
       Object.keys(result.extra).forEach((key) => {
