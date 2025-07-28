@@ -1,9 +1,12 @@
 import { Button, Icon, Input, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
-import { pxTransform } from '@tarojs/taro';
-import { useEffect } from 'react';
+import Taro, { pxTransform } from '@tarojs/taro';
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
+import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
+import fetchApi from '@/utils/http';
 
 import CallIcon from '@/assets/images/common/call_icon.png';
 
@@ -17,11 +20,68 @@ type Tprops = {
   loadPrivacyPhone: () => void;
 };
 export default (props: Tprops) => {
-  const ThemeColor = mergeTheme.colorBrand6;
-
   const { phone, onCancel, calllAction, loadPrivacyPhone, type } = props;
+  const ThemeColor = mergeTheme.colorBrand6;
+  const { companyInfo, userInfo } = useSelector((state: RootState) => state.user);
+  const baseInfo: any = { phone };
+  const [inputPhone, setInputPhone] = useState('');
 
-  useEffect(() => {}, [phone]);
+  useEffect(() => {
+    fetchWorkPhone();
+  }, [phone]);
+
+  const setLoading = (loading: boolean) => {
+    if (loading) {
+      Taro.showLoading({ title: '加载中' });
+    } else {
+      Taro.hideLoading();
+    }
+  };
+
+  /** 获取工作手机号 等于第一步 */
+  const fetchWorkPhone = async () => {
+    setLoading(true);
+    try {
+      const res = await fetchApi(
+        'GET',
+        `/protection/work/tel/query?companyId=${companyInfo.companyId}&userId=${userInfo.userId}&phoneB=${baseInfo.phone}`,
+        null,
+        {
+          customHost: 'MossRecruit',
+          customService: 'Privacy'
+        }
+      );
+      if (res.result === 0) {
+        if (res.data && res.data.telphone !== '') {
+          setLoading(false);
+          const start = `${res.data.telphone?.slice(0, 3)} `;
+          const center = `${res.data.telphone?.slice(3, 7)}`;
+          const end = ` ${res.data.telphone?.slice(7, 11)}`;
+          setInputPhone(`${start}${center}${end}`);
+
+          if (res.data.phoneX) {
+            // 有隐私号时，显示隐私号界面
+            const workPhone = res.data.telphone;
+            // const phone = res.data.phoneX ?? '';
+            // const start = `${phone.slice(0, 3)} `;
+            // const center = `${phone.slice(3, 7)}`;
+            // const end = ` ${phone.slice(7, 11)}`;
+            // setIsEncrypted(true);
+            // setMaskingPhone(`${workPhone.slice(0, 3)}****${workPhone.slice(7, 11)}`);
+            // setVirtualPhone(`${start}${center}${end}`);
+            // setBindedRevertCity(res.data.revertCity ?? '');
+          } else {
+            // 工作手机号存在，且无隐私号时，才去检查号码是否已绑定
+            // res.data.telphone && checkPhoneIsBinded();
+          }
+        } else {
+          setLoading(false);
+        }
+      }
+    } catch (e) {
+      setLoading(false);
+    }
+  };
 
   const renderCallPhone = () => {
     return (
@@ -61,6 +121,7 @@ export default (props: Tprops) => {
             placeholder='请输入号码'
             textAlign='center'
             placeholderTextColor='#C8C9CC'
+            value={inputPhone}
           />
         </View>
         <Button type='primary' style={{ borderRadius: 36, width: '100%' }} onPress={loadPrivacyPhone}>

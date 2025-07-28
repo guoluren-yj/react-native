@@ -2,9 +2,7 @@ import { get, post } from '@/utils/http';
 
 /** 用户-获取用户信息 */
 export const getClientUserInfo = () => {
-  return get<API.User.UserInfo>('/roster/weizhi/clientPerson/getClientUserInfo', null, {
-    customHost: 'Moss'
-  });
+  return get<API.User.UserInfo>('/personalCenter/queryLoginUserInfo');
 };
 
 /** 用户-租户业务配置 */

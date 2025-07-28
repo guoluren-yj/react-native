@@ -5,16 +5,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { APP_ID } from '@/constants/application';
 import { store } from '@/store';
 import { getAreaDictionary, getDictionary } from '@/store/reducer/dict';
-import {
-  getQueryConfig,
-  getUserInfo as getStoreUserInfo,
-  resetUserInfo,
-  setCompanyInfo,
-  setUserInfo
-} from '@/store/reducer/user';
+import { getQueryConfig, getUserInfo as getStoreUserInfo } from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
-import { getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
-import { getWSStr, openWs } from '@/utils/soket';
+import { getToken, initAuth, setCid, setTenantId } from '@/utils/auth';
+import { getWSStr, openWs, stop } from '@/utils/soket';
 
 import { getUserAppAuth } from '@/services/user';
 
@@ -126,7 +120,8 @@ const useLogin = (props?: LoginProps) => {
     try {
       if (!item.tenant) {
         Taro.showToast({
-          title: '当前公司不是平台租户，请联系平台管理员！'
+          title: '当前公司不是平台租户，请联系平台管理员！',
+          icon: 'none'
         });
         return;
       }
@@ -134,7 +129,8 @@ const useLogin = (props?: LoginProps) => {
       const { status, id } = item.tenant;
       if (status === 2) {
         Taro.showToast({
-          title: '当前公司已禁用，暂时无法登录！请联系平台管理员！'
+          title: '当前公司已禁用，暂时无法登录！请联系平台管理员！',
+          icon: 'none'
         });
         return;
       }
@@ -146,6 +142,7 @@ const useLogin = (props?: LoginProps) => {
         title: '加载中'
       });
       const res = await getUserAppAuth();
+      Taro.hideLoading();
       if (res.result === 0) {
         const isHas = res.data.records.find((i: any) => i.appId === APP_ID);
         if (isHas) {
@@ -154,19 +151,19 @@ const useLogin = (props?: LoginProps) => {
           });
           return;
         }
-        store.dispatch(setUserInfo(newUserInfo));
-        store.dispatch(setCompanyInfo(item.companyVo));
+        initUserInfo();
+        initDictionary();
         Taro.reLaunch({
           url: `pages/home/list/index`
         });
-        initUserInfo();
-        initSoket();
-        initDictionary();
+        stop();
+        setTimeout(() => {
+          initSoket(); // 放最后会抛异常
+        }, 500);
       }
     } catch (error) {
-      console.info('error', error);
-    } finally {
       Taro.hideLoading();
+      console.info('error', error);
     }
   };
 

@@ -14,9 +14,10 @@ export const MAIN_MIME = 'application/json';
 export enum CustomHost {
   Local = 'http://precrm.viphrm.com',
   MossSmarthr = 'http://presmarthr.viphrm.com',
-  MossRecruit = 'http://prerecruit.viphrm.com',
+  Recruit = 'http://prerecruit.viphrm.com',
   Moss = 'http://premoss.viphrm.com',
-  MossGroup = 'http://precompanygroup.viphrm.com'
+  MossGroup = 'http://precompanygroup.viphrm.com',
+  MossRecruit = 'http://premoss-recruit.viphrm.com'
 }
 
 /** 自定义服务路径 */
@@ -25,7 +26,8 @@ export enum CustomService {
   MossSmarthr = '/api',
   MossRecruit = '/home-server',
   PermissionServer = '/permissionServer',
-  MossUserCenter = '/mossUserCenter'
+  MossUserCenter = '/mossUserCenter',
+  Privacy = '/privacy'
 }
 
 /** 业务 code */
