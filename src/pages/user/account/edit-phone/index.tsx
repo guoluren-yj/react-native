@@ -1,7 +1,8 @@
-import { mergeTheme } from '@/theme';
 import { Button, Form, Icon, Input } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import { useState } from 'react';
+
+import { mergeTheme } from '@/theme';
 
 import styles from './index.module.scss';
 
@@ -23,7 +24,7 @@ const EditPhone = () => {
             phoneNumber: '1222222222'
           }}
         >
-          <Form.Item label='登录密码' name='phoneNumber'>
+          <Form.Item label='当前手机号' name='phoneNumber'>
             <Input type='number' placeholder='请输入登录密码' textAlign='right' />
           </Form.Item>
           <Form.Item name='phone' rules={[{ required: true, message: '登录密码不能为空' }]}>
