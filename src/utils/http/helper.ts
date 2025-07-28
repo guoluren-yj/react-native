@@ -1,9 +1,5 @@
-import Taro from '@tarojs/taro';
-
-import { setCid, setTenantId, setToken } from '../auth';
 import { CustomHost, CustomService, SERVICE_DOMAIN } from './constants';
 import { FetchOpts } from './type';
-import { getCurrentPageUrl } from './utils';
 
 /** 组合完整服务地址(host + 服务名) */
 export const getUrl = (url?: string, opts?: FetchOpts) => {
@@ -41,33 +37,4 @@ export const putLog = (name: string, action: string, info: any) => {
   // 日志自动上报
   // fundebug.notify(name, action, info || '');
   // fundebug.notifyError(info || '', { name, action, device, time })
-};
-
-/** 登录失效 */
-export const loginAuthInvalid = () => {
-  setToken('');
-  setCid('');
-  setTenantId('');
-  Taro.showModal({
-    title: '提示',
-    content: '登录已失效请重新登录',
-    showCancel: false,
-    confirmText: '去登录',
-    success() {
-      goLogin();
-    }
-  });
-};
-
-/**
- * 跳转登录
- * @param loginRedirect 登陆后需要重定向的地址
- */
-export const goLogin = (loginRedirect = '') => {
-  let path = getCurrentPageUrl();
-  if (!path?.includes('login')) {
-    Taro.reLaunch({
-      url: `/pages/user/account/login/index?${loginRedirect ? 'jump=' + encodeURIComponent(loginRedirect) : ''}`
-    });
-  }
 };

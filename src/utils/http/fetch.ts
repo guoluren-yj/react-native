@@ -1,9 +1,10 @@
 import Taro from '@tarojs/taro';
 
 import { getCid, getFirst, getTenantId, getToken } from '@/utils/auth';
+import { loginAuthInvalid } from '@/utils/hooks/use-login/helper';
 
 import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, HttpMethods, MAIN_MIME } from './constants';
-import { getUrl, loginAuthInvalid, putLog } from './helper';
+import { getUrl, putLog } from './helper';
 import { FetchOpts } from './type';
 
 // import interceptors from './interceptors';
