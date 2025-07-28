@@ -63,9 +63,7 @@ const Component = (props: ComponentProps) => {
         (item) => !filterFeild.includes(item.name as string)
       );
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   /** 加载跟进记录列表 */
@@ -124,7 +122,7 @@ const Component = (props: ComponentProps) => {
                     follow_name: item.createName ?? '-',
                     follow_content: item.followContent ?? '-',
                     follow_time: item.followTime,
-                    contacts_id: item.name ?? '-'
+                    contactsName: item.name ?? '-'
                   }}
                 />
                 <View className={`${styles['component__list-item']}`}>

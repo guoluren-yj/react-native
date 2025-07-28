@@ -212,7 +212,6 @@ const Information = () => {
         />
       )}
       {/* <AreaPicker /> */}
-      <CallPhone visible={callPhoneVisible} phone='15871810395' onCancel={() => setCallPhoneVisible(false)} />
     </View>
   );
 };

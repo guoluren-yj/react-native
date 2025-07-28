@@ -1,9 +1,9 @@
-import { RootState } from '@/store';
 import { View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
+import { RootState } from '@/store';
 import { blockToSchema, filterEmptyBlock } from '@/utils/schema';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -54,8 +54,8 @@ const Component = () => {
           'x-component': 'Input'
         },
         {
-          name: 'principalName',
-          title: '负责人员',
+          name: 'followUpName',
+          title: '跟进负责人',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },

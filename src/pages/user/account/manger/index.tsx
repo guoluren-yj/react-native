@@ -1,10 +1,16 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
+import { shallowEqual, useSelector } from 'react-redux';
 
 import styles from './index.module.scss';
 
+const mapStateToProps = ({ user, home }: any) => ({
+  user: user
+});
 const AccountManger = () => {
+  const { user } = useSelector(mapStateToProps, shallowEqual);
+
   return (
     <View className={styles['page']}>
       <View
@@ -17,7 +23,11 @@ const AccountManger = () => {
         <View className='flex flex-row items-center'>
           <Text className=' text-title'>账号管理</Text>
           <View className='flex flex-row items-center' style={{ marginLeft: 'auto', marginBottom: pxTransform(24) }}>
-            <Text className=' text-title'>135****8850</Text>
+            <Text className=' text-title'>
+              {user.userInfo?.loginAccount
+                ? `${user.userInfo?.loginAccount.slice(0, 3)}****${user.userInfo?.loginAccount.slice(7, 11)}`
+                : '-'}
+            </Text>
             <Icon name='right' style={{ marginLeft: Number(pxTransform(18)) }} />
           </View>
         </View>
