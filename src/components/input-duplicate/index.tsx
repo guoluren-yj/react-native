@@ -102,7 +102,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                       <Text className='text-btn'>{getSplitStr(item.companyName, 15) || '-'}</Text>
                       <Text className='text-hint'>
                         {item?.type == '1'
-                          ? getTextByDict(fullDict['crm.leads.status'], `${item.status}`)
+                          ? getTextByDict(fullDict['crm.leads.status'], `${item.status}`) || '-'
                           : getTextByDict(fullDict['crm.customer.stage'], `${item.stage}`) || '-'}
                       </Text>
                     </View>
@@ -112,9 +112,9 @@ const Component: React.FC<ComponentProps> = (props) => {
                     <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
                       <Text className='text-hint mt-10'>归属: {item.followUpName || '-'}</Text>
                     </View>
-                    <View style={{ width: pxTransformNumber(430) }}>
+                    {/* <View style={{ width: pxTransformNumber(430) }}>
                       <Text>最后跟进内容：{item.lastFollowContent || '-'}</Text>
-                    </View>
+                    </View> */}
                   </View>
                 );
               })}

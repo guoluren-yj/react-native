@@ -1,9 +1,13 @@
 import { Button, Form, Icon, Input } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
+import Taro, { pxTransform } from '@tarojs/taro';
 import { useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 
 import { mergeTheme } from '@/theme';
+import { clearLoginCache, goLogin } from '@/utils/hooks/use-login/helper';
+import fetchApi from '@/utils/http';
+import { PHONE } from '@/utils/validate';
 
 import EyeNoIcon from '@/assets/images/user/eye_no.png';
 import EyeYesIcon from '@/assets/images/user/eye_yes.png';
@@ -17,9 +21,73 @@ const EditPhone = () => {
   const { user } = useSelector(mapStateToProps, shallowEqual);
   const [isShow, setIsShow] = useState(false);
   const [form] = Form.useForm();
+  const [countdown, setCountdown] = useState(0);
 
-  const onSubmit = () => {
-    form.submit();
+  const onSubmit = async () => {
+    try {
+      Taro.showLoading({
+        title: '修改中...'
+      });
+      const values = await form.validateFields();
+      const res = await fetchApi(
+        'POST',
+        `/auth/updateAccount`,
+        {
+          ...values
+        },
+        {
+          customHost: 'Recruit',
+          customService: 'MossRecruit'
+        }
+      );
+      if (res.result === 0) {
+        Taro.showToast({
+          title: '修改成功',
+          icon: 'none',
+          duration: 1500
+        });
+        setTimeout(() => {
+          goLogin();
+          clearLoginCache();
+        }, 1000);
+      }
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
+  /**发送验证码 */
+  const senValidMessage = async (callback: any) => {
+    const { userName } = form.getFieldsValue();
+    try {
+      if (!PHONE.test(userName)) {
+        Taro.showToast({
+          title: '请输入正确的手机号',
+          icon: 'error'
+        });
+        return;
+      }
+      const res = await fetchApi('GET', `/auth/commonCode?userName=${user.userInfo.loginAccount}&case=8&type=1`, null, {
+        customHost: 'Recruit',
+        customService: 'MossRecruit'
+      });
+      if (res.result === 0) {
+        onCountdown();
+      }
+    } catch (error) {}
+  };
+
+  const onCountdown = () => {
+    let v = 60;
+    setCountdown(v);
+    const t = setInterval(() => {
+      v--;
+      if (v < 1) {
+        clearInterval(t);
+      }
+      setCountdown(v);
+    }, 1000);
   };
 
   return (
@@ -37,36 +105,32 @@ const EditPhone = () => {
             <Input type='number' placeholder='请输入登录密码' textAlign='right' />
           </Form.Item>
           <Form.Item
-            name='phone'
+            name='password'
             rules={[{ required: true, message: '登录密码不能为空' }]}
             extra={
-              <Button
-                onPress={() => {
-                  console.log('111');
-                  setIsShow(!isShow);
-                }}
-              >
-                <View className={`${styles['page-eye-box']}`}>
+              <Button style={{ marginTop: -Number(pxTransform(20)) }}>
+                <Text
+                  className={`${styles['page-eye-box']}`}
+                  onClick={() => {
+                    setIsShow(!isShow);
+                  }}
+                >
                   <Image src={!isShow ? EyeYesIcon : EyeNoIcon} className={`${styles['page-eye-box-bt']}`} />
-                </View>
+                </Text>
               </Button>
             }
           >
             <Input type={isShow ? 'text' : 'password'} placeholder='请输入登录密码' />
           </Form.Item>
-          <Form.Item name='phone1' rules={[{ required: true, message: '新手机号不能为空' }]}>
+          <Form.Item name='userName' rules={[{ required: true, message: '新手机号不能为空' }]}>
             <Input type='number' placeholder='请输入新手机号' />
           </Form.Item>
           <Form.Item
-            name='phone3'
+            name='verifCode'
             rules={[{ required: true, message: '短信验证码不能为空' }]}
             extra={
-              <Button
-                onPress={() => {
-                  console.log('11222');
-                }}
-              >
-                获取验证码
+              <Button onPress={senValidMessage} disabled={!!countdown}>
+                {!countdown ? '获取验证码' : `${countdown}秒后重试`}
               </Button>
             }
           >

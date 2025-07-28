@@ -59,7 +59,7 @@ const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
   25: 'Select.Multi',
   30: 'Input',
   35: 'Input',
-  40: 'Input',
+  40: 'DatePicker.Time',
   45: 'DatePicker.Time',
   90: 'Input',
   91: 'Input'
@@ -201,12 +201,12 @@ export const fieldToSchema = (
   nameNoCode = false
 ) => {
   return (
-    config?.map((item) => {
+    config?.map((item: any) => {
       const formatSchema: API.Common.SchemaConfig = {
         moduleCode: parentConfig.moduleCode,
         blockCode: parentConfig.blockCode,
         blockName: parentConfig.blockName,
-        isSystem: parentConfig.isSystem,
+        isSystem: item?.isSystem,
         name: nameNoCode ? item.fieldCode : `${parentConfig.blockCode},${item.fieldCode}`,
         title: item.fieldName || '',
         'x-decorator': 'FormItem',
@@ -456,12 +456,13 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
 
       // 处理 基础字段 和 自定义字段 分开存放
       if (fieldSchema.isSystem || fixedField?.includes(fieldSchema.name as string)) {
+        console.log(1111, fieldSchema.isSystem, camelFieldName, fixedField);
         newFieldValue[camelFieldName] = formatValue ?? null;
       } else {
-        if (!fixedField?.includes(fieldSchema.name as string)) {
+        if (!fixedField?.includes(fieldSchema.name as string) || formatValue) {
           extJson.push({
             fieldCode: apiFieldName,
-            fieldValue: formatValue ?? null
+            fieldValue: Array.isArray(formatValue) ? formatValue.map((val: any) => val.dataKey) : formatValue
           });
         }
       }
@@ -480,4 +481,16 @@ export const getApiFieldByBlockCode = (blockCode: number | string) => {
     return '';
   }
   return SCHEMA_API_MAP[blockCode];
+};
+
+/** 把extJson转换为 key：value */
+export const extJsonToObject = (extJson: string) => {
+  if (!extJson) {
+    return {};
+  }
+  const obj: any = {};
+  JSON.parse(extJson)?.forEach((item: any) => {
+    obj[item.fieldCode] = item.fieldValue;
+  });
+  return obj;
 };

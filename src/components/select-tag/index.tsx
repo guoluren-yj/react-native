@@ -242,6 +242,9 @@ const Component: React.FC<ComponentProps> = (props) => {
             onChange?.([...val]);
             setTreeAreaPickerModalVisible(false);
           }}
+          onCancel={() => {
+            setTreeAreaPickerModalVisible(false);
+          }}
         />
       )}
     </View>

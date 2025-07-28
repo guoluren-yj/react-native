@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import {
@@ -134,12 +134,19 @@ const Page: React.FC<PageProps> = (props) => {
 
   const opertions = async (type: string) => {
     if (type === 'follow') {
-      const { id, companyName } = detail;
+      const { id, companyName, starRating, stage } = detail;
       const params = {
         sysIdentityConfigIds: [
           {
             dataKey: id,
             dataValue: companyName
+          }
+        ],
+        star_rating: starRating,
+        stage: [
+          {
+            dataKey: stage,
+            dataValue: getTextByDict(fullDict['crm.customer.stage'], `${stage || ''}`)
           }
         ]
       };
@@ -368,17 +375,19 @@ const Page: React.FC<PageProps> = (props) => {
       title: '移入公海',
       type: 'moveWaters',
       icon: ClientMoveWaters,
-      disabled: detail?.pond == 1
+      disabled: detail?.pond == 1 || detail?.collaborateIds?.includes(user?.userInfo?.userId)
     },
     {
       title: '转移客户',
       type: 'transferCustomers',
-      icon: ClientTransferCustomers
+      icon: ClientTransferCustomers,
+      disabled: detail?.collaborateIds?.includes(user?.userInfo?.userId)
     },
     {
       title: '编辑协作',
       type: 'editCooperation',
-      icon: ClientEditCooperation
+      icon: ClientEditCooperation,
+      disabled: detail?.pond == 1 || detail?.pond == 3
     },
     {
       title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
