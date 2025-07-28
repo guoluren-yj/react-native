@@ -1,7 +1,9 @@
-import { mergeTheme } from '@/theme';
 import { Button, Icon, Input, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
+import { useEffect } from 'react';
+
+import { mergeTheme } from '@/theme';
 
 import CallIcon from '@/assets/images/common/call_icon.png';
 
@@ -18,6 +20,8 @@ export default (props: Tprops) => {
   const ThemeColor = mergeTheme.colorBrand6;
 
   const { phone, onCancel, calllAction, loadPrivacyPhone, type } = props;
+
+  useEffect(() => {}, [phone]);
 
   const renderCallPhone = () => {
     return (
