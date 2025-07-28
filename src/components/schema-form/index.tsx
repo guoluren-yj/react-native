@@ -4,7 +4,13 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { mergeTheme } from '@/theme';
-import { formatToDateTime, getDateTiem } from '@/utils/date-util';
+import {
+  DATE_FORMAT,
+  DATE_TIME_FORMAT,
+  DATE_TIME_MINUTE_FORMAT,
+  formatToDateTime,
+  getDateTiem
+} from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
@@ -152,9 +158,18 @@ const Component: React.FC<ComponentProps> = (props) => {
         Today: getDateTiem()
       };
 
+      const FORMAT_MAP: any = {
+        day: DATE_FORMAT,
+        minute: DATE_TIME_MINUTE_FORMAT,
+        second: DATE_TIME_FORMAT
+      };
+
+      const precision =
+        schemaRow['x-component-props']?.precision || COMPONENT_TO_PRECISION[schemaRow['x-component']] || 'day';
+
       formComponent = (
         <DatePicker
-          precision={COMPONENT_TO_PRECISION[schemaRow['x-component']] || 'day'}
+          precision={precision}
           minDate={
             schemaRow['x-component-props']?.minDate
               ? getDateTiem(schemaRow['x-component-props']?.minDate)
@@ -165,6 +180,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               ? getDateTiem(schemaRow['x-component-props']?.maxDate)
               : QUICK_TO_TIME[schemaRow['x-component-props']?.maxDateQuick]
           }
+          format={FORMAT_MAP[precision]}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         >
           <List.Item

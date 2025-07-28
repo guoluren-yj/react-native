@@ -68,7 +68,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                     return;
                   }
                   Taro.navigateTo({
-                    url: `/pages/clue/follow/index?clientId=${row.id}&clientName=${row.companyName}&clientStatus=${row.status}`
+                    url: `/pages/clue/follow/index?clientId=${row.id ?? ''}&clientName=${row.companyName ?? ''}&clientStatus=${row.status ?? ''}`
                   });
                 }}
               >
@@ -100,7 +100,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                     return;
                   }
                   Taro.navigateTo({
-                    url: `/pages/clue/task/index?clientId=${row.id}`
+                    url: `/pages/clue/task/index?clientId=${row.id ?? ''}`
                   });
                 }}
               >

@@ -92,9 +92,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       const newSchema = blockToSchema(res.data.records, 'listItem') || [];
 
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (
@@ -113,7 +111,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                         task_status: item.taskStatus,
                         task_content: item.taskContent,
                         follow_time: item.followTime ? formatToMinute(item.followTime) : '',
-                        create_name: item.principalName
+                        create_name: item.createName
                       }}
                       onClick={() => {
                         Taro.navigateTo({

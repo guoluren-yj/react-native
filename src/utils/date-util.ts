@@ -3,9 +3,9 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 
-const DATE_TIME_MINUTE_FORMAT = 'YYYY-MM-DD HH:mm';
-const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
-const DATE_FORMAT = 'YYYY-MM-DD';
+export const DATE_TIME_MINUTE_FORMAT = 'YYYY-MM-DD HH:mm';
+export const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
+export const DATE_FORMAT = 'YYYY-MM-DD';
 
 /** 初始化时间工具 */
 export const initDateUtil = () => {
