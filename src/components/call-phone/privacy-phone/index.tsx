@@ -52,7 +52,7 @@ export default (props: Tprops) => {
         }
       );
       if (res.result === 0) {
-        if (res.data && res.data.telphone !== '') {
+        if (res.data && res.data.telphone) {
           setLoading(false);
           const start = `${res.data.telphone?.slice(0, 3)} `;
           const center = `${res.data.telphone?.slice(3, 7)}`;
@@ -80,6 +80,48 @@ export default (props: Tprops) => {
       }
     } catch (e) {
       setLoading(false);
+    }
+  };
+
+  /**
+   * 第二步
+   * 校验虚拟号码剩余数量
+   */
+  const checkEncryptPhoneAmount = async () => {
+    const workPhone = inputPhone.replaceAll(' ', '');
+    try {
+      const res = await fetchApi(
+        'POST',
+        'privacy/protection/work/tel/validPrivacyCodeIfSurplus',
+        {
+          companyId: companyInfo.companyId,
+          ifMobile: false,
+          ifTip: true,
+          phoneB: baseInfo.phone, // 客户号码
+          telphone: workPhone, // 输入的工作手机号
+          userId: userInfo.userId,
+          userName: userInfo.realName
+        },
+        {
+          customHost: 'MossRecruit',
+          customService: 'Privacy'
+        }
+      );
+      if (res.data.ifTip) {
+        if (res.data.tipType === 2) {
+          // 隐私号剩余数量可用，弹出确认消耗一次隐私号modal
+          // setEncryptedPhoneAmount({
+          //   ...encryptedPhoneAmount,
+          //   showEncryptedPhoneAmountModal: true
+          // });
+        }
+      } else {
+        // confirmCostPrivacyNumber();
+      }
+
+      // checkEncryptPhone()
+    } catch (e) {
+      // console.log(e.detail || ERROR_MESSAGE);
     }
   };
 
@@ -122,12 +164,21 @@ export default (props: Tprops) => {
             textAlign='center'
             placeholderTextColor='#C8C9CC'
             value={inputPhone}
+            type='number'
+            onChangeText={(text: string) => {
+              setInputPhone(text);
+            }}
           />
         </View>
-        <Button type='primary' style={{ borderRadius: 36, width: '100%' }} onPress={loadPrivacyPhone}>
+        <Button
+          type='primary'
+          disabled={inputPhone.length !== 11}
+          style={{ borderRadius: 36, width: '100%' }}
+          onPress={loadPrivacyPhone}
+        >
           生成虚拟号码
         </Button>
-        <Text className='text-hint mt-32'>为保障通话质量，您的童话可能会被录音</Text>
+        <Text className='text-hint mt-32'>为保障通话质量，您的通话可能会被录音</Text>
       </>
     );
   };
