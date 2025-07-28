@@ -16,6 +16,12 @@ import styles from './index.module.scss';
 export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () => void }) => {
   const { fillFeild, schemaValue, onClick } = props;
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
+  const mapColor: any = {
+    0: '',
+    1: 'text-green',
+    2: 'text-red'
+  };
   return (
     <View
       className={`${styles['page__list-item']}`}
@@ -27,11 +33,11 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>
             <Text className='text-content'>客户名称：</Text>
-            <Text className='text-content'>{'-'}</Text>
+            <Text className='text-content'>-</Text>
           </Text>
         </View>
         <View className='flex flex-row items-center'>
-          <Text className='text-green'>
+          <Text className={`${mapColor[schemaValue['contract_status']]}`}>
             {getTextByDict(fullDict['crm.contract.status'], `${schemaValue['contract_status']}`) || '-'}
           </Text>
         </View>

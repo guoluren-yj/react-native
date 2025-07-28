@@ -1,8 +1,9 @@
-import { mergeTheme } from '@/theme';
 import { Button, Icon, Modal } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+
+import { mergeTheme } from '@/theme';
 
 import styles from './index.module.scss';
 
@@ -69,7 +70,7 @@ const Component = (props: ComponentProps) => {
                   numberOfLines={1}
                   style={{ color: ThemeColor }}
                 >
-                  {item.name}
+                  {item.name || item.fileName}
                 </Text>
                 {!disabled && (
                   <View

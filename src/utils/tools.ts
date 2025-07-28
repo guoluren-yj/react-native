@@ -5,6 +5,33 @@ export const pxTransformNumber = (num: number) => {
   return Number(Taro.pxTransform(num));
 };
 
+/**
+ * 根据键值获取名称 -- 多选
+ *
+ * @param {any[]} list 列表
+ * @param {string} keyValue 键值
+ * @param {string | undefined} keyName 键名
+ * @param {string | undefined} valueName 值名
+ * @param {string | undefined} string 使用分割的字符串 默认为，
+ * @returns
+ */
+export const mappingFilterMulti = (
+  list: any[],
+  keyValue: string | number | boolean,
+  keyName?: string,
+  valueName?: string,
+  string?: string
+) => {
+  if (!list || !list.length) {
+    return '';
+  }
+  const valueList = typeof keyValue === 'string' ? keyValue?.split(string || ',') : [];
+  const obj = valueList
+    ?.map((val) => list?.find((item: any) => item[keyName ? keyName : 'dataKey'] === val))
+    ?.filter((item) => item);
+  return obj?.map((item) => item?.[valueName ? valueName : 'dataValue'])?.join(string || ',');
+};
+
 /** 通过value获取通用字典文案 */
 export const getTextByDict = (
   options: any[],

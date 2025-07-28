@@ -59,6 +59,7 @@ const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
   25: 'Select.Multi',
   30: 'Input',
   35: 'Input',
+  40: 'Input',
   45: 'DatePicker.Time',
   90: 'Input',
   91: 'Input'
@@ -357,6 +358,7 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
       let fieldValue: any = values[item][sub];
       if (configMap[fieldName]?.['x-component']?.includes('Select')) {
         if (configMap[fieldName]?.['x-component-props']?.metaType === 'enum') {
+          console.log('configMap[fieldName]', configMap[fieldName]?.['x-component']);
           fieldValue = [
             {
               dataKey: `${values[item][sub]}`,
@@ -366,6 +368,17 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
               )
             }
           ];
+
+          // 处理多选字段
+          if (configMap[fieldName]?.['x-component'] === 'Select.Multi') {
+            fieldValue =
+              `${values[item][sub]}`?.split(',')?.map((subKey) => {
+                return {
+                  dataKey: subKey,
+                  dataValue: getTextByDict(fullDict[configMap[fieldName]?.['x-component-props']?.metaValue], subKey)
+                };
+              }) || [];
+          }
         } else {
           fieldValue = [values[item][sub]];
         }
@@ -429,9 +442,9 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
         const fileNameKey = configMap[fieldSchema.name]?.['x-component-props']?.fileNameKey ?? 'fileName';
         formatValue = values[fieldSchema.name]?.map((fileItem: any) => {
           return {
-            [fileNameKey]: fileItem.name ?? '',
-            [fileUrlKey]: fileItem.url ?? '',
-            [fileTypeKey]: getExtFromPathParam(fileItem.url) ?? ''
+            [fileNameKey]: (fileItem.name || fileItem.fileName) ?? '',
+            [fileUrlKey]: (fileItem.url || fileItem.fileUrl) ?? '',
+            [fileTypeKey]: getExtFromPathParam(fileItem.url || fileItem.fileUrl) ?? ''
           };
         });
       }

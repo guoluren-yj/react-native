@@ -88,7 +88,7 @@ const Page: React.FC = () => {
       }
       const res = await post<API.Common.QueryTenantFieldsByBlockRes>(selectPageData?.url, params, {
         customHost: selectPageData?.customHost ? selectPageData?.customHost : 'Recruit',
-        customService: selectPageData?.customService ? selectPageData?.customService : 'Recruit'
+        customService: selectPageData?.customService ? selectPageData?.customService : 'MossRecruit'
       });
       if ((!isRefresh && !res.data?.records?.length) || !res.data?.records) {
         Taro.showToast({

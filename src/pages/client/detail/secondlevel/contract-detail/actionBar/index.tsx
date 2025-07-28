@@ -1,10 +1,16 @@
-import { Icon } from '@ant-design/react-native';
+import { Icon, Modal } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
+import { useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+
+import { terminateCustomerContract } from '@/services/client';
 
 import styles from './index.module.scss';
 
@@ -16,7 +22,36 @@ const stylesSt = StyleSheet.create({
   }
 });
 
-export default () => {
+type Props = {
+  detail: any;
+  loadDetail?: () => void;
+  contactsId: string;
+};
+
+export default (props: Props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const { detail, loadDetail, contactsId } = props;
+  const [visible, setVisible] = useState(false);
+
+  const footerButtons = [
+    { text: '取消', onPress: () => setVisible(false) },
+    {
+      text: '确定',
+      onPress: async () => {
+        await terminateCustomerContract({ id: contactsId });
+        setVisible(false);
+        Taro.showToast({
+          title: '操作成功',
+          icon: 'none',
+          duration: 1500
+        });
+        setTimeout(() => {
+          Taro.navigateBack();
+        }, 1500);
+      }
+    }
+  ];
+
   return (
     <View
       className={`${styles['page__footer']} ps-pxTransformNumber(16)`}
@@ -31,7 +66,7 @@ export default () => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View className='flex flex-col items-center'>
+        <View className='flex flex-col items-center' onClick={() => {}}>
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -39,7 +74,14 @@ export default () => {
             下载附件
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            Taro.navigateTo({
+              url: `/pages/client/contract/add/index?contactsId=${contactsId}`
+            });
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -47,15 +89,38 @@ export default () => {
             编辑合同
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+        <View
+          className={`flex flex-col items-center ${detail['1207000,contract_status'] == 0 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+          onClick={async () => {
+            if (detail['1207000,contract_status'] != 0) {
+              return;
+            }
+            setVisible(true);
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
           <Text className='text-content' style={stylesSt.textDefault}>
-            删除合同
+            终止合同
           </Text>
         </View>
       </View>
+
+      <Modal
+        styles={{
+          header: {
+            color: '#000',
+            fontWeight: 'bold'
+          }
+        }}
+        title='终止确认'
+        transparent
+        visible={visible}
+        footer={footerButtons}
+      >
+        <Text className=' text-subtitle mt-32 text-center'>确定终止合同吗？</Text>
+      </Modal>
     </View>
   );
 };
