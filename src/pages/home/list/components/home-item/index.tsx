@@ -1,8 +1,8 @@
-import { RootState } from '@/store';
 import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useSelector } from 'react-redux';
 
+import { RootState } from '@/store';
 import { formatToDateTime } from '@/utils/date-util';
 import { getTextByDict } from '@/utils/tools';
 
@@ -62,7 +62,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           }}
           numberOfLines={1}
         >
-          {row?.principalName}
+          {row?.followUpName || '-'}
         </Text>
       </View>
       <Text className='text-title' numberOfLines={1}>

@@ -45,7 +45,8 @@ export const userSlice = createSlice({
         userId: info?.userId,
         nickName: info?.nickName,
         profilePicture: info?.profilePicture,
-        gender: info?.gender
+        gender: info?.gender,
+        loginAccount: info?.loginAccount
       };
       state.companyInfo = {
         companyId: info?.companyId,

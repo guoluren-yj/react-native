@@ -5,6 +5,14 @@
     margin-bottom: 28px;
   }
 
+  &-eye-box {
+    padding: 10px;
+    &-bt {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
   &-list {
     background-color: white;
     padding: 0 32px;
