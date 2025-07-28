@@ -8,7 +8,8 @@ import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { getCid } from '@/utils/auth';
 import useLogin from '@/utils/hooks/use-login';
-import fetchApi from '@/utils/http';
+
+import { companyTenantList } from '@/services/user';
 
 import styles from './index.module.scss';
 
@@ -32,7 +33,7 @@ const ChangCompanyList = () => {
         title: '加载中'
       });
       setLoading(true);
-      const res: any = await fetchApi('GET', '/personalCenter/companyTenantList');
+      const res: any = await companyTenantList();
       if (res.result === 0) {
         const list = res.data.records;
         setCompanyList(list);

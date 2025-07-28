@@ -19,3 +19,8 @@ export const getUserAppAuth = () => {
     customService: 'PermissionServer'
   });
 };
+
+/** 用户-用户公司列表 */
+export const companyTenantList = () => {
+  return get('/personalCenter/companyTenantList');
+};
