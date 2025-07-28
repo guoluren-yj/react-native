@@ -1,10 +1,20 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema } from '@/utils/schema';
+import type { RootState } from '@/store';
+import {
+  blockToSchema,
+  formatSchemaToValue,
+  formatValueToSchema,
+  getApiFieldByBlockCode,
+  mergeSchema
+} from '@/utils/schema';
+import { camelToSnake } from '@/utils/tools';
 
+import { queryCustomerContractDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
@@ -16,87 +26,124 @@ import ActionBar from './actionBar';
 import styles from './index.module.scss';
 
 type PageProps = {
-  moduleCode: string;
+  id: any; // 客户Id
+  contactsId: string; // 联系人Id
 };
 const Component = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
-  const { moduleCode } = pageRouter.params;
+  const { id, contactsId } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
+  const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
 
-  // 需要新增的某个区块的字段
-  const customSchemaFeild: any = [
+  const mergeSchemaConfig: any = [
     {
-      // 对应区块的name
-      blockCode: 1209000,
-      // 需要新增的字段
-      feild: [
+      blockCode: 1207000,
+      editFeild: [
         {
-          name: 'searchUserIds144',
-          title: '关联业务',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        },
-        {
-          name: 'searchUserIds133',
-          title: '负责人员',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        },
-        {
-          name: 'searchUserIds111',
-          title: '创建人',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        },
-        {
-          name: 'searchUserIds122',
-          title: '创建时间',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          name: '1207000,contracting_party_id',
+          'x-component-props': {
+            metaType: 'url',
+            metaValue: '/companyOrg/queryPage/relevanceCompany',
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择签约主体',
+              url: '/companyOrg/queryPage/relevanceCompany',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: '1207000,contracting_party_id',
+              customHost: 'MossGroup',
+              customService: 'MossUserCenter',
+              searchKey: 'companyName',
+              dataKey: 'memberCid',
+              dataValue: 'name',
+              params: {
+                orgCid: '288572',
+                orgId: '114'
+              }
+            }
+          }
         }
       ],
-      // 需要被筛选掉的字段名
-      filterFeild: [],
-      // 如果配置没有返回，则填充需要隐藏的字段名
-      fillFeild: []
+      pushFeild: [
+        {
+          name: '1207000,attachments',
+          title: '合同附件',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'attachments',
+          'x-component-props': {
+            fileTypeKey: 'fileTypeDesc',
+            max: 5
+          }
+        }
+      ]
     }
   ];
-
   useEffect(() => {
     getSchemaConfig();
   }, []);
 
+  useDidShow(() => {
+    loadDetail(schema);
+  });
+
+  /** 加载详情 */
+  const loadDetail = async (schemaConfig: any) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryCustomerContractDetail({ id: contactsId });
+      const result: any = res?.data ?? {};
+      const values: any = {};
+      values['1207000'] = result;
+      values['1201000'] = { companyName: result?.companyName };
+      const newBaseInfo = formatValueToSchema(schemaConfig, values, fullDict);
+      setBaseInfo({
+        ...newBaseInfo
+      });
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: Number(moduleCode), isDetail: 1, blockCode: 1207000 });
-      const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
+      const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1, blockCode: 1207000 });
+      const newSchema: API.Common.SchemaConfig[] = mergeSchema(
+        blockToSchema(res.data.records, 'listItem'),
+        mergeSchemaConfig
+      );
 
-      // 处理需要展示的区块
-      const newSchema = [
-        ...blockToSchemaArr.map((item: any, index) => {
-          // 筛选需要过滤的字段
-          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === item.name);
-          if (obj) {
-            return {
-              ...item,
-              properties: [
-                ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
-                  return obj?.filterFeild ? !obj?.filterFeild?.includes(feild.name) : true;
-                }) || []),
-                // 新增区块里面的自定义字段
-                ...obj?.feild
-              ]
-            };
-          }
-          return item;
-        })
+      const schemaConfig: any = [
+        {
+          name: 1201000,
+          title: '基本信息',
+          'x-decorator': 'FormItem',
+          'x-component': 'FormGrid',
+          properties: [
+            {
+              name: '1201000,company_name',
+              title: '客户名称',
+              'x-decorator': 'FormItem',
+              'x-decorator-props': {
+                required: true
+              },
+              'x-component': 'Input',
+              'x-component-props': {
+                disabled: true
+              }
+            }
+          ]
+        },
+        ...newSchema
       ];
 
-      setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+      loadDetail(schemaConfig);
+      setSchema(schemaConfig);
+    } catch (error) {}
   };
 
   return (
@@ -104,20 +151,14 @@ const Component = () => {
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
           <View key={idx}>
-            <View className='mb-10'>
-              <SchemaView
-                schema={schemaItem?.properties}
-                schemaValue={{
-                  searchUserIds: '123',
-                  groupCodes: '456'
-                }}
-              />
+            <View>
+              <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
             </View>
           </View>
         );
       })}
       {/* 操作栏 */}
-      <ActionBar />
+      <ActionBar detail={baseInfo} contactsId={contactsId} />
     </View>
   );
 };

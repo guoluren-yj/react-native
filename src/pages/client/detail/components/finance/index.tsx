@@ -84,7 +84,6 @@ const Component: React.FC<Props> = (props) => {
       Object.keys(result).forEach((key) => {
         formatValue[camelToSnake(key)] = result[key];
       });
-      console.log('values', formatValue);
       setBaseInfo(formatValue);
     } catch (error) {
       console.info(error);
@@ -121,11 +120,8 @@ const Component: React.FC<Props> = (props) => {
         })
       ];
 
-      console.log('jhhhhhhhhhhhhh', newSchema[0]);
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (
@@ -138,7 +134,7 @@ const Component: React.FC<Props> = (props) => {
           </View>
         );
       })}
-      <InvoiceInformation moduleCode={moduleCode} />
+      <InvoiceInformation detail={detail} />
     </View>
   );
 };

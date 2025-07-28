@@ -1,13 +1,14 @@
-import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict } from '@/utils/tools';
 
+import Attachments from '@/components/attachments';
 import StarRating from '@/components/star-rating';
 
 import styles from './index.module.scss';
@@ -63,6 +64,10 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     if (schemaRow['x-component-props']?.metaType === 'star') {
       formComponent = <StarRating disabled value={schemaValue[schemaRow.name]} />;
+    }
+
+    if (schemaRow['x-component']?.includes('attachments') && !formComponent) {
+      formComponent = <Attachments data={schemaValue[schemaRow.name]} />;
     }
 
     return (

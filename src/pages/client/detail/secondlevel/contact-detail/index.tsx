@@ -1,4 +1,3 @@
-import type { RootState } from '@/store';
 import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
 import { Image, Picker, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
@@ -7,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
@@ -71,9 +71,7 @@ const Page: React.FC<PageProps> = () => {
       const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1 });
       const newSchema: API.Common.SchemaConfig[] = [];
       setSchema([...newSchema, ...blockToSchema(res.data.records, 'listItem')]);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   const onRefresh = async () => {
@@ -106,7 +104,7 @@ const Page: React.FC<PageProps> = () => {
           <View className='flex flex-row'></View>
         </View>
 
-        {/* 客户信息卡片 */}
+        {/* 信息卡片 */}
         <View className={`${styles['page__info-card']}`}>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>

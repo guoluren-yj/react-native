@@ -174,7 +174,7 @@ export const queryTenantBankByTenantCustomerId = (data?: { tenantCustomerId: str
 /** 客户-合同-合同详情 */
 export const queryCustomerContractDetail = (data: API.Client.QueryCustomerContractDetailReq) => {
   return get<API.Client.QueryCustomerContractDetailRes>(
-    `/tenantCustomerInvoice/queryCustomerContractDetail/${data.id}`,
+    `/tenantCustomerContract/queryCustomerContractDetail/${data.id}`,
     data
   );
 };
@@ -194,5 +194,17 @@ export const queryTenantCustomerContractPage = (data?: any) => {
   return post<API.Client.SaveOrUpdateRes>(
     `/tenantCustomerContract/queryTenantCustomerContractPage/${data?.tenantCustomerId}`,
     data
+  );
+};
+
+/** 客户-合同-终止 */
+export const terminateCustomerContract = (data?: any) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomerContract/terminateCustomerContract/${data?.id}`, data);
+};
+
+/** 客户-开票信息 */
+export const queryTenantCustomerInvoiceByTenantCustomerId = (data?: any) => {
+  return get<API.Client.QueryDetailRow>(
+    `/tenantCustomerInvoice/queryTenantCustomerInvoiceByTenantCustomerId/${data?.tenantCustomerId}`
   );
 };

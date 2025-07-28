@@ -81,6 +81,7 @@ const Page: React.FC = () => {
           'x-decorator-props': { required: true },
           'x-component': 'Upload',
           'x-component-props': {
+            max: 5,
             fileTypeKey: 'fileTypeDesc'
           }
         }
@@ -112,12 +113,15 @@ const Page: React.FC = () => {
       const result: any = res?.data ?? {};
       const values: any = {};
       CREATE_BLOCK.split(',').forEach((item) => {
-        values[item] = result[getApiFieldByBlockCode(item)] ?? {};
+        values[item] = result ?? {};
       });
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
       setFormValue({
-        '1201000,company_name': tenantCustomerName,
-        ...newValue
+        '1201000,company_name': result?.companyName,
+        ...newValue,
+        '1207000,contracting_party_id': [
+          { dataKey: result?.contractingPartyId, dataValue: result?.contractingPartyIdValue }
+        ]
       });
     } catch (error) {
       console.info(error);
@@ -182,19 +186,20 @@ const Page: React.FC = () => {
         });
         return;
       }
+
       const params: any = {
-        id: tenantCustomerId,
+        id: contactsId || tenantCustomerId,
         ...contract,
         extJson: contract?.extJson,
         contractingPartyId: contract?.contractingPartyId?.personId,
         contractingPartyIdValue: contract?.contractingPartyId?.personName,
         productIds: contract?.productIds && contract?.productIds?.split(',')
       };
-      // if (tenantCustomerId) {
-      //   await editCustomerContract(params);
-      // } else {
-      await addCustomerContract(params);
-      // }
+      if (contactsId) {
+        await editCustomerContract(params);
+      } else {
+        await addCustomerContract(params);
+      }
       Taro.showToast({
         title: '保存成功',
         icon: 'none',

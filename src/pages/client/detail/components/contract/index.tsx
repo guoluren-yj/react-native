@@ -87,7 +87,7 @@ const Component: React.FC<Props> = (props) => {
                     schemaValue={formatValue}
                     onClick={() => {
                       Taro.navigateTo({
-                        url: `/pages/common/mission-log-detail/index?id=${item.id}`
+                        url: `/pages/client/detail/secondlevel/contract-detail/index?contactsId=${item.id}&id=${detail.id}`
                       });
                     }}
                   />
