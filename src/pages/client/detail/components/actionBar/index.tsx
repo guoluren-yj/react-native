@@ -384,7 +384,7 @@ const Page: React.FC<PageProps> = (props) => {
       title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
       type: 'focusOnTenantCustomer',
       icon: ClientFocusOnTenantCustomer,
-      disabled: detail?.principalIdValue != user?.userInfo?.realName
+      disabled: detail?.principalIdValue != user?.userInfo?.userName
     },
     {
       title: '编辑客户',

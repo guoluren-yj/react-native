@@ -25,7 +25,6 @@ import styles from './index.module.scss';
 //     ]}
 //     defaultSelectData={['1',  '3']}
 //     onConfirm={(data) => {
-//       console.log(data);
 //     }}
 //     mode='multiple'
 //     onCancel={() => setShowModal(false)}
@@ -57,7 +56,7 @@ type Props = {
 };
 
 const ModalPopup = (props: Props) => {
-  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '标题' } = props;
+  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '选择' } = props;
 
   const [selectData, setSelectData] = useState<listType[]>([]);
 

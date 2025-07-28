@@ -1,5 +1,3 @@
-import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Button, Icon, Input, Modal } from '@ant-design/react-native';
 import type { InputProps } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
@@ -8,10 +6,12 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { formatToMinute } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import fetchApi from '@/utils/http';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData } from '@/utils/transform';
 
 import styles from './index.module.scss';
@@ -99,17 +99,21 @@ const Component: React.FC<ComponentProps> = (props) => {
                   <View className='mt-10 line-bottom ps-16' key={item.companyName}>
                     <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
                     <View className='flex flex-row justify-between items-center mb-10'>
-                      <Text className='text-btn'>{item.companyName || ''}</Text>
-                      <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
+                      <Text className='text-btn'>{getSplitStr(item.companyName, 15) || '-'}</Text>
+                      <Text className='text-hint'>
+                        {item?.type == '1'
+                          ? getTextByDict(fullDict['crm.leads.status'], `${item.status}`)
+                          : getTextByDict(fullDict['crm.customer.stage'], `${item.stage}`) || '-'}
+                      </Text>
                     </View>
                     <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                      <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
+                      <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime) || '-'}</Text>
                     </View>
                     <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                      <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
+                      <Text className='text-hint mt-10'>归属: {item.followUpName || '-'}</Text>
                     </View>
                     <View style={{ width: pxTransformNumber(430) }}>
-                      <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
+                      <Text>最后跟进内容：{item.lastFollowContent || '-'}</Text>
                     </View>
                   </View>
                 );

@@ -110,7 +110,7 @@ const Page: React.FC = () => {
       <View className={`${styles['page__container']} flex`}>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>当前所属公司：</Text>
-          <Text className='text-subtitle flex-1'>{user?.companyInfo?.name}</Text>
+          <Text className='text-subtitle flex-1'>{user?.companyInfo?.companyName}</Text>
         </View>
         <View className='flex flex-row mb-20'>
           <Text className='text-tip'>服务客户身份：</Text>

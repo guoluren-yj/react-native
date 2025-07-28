@@ -31,13 +31,18 @@ const Page: React.FC<PageProps> = () => {
     clue: []
   });
   const [isHistory, setIsHistory] = useState(false);
-  const [activeIndex, setActiveIndex] = useState<number | undefined>(0);
+  const [activeIndex, setActiveIndex] = useState<any>(0);
   const activeRef = useRef<number>(0);
   const [historyData, setHistoryData] = useState<string[]>([]);
   const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
     borderWidth: 1,
     borderColor: '#e8e8e8'
   });
+
+  const placeHolderText: any = {
+    '1': '输入客户全称、简称',
+    '0': '输入线索全称、简称'
+  };
 
   const pageIndex = useRef<number>(1);
 
@@ -154,7 +159,7 @@ const Page: React.FC<PageProps> = () => {
               marginRight: pxTransformNumber(20)
             }
           }}
-          placeholder='搜索词'
+          placeholder={placeHolderText[activeIndex]}
           prefix={
             <Icon name='search' color={border.color ? border.color : mergeTheme.color_icon_base} size={iconSize} />
           }

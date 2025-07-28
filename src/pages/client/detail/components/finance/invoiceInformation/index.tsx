@@ -18,9 +18,10 @@ import styles from './index.module.scss';
 
 type Props = {
   detail: any;
+  tenantCustomerId: string;
 };
 const Component: React.FC<Props> = (props) => {
-  const { detail } = props;
+  const { detail, tenantCustomerId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
   const [list, setList] = useState<any>([]);
@@ -86,7 +87,7 @@ const Component: React.FC<Props> = (props) => {
                     schemaValue={formatValue}
                     onClick={() => {
                       Taro.navigateTo({
-                        url: `/pages/client/detail/secondlevel/contract-detail/index?contactsId=${item.id}&id=${detail.id}`
+                        url: `/pages/client/detail/secondlevel/invoice-detail/index?invoiceId=${item.id}&tenantCustomerId=${tenantCustomerId}`
                       });
                     }}
                   />

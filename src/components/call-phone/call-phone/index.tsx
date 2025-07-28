@@ -39,7 +39,6 @@ export default (props: TProps) => {
     }
     const res1 = await check(PERMISSIONS.ANDROID.CALL_PHONE);
     if (res1 === RESULTS.DENIED) {
-      console.log('没有权限');
       setPermission(true);
     } else {
       requestCallPhonePermissions();

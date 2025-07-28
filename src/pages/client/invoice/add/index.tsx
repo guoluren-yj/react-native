@@ -94,10 +94,15 @@ const Page: React.FC = () => {
       const result: any = res?.data ?? {};
       const values: any = {};
       CREATE_BLOCK.split(',').forEach((item) => {
-        values[item] = result[getApiFieldByBlockCode(item)] ?? {};
+        values[item] = result ?? {};
       });
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
-      setFormValue(newValue);
+      setFormValue({
+        ...newValue,
+        '1206000,handled_by_id': [{ dataKey: result?.handledById, dataValue: result?.handledByIdValue }],
+        '1206000,attachmentVOList': newValue['1206000,attachment_list'],
+        '1206000,amount': `${newValue['1206000,amount']}`
+      });
     } catch (error) {
       console.info(error);
     } finally {

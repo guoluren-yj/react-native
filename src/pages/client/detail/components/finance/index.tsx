@@ -134,7 +134,7 @@ const Component: React.FC<Props> = (props) => {
           </View>
         );
       })}
-      <InvoiceInformation detail={detail} />
+      <InvoiceInformation detail={detail} tenantCustomerId={detail?.id} />
     </View>
   );
 };

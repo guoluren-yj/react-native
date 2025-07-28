@@ -10,7 +10,7 @@ import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { get, post } from '@/utils/http';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
 import FooterBtn from '@/components/footer-btn';
@@ -25,6 +25,7 @@ type listType = {
 };
 
 const Page: React.FC = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const companyInfo = useSelector((state: RootState) => state.user.companyInfo);
 
   const { statusBarHeight } = useWindowInfo();
@@ -144,7 +145,7 @@ const Page: React.FC = () => {
 
   const cardRender = (item: any) => {
     const phone = item.workMobile || item.phone || item.mobile;
-    const realName = item.realName || item.roleType;
+    const realName = item.realName;
     return (
       <View
         key={item.dataKey}
@@ -186,7 +187,7 @@ const Page: React.FC = () => {
             </View>
           )}
 
-          {selectPageData?.hideRole !== true && realName && (
+          {selectPageData?.hideRole !== true && (realName || item.roleType) && (
             <View className='flex flex-row items-center'>
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
@@ -196,7 +197,7 @@ const Page: React.FC = () => {
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
               >
-                {realName}
+                {realName ? realName : getTextByDict(fullDict['crm.roleType'], `${item.roleType}`) || '-'}
               </Text>
             </View>
           )}
