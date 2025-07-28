@@ -144,7 +144,7 @@ export const activeTenantCustome = (data?: any) => {
 
 /** 客户-发票详情-发票信息 */
 export const getTenantCustomerInvoiceDetail = (data: API.Client.GetTenantCustomerInvoiceDetailReq) => {
-  return post<API.Client.GetTenantCustomerInvoiceDetailRes>(
+  return get<API.Client.GetTenantCustomerInvoiceDetailRes>(
     `/tenantCustomerInvoice/getTenantCustomerInvoiceDetail/${data.id}`
   );
 };
@@ -207,4 +207,9 @@ export const queryTenantCustomerInvoiceByTenantCustomerId = (data?: any) => {
   return get<API.Client.QueryDetailRow>(
     `/tenantCustomerInvoice/queryTenantCustomerInvoiceByTenantCustomerId/${data?.tenantCustomerId}`
   );
+};
+
+/** 客户-合同-终止 */
+export const delTenantCustomerInvoice = (data?: any) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantCustomerInvoice/delTenantCustomerInvoice/${data?.id}`, data);
 };

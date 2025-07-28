@@ -111,7 +111,17 @@ const Page: React.FC = () => {
           'x-component': 'DatePicker.RangePicker'
         }
       ];
-      setSchema(newSchema);
+      setSchema(
+        newSchema.map((item) => {
+          if (item.name === '1201000,star_rating') {
+            return {
+              ...item,
+              'x-component': 'Checkbox.Tag.Multi'
+            };
+          }
+          return item;
+        })
+      );
       setTimeout(() => {
         getDetail();
       }, 500);

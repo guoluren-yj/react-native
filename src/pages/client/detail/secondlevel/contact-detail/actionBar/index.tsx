@@ -48,17 +48,8 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
-            const params = {
-              ...detail,
-              role_type: [
-                {
-                  dataKey: detail.roleType,
-                  dataValue: getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`)
-                }
-              ]
-            };
             Taro.navigateTo({
-              url: `/pages/client/contact/add/index?contactId=${detail?.id}&defaultValue=${JSON.stringify(params)}`
+              url: `/pages/client/contact/add/index?contactId=${detail?.id}`
             });
           }}
         >
@@ -73,7 +64,6 @@ export default (props: Props) => {
           className='flex flex-col items-center'
           onClick={() => {
             const { id, name } = detail;
-            console.log('=====>', clientDetail ? JSON.parse(clientDetail) : '');
             const clientDetailObj = clientDetail ? JSON.parse(clientDetail) : '';
             const params = {
               '1208000,contacts_id': [

@@ -3,12 +3,14 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { get, post } from '@/utils/http';
-import { pxTransformNumber } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
 import FooterBtn from '@/components/footer-btn';
@@ -23,6 +25,7 @@ type listType = {
 };
 
 const Page: React.FC = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { statusBarHeight } = useWindowInfo();
   const [value, setValue] = useState<string>('');
   const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
@@ -143,7 +146,7 @@ const Page: React.FC = () => {
 
   const cardRender = (item: any) => {
     const phone = item.workMobile || item.phone;
-    const realName = item.realName || item.roleType;
+    const realName = item.roleType;
     return (
       <View
         key={item.dataKey}
@@ -192,7 +195,7 @@ const Page: React.FC = () => {
                 <Text
                   className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
                 >
-                  {realName}
+                  {getTextByDict(fullDict['crm.roleType'], `${realName}`) || '-'}
                 </Text>
               </View>
             )}

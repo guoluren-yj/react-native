@@ -193,7 +193,7 @@ const Page: React.FC<PageProps> = () => {
       <SchemaForm
         defaultValue={{
           isCreateLastFollow: false,
-          taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.realName }]
+          taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
         }}
         schema={schema}
         onChange={handleSubmit}
