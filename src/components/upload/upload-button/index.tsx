@@ -8,6 +8,8 @@ import SelectPhotoModal from '../select-photo';
 
 // todo 未完成工作，1、选择相册ios权限未处理，2下载批量，ios未验证，3，图片预览，4、批量下载封装
 type ComponentProps = {
+  max: number;
+  isFile?: boolean; // 是否选择文件
   value?: any[];
   disabled?: boolean;
   deleteSubTitle?: string;
@@ -15,7 +17,7 @@ type ComponentProps = {
 };
 
 const Component = (props: ComponentProps) => {
-  const { value = [], onChange, disabled } = props;
+  const { value = [], onChange, disabled, max, isFile } = props;
   const [files, setFiles] = useState([...value]);
   const [showModal, setShowModal] = useState(false);
 
@@ -41,7 +43,8 @@ const Component = (props: ComponentProps) => {
       </View>
       {showModal && (
         <SelectPhotoModal
-          max={5}
+          max={max}
+          isFile={isFile}
           onCancel={() => {
             setShowModal(false);
           }}
