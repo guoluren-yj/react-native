@@ -82,7 +82,7 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择指定人员',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'searchUserIds'
                 }
@@ -111,7 +111,17 @@ const Page: React.FC = () => {
           'x-component': 'DatePicker.RangePicker'
         }
       ];
-      setSchema(newSchema);
+      setSchema(
+        newSchema.map((item) => {
+          if (item.name === '1201000,star_rating') {
+            return {
+              ...item,
+              'x-component': 'Checkbox.Tag.Multi'
+            };
+          }
+          return item;
+        })
+      );
       setTimeout(() => {
         getDetail();
       }, 500);

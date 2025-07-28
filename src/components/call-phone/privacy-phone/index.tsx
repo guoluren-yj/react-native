@@ -166,9 +166,7 @@ export default (props: Tprops) => {
           setIsPhone(true);
         }
       }
-    } catch (e) {
-      // console.log(e.detail || ERROR_MESSAGE)
-    }
+    } catch (e) {}
   };
 
   /**
@@ -206,9 +204,7 @@ export default (props: Tprops) => {
       } else {
         confirmCostPrivacyNumber();
       }
-    } catch (e) {
-      // console.log(e.detail || ERROR_MESSAGE);
-    }
+    } catch (e) {}
   };
 
   /** 第三步
@@ -297,7 +293,6 @@ export default (props: Tprops) => {
         selectedPoolKey: '',
         selectedRevertCity: ''
       });
-      // console.log(e.detail || ERROR_MESSAGE)
     }
   };
 
@@ -466,9 +461,7 @@ export default (props: Tprops) => {
                 options={phonePoolArray}
                 fieldName={{ keyName: 'revertCity', valueName: 'poolKey' }}
                 onChange={(res) => {
-                  console.log(res, 'resres');
                   const selectedCity: any = phonePoolArray.find((item: any) => item.poolKey === res[0]);
-                  console.log(selectedCity, 'selectedCityselectedCity');
                   setShowEncryptPool({
                     ...showEncryptPool,
                     selectedRevertCity: selectedCity?.revertCity,

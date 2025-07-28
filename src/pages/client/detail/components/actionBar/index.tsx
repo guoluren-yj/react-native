@@ -220,7 +220,7 @@ const Page: React.FC<PageProps> = (props) => {
         defaultValue: [],
         mode: 'single',
         title: '选择人员',
-        url: '/employee/pages',
+        url: '/tenant/getTenantEmployee',
         pageUrl: '/pages/common/select-personnel/index',
         name: 'transferCustomers'
       });
@@ -242,7 +242,7 @@ const Page: React.FC<PageProps> = (props) => {
         defaultValue,
         mode: 'multiple',
         title: '选择人员',
-        url: '/employee/pages',
+        url: '/tenant/getTenantEmployee',
         pageUrl: '/pages/common/select-personnel/index',
         name: 'editCooperation'
       });
@@ -384,7 +384,7 @@ const Page: React.FC<PageProps> = (props) => {
       title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
       type: 'focusOnTenantCustomer',
       icon: ClientFocusOnTenantCustomer,
-      disabled: detail?.principalIdValue != user?.userInfo?.realName
+      disabled: detail?.principalIdValue != user?.userInfo?.userName
     },
     {
       title: '编辑客户',

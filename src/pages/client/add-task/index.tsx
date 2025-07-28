@@ -66,7 +66,7 @@ const Page: React.FC<PageProps> = () => {
             selectMode: 'jump',
             selectConfig: {
               title: '选择',
-              url: '/employee/pages',
+              url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: 'taskFollowUserId'
             }
@@ -90,7 +90,7 @@ const Page: React.FC<PageProps> = () => {
             selectMode: 'jump',
             selectConfig: {
               title: '选择',
-              url: '/employee/pages',
+              url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: 'notifyUserList'
             }
@@ -193,7 +193,7 @@ const Page: React.FC<PageProps> = () => {
       <SchemaForm
         defaultValue={{
           isCreateLastFollow: false,
-          taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.realName }]
+          taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
         }}
         schema={schema}
         onChange={handleSubmit}

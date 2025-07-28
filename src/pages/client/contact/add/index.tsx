@@ -1,11 +1,13 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, formatSchemaToValue } from '@/utils/schema';
+import type { RootState } from '@/store';
+import { blockToSchema, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
 
-import { addCustomerContact, editCustomerContact } from '@/services/client';
+import { addCustomerContact, editCustomerContact, queryCustomerContactDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
@@ -24,15 +26,61 @@ type PageProps = {
   defaultValue: any;
 };
 
+const mergeSchemaConfig: any = [
+  {
+    blockCode: 1203000,
+    filterFeild: ['1203000,is_primary'],
+    unshiftFeild: [],
+    editFeild: [],
+    pushFeild: []
+  }
+];
+
 const Page: React.FC = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { contactId, defaultValue, tenantCustomerId } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const [formValue, setFormValue] = useState<any>({});
 
   useLoad(() => {
     getSchemaConfig();
   });
+
+  useEffect(() => {
+    if (contactId && schema && fullDict) {
+      Taro.setNavigationBarTitle({
+        title: '编辑联系人'
+      });
+      loadDetail(schema);
+    }
+  }, [schema, contactId, fullDict]);
+
+  /** 加载详情 */
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryCustomerContactDetail({ id: contactId });
+      const result: any = res?.data ?? {};
+      const values: any = {};
+      CREATE_BLOCK.split(',').forEach((item) => {
+        values[item] = result ?? {};
+      });
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      setFormValue({
+        '1201000,company_name': result?.companyName,
+        ...newValue,
+        '1207000,contracting_party_id': [
+          { dataKey: result?.contractingPartyId, dataValue: result?.contractingPartyIdValue }
+        ]
+      });
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -44,7 +92,8 @@ const Page: React.FC = () => {
         isEnableBlock: 1,
         isEnable: 1
       });
-      const newSchema: API.Common.SchemaConfig[] = blockToSchema(res.data.records, 'form');
+      const newSchema: API.Common.SchemaConfig[] =
+        mergeSchema(blockToSchema(res.data.records, 'form'), mergeSchemaConfig) ?? [];
       setSchema(newSchema);
     } catch (error) {
       console.info(error);
@@ -78,12 +127,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm
-        schema={schema}
-        hideBlock
-        onChange={handleSubmit}
-        defaultValue={{ ...(defaultValue ? JSON.parse(defaultValue) : {}) }}
-      ></SchemaForm>
+      <SchemaForm schema={schema} hideBlock onChange={handleSubmit} defaultValue={formValue}></SchemaForm>
     </View>
   );
 };

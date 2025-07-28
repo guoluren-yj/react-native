@@ -59,7 +59,7 @@ const Page: React.FC = () => {
                 selectConfig: {
                   title: '指定人员',
                   pageUrl: '/pages/common/select-personnel/index',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   name: 'searchUserIds'
                 }
               }

@@ -120,7 +120,7 @@ const Page: React.FC = () => {
                 schemaItem['x-component-props']!.selectMode = 'jump';
                 schemaItem['x-component-props']!.selectConfig = {
                   title: '选择跟进人员',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: '1104000,follow_up'
                 };
@@ -163,12 +163,12 @@ const Page: React.FC = () => {
               'x-component': 'Select.Multi',
               'x-component-props': {
                 metaType: 'url',
-                metaValue: '/employee/pages',
+                metaValue: '/tenant/getTenantEmployee',
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: '1104000,notifyPersons'
                 },

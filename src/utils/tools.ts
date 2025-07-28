@@ -111,3 +111,11 @@ export const getCurrentPageUrl = () => {
   let url = currentPage.route;
   return url;
 };
+
+/** 截取字符串 */
+export const getSplitStr = (str: string, length: number) => {
+  if (typeof str === 'string') {
+    return str.slice(0, length) + '...';
+  }
+  return '-';
+};

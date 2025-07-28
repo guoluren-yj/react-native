@@ -6,7 +6,7 @@ export default (props: { data: any }) => {
       {props.data?.map((item: any) => {
         return (
           <Text key={item.fileName} className='text-tip text-link'>
-            {item?.fileName}
+            {item?.fileName?.length > 20 ? item?.fileName?.substring(0, 20) + '...' : item?.fileName}
           </Text>
         );
       })}

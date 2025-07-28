@@ -1,7 +1,7 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -28,15 +28,16 @@ const Page: React.FC = () => {
   const { leadsId, clientId, fromTenantId = '' } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const detailRef = useRef<any>(null);
 
   useLoad(() => {
     getSchemaConfig();
   });
 
   useEffect(() => {
-    if (clientId && schema && fullDict) {
+    if ((clientId || leadsId) && schema && fullDict) {
       Taro.setNavigationBarTitle({
-        title: '编辑客户'
+        title: leadsId ? '转为客户' : '编辑客户'
       });
       loadDetail(schema);
     }
@@ -84,8 +85,7 @@ const Page: React.FC = () => {
               ],
               'x-index': 2
             },
-            // !clientId &&
-            {
+            !clientId && {
               name: 'principalUserId',
               title: '归属人员',
               type: 'Array<string | number>',
@@ -97,7 +97,7 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择人员',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'principalUserId'
                 }
@@ -135,6 +135,13 @@ const Page: React.FC = () => {
             if (item.name === '1209000,task_content') {
               schemaItem.title = '';
               schemaItem['x-component-props']!.placeholder = '跟进任务内容';
+            }
+            if (item.name === '1209000,follow_time') {
+              schemaItem['x-component-props'] = {
+                ...schemaItem['x-component-props'],
+                minDateQuick: 'Today',
+                precision: 'minute'
+              };
             }
             schemaItem['x-reactions'] = {
               dependencies: {
@@ -242,7 +249,7 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'taskFollowUserId'
                 }
@@ -273,21 +280,21 @@ const Page: React.FC = () => {
               name: 'notifyUserList',
               title: '通知人员',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+              'x-decorator-props': { required: false, help: '任务创建成功后将以系统消息通知用户' },
               'x-component': 'Select.Multi',
               'x-component-props': {
                 placeholder: '请选择',
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'notifyUserList'
                 }
               },
               'x-validator': [
                 {
-                  required: true,
+                  required: false,
                   message: `请选择通知人员`
                 }
               ],
@@ -336,7 +343,6 @@ const Page: React.FC = () => {
           followTaskInfoExtJson[item.name] = result[item.name] ?? null;
         }
       });
-
       const params = {
         tenantCustomerId: clientId,
         addCustomerCustomerVo: {
@@ -349,8 +355,12 @@ const Page: React.FC = () => {
           starRating: Array.isArray(result['1201000,star_rating'])
             ? result['1201000,star_rating'][0]
             : result['1201000,star_rating'],
-          principalUserId: result['principalUserId'] && result['principalUserId'][0]?.dataKey,
-          principalUserName: result['principalUserId'] && result['principalUserId'][0]?.dataValue,
+          principalUserId:
+            (result['principalUserId'] && result['principalUserId'][0]?.dataKey) ||
+            (detailRef?.current && detailRef?.current['1201000,principal_resp']?.principalId),
+          principalUserName:
+            (result['principalUserId'] && result['principalUserId'][0]?.dataValue) ||
+            (detailRef?.current && detailRef?.current['1201000,principal_resp']?.principalIdValue),
           sysIdentityConfigIds:
             result['sysIdentityConfigIds'] &&
             result['sysIdentityConfigIds']?.map((item: any) => {
@@ -475,7 +485,7 @@ const Page: React.FC = () => {
         ],
         '1202000,related_customer_id': [
           {
-            dataKey: `${result?.customerAdditionalResp?.relatedCustomerId}`,
+            dataKey: `${result?.customerAdditionalResp?.relatedCustomerId || ''}`,
             dataValue: result?.customerAdditionalResp?.relatedCustomerName
           }
         ],
@@ -498,6 +508,7 @@ const Page: React.FC = () => {
           }
         ]
       };
+      detailRef.current = values;
       setFormValue(values);
     } catch (error) {
       console.info(error);

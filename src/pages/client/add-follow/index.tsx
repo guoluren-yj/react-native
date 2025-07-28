@@ -49,10 +49,7 @@ const Page: React.FC<PageProps> = () => {
           ]
         });
       }
-      console.log(res);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   /** 加载页面配置 */
@@ -221,7 +218,7 @@ const Page: React.FC<PageProps> = () => {
               selectMode: 'jump',
               selectConfig: {
                 title: '选择',
-                url: '/employee/pages',
+                url: '/tenant/getTenantEmployee',
                 pageUrl: '/pages/common/select-personnel/index',
                 name: 'taskFollowUserId'
               }
@@ -259,7 +256,7 @@ const Page: React.FC<PageProps> = () => {
               selectMode: 'jump',
               selectConfig: {
                 title: '选择',
-                url: '/employee/pages',
+                url: '/tenant/getTenantEmployee',
                 pageUrl: '/pages/common/select-personnel/index',
                 name: 'notifyUserList'
               }
