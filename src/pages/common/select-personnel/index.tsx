@@ -61,9 +61,10 @@ const Page: React.FC = () => {
   function renameKeys(data: any[]) {
     return data.map((item) => {
       // 创建新对象，复制现有属性并重命名
+
       const newItem = {
-        dataKey: item.userId || item.id,
-        dataValue: item.realName || item.companyName || item.name,
+        dataKey: item[selectPageData?.dataKey] || item.userId || item.id,
+        dataValue: item[selectPageData?.dataValue] || item.realName || item.companyName || item.name,
         ...item
       };
       return newItem;

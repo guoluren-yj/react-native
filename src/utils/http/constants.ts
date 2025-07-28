@@ -15,7 +15,8 @@ export enum CustomHost {
   Local = 'http://precrm.viphrm.com',
   MossSmarthr = 'http://presmarthr.viphrm.com',
   MossRecruit = 'http://prerecruit.viphrm.com',
-  Moss = 'http://premoss.viphrm.com'
+  Moss = 'http://premoss.viphrm.com',
+  MossGroup = 'http://precompanygroup.viphrm.com'
 }
 
 /** 自定义服务路径 */
@@ -23,7 +24,8 @@ export enum CustomService {
   Crm = '/crm/server',
   MossSmarthr = '/api',
   MossRecruit = '/home-server',
-  PermissionServer = '/permissionServer'
+  PermissionServer = '/permissionServer',
+  MossUserCenter = '/mossUserCenter'
 }
 
 /** 业务 code */

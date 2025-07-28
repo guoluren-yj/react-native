@@ -77,9 +77,7 @@ const Component: React.FC<Props> = (props) => {
       ];
 
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   /** 加载详情 */
@@ -93,7 +91,6 @@ const Component: React.FC<Props> = (props) => {
         followType: '',
         contactsName: ''
       });
-      console.log(res?.data?.records);
       setList(res?.data?.records ?? null);
     } catch (error) {
       console.info(error);
@@ -113,17 +110,9 @@ const Component: React.FC<Props> = (props) => {
               Object.keys(item).forEach((keys: string) => {
                 formatValue[camelToSnake(keys)] = item[keys];
               });
-              console.log(formatValue);
               return (
                 <View key={key} className='mb-10'>
                   <ContactCard moduleCode={moduleCode} schemaValue={formatValue} detail={detail} />
-                  {/* <SchemaView
-                    schema={schemaItem?.properties}
-                    schemaValue={{
-                      searchUserIds: '123',
-                      groupCodes: '456'
-                    }}
-                  /> */}
                 </View>
               );
             })}

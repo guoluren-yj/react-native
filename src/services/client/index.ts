@@ -186,5 +186,13 @@ export const addCustomerContract = (data: API.Client.AddCustomerContractReq) => 
 
 /** 客户-合同-编辑 */
 export const editCustomerContract = (data: API.Client.AddCustomerContractReq) => {
-  return post(`/tenantContacts/editCustomerContract/${data?.id}`, data);
+  return post(`/tenantCustomerContract/editCustomerContract/${data?.id}`, data);
+};
+
+/** 客户-合同-查询 */
+export const queryTenantCustomerContractPage = (data?: any) => {
+  return post<API.Client.SaveOrUpdateRes>(
+    `/tenantCustomerContract/queryTenantCustomerContractPage/${data?.tenantCustomerId}`,
+    data
+  );
 };
