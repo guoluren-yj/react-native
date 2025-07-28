@@ -90,6 +90,7 @@ const Page: React.FC = () => {
             placeholder: '请选择',
             selectMode: 'jump',
             selectConfig: {
+              hideRole: true,
               title: '关联业务',
               url: '/tenantLeads/pageList',
               pageUrl: '/pages/common/select-personnel/index',
