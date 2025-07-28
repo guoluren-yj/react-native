@@ -62,12 +62,13 @@ type ComponentProps = {
   defaultValue?: any[];
   disabled?: boolean;
   onChange?: (value: any[]) => void;
+  onCancel?: () => void;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
   const { areaDict } = useSelector((state: RootState) => state.dict, shallowEqual);
 
-  const { onChange, disabled } = props;
+  const { onChange, disabled, onCancel } = props;
 
   const pickerRef = useRef<any>(null);
 
@@ -92,6 +93,11 @@ const Component: React.FC<ComponentProps> = (props) => {
         }}
         ref={(ref) => {
           pickerRef.current = ref;
+        }}
+        onVisibleChange={(visible) => {
+          if (!visible) {
+            onCancel?.();
+          }
         }}
       ></Picker>
     </View>

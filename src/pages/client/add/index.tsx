@@ -339,7 +339,8 @@ const Page: React.FC = () => {
         'taskContent',
         'followTime',
         'taskFollowUserId',
-        'notifyUserList'
+        'notifyUserList',
+        'sysIdentityConfigIds'
       ];
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
       const params = {

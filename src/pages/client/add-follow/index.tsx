@@ -85,6 +85,7 @@ const Page: React.FC<PageProps> = () => {
               'x-component-props': {
                 placeholder: '请选择',
                 selectMode: 'jump',
+                disabled: true,
                 selectConfig: {
                   title: '选择客户',
                   url: '/tenantCustomer/queryTenantCustomerPage',

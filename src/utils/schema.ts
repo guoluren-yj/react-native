@@ -459,10 +459,10 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
         console.log(1111, fieldSchema.isSystem, camelFieldName, fixedField);
         newFieldValue[camelFieldName] = formatValue ?? null;
       } else {
-        if (!fixedField?.includes(fieldSchema.name as string)) {
+        if (!fixedField?.includes(fieldSchema.name as string) || formatValue) {
           extJson.push({
             fieldCode: apiFieldName,
-            fieldValue: formatValue ?? null
+            fieldValue: Array.isArray(formatValue) ? formatValue.map((val: any) => val.dataKey) : formatValue
           });
         }
       }
