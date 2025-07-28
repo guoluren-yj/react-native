@@ -14,10 +14,11 @@ import {
 } from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
 import { getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
-import { goLogin } from '@/utils/http/helper';
 import { getWSStr, openWs } from '@/utils/soket';
 
 import { getUserAppAuth } from '@/services/user';
+
+import { clearLoginCache, goLogin } from './helper';
 
 type LoginProps = {};
 
@@ -62,10 +63,7 @@ const useLogin = (props?: LoginProps) => {
 
   /** 清除登录信息 */
   const clearLogin = () => {
-    store.dispatch(resetUserInfo());
-    setToken('');
-    setCid('');
-    setTenantId('');
+    clearLoginCache();
   };
 
   /** 初始化用户权限 */
@@ -166,7 +164,7 @@ const useLogin = (props?: LoginProps) => {
         initDictionary();
       }
     } catch (error) {
-      console.log('error', error);
+      console.info('error', error);
     } finally {
       Taro.hideLoading();
     }
