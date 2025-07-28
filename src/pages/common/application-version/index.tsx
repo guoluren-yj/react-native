@@ -1,10 +1,13 @@
-import { mergeTheme } from '@/theme';
 import { Button, Icon } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
-import { useState } from 'react';
+import Taro from '@tarojs/taro';
+import { useEffect, useState } from 'react';
+import { Platform } from 'react-native';
 
 import { VERSION } from '@/constants/application';
+import { mergeTheme } from '@/theme';
+import fetchApi from '@/utils/http';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 
@@ -28,6 +31,26 @@ const Version = () => {
     iosDownloadUrl: 'https://www.baidu.com',
     androidDownloadUrl: 'https://www.baidu.com'
   });
+
+  useEffect(() => {
+    getVersion();
+  }, []);
+
+  const getVersion = async () => {
+    try {
+      Taro.showLoading({
+        title: '加载中...'
+      });
+      const res = await fetchApi('POST', `/appVersion/queryLastVersion`, {
+        appType: Platform.OS === 'ios' ? '2' : '1'
+      });
+      if (res.result === 0) {
+      }
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
+    }
+  };
 
   const renderItem = (item: VersionType, index: number) => {
     return (

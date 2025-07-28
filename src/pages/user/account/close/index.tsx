@@ -1,12 +1,37 @@
-import { mergeTheme } from '@/theme';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 
+import { mergeTheme } from '@/theme';
+import { clearLoginCache, goLogin } from '@/utils/hooks/use-login/helper';
+import fetchApi from '@/utils/http';
+
 import styles from './index.module.scss';
 
 const LogoffAccount = () => {
+  const reset = async () => {
+    try {
+      Taro.showLoading({
+        title: '注销中...'
+      });
+      const res = await fetchApi('POST', `/personalCenter/cancelAccount`);
+      if (res.result === 0) {
+        Taro.showToast({
+          title: '注销成功',
+          icon: 'none',
+          duration: 1500
+        });
+        setTimeout(() => {
+          goLogin();
+          clearLoginCache();
+        }, 1000);
+      }
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
+    }
+  };
   const onButtonClick = () => {
     Taro.showModal({
       title: '确定要注销账号？',
@@ -14,7 +39,7 @@ const LogoffAccount = () => {
       confirmColor: mergeTheme.colorBrand6,
       success: function (res) {
         if (res.confirm) {
-          console.log('用户点击确定');
+          reset();
         } else if (res.cancel) {
           console.log('用户点击取消');
         }
