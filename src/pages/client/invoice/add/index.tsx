@@ -49,12 +49,12 @@ const Page: React.FC = () => {
           name: '1206000,handled_by_id',
           'x-component-props': {
             metaType: 'url',
-            metaValue: '/employee/pages',
+            metaValue: '/tenant/getTenantEmployee',
             placeholder: '请选择',
             selectMode: 'jump',
             selectConfig: {
               title: '选择人员',
-              url: '/employee/pages',
+              url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1206000,handled_by_id'
             }

@@ -82,7 +82,7 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择指定人员',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'searchUserIds'
                 }

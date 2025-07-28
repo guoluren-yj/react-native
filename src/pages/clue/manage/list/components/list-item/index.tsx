@@ -123,28 +123,31 @@ const Component: React.FC<ComponentProps> = (props) => {
               }
             }}
           >
-            <View className='flex flex-row items-center' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
-              <Icon className='mr-10' name='phone' />
-              <Text
-                className='text-btn'
-                onClick={() => {
-                  setCallPhoneVisible(true);
+            <View
+              className='flex flex-row items-center'
+              style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+              onClick={() => {
+                if (row.isTransformCustomer === 1) {
                   return;
-                  if (row.isTransformCustomer === 1) {
-                    return;
-                  }
-                  Taro.navigateTo({
-                    url: 'pages/client/contract/add/index'
-                  });
-                }}
-              >
-                电话
-              </Text>
+                }
+                setCallPhoneVisible(true);
+              }}
+            >
+              <Icon className='mr-10' name='phone' />
+              <Text className='text-btn'>电话</Text>
             </View>
           </Button>
         </View>
       )}
-      <CallPhone visible={callPhoneVisible} phone={row.phone} onCancel={() => setCallPhoneVisible(false)} />
+      <CallPhone
+        visible={callPhoneVisible}
+        baseInfo={{
+          phone: row.phone,
+          id: row.id,
+          bizType: '1'
+        }}
+        onCancel={() => setCallPhoneVisible(false)}
+      />
     </View>
   );
 };

@@ -6,22 +6,27 @@ import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 import AlertModal from '@/components/alert';
 import ModalPopup from '@/components/modal-popup-select';
 
-import ConsumeCount from '../consume-count';
 import PrivacyPhone from '../privacy-phone';
-import SelectCity from '../select-city';
 
 import styles from './index.module.scss';
 
 {
   /* <CallPhone visible={callPhoneVisible} phone={row.phone} onCancel={() => setCallPhoneVisible(false)} /> */
 }
-type TProps = {
+type BaseInfo = {
   phone: string; // 客户手机号
+  id: string; // 线索或客户id
+  bizType: string; // 业务类型 1 线索 2 客户
+};
+
+type TProps = {
+  baseInfo: BaseInfo; // 客户手机号
   visible: boolean;
   onCancel: () => void;
 };
 export default (props: TProps) => {
-  const { phone, onCancel, visible } = props;
+  const { baseInfo, onCancel, visible } = props;
+  const { phone } = baseInfo;
   const [isPermission, setPermission] = useState<boolean>(false); // 是否显示获取权限弹窗
   const [privacyVisible, setPrivacyVisible] = useState<boolean>(false); // 是否显示获取权限弹窗
   const currentPhone = useRef<string>(phone);
@@ -34,7 +39,6 @@ export default (props: TProps) => {
     }
     const res1 = await check(PERMISSIONS.ANDROID.CALL_PHONE);
     if (res1 === RESULTS.DENIED) {
-      console.log('没有权限');
       setPermission(true);
     } else {
       requestCallPhonePermissions();
@@ -113,40 +117,13 @@ export default (props: TProps) => {
       {privacyVisible && (
         <PrivacyPhone
           type={type}
-          phone={phone}
-          loadPrivacyPhone={() => {
-            setPrivacyVisible(false);
-            setShowPivacyPhone(true);
-          }}
+          baseInfo={baseInfo}
           calllAction={(newPhone: string) => {
             currentPhone.current = newPhone;
             call();
           }}
           onCancel={() => {
             setPrivacyVisible(false);
-          }}
-        />
-      )}
-      {isShowPivacyPhone && (
-        <ConsumeCount
-          confirm={() => {
-            setShowPivacyPhone(false);
-            setShowCity(true);
-          }}
-          onCancel={() => {
-            setShowPivacyPhone(false);
-          }}
-        />
-      )}
-      {isShowCity && (
-        <SelectCity
-          onConfirm={() => {
-            setShowCity(false);
-            setPrivacyVisible(true);
-            setType(1);
-          }}
-          onCancel={() => {
-            setShowCity(false);
           }}
         />
       )}

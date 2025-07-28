@@ -1,9 +1,9 @@
-import { RootState } from '@/store';
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { RootState } from '@/store';
 import { setHomeFilter } from '@/store/reducer/home';
 
 import SchemaFilter from '@/components/schema-filter';
@@ -158,7 +158,7 @@ const Page: React.FC = () => {
                 selectConfig: {
                   title: '指定人员',
                   pageUrl: '/pages/common/select-personnel/index',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   name: 'searchUserIds'
                 }
               }
