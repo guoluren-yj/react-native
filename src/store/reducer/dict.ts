@@ -44,7 +44,7 @@ export const getAreaDictionary = createAsyncThunk<DictState['areaDict'], any>(
   'dict/getAreaDictionary',
   async (data) => {
     const res = await queryAreaDictionary(data);
-    return res?.data ?? {};
+    return formatTreeField(res?.data ?? []);
   }
 );
 
