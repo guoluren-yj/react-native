@@ -34,9 +34,9 @@ const Page: React.FC = () => {
   });
 
   useEffect(() => {
-    if (clientId && schema && fullDict) {
+    if ((clientId || leadsId) && schema && fullDict) {
       Taro.setNavigationBarTitle({
-        title: '编辑客户'
+        title: leadsId ? '转为客户' : '编辑客户'
       });
       loadDetail(schema);
     }
@@ -97,7 +97,7 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择人员',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'principalUserId'
                 }
@@ -242,7 +242,7 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'taskFollowUserId'
                 }
@@ -280,7 +280,7 @@ const Page: React.FC = () => {
                 selectMode: 'jump',
                 selectConfig: {
                   title: '选择',
-                  url: '/employee/pages',
+                  url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'notifyUserList'
                 }

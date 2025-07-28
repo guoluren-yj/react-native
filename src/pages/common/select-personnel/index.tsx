@@ -3,7 +3,9 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
@@ -23,6 +25,8 @@ type listType = {
 };
 
 const Page: React.FC = () => {
+  const companyInfo = useSelector((state: RootState) => state.user.companyInfo);
+
   const { statusBarHeight } = useWindowInfo();
   const [value, setValue] = useState<string>('');
   const [selectPageData, setSelectPageData] = useState<SelectPageDataType | null>(null);
@@ -64,7 +68,7 @@ const Page: React.FC = () => {
 
       const newItem = {
         dataKey: item[selectPageData?.dataKey] || item.userId || item.id,
-        dataValue: item[selectPageData?.dataValue] || item.realName || item.companyName || item.name,
+        dataValue: item[selectPageData?.dataValue] || item.realName || item.companyName || item.name || item.userName,
         ...item
       };
       return newItem;
@@ -79,17 +83,14 @@ const Page: React.FC = () => {
       });
       const params = {
         ...selectPageData?.params,
-        keyWord,
+        queryKey: keyWord,
         pageIndex: pageIndexRef.current,
         pageSize: 25
       };
       if (selectPageData?.searchKey) {
         params[selectPageData.searchKey] = keyWord;
       }
-      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(selectPageData?.url, params, {
-        customHost: selectPageData?.customHost ? selectPageData?.customHost : 'Recruit',
-        customService: selectPageData?.customService ? selectPageData?.customService : 'MossRecruit'
-      });
+      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(selectPageData?.url, params);
       if ((!isRefresh && !res.data?.records?.length) || !res.data?.records) {
         Taro.showToast({
           title: '没有更多',
@@ -142,7 +143,7 @@ const Page: React.FC = () => {
   };
 
   const cardRender = (item: any) => {
-    const phone = item.workMobile || item.phone;
+    const phone = item.workMobile || item.phone || item.mobile;
     const realName = item.realName || item.roleType;
     return (
       <View
@@ -168,8 +169,9 @@ const Page: React.FC = () => {
           </View>
           {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.colorBrand6} />}
         </View>
-        {(realName || phone) && (
-          <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
+
+        <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
+          {phone && (
             <View className='flex flex-row items-center'>
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
@@ -182,22 +184,23 @@ const Page: React.FC = () => {
                 {phone}
               </Text>
             </View>
-            {selectPageData?.hideRole !== true && (
-              <View className='flex flex-row items-center'>
-                <Text
-                  className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                >
-                  角色：
-                </Text>
-                <Text
-                  className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
-                >
-                  {realName}
-                </Text>
-              </View>
-            )}
-          </View>
-        )}
+          )}
+
+          {selectPageData?.hideRole !== true && realName && (
+            <View className='flex flex-row items-center'>
+              <Text
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+              >
+                角色：
+              </Text>
+              <Text
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+              >
+                {realName}
+              </Text>
+            </View>
+          )}
+        </View>
       </View>
     );
   };
@@ -294,7 +297,7 @@ const Page: React.FC = () => {
       <View className={`${styles['page__content__container']}`}>
         <FlatList
           data={list}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.id || item.userId}
           renderItem={({ item }) => cardRender(item)}
           refreshing={refreshing}
           onEndReached={onEndReached}

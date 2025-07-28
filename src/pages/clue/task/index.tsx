@@ -38,7 +38,7 @@ const Page: React.FC = () => {
         selectMode: 'jump',
         selectConfig: {
           title: '选择',
-          url: '/employee/pages',
+          url: '/tenant/getTenantEmployee',
           pageUrl: '/pages/common/select-personnel/index',
           name: 'notifyPersons'
         }
@@ -70,7 +70,7 @@ const Page: React.FC = () => {
             schemaItem['x-component-props']!.selectMode = 'jump';
             schemaItem['x-component-props']!.selectConfig = {
               title: '选择跟进人员',
-              url: '/employee/pages',
+              url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1104000,follow_up'
             };
@@ -103,8 +103,6 @@ const Page: React.FC = () => {
         });
       }
       newSchema.push(...fixedSchema);
-
-      console.log('newSchema', JSON.stringify(newSchema));
 
       setSchema(newSchema);
     } catch (error) {
