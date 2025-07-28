@@ -106,7 +106,11 @@ const Component: React.FC<Props> = (props) => {
       Object.keys(result.baseInfo).forEach((key) => {
         formatBaseInfo[camelToSnake(key)] = result.baseInfo[key];
       });
-      setBaseInfo(formatBaseInfo);
+      const obj: any = {};
+      JSON.parse(formatBaseInfo?.ext_json)?.forEach((item: any) => {
+        obj[item.fieldCode] = item.fieldValue;
+      });
+      setBaseInfo({ ...formatBaseInfo, ...obj });
       setSysInfo(result.sysInfo);
     } catch (error) {
       console.info(error);
@@ -153,9 +157,7 @@ const Component: React.FC<Props> = (props) => {
       ];
 
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (

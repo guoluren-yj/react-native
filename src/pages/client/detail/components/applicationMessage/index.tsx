@@ -4,6 +4,7 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
+import { camelToSnake, pxTransformNumber } from '@/utils/tools';
 
 import { queryCustomerAppInfo } from '@/services/client';
 
@@ -32,7 +33,7 @@ const Component: React.FC<Props> = (props) => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryCustomerAppInfo({ id: detail?.id });
       const result: any = res?.data ?? {};
-      setBaseInfo(result?.data);
+      setBaseInfo(result);
     } catch (error) {
       console.info(error);
     } finally {
@@ -85,9 +86,7 @@ const Component: React.FC<Props> = (props) => {
         }
       ];
       setSchema(newBlock);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (

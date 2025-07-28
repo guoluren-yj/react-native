@@ -13,6 +13,7 @@ import { tenantLeadsList as tenantLeadsListClient } from '@/services/client';
 import { tenantLeadsList as tenantLeadsListClue } from '@/services/clue';
 
 import ListItemClient from '../list/components/list-item';
+import Empty from '@/components/empty';
 import ListItemClue from '@/pages/clue/manage/list/components/list-item';
 
 import styles from './index.module.scss';
@@ -119,6 +120,13 @@ const Page: React.FC<PageProps> = () => {
         refreshing={refreshing}
         onEndReached={onEndReached}
         onRefresh={onRefresh}
+        ListEmptyComponent={() => {
+          return (
+            <View className={`${styles['page__empty']} flex items-center`}>
+              <Empty />
+            </View>
+          );
+        }}
       />
     );
   };
@@ -132,6 +140,13 @@ const Page: React.FC<PageProps> = () => {
         refreshing={refreshing}
         onEndReached={onEndReached}
         onRefresh={onRefresh}
+        ListEmptyComponent={() => {
+          return (
+            <View className={`${styles['page__empty']} flex items-center`}>
+              <Empty />
+            </View>
+          );
+        }}
       />
     );
   };
