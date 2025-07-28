@@ -91,6 +91,7 @@ const Page: React.FC = () => {
             selectMode: 'jump',
             selectConfig: {
               hideRole: true,
+              hidePhone: true,
               title: '关联业务',
               url: '/tenantLeads/pageList',
               pageUrl: '/pages/common/select-personnel/index',
