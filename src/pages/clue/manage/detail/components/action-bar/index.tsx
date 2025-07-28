@@ -43,6 +43,7 @@ type ComponentProps = {
 
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const businessParameters = useSelector((state: RootState) => state.user.businessParameters);
 
   const { detail, onChange } = props;
 
@@ -181,6 +182,13 @@ const Component: React.FC<ComponentProps> = (props) => {
   /** 处理操作 */
   const handleOpertions = async (type: string) => {
     if (type === 'follow') {
+      if (detail.isTransformCustomer === 1) {
+        Taro.showToast({
+          title: '已转为客户，无法操作',
+          icon: 'none'
+        });
+        return;
+      }
       setMoreVisible(false);
       Taro.navigateTo({
         url: `/pages/clue/follow/index?clientId=${detail.id}&clientName=${detail.companyName}&clientStatus=${detail.status}`
@@ -188,6 +196,13 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     if (type === 'task') {
+      if (detail.isTransformCustomer === 1) {
+        Taro.showToast({
+          title: '已转为客户，无法操作',
+          icon: 'none'
+        });
+        return;
+      }
       setMoreVisible(false);
       Taro.navigateTo({
         url: `/pages/clue/task/index?clientId=${detail.id}`
@@ -197,7 +212,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (type === 'change_client') {
       if (detail.isTransformCustomer === 1) {
         Taro.showToast({
-          title: '已转为客户，无需操作',
+          title: '已转为客户，无法操作',
           icon: 'none'
         });
         return;
@@ -217,7 +232,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (type === 'clue_get') {
       Taro.showModal({
         title: '是否确认领取该线索？',
-        content: '领取后N天后未跟进，线索将自动转为公共线索',
+        content: `领取后${businessParameters?.leadsResp?.ruleList?.[0]?.unfollowedDays ?? '-'}天后未跟进，线索将自动转为公共线索`,
         success: async (res) => {
           if (res.confirm) {
             await receive({
