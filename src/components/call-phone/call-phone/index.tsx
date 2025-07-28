@@ -16,7 +16,7 @@ import styles from './index.module.scss';
   /* <CallPhone visible={callPhoneVisible} phone={row.phone} onCancel={() => setCallPhoneVisible(false)} /> */
 }
 type TProps = {
-  phone: string;
+  phone: string; // 客户手机号
   visible: boolean;
   onCancel: () => void;
 };
