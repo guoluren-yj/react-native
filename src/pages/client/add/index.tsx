@@ -5,7 +5,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { blockToSchema, filterEmptyBlock, formatValueToSchema, getFieldSchemaMap } from '@/utils/schema';
+import {
+  blockToSchema,
+  extJsonToObject,
+  filterEmptyBlock,
+  formatSchemaToValue,
+  formatValueToSchema,
+  getFieldSchemaMap
+} from '@/utils/schema';
 
 import { editTenantCustomer, queryTenantCustomerDetail, saveOrUpdate } from '@/services/client';
 import { convertCustomer } from '@/services/clue';
@@ -327,22 +334,14 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
-      const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
-      const addCustomerCustomerJson: any = {};
-      const contactsInfoExtJson: any = {};
-      const followTaskInfoExtJson: any = {};
-      const fixedField = ['isCreateLastFollow', 'taskContent', 'followTime', 'taskFollowUserId', 'notifyUserList'];
-      schema.forEach((item) => {
-        if (item.blockCode === 1201000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          addCustomerCustomerJson[item.name] = result[item.name] ?? null;
-        }
-        if (item.blockCode === 1203000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          contactsInfoExtJson[item.name] = result[item.name] ?? null;
-        }
-        if (item.blockCode === 1203000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          followTaskInfoExtJson[item.name] = result[item.name] ?? null;
-        }
-      });
+      const FIXED_FIELD: any[] = [
+        'isCreateLastFollow',
+        'taskContent',
+        'followTime',
+        'taskFollowUserId',
+        'notifyUserList'
+      ];
+      const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
       const params = {
         tenantCustomerId: clientId,
         addCustomerCustomerVo: {
@@ -371,7 +370,7 @@ const Page: React.FC = () => {
             result['sysIdentityConfigIds']?.map((item: any) => {
               return item.dataValue || '';
             }),
-          extJson: JSON.stringify(addCustomerCustomerJson)
+          extJson: extJson.addCustomerCustomerVo?.extJson
         },
         addCustomerAdditionalVo: {
           detailedAddress: result['1202000,detailed_address'],
@@ -383,7 +382,7 @@ const Page: React.FC = () => {
           cityName: result['region'] && result['region'][0]?.children[0]?.label,
           districtId: result['region'] && result['region'][0]?.children[0]?.children[0]?.value,
           districtName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
-          extJson: '{}'
+          extJson: extJson.addCustomerContactVo?.extJson
         },
         addCustomerTaskVo:
           result['isCreateLastFollow'] && !leadsId && !clientId
@@ -399,7 +398,7 @@ const Page: React.FC = () => {
                     userName: item.dataValue || ''
                   };
                 }),
-                extJson: '{}'
+                extJson: extJson.addCustomerTaskVo?.extJson
               }
             : null,
         addCustomerContactVo: {
@@ -407,13 +406,12 @@ const Page: React.FC = () => {
           phone: result['1203000,phone'],
           email: result['1203000,email'],
           roleType: result['1203000,role_type'][0]?.dataKey,
-          extJson: JSON.stringify(contactsInfoExtJson)
+          extJson: extJson.addCustomerContactVo?.extJson
         }
       };
 
       const req = leadsId != null ? convertCustomer : clientId != null ? editTenantCustomer : saveOrUpdate;
       const res = await req(params);
-
       if (res.data?.createCustomer && !res?.data?.shareLeads) {
         Taro.showToast({
           title: leadsId != null ? '转客户成功' : '客户添加成功',
@@ -463,7 +461,7 @@ const Page: React.FC = () => {
       const newValue = formatValueToSchema(
         schemaConfig,
         {
-          '1201000': result ?? {},
+          '1201000': { ...(result || {}), ...extJsonToObject(result?.extJson) },
           '1202000': result?.customerAdditionalResp ?? {},
           '1203000': result?.primaryContactsResp ?? {}
         },
@@ -471,6 +469,7 @@ const Page: React.FC = () => {
       );
       const values = {
         ...newValue,
+        ...extJsonToObject(result?.extJson),
         sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
           return {
             dataKey: Number(item?.identityId),

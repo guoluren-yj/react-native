@@ -1,13 +1,13 @@
-import type { RootState } from '@/store';
-import moduleName from '@/store';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
+import type { RootState } from '@/store';
+import moduleName from '@/store';
 import { formatToMinute } from '@/utils/date-util';
-import { getTextByDict } from '@/utils/tools';
+import { getSplitStr, getTextByDict } from '@/utils/tools';
 
 import StarRating from '@/components/star-rating';
 
@@ -22,7 +22,6 @@ export default (props: { search?: Boolean; row?: any }) => {
     <View
       className='flex flex-col'
       onClick={() => {
-        console.log('点击了客户列表');
         Taro.navigateTo({
           url: `/pages/client/detail/index?detailId=${row?.id}`
         });
@@ -36,7 +35,7 @@ export default (props: { search?: Boolean; row?: any }) => {
         }}
       >
         <View className='flex flex-row justify-between mb-10'>
-          <View className='text-title'>{row?.companyName}</View>
+          <View className='text-title'>{getSplitStr(row?.companyName, 15)}</View>
           <View>
             <Text>{getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}</Text>
           </View>

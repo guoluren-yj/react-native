@@ -172,7 +172,7 @@ const Page: React.FC = () => {
         </View>
 
         <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
-          {phone && (
+          {selectPageData?.hidePhone !== true && !!phone && (
             <View className='flex flex-row items-center'>
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
@@ -187,7 +187,7 @@ const Page: React.FC = () => {
             </View>
           )}
 
-          {selectPageData?.hideRole !== true && (realName || item.roleType) && (
+          {selectPageData?.hideRole !== true && (realName || item.roleType || '') && (
             <View className='flex flex-row items-center'>
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}

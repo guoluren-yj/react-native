@@ -11,6 +11,6 @@ export const PKS_CLUE_CLIENT = [
 
 /** 状态 */
 export const PKS_CLIENT_STATUS = [
-  { dataKey: '0', dataValue: '初始状态' },
-  { dataKey: '1', dataValue: '启动' }
+  { dataKey: '0', dataValue: '未启动' },
+  { dataKey: '1', dataValue: '已启动' }
 ];

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
@@ -155,7 +156,7 @@ const Page: React.FC<PageProps> = () => {
               客户状态
             </Text>
             <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {detail?.status === 0 ? '未启动' : '已启动'}
+              {getTextByDict(PKS_CLIENT_STATUS, `${detail?.status}`)}
             </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
