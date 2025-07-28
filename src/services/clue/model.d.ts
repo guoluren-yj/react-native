@@ -90,6 +90,7 @@ declare namespace API {
       tenantCustomerId: number;
       contactsInfo: any;
       leadsInfo: any;
+      fromTenantId: string;
     }>;
 
     type QueryDetailReq = Partial<{
@@ -198,5 +199,9 @@ declare namespace API {
       notifyPersonId: number;
       notifyPersonName: number;
     }>;
+
+    type PlatformShareInfoReq = {
+      tenantCustomerId: string;
+    };
   }
 }

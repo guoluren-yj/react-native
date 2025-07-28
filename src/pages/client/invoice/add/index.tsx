@@ -1,12 +1,10 @@
 import { Button } from '@ant-design/react-native';
-import { ScrollView, Text, View } from '@tarojs/components';
+import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
-import { formatToMinute } from '@/utils/date-util';
 import {
   blockToSchema,
   formatSchemaToValue,
@@ -14,8 +12,6 @@ import {
   getApiFieldByBlockCode,
   mergeSchema
 } from '@/utils/schema';
-import { getExtFromPathParam, getTextByDict, pxTransformNumber } from '@/utils/tools';
-import { getData, resetData, setData } from '@/utils/transform';
 
 import { getTenantCustomerInvoiceDetail, saveOrUpdateTenantCustomerInvoice } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -40,7 +36,7 @@ const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
-  const { tenantCustomerId = '', invoiceId = '' } = pageRouter.params;
+  const { tenantCustomerId = '', invoiceId } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<any>({});
@@ -94,7 +90,7 @@ const Page: React.FC = () => {
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await getTenantCustomerInvoiceDetail({ id: invoiceId });
+      const res = await getTenantCustomerInvoiceDetail({ id: invoiceId ?? '' });
       const result: any = res?.data ?? {};
       const values: any = {};
       CREATE_BLOCK.split(',').forEach((item) => {
@@ -136,11 +132,11 @@ const Page: React.FC = () => {
     try {
       const { invoice } = formatSchemaToValue(schema, result, FIXED_FIELD);
       const params: any = {
-        id: invoiceId ?? '',
+        id: invoiceId ?? null,
         tenantCustomerId: tenantCustomerId,
         ...invoice,
         handledById: invoice?.handledById?.personId,
-        handledByName: invoice?.handledById?.personName
+        handledByIdValue: invoice?.handledById?.personName
       };
       await saveOrUpdateTenantCustomerInvoice(params);
       Taro.showToast({
