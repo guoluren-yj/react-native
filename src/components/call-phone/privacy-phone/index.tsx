@@ -1,4 +1,4 @@
-import { Button, Icon, Input, Modal } from '@ant-design/react-native';
+import { Button, Checkbox, Icon, Input, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
@@ -7,6 +7,10 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import fetchApi from '@/utils/http';
+import { PHONE } from '@/utils/validate';
+
+import ChechBoxTag from '@/components/checkbox-tag';
+import FooterBtn from '@/components/footer-btn';
 
 import CallIcon from '@/assets/images/common/call_icon.png';
 
@@ -14,21 +18,60 @@ import styles from './index.module.scss';
 
 type Tprops = {
   type: number;
-  phone?: string;
+  baseInfo?: any;
   onCancel: () => void;
   calllAction: (newPhone: string) => void;
-  loadPrivacyPhone: () => void;
 };
 export default (props: Tprops) => {
-  const { phone, onCancel, calllAction, loadPrivacyPhone, type } = props;
+  const { baseInfo, onCancel, calllAction } = props;
   const ThemeColor = mergeTheme.colorBrand6;
   const { companyInfo, userInfo } = useSelector((state: RootState) => state.user);
-  const baseInfo: any = { phone };
   const [inputPhone, setInputPhone] = useState('');
+  /** 是否已虚拟 */
+  const [isEncrypted, setIsEncrypted] = useState<boolean>(false);
+  /** 是否是合法手机号 */
+  const [isPhone, setIsPhone] = useState<boolean>(false);
+  /** 合法手机号赋值 */
+  const [phone, setPhone] = useState<string>('');
+  /** 虚拟手机号赋值 */
+  const [virtualPhone, setVirtualPhone] = useState<string>('');
+  /** 脱敏手机号 */
+  const [maskingPhone, setMaskingPhone] = useState<string>('');
+  /** 虚拟号归属地相关 */
+  const [showEncryptPool, setShowEncryptPool] = useState({
+    /** 是否显示虚拟号归属地选择modal */
+    showEncryptPoolModal: false,
+    /** 选择的虚拟号归属城市 */
+    selectedRevertCity: '',
+    /** 选择的虚拟号归属城市poolkey */
+    selectedPoolKey: ''
+  });
+
+  /** 解绑号码确认 */
+  const [phoneIsBinded, setPhoneIsBinded] = useState({
+    /** 是否显示解绑号码确认modal */
+    showPhoneIsBindedModal: false,
+    /** 号码绑定对象 */
+    phoneIsBindedTo: ''
+  });
+
+  /** 确认消费虚拟号 */
+  const [encryptedPhoneAmount, setEncryptedPhoneAmount] = useState({
+    /** 是否显示确认消费虚拟号modal */
+    showEncryptedPhoneAmountModal: false,
+    /** 是否记住,30天内不提示 */
+    rememberChoice: false
+  });
+
+  /** 号码池数据 */
+  const [phonePoolArray, setPhonePoolArray] = useState<any[]>([]);
+
+  /** 绑定成功后的虚拟号归属城市 */
+  const [bindedRevertCity, setBindedRevertCity] = useState('');
 
   useEffect(() => {
     fetchWorkPhone();
-  }, [phone]);
+  }, [baseInfo?.phone]);
 
   const setLoading = (loading: boolean) => {
     if (loading) {
@@ -52,27 +95,28 @@ export default (props: Tprops) => {
         }
       );
       if (res.result === 0) {
-        if (res.data && res.data.telphone) {
+        if (res.data && res.data.telphone !== '') {
           setLoading(false);
           const start = `${res.data.telphone?.slice(0, 3)} `;
           const center = `${res.data.telphone?.slice(3, 7)}`;
           const end = ` ${res.data.telphone?.slice(7, 11)}`;
-          setInputPhone(`${start}${center}${end}`);
+          const newInputPhone = `${start}${center}${end}`;
+          setInputPhone(inputPhone);
 
           if (res.data.phoneX) {
             // 有隐私号时，显示隐私号界面
             const workPhone = res.data.telphone;
-            // const phone = res.data.phoneX ?? '';
-            // const start = `${phone.slice(0, 3)} `;
-            // const center = `${phone.slice(3, 7)}`;
-            // const end = ` ${phone.slice(7, 11)}`;
-            // setIsEncrypted(true);
-            // setMaskingPhone(`${workPhone.slice(0, 3)}****${workPhone.slice(7, 11)}`);
-            // setVirtualPhone(`${start}${center}${end}`);
-            // setBindedRevertCity(res.data.revertCity ?? '');
+            const newPhone = res.data.phoneX ?? '';
+            const newStart = `${newPhone.slice(0, 3)} `;
+            const newCenter = `${newPhone.slice(3, 7)}`;
+            const newEnd = ` ${newPhone.slice(7, 11)}`;
+            setIsEncrypted(true);
+            setMaskingPhone(`${workPhone.slice(0, 3)}****${workPhone.slice(7, 11)}`);
+            setVirtualPhone(`${newStart}${newCenter}${newEnd}`);
+            setBindedRevertCity(res.data.revertCity ?? '');
           } else {
             // 工作手机号存在，且无隐私号时，才去检查号码是否已绑定
-            // res.data.telphone && checkPhoneIsBinded();
+            res.data.telphone && checkPhoneIsBinded(newInputPhone);
           }
         } else {
           setLoading(false);
@@ -80,6 +124,50 @@ export default (props: Tprops) => {
       }
     } catch (e) {
       setLoading(false);
+    }
+  };
+
+  /**第一步
+   * 检查号码是否已绑定，及处理相关逻辑
+   * 若工作号被使用过（如：已绑定过虚拟号），则出现modal
+   */
+  const checkPhoneIsBinded = async (newInputPhone: string) => {
+    const workPhone = newInputPhone.replaceAll(' ', '');
+
+    try {
+      const res = await fetchApi(
+        'POST',
+        '/protection/work/tel/validWorkCode',
+        {
+          companyId: companyInfo.companyId,
+          ifMobile: false,
+          ifTip: true,
+          phoneB: baseInfo.phone, // 客户号码
+          telphone: workPhone, // 输入的工作手机号
+          userId: userInfo.userId,
+          userName: userInfo.userName
+        },
+        {
+          customHost: 'MossRecruit',
+          customService: 'Privacy'
+        }
+      );
+      if (res.result === 0) {
+        if (res.data.ifTip) {
+          // 出现解绑工作号modal
+          setPhoneIsBinded({
+            ...phoneIsBinded,
+            phoneIsBindedTo: res.data.userName,
+            showPhoneIsBindedModal: true
+          });
+        } else {
+          // 否则允许生成隐私号
+          setPhone(workPhone);
+          setIsPhone(true);
+        }
+      }
+    } catch (e) {
+      // console.log(e.detail || ERROR_MESSAGE)
     }
   };
 
@@ -92,7 +180,7 @@ export default (props: Tprops) => {
     try {
       const res = await fetchApi(
         'POST',
-        'privacy/protection/work/tel/validPrivacyCodeIfSurplus',
+        '/protection/work/tel/validPrivacyCodeIfSurplus',
         {
           companyId: companyInfo.companyId,
           ifMobile: false,
@@ -100,7 +188,7 @@ export default (props: Tprops) => {
           phoneB: baseInfo.phone, // 客户号码
           telphone: workPhone, // 输入的工作手机号
           userId: userInfo.userId,
-          userName: userInfo.realName
+          userName: userInfo.userName
         },
         {
           customHost: 'MossRecruit',
@@ -110,18 +198,126 @@ export default (props: Tprops) => {
       if (res.data.ifTip) {
         if (res.data.tipType === 2) {
           // 隐私号剩余数量可用，弹出确认消耗一次隐私号modal
-          // setEncryptedPhoneAmount({
-          //   ...encryptedPhoneAmount,
-          //   showEncryptedPhoneAmountModal: true
-          // });
+          setEncryptedPhoneAmount({
+            ...encryptedPhoneAmount,
+            showEncryptedPhoneAmountModal: true
+          });
         }
       } else {
-        // confirmCostPrivacyNumber();
+        confirmCostPrivacyNumber();
       }
-
-      // checkEncryptPhone()
     } catch (e) {
       // console.log(e.detail || ERROR_MESSAGE);
+    }
+  };
+
+  /** 第三步
+   * @description 确认消耗
+   * @description 如果默认绑定，接口不返回号码池，直接绑定成功
+   * @description 否则返回号码池
+   * @description 入参swagger有缺失，见README.md
+   */
+  const confirmCostPrivacyNumber = async () => {
+    const workPhone = inputPhone.replaceAll(' ', '');
+    try {
+      setLoading(true);
+      const res = await fetchApi(
+        'POST',
+        '/protection/phoneX/get',
+        {
+          businessCode: baseInfo?.id,
+          businessType: baseInfo?.bizType === '1' ? 'crm_leads_call_contact' : 'crm_customer_call_contact',
+          companyId: companyInfo.companyId,
+          phoneB: baseInfo.phone, // 客户号码
+          telphone: workPhone, // 输入的工作手机号
+          userId: userInfo.userId,
+          userName: userInfo.userName,
+          ifMobile: false,
+          ifNotTip: encryptedPhoneAmount.rememberChoice,
+          ...(showEncryptPool.selectedRevertCity
+            ? {
+                cityName: showEncryptPool.selectedRevertCity,
+                poolKey: showEncryptPool.selectedPoolKey
+              }
+            : {})
+        },
+        {
+          customHost: 'MossRecruit',
+          customService: 'Privacy'
+        }
+      );
+      if (res.result === 0) {
+        setLoading(false);
+        //返回隐私号信息类型：1:正常；2:选择号码池
+        if (res.data.type === 2) {
+          setPhonePoolArray(res.data.items || []);
+          // 显示虚拟号归属地modal
+          setShowEncryptPool({
+            ...showEncryptPool,
+            showEncryptPoolModal: true,
+            selectedPoolKey: '',
+            selectedRevertCity: ''
+          });
+          // 关闭确认消耗隐私权益modal
+          setEncryptedPhoneAmount({
+            ...encryptedPhoneAmount,
+            showEncryptedPhoneAmountModal: false
+          });
+        } else {
+          // 关闭虚拟号归属地modal
+          setShowEncryptPool({
+            ...showEncryptPool,
+            showEncryptPoolModal: false,
+            selectedPoolKey: '',
+            selectedRevertCity: ''
+          });
+          // 关闭确认消耗隐私权益modal
+          setEncryptedPhoneAmount({
+            ...encryptedPhoneAmount,
+            showEncryptedPhoneAmountModal: false
+          });
+          // 重置号码归属池
+          setPhonePoolArray([]);
+          // 绑定成功
+          const newPhone = res.data.items[0]?.phoneX ?? '';
+          const start = `${newPhone.slice(0, 3)} `;
+          const center = `${newPhone.slice(3, 7)}`;
+          const end = ` ${newPhone.slice(7, 11)}`;
+          setIsEncrypted(true);
+          setMaskingPhone(`${workPhone.slice(0, 3)}****${workPhone.slice(7, 11)}`);
+          setVirtualPhone(`${start}${center}${end}`);
+          setBindedRevertCity(res.data.items[0]?.revertCity ?? '');
+        }
+      }
+    } catch (e) {
+      setLoading(false);
+      // 关闭虚拟号归属地modal
+      setShowEncryptPool({
+        ...showEncryptPool,
+        selectedPoolKey: '',
+        selectedRevertCity: ''
+      });
+      // console.log(e.detail || ERROR_MESSAGE)
+    }
+  };
+
+  /** 修改工作手机 */
+  const editPhone = () => {
+    setIsEncrypted(false);
+    setVirtualPhone('');
+    setInputPhone('');
+  };
+
+  /** 校验手机号 */
+  const onPhoneChange = async (value: any) => {
+    const newPhone = value;
+    const validResult = await PHONE.test(phone.replaceAll(' ', ''));
+    setIsPhone(validResult ? true : false);
+    setPhone(validResult ? newPhone : '');
+    setInputPhone(newPhone);
+    if (validResult) {
+      // 手机号实时校验成功后，校验是否已绑定虚拟号
+      checkPhoneIsBinded(newPhone);
     }
   };
 
@@ -134,17 +330,23 @@ export default (props: Tprops) => {
             <View className={`${styles['component__phone-box-left-box']}`}>
               <Text className={`${styles['component__phone-box-left-box-text']}`}>虚拟号</Text>
             </View>
-            <Text className={`${styles['component__phone-box-phone-text']}`}>15871810395</Text>
+            <Text className={`${styles['component__phone-box-phone-text']}`}>{virtualPhone}</Text>
             <View className={`${styles['component__phone-box-right-box']}`}>
-              <Text className={`${styles['component__phone-box-right-box-title']}`}>武汉</Text>
+              <Text className={`${styles['component__phone-box-right-box-title']}`}>{bindedRevertCity}</Text>
             </View>
           </View>
         </View>
-        <Button type='primary' style={{ borderRadius: 36, width: '100%' }} onPress={loadPrivacyPhone}>
+        <Button
+          type='primary'
+          style={{ borderRadius: 36, width: '100%' }}
+          onPress={() => {
+            calllAction(virtualPhone);
+          }}
+        >
           拨打电话
         </Button>
-        <Text className='text-hint mt-32'>
-          当前工作手机号：135****6699 <Text style={{ color: ThemeColor }}> 修改</Text>
+        <Text className='text-hint mt-32' onClick={editPhone}>
+          当前工作手机号：{maskingPhone} <Text style={{ color: ThemeColor }}> 修改</Text>
         </Text>
       </>
     );
@@ -165,16 +367,14 @@ export default (props: Tprops) => {
             placeholderTextColor='#C8C9CC'
             value={inputPhone}
             type='number'
-            onChangeText={(text: string) => {
-              setInputPhone(text);
-            }}
+            onChangeText={onPhoneChange}
           />
         </View>
         <Button
           type='primary'
-          disabled={inputPhone.length !== 11}
+          disabled={inputPhone.length !== 11 && !isPhone}
           style={{ borderRadius: 36, width: '100%' }}
-          onPress={loadPrivacyPhone}
+          onPress={checkEncryptPhoneAmount}
         >
           生成虚拟号码
         </Button>
@@ -182,17 +382,121 @@ export default (props: Tprops) => {
       </>
     );
   };
-  return (
-    <Modal transparent visible>
-      <View className={`flex flex-col items-center ${styles['component']}`}>
-        <View className='flex flex-row justify-end w-full' onClick={onCancel}>
-          <View className={styles['component-right']}>
-            <Icon name='close' color='#C8C9CC' />
+
+  const footerBts = [
+    {
+      text: '确定',
+      style: { color: '#999' },
+      onPress: () => {
+        confirmCostPrivacyNumber();
+      }
+    },
+    {
+      text: '再想想',
+      onPress: () => {
+        setEncryptedPhoneAmount({
+          showEncryptedPhoneAmountModal: false,
+          rememberChoice: false
+        });
+      }
+    }
+  ];
+
+  const onChange = () => {
+    setEncryptedPhoneAmount({
+      ...encryptedPhoneAmount,
+      rememberChoice: true
+    });
+  };
+
+  const renderConsumeView = () => {
+    return (
+      <Modal transparent visible footer={footerBts}>
+        <View className='flex flex-col items-center'>
+          <Text className=' text-title'>将消耗一次虚拟号权益，确定吗？</Text>
+          <Text className=' text-tip mt-16 mb-32'>虚拟号权益1小时恢复默认</Text>
+          <View className=' flex flex-row items-center'>
+            <Checkbox onChange={onChange}></Checkbox>
+            <Text className=' text-content'>30天内不再提示</Text>
           </View>
         </View>
-        <Image src={CallIcon} className={`mb-28 ${styles['component-icon']}`} />
-        {type === 1 ? renderCallPhone() : renderLoadPhone()}
-      </View>
-    </Modal>
+      </Modal>
+    );
+  };
+
+  const renderMainView = () => {
+    return (
+      <Modal transparent visible>
+        <View className={`flex flex-col items-center ${styles['component']}`}>
+          <View className='flex flex-row justify-end w-full' onClick={onCancel}>
+            <View className={styles['component-right']}>
+              <Icon name='close' color='#C8C9CC' />
+            </View>
+          </View>
+          <Image src={CallIcon} className={`mb-28 ${styles['component-icon']}`} />
+          {isEncrypted ? renderCallPhone() : renderLoadPhone()}
+        </View>
+      </Modal>
+    );
+  };
+
+  const renderSelectCityView = () => {
+    return (
+      <Modal
+        modalType='portal'
+        visible
+        animationDuration={600}
+        popup
+        animationType='slide-up'
+        style={{
+          backgroundColor: 'transparent'
+        }}
+      >
+        <View className={`flex flex-col ${styles['select-city__component']}`}>
+          <View className={`${styles['select-city__component__content']}`}>
+            <View className={`${styles['select-city__component-top-box']}`}>
+              <Text className={`${styles['select-city__component-top-box-title']}`}>
+                请选择与人才期望城市或招聘需求城市相同的号码拨打，更容易接通哦！
+              </Text>
+            </View>
+            <Text className=' text-title mt-32'>选择虚拟号归属地</Text>
+            <View className=' mt-20'>
+              <ChechBoxTag
+                allKey={null}
+                options={phonePoolArray}
+                fieldName={{ keyName: 'revertCity', valueName: 'poolKey' }}
+                onChange={(res) => {
+                  console.log(res, 'resres');
+                  const selectedCity: any = phonePoolArray.find((item: any) => item.poolKey === res[0]);
+                  console.log(selectedCity, 'selectedCityselectedCity');
+                  setShowEncryptPool({
+                    ...showEncryptPool,
+                    selectedRevertCity: selectedCity?.revertCity,
+                    selectedPoolKey: selectedCity?.poolKey
+                  });
+                }}
+              />
+            </View>
+            <FooterBtn
+              onCancel={() => {
+                setShowEncryptPool({ ...showEncryptPool, showEncryptPoolModal: false });
+              }}
+              onConfirm={confirmCostPrivacyNumber}
+            />
+          </View>
+        </View>
+      </Modal>
+    );
+  };
+
+  return (
+    <>
+      {encryptedPhoneAmount.showEncryptedPhoneAmountModal
+        ? renderConsumeView()
+        : showEncryptPool.showEncryptPoolModal
+          ? null
+          : renderMainView()}
+      {showEncryptPool.showEncryptPoolModal ? renderSelectCityView() : null}
+    </>
   );
 };
