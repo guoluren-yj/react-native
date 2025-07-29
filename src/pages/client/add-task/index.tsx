@@ -1,14 +1,15 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
+import { blockToSchema, filterEmptyBlock, formatValueToSchema, getFieldSchemaMap } from '@/utils/schema';
 
 import { addTenantCustomerTask } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
+import { editTask, queryTaskDetail } from '@/services/home';
 
 import SchemaForm from '@/components/schema-form';
 
@@ -16,14 +17,24 @@ import styles from './index.module.scss';
 
 type PageProps = {
   id: string;
+  /** 编辑时入参 */
+  detailId?: string;
 };
 const Page: React.FC<PageProps> = () => {
   const user = useSelector((state: RootState) => state.user);
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
-  const { id } = pageRouter.params;
+  const { id, detailId = '' } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const [defaultValue, setDefaultValue] = useState<any>({});
 
   useLoad(() => {
+    if (!detailId) {
+      setDefaultValue({
+        isCreateLastFollow: false,
+        taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
+      });
+    }
     getSchemaConfig();
   });
 
@@ -64,6 +75,7 @@ const Page: React.FC<PageProps> = () => {
           'x-component-props': {
             placeholder: '请选择',
             selectMode: 'jump',
+            disabled: detailId ? true : false,
             selectConfig: {
               title: '选择',
               url: '/tenant/getTenantEmployee',
@@ -88,6 +100,7 @@ const Page: React.FC<PageProps> = () => {
           'x-component-props': {
             placeholder: '请选择',
             selectMode: 'jump',
+            disabled: detailId ? true : false,
             selectConfig: {
               title: '选择',
               url: '/tenant/getTenantEmployee',
@@ -116,6 +129,7 @@ const Page: React.FC<PageProps> = () => {
           'x-component-props': {
             placeholder: '请选择',
             selectMode: 'jump',
+            disabled: detailId ? true : false,
             selectConfig: {
               title: '选择客户',
               url: '/tenantCustomer/queryTenantCustomerPage',
@@ -146,6 +160,10 @@ const Page: React.FC<PageProps> = () => {
 
   /** 提交 */
   const handleSubmit = async (result: any) => {
+    if (detailId) {
+      handleEditSubmit(result);
+      return;
+    }
     try {
       const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
       const addCustomerCustomerJson: any = {};
@@ -188,16 +206,65 @@ const Page: React.FC<PageProps> = () => {
     }
   };
 
+  useEffect(() => {
+    if (detailId && schema.length > 0) {
+      Taro.setNavigationBarTitle({
+        title: '编辑客户任务'
+      });
+      loadDetail(schema);
+    }
+  }, [schema, detailId]);
+
+  /** 加载详情 */
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryTaskDetail(detailId, '2');
+      const result: any = res?.data?.extra ?? {};
+      const values: any = {};
+      values['1209000'] = result ?? {};
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      setDefaultValue({
+        ...newValue,
+        '1104000,followUp': [{ dataKey: result.followUpId, dataValue: result.followUpName }],
+        bizId: [{ dataKey: -1, dataValue: result.companyName }],
+        '1104000,notifyPersons': [{ dataKey: -1, dataValue: result.companyName }]
+      });
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
+  const handleEditSubmit = async (result: any) => {
+    try {
+      Taro.showLoading({
+        title: '操作中..'
+      });
+      const res: any = await editTask({
+        taskId: defaultValue['1104000,id'],
+        taskStatus: defaultValue['1104000,task_status'],
+        followContent: result['1104000,task_content'],
+        followTime: result['1104000,follow_time']
+      });
+      if (res.result === 0) {
+        setTimeout(() => {
+          Taro.showToast({
+            title: '修改成功'
+          });
+        }, 500);
+        Taro.navigateBack();
+      }
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm
-        defaultValue={{
-          isCreateLastFollow: false,
-          taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
-        }}
-        schema={schema}
-        onChange={handleSubmit}
-      ></SchemaForm>
+      <SchemaForm defaultValue={defaultValue} schema={schema} onChange={handleSubmit}></SchemaForm>
     </View>
   );
 };

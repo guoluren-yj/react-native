@@ -1,15 +1,23 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { getDateTiem } from '@/utils/date-util';
-import { blockToSchema, filterEmptyBlock, formatSchemaToValue, mergeSchema } from '@/utils/schema';
+import {
+  blockToSchema,
+  filterEmptyBlock,
+  formatSchemaToValue,
+  formatValueToSchema,
+  getApiFieldByBlockCode,
+  mergeSchema
+} from '@/utils/schema';
 
 import { addTask } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
+import { editTask, queryTaskDetail } from '@/services/home';
 
 import SchemaForm from '@/components/schema-form';
 
@@ -23,16 +31,17 @@ const FIXED_FIELD = ['1104000,notifyPersons', '1104000,followUp', 'bizId'];
 type PageRouter = {
   /** 客户id */
   clientId?: string;
+  /** 编辑时入参 */
+  detailId?: string;
 };
 
 const Page: React.FC = () => {
   const user = useSelector((state: RootState) => state.user);
-
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageRouter>();
-  const { clientId } = pageRouter.params;
-
+  const { clientId, detailId = '' } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
-  const [defaultValue, setDefaultValue] = useState({});
+  const [defaultValue, setDefaultValue] = useState<any>({});
 
   const bizIdSchema = {
     name: 'bizId',
@@ -43,6 +52,7 @@ const Page: React.FC = () => {
     'x-component-props': {
       placeholder: '请选择',
       selectMode: 'jump',
+      disabled: detailId ? true : false,
       selectConfig: {
         hideRole: true,
         hidePhone: true,
@@ -50,7 +60,6 @@ const Page: React.FC = () => {
         url: '/tenantLeads/pageList',
         pageUrl: '/pages/common/select-personnel/index',
         name: 'bizId',
-        customHost: 'Local',
         customService: 'Crm'
       }
     }
@@ -60,7 +69,7 @@ const Page: React.FC = () => {
     name: '1104000,notifyPersons',
     title: '通知人员',
     'x-decorator': 'FormItem',
-    'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
+    'x-decorator-props': { help: detailId ? '' : '任务创建成功后将以系统消息通知用户' },
     'x-component': 'Select.Multi',
     'x-component-props': {
       metaType: 'url',
@@ -69,6 +78,7 @@ const Page: React.FC = () => {
       valueKey: 'notifyPersonId',
       placeholder: '请选择',
       selectMode: 'jump',
+      disabled: detailId ? true : false,
       selectConfig: {
         title: '选择通知人员',
         url: '/tenant/getTenantEmployee',
@@ -89,6 +99,7 @@ const Page: React.FC = () => {
       metaValue: '/tenant/getTenantEmployee',
       placeholder: '请选择',
       selectMode: 'jump',
+      disabled: detailId ? true : false,
       selectConfig: {
         title: '选择跟进人员',
         url: '/tenant/getTenantEmployee',
@@ -108,7 +119,8 @@ const Page: React.FC = () => {
           title: '',
           'x-component-props': {
             title: '',
-            placeholder: '跟进任务内容'
+            placeholder: '跟进任务内容',
+            maxLength: 500
           }
         },
         {
@@ -124,10 +136,12 @@ const Page: React.FC = () => {
   ];
 
   useLoad(() => {
-    setDefaultValue({
-      '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
-      '1104000,follow_time': getDateTiem()
-    });
+    if (!detailId) {
+      setDefaultValue({
+        '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
+        '1104000,follow_time': getDateTiem()
+      });
+    }
     getSchemaConfig();
   });
 
@@ -153,6 +167,10 @@ const Page: React.FC = () => {
 
   /** 提交 */
   const handleSubmit = async (result: any) => {
+    if (detailId) {
+      handleEditSubmit(result);
+      return;
+    }
     try {
       const formatValues = formatSchemaToValue(schema, result, FIXED_FIELD);
       const bizId = formatValues.followTaskInfo?.bizId?.[0]?.dataKey ?? clientId;
@@ -172,6 +190,62 @@ const Page: React.FC = () => {
       Taro.navigateBack();
     } catch (error) {
       console.info(error);
+    }
+  };
+
+  useEffect(() => {
+    if (detailId && schema.length > 0) {
+      Taro.setNavigationBarTitle({
+        title: '编辑线索任务'
+      });
+      loadDetail(schema);
+    }
+  }, [schema, detailId]);
+
+  /** 加载详情 */
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryTaskDetail(detailId, '1');
+      const result: any = res?.data?.extra ?? {};
+      const values: any = {};
+      values[CREATE_BLOCK] = result ?? {};
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      setDefaultValue({
+        ...newValue,
+        '1104000,followUp': [{ dataKey: result.followUpId, dataValue: result.followUpName }],
+        bizId: [{ dataKey: -1, dataValue: result.companyName }],
+        '1104000,notifyPersons': [{ dataKey: -1, dataValue: result.companyName }]
+      });
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
+  const handleEditSubmit = async (result: any) => {
+    try {
+      Taro.showLoading({
+        title: '操作中..'
+      });
+      const res: any = await editTask({
+        taskId: defaultValue['1104000,id'],
+        taskStatus: defaultValue['1104000,task_status'],
+        followContent: result['1104000,task_content'],
+        followTime: result['1104000,follow_time']
+      });
+      if (res.result === 0) {
+        setTimeout(() => {
+          Taro.showToast({
+            title: '修改成功'
+          });
+        }, 500);
+        Taro.navigateBack();
+      }
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
     }
   };
 

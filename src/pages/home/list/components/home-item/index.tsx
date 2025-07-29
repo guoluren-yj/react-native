@@ -66,7 +66,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         </Text>
       </View>
       <Text className='text-title' numberOfLines={1}>
-        {row?.taskContent}
+        {row?.taskContent || '-'}
       </Text>
     </View>
   );
