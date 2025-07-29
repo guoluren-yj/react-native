@@ -69,7 +69,6 @@ const Component: React.FC<ComponentProps> = (props) => {
   const [treeModalVisible, setTreeModalVisible] = useState<any>(null);
   /**  地区弹框 */
   const [treeAreaPickerModalVisible, setTreeAreaPickerModalVisible] = useState<any>(null);
-
   /** 滚动距离左侧 */
   const [scrollLeft, setScrollLeft] = useState(0);
 
@@ -78,6 +77,18 @@ const Component: React.FC<ComponentProps> = (props) => {
       setScrollLeft(9999);
     }, 200);
   }, [value]);
+
+  useDidShow(() => {
+    const newValue: any = getData('selectValue');
+    if (newValue) {
+      const copy = JSON.parse(JSON.stringify(newValue));
+      if (copy.selectPageData.name === name) {
+        onChange?.([...copy.selectList]);
+        resetData('selectValue');
+      }
+      setFeildFn(newValue);
+    }
+  });
 
   /** 选择 */
   const handleSelect = () => {
@@ -91,8 +102,6 @@ const Component: React.FC<ComponentProps> = (props) => {
           ...(selectConfig.params || {}),
           id: form?.getFieldValue('sysIdentityConfigIds')?.[0]?.dataKey
         };
-        selectConfig.customHost = 'Local';
-        selectConfig.customService = 'Crm';
       }
       setData('selectPageData', {
         defaultValue: value || form?.getFieldValue(name),
@@ -120,18 +129,6 @@ const Component: React.FC<ComponentProps> = (props) => {
       form && form?.setFieldValue?.(selectConfig?.resetFeildName, '');
     }
   };
-
-  useDidShow(() => {
-    const newValue: any = getData('selectValue');
-    if (newValue) {
-      const copy = JSON.parse(JSON.stringify(newValue));
-      if (copy.selectPageData.name === name) {
-        onChange?.([...copy.selectList]);
-        resetData('selectValue');
-      }
-      setFeildFn(newValue);
-    }
-  });
 
   // 解析地区格式
   const parseArea = (arr: any) => {

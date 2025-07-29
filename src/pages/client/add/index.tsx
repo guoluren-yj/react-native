@@ -203,8 +203,6 @@ const Page: React.FC = () => {
                   url: '/tenantCustomer/queryTenantCustomerPage',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: '1202000,related_customer_id',
-                  customHost: 'Local',
-                  customService: 'Crm',
                   searchKey: 'searchKey',
                   params: {
                     permissionLimitFlag: 0

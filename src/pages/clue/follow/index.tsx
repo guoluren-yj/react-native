@@ -69,8 +69,6 @@ const Page: React.FC = () => {
               url: '/tenantLeads/pageList',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1101000,companyName',
-              customHost: 'Local',
-              customService: 'Crm',
               params: {
                 isTransformCustomer: 0
               }

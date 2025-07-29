@@ -72,9 +72,9 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     return (
       <View className={`${styles['component__list-item']} bg-white`} key={schemaRow.name}>
-        <View className={`flex flex-row justify-between ${noBorder ? '' : 'line-bottom'} items-center`}>
+        <View className={`flex flex-row justify-between ${noBorder ? '' : 'line-bottom'} items-center `}>
           <Text className='text-tip'>{schemaRow.title || ''}</Text>
-          <Text className='text-subtitle'>{formComponent}</Text>
+          <Text className={`text-subtitle ml-24 ${styles['component__list-item-rigth-text']}`}>{formComponent}</Text>
         </View>
       </View>
     );

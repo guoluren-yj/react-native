@@ -1,4 +1,3 @@
-import { mergeTheme } from '@/theme';
 import { Icon, Modal } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
@@ -6,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { type TreeNode, TreeView, type TreeViewRef } from 'react-native-tree-multi-select';
 
+import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -67,7 +67,7 @@ const ModalPopup = (props: Props) => {
     return data.map((item) => {
       // 创建新对象，复制现有属性并重命名
       const newItem = {
-        id: item.groupCode,
+        id: item.id,
         name: item.groupName,
         ...item
       };
@@ -87,9 +87,7 @@ const ModalPopup = (props: Props) => {
       // 递归修改
 
       setGroupTree(renameKeys(res.data?.children) || []);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   // 递归查找子节点名称
@@ -116,9 +114,7 @@ const ModalPopup = (props: Props) => {
   const handleSelectionChange = (_checkedIds: string[]) => {
     selectData.current = _checkedIds || [];
   };
-  const handleExpanded = (expandedIds: string[]) => {
-    console.log('22222', expandedIds);
-  };
+  const handleExpanded = (expandedIds: string[]) => {};
 
   return (
     <Modal
