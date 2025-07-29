@@ -358,16 +358,18 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
       let fieldValue: any = values[item][sub];
       if (configMap[fieldName]?.['x-component']?.includes('Select')) {
         if (configMap[fieldName]?.['x-component-props']?.metaType === 'enum') {
-          console.log('configMap[fieldName]', configMap[fieldName]?.['x-component']);
-          fieldValue = [
-            {
-              dataKey: `${values[item][sub]}`,
-              dataValue: getTextByDict(
-                fullDict[configMap[fieldName]?.['x-component-props']?.metaValue],
-                `${values[item][sub]}`
-              )
-            }
-          ];
+          const val = getTextByDict(
+            fullDict[configMap[fieldName]?.['x-component-props']?.metaValue],
+            `${values[item][sub]}`
+          );
+          fieldValue = val
+            ? [
+                {
+                  dataKey: `${values[item][sub]}`,
+                  dataValue: val
+                }
+              ]
+            : null;
 
           // 处理多选字段
           if (configMap[fieldName]?.['x-component'] === 'Select.Multi') {
@@ -488,8 +490,10 @@ export const extJsonToObject = (extJson: string) => {
     return {};
   }
   const obj: any = {};
-  JSON.parse(extJson)?.forEach((item: any) => {
-    obj[item.fieldCode] = item.fieldValue;
-  });
+  if (Array.isArray(JSON.parse(extJson))) {
+    JSON.parse(extJson)?.forEach((item: any) => {
+      obj[item.fieldCode] = item.fieldValue;
+    });
+  }
   return obj;
 };
