@@ -150,7 +150,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       if (type === 'clue_change_status') {
         await updateStatus({
           bizId: detail.id,
-          status: data && data[0]?.dataKey
+          status: data?.[0]?.dataKey
         });
         opertionSuccess();
       }
@@ -158,8 +158,8 @@ const Component: React.FC<ComponentProps> = (props) => {
       if (type === 'clue_transfer') {
         await transferClue({
           leadsId: detail?.id,
-          notifyPersonId: data && data[0]?.dataKey,
-          notifyPersonName: data && data[0]?.dataValue
+          notifyPersonId: data?.[0]?.dataKey,
+          notifyPersonName: data?.[0]?.dataValue
         });
         opertionSuccess();
       }

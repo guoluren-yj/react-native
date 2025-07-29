@@ -1,13 +1,14 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { getDateTiem } from '@/utils/date-util';
 import { blockToSchema, formatSchemaToValue, mergeSchema } from '@/utils/schema';
 import { getTextByDict } from '@/utils/tools';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import { addFollowUpRecord } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -31,6 +32,7 @@ type PageProps = {
   clientId?: string;
   clientName?: string;
   clientStatus?: string;
+  from?: 'changeTaskStatus';
 };
 
 const Page: React.FC = () => {
@@ -38,8 +40,9 @@ const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
-  const { clientId = '', clientName = '', clientStatus = '' } = pageRouter.params;
+  const { clientId = '', clientName = '', clientStatus = '', from } = pageRouter.params;
 
+  const formRef = useRef<any>(null);
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [defaultValue, setDefaultValue] = useState({});
 
@@ -55,7 +58,6 @@ const Page: React.FC = () => {
           name: '1101000,companyName',
           title: '客户名称',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'Select.Single',
           'x-component-props': {
             metaType: 'url',
@@ -64,6 +66,7 @@ const Page: React.FC = () => {
             selectMode: 'jump',
             selectConfig: {
               hideRole: true,
+              hidePhone: true,
               searchKey: 'companyName',
               title: '选择客户',
               url: '/tenantLeads/pageList',
@@ -73,21 +76,22 @@ const Page: React.FC = () => {
                 isTransformCustomer: 0
               }
             }
-          }
+          },
+          'x-validator': [{ required: true, message: '请选择客户' }]
         },
         {
           name: '1101000,status',
           title: '线索状态',
           type: 'Array<string | number>',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'Select.Single',
           'x-component-props': {
             placeholder: '请选择',
             selectMode: 'modal',
             metaType: 'enum',
             metaValue: 'crm.customer.stage'
-          }
+          },
+          'x-validator': [{ required: true, message: '请选择线索状态' }]
         }
       ]
     }
@@ -123,14 +127,6 @@ const Page: React.FC = () => {
       ],
       editFeild: [
         {
-          name: '1104000,task_content',
-          title: '',
-          'x-component-props': {
-            title: '',
-            placeholder: '跟进任务内容'
-          }
-        },
-        {
           name: '1104000,follow_time',
           'x-component-props': {
             minDateQuick: 'Today',
@@ -143,7 +139,6 @@ const Page: React.FC = () => {
           name: '1104000,followUp',
           title: '跟进人员',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'Select.Single',
           'x-component-props': {
             metaType: 'url',
@@ -157,6 +152,7 @@ const Page: React.FC = () => {
               name: '1104000,followUp'
             }
           },
+          'x-validator': [{ required: true, message: '请选择跟进人员' }],
           'x-reactions': {
             dependencies: {
               property: 'value',
@@ -270,7 +266,6 @@ const Page: React.FC = () => {
           });
         }
       });
-
       setSchema(newSchema);
     } catch (error) {
       console.info(error);
@@ -296,6 +291,10 @@ const Page: React.FC = () => {
         };
       }
       await addFollowUpRecord(params);
+
+      if (from === 'changeTaskStatus') {
+        setData('taskDetailStatusToComplete', true);
+      }
       Taro.showToast({
         title: '保存成功',
         icon: 'none'
@@ -306,9 +305,28 @@ const Page: React.FC = () => {
     }
   };
 
+  /** 表单改变 */
+  const handleFormChange = (changedValues: any) => {
+    if (changedValues['1101000,companyName']?.[0]?.status != null) {
+      const status = changedValues['1101000,companyName']?.[0]?.status;
+      formRef.current?.setFieldValue('1101000,status', [
+        {
+          dataValue: getTextByDict(fullDict['crm.leads.status'], `${status}`),
+          dataKey: status
+        }
+      ]);
+    }
+  };
+
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm defaultValue={defaultValue} schema={schema} onChange={handleSubmit}></SchemaForm>
+      <SchemaForm
+        ref={formRef}
+        defaultValue={defaultValue}
+        schema={schema}
+        onChange={handleSubmit}
+        onValuesChange={handleFormChange}
+      ></SchemaForm>
     </View>
   );
 };

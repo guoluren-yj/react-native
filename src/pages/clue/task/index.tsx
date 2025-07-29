@@ -46,8 +46,8 @@ const Page: React.FC = () => {
   const bizIdSchema = {
     name: 'bizId',
     title: '关联业务',
+    'x-validator': [{ required: true, message: '请选择关联业务' }],
     'x-decorator': 'FormItem',
-    'x-decorator-props': { required: true },
     'x-component': 'Select.Single',
     'x-component-props': {
       placeholder: '请选择',
@@ -94,8 +94,8 @@ const Page: React.FC = () => {
   const followUpSchema = {
     name: '1104000,followUp',
     title: '跟进人员',
+    'x-validator': [{ required: true, message: '请选择跟进人员' }],
     'x-decorator': 'FormItem',
-    'x-decorator-props': { required: true },
     'x-component': 'Select.Single',
     'x-component-props': {
       metaType: 'url',
@@ -117,15 +117,6 @@ const Page: React.FC = () => {
       blockCode: 1104000,
       filterFeild: ['1104000,task_status', '1104000,follow_up'],
       editFeild: [
-        {
-          name: '1104000,task_content',
-          title: '',
-          'x-component-props': {
-            title: '',
-            placeholder: '跟进任务内容',
-            maxLength: 500
-          }
-        },
         {
           name: '1104000,follow_time',
           'x-component-props': {
@@ -222,9 +213,11 @@ const Page: React.FC = () => {
         : null;
       setDefaultValue({
         ...newValue,
-        '1104000,followUp': [{ dataKey: result.followUpId, dataValue: result.followUpName }],
+        '1104000,followUp': newValue['1104000,followUp']
+          ? newValue['1104000,followUp']
+          : [{ dataKey: result.followUpId, dataValue: result.followUpName }],
         bizId: [{ dataKey: -1, dataValue: result.companyName }],
-        '1104000,notifyPersons': notifyPersons
+        '1104000,notifyPersons': newValue['1104000,notifyPersons'] ? newValue['1104000,notifyPersons'] : notifyPersons
       });
     } catch (error) {
       console.info(error);

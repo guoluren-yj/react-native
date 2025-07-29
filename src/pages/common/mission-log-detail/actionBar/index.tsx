@@ -1,12 +1,13 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { pxTransformNumber } from '@/utils/tools';
+import { getData, resetData, setData } from '@/utils/transform';
 
 import { deleteTask, editTask } from '@/services/home';
 
@@ -29,11 +30,24 @@ type Tprops = {
 };
 
 export default (props: Tprops) => {
+  const { taskInfo } = props;
   const taskStatus = props?.taskInfo?.taskStatus || 0;
 
   const [showModal, setShowModal] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   const taskList = useRef<any>([]);
+
+  useDidShow(() => {
+    const newValue: any = getData('taskDetailStatusToComplete');
+    if (newValue) {
+      editTaskAction([
+        {
+          dataKey: 2
+        }
+      ]);
+      resetData('taskDetailStatusToComplete');
+    }
+  });
 
   useEffect(() => {
     taskList.current = [];
@@ -59,9 +73,10 @@ export default (props: Tprops) => {
     }
   }, [taskStatus]);
 
+  /** 变更状态 */
   const editTaskAction = async (item: any) => {
-    const { dataKey: newTaskStatus } = item[0];
     try {
+      const { dataKey: newTaskStatus } = item[0];
       Taro.showLoading({
         title: '操作中..'
       });
@@ -80,11 +95,13 @@ export default (props: Tprops) => {
         props.actionType(2);
       }
     } catch (error) {
+      console.info(error);
     } finally {
       Taro.hideLoading();
     }
   };
 
+  /** 删除任务 */
   const deleteTaskAction = async () => {
     try {
       Taro.showLoading({
@@ -171,16 +188,25 @@ export default (props: Tprops) => {
           </View>
         </View>
       </View>
+
       {showModal && (
         <ModalPopup
           headerText='变更当前状态为'
           list={taskList.current}
           onConfirm={(res: any) => {
+            const { dataKey: newTaskStatus } = res[0];
+            if (newTaskStatus === 2) {
+              Taro.navigateTo({
+                url: `/pages/clue/follow/index?clientId=${taskInfo.businessId ?? ''}&clientName=${taskInfo?.companyName ?? ''}&clientStatus=${taskInfo.businessStatus ?? ''}&from=changeTaskStatus`
+              });
+              return;
+            }
             editTaskAction(res);
           }}
           onCancel={() => setShowModal(false)}
         />
       )}
+
       {deleteModal && (
         <Alert
           title='确认删除'

@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
-import { formatToMinute } from '@/utils/date-util';
+import { formatToMinute, getDateTiem } from '@/utils/date-util';
 import {
   blockToSchema,
   filterEmptyBlock,
@@ -38,6 +38,7 @@ const EDIT_BLOCK = '1101000,1102000';
 const FIXED_FIELD = ['1104000,isCreateLastFollow', '1104000,notifyPersons', '1104000,followUp'];
 
 const Page: React.FC = () => {
+  const user = useSelector((state: RootState) => state.user);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
@@ -66,14 +67,6 @@ const Page: React.FC = () => {
       filterFeild: ['1104000,task_status'],
       editFeild: [
         {
-          name: '1104000,task_content',
-          title: '',
-          'x-component-props': {
-            title: '',
-            placeholder: '跟进任务内容'
-          }
-        },
-        {
           name: '1104000,follow_time',
           'x-component-props': {
             minDateQuick: 'Today',
@@ -95,7 +88,7 @@ const Page: React.FC = () => {
           name: '1104000,followUp',
           title: '跟进人员',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
+          'x-validator': [{ required: true, message: '请选择跟进人员' }],
           'x-component': 'Select.Single',
           'x-component-props': {
             metaType: 'url',
@@ -164,6 +157,12 @@ const Page: React.FC = () => {
   ];
 
   useLoad(() => {
+    if (!detailId) {
+      setFormValue({
+        '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
+        '1104000,follow_time': getDateTiem()
+      });
+    }
     getSchemaConfig();
   });
 
@@ -187,7 +186,13 @@ const Page: React.FC = () => {
         values[item] = result[getApiFieldByBlockCode(item)] ?? {};
       });
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
-      setFormValue(newValue);
+      setFormValue({
+        ...newValue,
+        '1104000,followUp': newValue['1104000,followUp']
+          ? newValue['1104000,followUp']
+          : [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
+        '1104000,follow_time': newValue['1104000,followUp'] ? newValue['1104000,followUp'] : getDateTiem()
+      });
     } catch (error) {
       console.info(error);
     } finally {

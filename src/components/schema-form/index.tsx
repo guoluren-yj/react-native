@@ -1,7 +1,7 @@
 import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 
 import { mergeTheme } from '@/theme';
 import {
@@ -29,13 +29,23 @@ type ComponentProps = {
   schema: API.Common.SchemaConfig[];
   hideBlock?: boolean;
   onChange?: (value: any) => void;
+  onValuesChange?: (changedValues: any, allValues: any) => void;
 };
 
-const Component: React.FC<ComponentProps> = (props) => {
-  const { defaultValue, hideBlock = false, schema, onChange } = props;
+const Component = forwardRef((props: ComponentProps, refs: any) => {
+  const { defaultValue, hideBlock = false, schema, onChange, onValuesChange } = props;
 
   const [form] = Form.useForm();
   const [needFilterField, setNeedFilterField] = useState<any>([]);
+
+  useImperativeHandle(
+    refs,
+    () => ({
+      setFieldValue: form.setFieldValue,
+      setFieldsValue: form.setFieldsValue
+    }),
+    [form]
+  );
 
   useEffect(() => {
     if (defaultValue) {
@@ -363,7 +373,14 @@ const Component: React.FC<ComponentProps> = (props) => {
   return (
     <View className={`${styles['component']}`}>
       <ScrollView>
-        <Form className={`${styles['component__form']}`} layout='horizontal' form={form}>
+        <Form
+          className={`${styles['component__form']}`}
+          layout='horizontal'
+          form={form}
+          onValuesChange={(changedValues, allValues) => {
+            onValuesChange?.(changedValues, allValues);
+          }}
+        >
           {schema?.map((item) => {
             return renderFormItem(item);
           })}
@@ -395,6 +412,6 @@ const Component: React.FC<ComponentProps> = (props) => {
       </View>
     </View>
   );
-};
+});
 
 export default Component;
