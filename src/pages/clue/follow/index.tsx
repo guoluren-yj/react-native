@@ -69,8 +69,9 @@ const Page: React.FC = () => {
               url: '/tenantLeads/pageList',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1101000,companyName',
-              customHost: 'Local',
-              customService: 'Crm'
+              params: {
+                isTransformCustomer: 0
+              }
             }
           }
         },
@@ -97,7 +98,16 @@ const Page: React.FC = () => {
       blockCode: 1103000,
       title: '',
       filterFeild: ['1103000,contacts_id'],
-      pushFeild: []
+      pushFeild: [],
+      editFeild: [
+        {
+          name: '1103000,follow_time',
+          'x-component-props': {
+            minDateQuick: 'Today',
+            precision: 'minute'
+          }
+        }
+      ]
     },
     {
       blockCode: 1104000,
@@ -205,7 +215,7 @@ const Page: React.FC = () => {
     setDefaultValue({
       '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
       '1104000,follow_time': getDateTiem(),
-      '1101000,companyName': clientId ? [{ dataKey: clientId, dataValue: clientName }] : [],
+      '1101000,companyName': clientId ? [{ dataKey: clientId, dataValue: clientName }] : undefined,
       '1101000,status': clientStatus
         ? [{ dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }]
         : []

@@ -54,13 +54,13 @@ const Page: React.FC = () => {
       selectMode: 'jump',
       disabled: detailId ? true : false,
       selectConfig: {
+        searchKey: 'companyName',
         hideRole: true,
         hidePhone: true,
         title: '关联业务',
         url: '/tenantLeads/pageList',
         pageUrl: '/pages/common/select-personnel/index',
-        name: 'bizId',
-        customService: 'Crm'
+        name: 'bizId'
       }
     }
   };

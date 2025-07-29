@@ -1,10 +1,9 @@
-import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
-import { Image, Picker, Text, View } from '@tarojs/components';
-import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
-import { Audio } from 'expo-av';
+import { Icon, Tabs, WingBlank } from '@ant-design/react-native';
+import { Image, Text, View } from '@tarojs/components';
+import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
@@ -12,7 +11,7 @@ import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { blockToSchema } from '@/utils/schema';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantCustomerBase } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -121,7 +120,7 @@ const Page: React.FC<PageProps> = () => {
           >
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
-          <View className={`${styles['page__header-title']}`}>{detail?.companyName}</View>
+          <View className={`${styles['page__header-title']}`}>{getSplitStr(detail?.companyName, 10)}</View>
           <View className='flex flex-row'></View>
         </View>
 

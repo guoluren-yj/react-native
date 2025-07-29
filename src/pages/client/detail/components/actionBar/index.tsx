@@ -366,34 +366,34 @@ const Page: React.FC<PageProps> = (props) => {
       icon: ClientStage
     },
     {
-      title: '领取客户',
-      type: 'getClient',
-      icon: ClientGetClient,
-      disabled: detail?.pond == 2 || detail?.pond == 3
-    },
-    {
-      title: '移入公海',
-      type: 'moveWaters',
-      icon: ClientMoveWaters,
-      disabled: detail?.pond == 1 || detail?.collaborateIds?.includes(user?.userInfo?.userId)
-    },
-    {
       title: '转移客户',
       type: 'transferCustomers',
       icon: ClientTransferCustomers,
       disabled: detail?.collaborateIds?.includes(user?.userInfo?.userId)
     },
     {
+      title: '领取客户',
+      type: 'getClient',
+      icon: ClientGetClient,
+      disabled: detail?.pond == 2
+    },
+    {
+      title: '移入公海',
+      type: 'moveWaters',
+      icon: ClientMoveWaters,
+      disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId)
+    },
+    {
       title: '编辑协作',
       type: 'editCooperation',
       icon: ClientEditCooperation,
-      disabled: detail?.pond == 1 || detail?.pond == 3
+      disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId)
     },
     {
       title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
       type: 'focusOnTenantCustomer',
       icon: ClientFocusOnTenantCustomer,
-      disabled: detail?.principalIdValue != user?.userInfo?.userName
+      disabled: detail?.pond != 2 || detail?.principalIdValue != user?.userInfo?.userName
     },
     {
       title: '编辑客户',

@@ -2,7 +2,9 @@ import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { blockToSchema, formatSchemaToValue, formatValueToSchema, getApiFieldByBlockCode } from '@/utils/schema';
 import { camelToSnake, pxTransformNumber } from '@/utils/tools';
 
@@ -21,6 +23,7 @@ type Props = {
   detail: any;
 };
 const Component: React.FC<Props> = (props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { moduleCode, detail } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
@@ -34,7 +37,7 @@ const Component: React.FC<Props> = (props) => {
       // 需要新增的字段
       feild: [
         {
-          name: 'create_time',
+          name: '1204000,create_time',
           title: '录入时间',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker'
@@ -47,13 +50,13 @@ const Component: React.FC<Props> = (props) => {
       // 需要新增的字段
       feild: [
         {
-          name: 'mobile',
+          name: '1205000,mobile',
           title: '电话',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'create_time',
+          name: '1205000,create_time',
           title: '录入时间',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker'
@@ -64,27 +67,51 @@ const Component: React.FC<Props> = (props) => {
 
   useEffect(() => {
     getSchemaConfig();
-    loadDetail();
   }, []);
 
   useDidShow(() => {
-    loadDetail();
+    loadDetail(schema);
   });
 
   /** 加载详情 */
-  const loadDetail = async () => {
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res1 = await queryInvoiceConfigByTenantCustomerId({ tenantCustomerId: detail?.id });
       const res2 = await queryTenantBankByTenantCustomerId({ tenantCustomerId: detail?.id });
       const result1: any = res1?.data ?? {};
       const result2: any = res2?.data ?? {};
-      const result = { ...result1, ...result2 };
-      const formatValue: any = {};
-      Object.keys(result).forEach((key) => {
-        formatValue[camelToSnake(key)] = result[key];
+      const formatValue1: any = {};
+      Object.keys(result1).forEach((key) => {
+        formatValue1[camelToSnake(key)] = result1[key];
       });
-      setBaseInfo(formatValue);
+      const formatValue2: any = {};
+      Object.keys(result2).forEach((key) => {
+        formatValue2[camelToSnake(key)] = result2[key];
+      });
+      const obj1: any = {};
+      JSON.parse(formatValue1?.ext_json)?.forEach((item: any) => {
+        obj1[item.fieldCode] = item.fieldValue;
+      });
+      const obj2: any = {};
+      JSON.parse(formatValue2?.ext_json)?.forEach((item: any) => {
+        obj2[item.fieldCode] = item.fieldValue;
+      });
+      const values = formatValueToSchema(
+        schemaConfig,
+        {
+          '1204000': {
+            ...formatValue2,
+            ...obj2
+          },
+          '1205000': {
+            ...formatValue1,
+            ...obj1
+          }
+        },
+        fullDict
+      );
+      setBaseInfo(values);
     } catch (error) {
       console.info(error);
     } finally {
@@ -97,7 +124,7 @@ const Component: React.FC<Props> = (props) => {
       const res1 = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1204000 });
       const res2 = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1205000 });
 
-      const blockToSchemaArr = blockToSchema([...res1.data.records, ...res2.data.records], 'listItem', true) || [];
+      const blockToSchemaArr = blockToSchema([...res1.data.records, ...res2.data.records], 'listItem') || [];
 
       // 处理需要展示的区块
       const newSchema = [
@@ -121,6 +148,8 @@ const Component: React.FC<Props> = (props) => {
       ];
 
       setSchema(newSchema);
+
+      loadDetail(newSchema);
     } catch (error) {}
   };
 

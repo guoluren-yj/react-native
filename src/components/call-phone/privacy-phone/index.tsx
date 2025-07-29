@@ -457,7 +457,7 @@ export default (props: Tprops) => {
             <Text className=' text-title mt-32'>选择虚拟号归属地</Text>
             <View className=' mt-20'>
               <ChechBoxTag
-                allKey={null}
+                allKey=''
                 options={phonePoolArray}
                 fieldName={{ keyName: 'revertCity', valueName: 'poolKey' }}
                 onChange={(res) => {

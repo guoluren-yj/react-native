@@ -53,6 +53,8 @@ const Page: React.FC = () => {
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
               'x-component-props': {
+                metaType: 'url',
+                metaValue: '/tenant/getTenantEmployee',
                 title: '指定人员',
                 placeholder: '请选择',
                 selectMode: 'jump',

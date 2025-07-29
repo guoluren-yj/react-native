@@ -1,13 +1,15 @@
-import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+
+import CallPhone from '@/components/call-phone/call-phone';
 
 import styles from './index.module.scss';
 
@@ -15,8 +17,8 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
   const { fillFeild, schemaValue, moduleCode, detail } = props;
 
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
 
-  console.log(schemaValue);
   return (
     <View
       className={`${styles['page__list-item']}`}
@@ -33,7 +35,12 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
             <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
           )}
         </View>
-        <View className='flex flex-row items-center'>
+        <View
+          className='flex flex-row items-center'
+          onClick={() => {
+            setCallPhoneVisible(true);
+          }}
+        >
           <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
           <View className='ml-10'></View>
         </View>
@@ -52,6 +59,16 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
           <Icon name='right' color={mergeTheme.colorGray8} size={iconSize} style={{ opacity: 0.5 }} />
         </View>
       </View>
+
+      <CallPhone
+        visible={callPhoneVisible}
+        baseInfo={{
+          phone: schemaValue.phone,
+          id: detail.id,
+          bizType: '1'
+        }}
+        onCancel={() => setCallPhoneVisible(false)}
+      />
     </View>
   );
 };

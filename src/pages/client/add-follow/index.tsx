@@ -91,8 +91,6 @@ const Page: React.FC<PageProps> = () => {
                   url: '/tenantCustomer/queryTenantCustomerPage',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'sysIdentityConfigIds',
-                  customHost: 'Local',
-                  customService: 'Crm',
                   neededFeildName: 'sysIdentityConfigIds',
                   resetFeildName: '1208000,contacts_id'
                 }

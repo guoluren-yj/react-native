@@ -151,8 +151,6 @@ const Page = (props: PageProps) => {
                     id
                   },
                   pageUrl: '/pages/common/select-personnel/index',
-                  customHost: 'Local',
-                  customService: 'Crm',
                   name: 'person'
                 });
                 Taro.navigateTo({
