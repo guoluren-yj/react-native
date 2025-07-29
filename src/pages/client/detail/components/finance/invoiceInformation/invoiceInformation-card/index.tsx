@@ -47,7 +47,7 @@ export default (props: { schemaValue?: any; onClick: () => void }) => {
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>
             <Text className='text-content'>发票经手人：</Text>
-            <Text className='text-content'>{schemaValue['handled_by_name'] || '-'}</Text>
+            <Text className='text-content'>{schemaValue['handled_by_id_value'] || '-'}</Text>
           </Text>
         </View>
         <View className='flex flex-row items-center'>

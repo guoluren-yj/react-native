@@ -204,7 +204,11 @@ const Page: React.FC = () => {
                   pageUrl: '/pages/common/select-personnel/index',
                   name: '1202000,related_customer_id',
                   customHost: 'Local',
-                  customService: 'Crm'
+                  customService: 'Crm',
+                  searchKey: 'searchKey',
+                  params: {
+                    permissionLimitFlag: 0
+                  }
                 }
               };
             }

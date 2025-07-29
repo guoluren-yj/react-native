@@ -83,7 +83,8 @@ const Page: React.FC = () => {
           'x-component': 'Upload',
           'x-component-props': {
             max: 5,
-            fileTypeKey: 'fileTypeDesc'
+            fileTypeKey: 'fileTypeDesc',
+            isFile: true
           }
         }
       ]
