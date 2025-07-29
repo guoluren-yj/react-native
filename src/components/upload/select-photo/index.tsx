@@ -119,56 +119,66 @@ const Component = (props: ComponentProps) => {
   };
 
   const uploadFilesList = async (tempFiles: any[], sizeKey: any = 'size') => {
-    // 大小过滤
-    const SIZE_10M = 10 * 1024 * 1024; // ios图片本身较大限制10M
-    const sizeFilterFiles = tempFiles.filter((item: any) => {
-      const size = item[sizeKey];
-      return size <= SIZE_10M;
-    });
-    const isFilterSize = sizeFilterFiles.length !== tempFiles.length;
-    const IMAGE_TYPE = /\.(png|jpg|jpeg|heic|bmp|heif|raw|image|gif|webp|pdf|docx|doc)$/i;
-    const typeFilterFiles = sizeFilterFiles.filter((item) => {
-      return IMAGE_TYPE.test(item.uri);
-    });
-
-    const isFilterType = typeFilterFiles.length !== sizeFilterFiles.length;
-
-    if (isFilterSize || isFilterType) {
-      let title = '';
-      if (isFilterSize && isFilterType) {
-        title = '有图片大小超过10M，或者图片类型不支持，未上传';
-      } else if (isFilterSize) {
-        title = '有图片大小超过10M，未上传';
-      } else if (isFilterType) {
-        title = '有图片类型不支持，未上传';
-      }
-      Taro.showToast({
-        icon: 'none',
-        title,
-        duration: 2000
+    try {
+      // 大小过滤
+      const SIZE_10M = 10 * 1024 * 1024; // ios图片本身较大限制10M
+      const sizeFilterFiles = tempFiles.filter((item: any) => {
+        const size = item[sizeKey];
+        return size <= SIZE_10M;
       });
-    }
-    if (typeFilterFiles.length) {
-      const newFiles = [...filesRef.current];
-      Taro.showLoading({
-        title: '处理中，请稍后...'
-      });
-      const uploadPromise: any = typeFilterFiles.map((item: any) => {
-        return uploadFile(item.uri, item.fileName);
-      });
-      const uploadRes = await Promise.all(uploadPromise);
+      const isFilterSize = sizeFilterFiles.length !== tempFiles.length;
+      console.log(isFilterSize, 'isFilterSize');
 
-      uploadRes.forEach((item) => {
-        if (item?.url) {
-          newFiles.push({
-            ...item,
-            url: item.url
-          });
+      const IMAGE_TYPE = /\.(png|jpg|jpeg|heic|bmp|heif|raw|image|gif|webp|pdf|docx|doc|document|msword)$/i;
+      const typeFilterFiles = sizeFilterFiles.filter((item) => {
+        return IMAGE_TYPE.test(item.uri);
+      });
+
+      const isFilterType = typeFilterFiles.length !== sizeFilterFiles.length;
+      console.log(isFilterType, 'isFilterType');
+
+      if (isFilterSize || isFilterType) {
+        let title = '';
+        if (isFilterSize && isFilterType) {
+          title = '有文件大小超过10M，或者大小类型不支持，未上传';
+        } else if (isFilterSize) {
+          title = '有大小大小超过10M，未上传';
+        } else if (isFilterType) {
+          title = '有大小类型不支持，未上传';
         }
-      });
-      Taro.hideLoading();
-      filesRef.current = [...newFiles];
-      onChange?.(newFiles);
+        setTimeout(() => {
+          Taro.showToast({
+            icon: 'none',
+            title,
+            duration: 2000
+          });
+        }, 500);
+        return;
+      }
+      if (typeFilterFiles.length) {
+        const newFiles = [...filesRef.current];
+        Taro.showLoading({
+          title: '处理中，请稍后...'
+        });
+        const uploadPromise: any = typeFilterFiles.map((item: any) => {
+          return uploadFile(item.uri, item.fileName);
+        });
+        const uploadRes = await Promise.all(uploadPromise);
+
+        uploadRes.forEach((item) => {
+          if (item?.url) {
+            newFiles.push({
+              ...item,
+              url: item.url
+            });
+          }
+        });
+        Taro.hideLoading();
+        filesRef.current = [...newFiles];
+        onChange?.(newFiles);
+      }
+    } catch (error) {
+      console.log(error, '上传失败');
     }
   };
 
@@ -192,6 +202,7 @@ const Component = (props: ComponentProps) => {
           })
         );
 
+        console.log(tempFiles, 'selectFiles文件处理');
         uploadFilesList(tempFiles, 'size');
       }
     } catch (error) {}

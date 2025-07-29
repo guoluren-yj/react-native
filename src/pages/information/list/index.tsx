@@ -173,13 +173,7 @@ const Information = () => {
         time={45}
         url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
       /> */}
-      {/* <UploadButton
-      data={[
-        { fileName: '名称示例45', fileType: 'jpg', fileUrl: '' },
-        { fileName: '名称示例45名称示例45', fileType: 'jpg', fileUrl: '' }
-      ]}
-      disabled
-      /> */}
+      {/* <UploadButton isFile /> */}
       <TabView selectedAction={selectedAction} selectedCategoryId={selectedCategoryId} />
       <View className='flex flex-col'>
         <FlatList

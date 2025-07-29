@@ -26,6 +26,7 @@ class MainApplication : Application(), ReactApplication {
 //          add(Interactable())
           val packages = PackageList(this).packages.apply {
             add(Interactable()) // 使用 apply 作用域函数简化
+            add(ReactNativePackage ())
           }
           return packages
         }
