@@ -108,10 +108,10 @@ const Component: React.FC<ComponentProps> = (props) => {
                   <View className='mb-10' key={item.id}>
                     <MissionCard
                       schemaValue={{
-                        task_status: item.taskStatus,
-                        task_content: item.taskContent,
+                        task_status: item.taskStatus ?? '',
+                        task_content: item.taskContent ?? '',
                         follow_time: item.followTime ? formatToMinute(item.followTime) : '',
-                        create_name: item.createName
+                        create_name: item.followUpName ?? ''
                       }}
                       onClick={() => {
                         Taro.navigateTo({

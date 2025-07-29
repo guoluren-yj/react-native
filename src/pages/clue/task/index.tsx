@@ -44,6 +44,7 @@ const Page: React.FC = () => {
       placeholder: '请选择',
       selectMode: 'jump',
       selectConfig: {
+        searchKey: 'companyName',
         hideRole: true,
         hidePhone: true,
         title: '关联业务',

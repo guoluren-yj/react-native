@@ -26,7 +26,6 @@ type listType = {
 
 const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-  const companyInfo = useSelector((state: RootState) => state.user.companyInfo);
 
   const { statusBarHeight } = useWindowInfo();
   const [value, setValue] = useState<string>('');
@@ -41,11 +40,6 @@ const Page: React.FC = () => {
   });
   const [refreshing, setRefreshing] = useState(false);
 
-  const onRefresh = async () => {
-    setRefreshing(true);
-    pageIndexRef.current = 1;
-    getList(value, true);
-  };
   useLoad(() => {
     // 页面数据
     setSelectPageData(getData('selectPageData'));
@@ -75,6 +69,12 @@ const Page: React.FC = () => {
       return newItem;
     });
   }
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    pageIndexRef.current = 1;
+    getList(value, true);
+  };
 
   const getList = async (keyWord?: string, isRefresh?: boolean) => {
     try {
