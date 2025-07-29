@@ -32,7 +32,6 @@ const Information = () => {
 
   useEffect(() => {
     Taro.eventCenter.on('MessageEvent', (data) => {
-      console.log('收到事件Information:', data);
       handleRefresh();
     });
     return () => {

@@ -76,10 +76,13 @@ const Page: React.FC<PageProps> = () => {
   };
 
   return (
-    <View className={`${styles['page']} page-container`} style={{ paddingTop: statusBarHeight }}>
+    <View
+      className={`${styles['page']} page-container`}
+      style={{ paddingTop: statusBarHeight, paddingBottom: pxTransformNumber(80) }}
+    >
       {/* 顶部信号区颜色 */}
       <StatusBar
-        backgroundColor='#2660FF' // 背景色
+        backgroundColor={mergeTheme.colorBrand6} // 背景色
       />
       <View>
         <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} />

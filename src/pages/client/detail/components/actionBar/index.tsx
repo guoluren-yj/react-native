@@ -3,6 +3,7 @@ import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -54,6 +55,7 @@ type PageProps = {
 };
 
 const Page: React.FC<PageProps> = (props) => {
+  const insets = useSafeAreaInsets();
   const { fullDict, user } = useSelector((state: RootState) => {
     return {
       fullDict: state.dict.fullDict,
@@ -470,7 +472,7 @@ const Page: React.FC<PageProps> = (props) => {
         bottom: 0,
         backgroundColor: '#fff',
         zIndex: 999,
-        paddingBottom: pxTransformNumber(40)
+        paddingBottom: insets.bottom < pxTransformNumber(40) ? pxTransformNumber(40) : insets.bottom
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
@@ -561,7 +563,12 @@ const Page: React.FC<PageProps> = (props) => {
               <View className={`${styles['modal__list']} flex flex-col`}>
                 <View className='flex flex-row flex-wrap'>{Arr.map((item, index) => renderItem(item, index))}</View>
               </View>
-              <View className={`${styles['page__content__container']}`}>
+              <View
+                className={`${styles['page__content__container']}`}
+                style={{
+                  paddingBottom: insets.bottom
+                }}
+              >
                 <View
                   className={`${styles['page__content__container__item']} flex flex-col justify-center items-center`}
                   onClick={() => {}}

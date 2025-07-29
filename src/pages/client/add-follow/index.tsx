@@ -254,7 +254,7 @@ const Page: React.FC<PageProps> = () => {
             name: 'notifyUserList',
             title: '通知人员',
             'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+            'x-decorator-props': { required: false, help: '任务创建成功后将以系统消息通知用户' },
             isSystem: 1,
             'x-component': 'Select.Multi',
             'x-component-props': {

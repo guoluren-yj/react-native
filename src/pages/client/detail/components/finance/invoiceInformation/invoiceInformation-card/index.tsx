@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
-import { formatToMinute } from '@/utils/date-util';
+import { formatToDate, formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
@@ -26,7 +26,7 @@ export default (props: { schemaValue?: any; onClick: () => void }) => {
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>
             <Text className='text-content'>开票日期：</Text>
-            <Text className='text-content'>{schemaValue['invoice_date'] || '-'}</Text>
+            <Text className='text-content'>{formatToDate(schemaValue['invoice_date']) || '-'}</Text>
           </Text>
         </View>
         <View className='flex flex-row items-center'>

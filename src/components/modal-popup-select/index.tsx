@@ -2,6 +2,7 @@ import { Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -57,6 +58,7 @@ type Props = {
 
 const ModalPopup = (props: Props) => {
   const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '选择' } = props;
+  const insets = useSafeAreaInsets();
 
   const [selectData, setSelectData] = useState<listType[]>([]);
 
@@ -181,7 +183,12 @@ const ModalPopup = (props: Props) => {
               确认
             </View>
           </View>
-          <View className={`${styles['page__content__container']}`}>
+          <View
+            className={`${styles['page__content__container']}`}
+            style={{
+              paddingBottom: insets.bottom
+            }}
+          >
             <ScrollView className='page__content__container__scroll'>
               {list?.map((item: listType, idx: number) => {
                 return (

@@ -10,6 +10,7 @@ import { queryTenantCustomerContractPage } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
+import Empty from '@/components/empty';
 import SchemaView from '@/components/schema-view';
 
 import ContactCard from './contact-card';
@@ -97,6 +98,12 @@ const Component: React.FC<Props> = (props) => {
           </View>
         );
       })}
+
+      {list.length === 0 ? (
+        <View className='flex flex-col items-center justify-center'>
+          <Empty />
+        </View>
+      ) : null}
     </View>
   );
 };

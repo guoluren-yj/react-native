@@ -120,7 +120,7 @@ const Page: React.FC<PageProps> = () => {
           >
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
-          <View className={`${styles['page__header-title']}`}>{getSplitStr(detail?.companyName, 10)}</View>
+          <View className={`${styles['page__header-title']}`}>{getSplitStr(detail?.companyName, 12)}</View>
           <View className='flex flex-row'></View>
         </View>
 
@@ -215,15 +215,15 @@ const Page: React.FC<PageProps> = () => {
           {/* 资料详情 */}
           {activeIndex === '2' && detail?.id && <Materials moduleCode={1200000} detail={detail} />}
           {/* 任务记录 */}
-          {activeIndex === '3' && <MissionLog moduleCode={1200000} detailId={detail?.id} />}
+          {activeIndex === '3' && detail?.id && <MissionLog moduleCode={1200000} detailId={detail?.id} />}
           {/* 应用信息 */}
-          {activeIndex === '4' && <ApplicationMessage detail={detail} />}
+          {activeIndex === '4' && detail?.id && <ApplicationMessage detail={detail} />}
           {/* 联系人 */}
-          {activeIndex === '5' && <Contact moduleCode={1200000} detail={detail} />}
+          {activeIndex === '5' && detail?.id && <Contact moduleCode={1200000} detail={detail} />}
           {/* 财务 */}
-          {activeIndex === '6' && <Finance moduleCode={1200000} detail={detail} />}
+          {activeIndex === '6' && detail?.id && <Finance moduleCode={1200000} detail={detail} />}
           {/* 合同 */}
-          {activeIndex === '7' && <Contract moduleCode={1200000} detail={detail} />}
+          {activeIndex === '7' && detail?.id && <Contract moduleCode={1200000} detail={detail} />}
         </WingBlank>
       </ScrollView>
 
