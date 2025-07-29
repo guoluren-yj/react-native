@@ -98,8 +98,10 @@ const Component = () => {
       values['1207000'] = result;
       values['1201000'] = { companyName: result?.companyName };
       const newBaseInfo = formatValueToSchema(schemaConfig, values, fullDict);
+
       setBaseInfo({
-        ...newBaseInfo
+        ...newBaseInfo,
+        '1207000,contracting_party_id': newBaseInfo['1207000,contracting_party_id_value']
       });
     } catch (error) {
       console.info(error);

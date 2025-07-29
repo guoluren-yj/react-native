@@ -95,6 +95,7 @@ const Page: React.FC = () => {
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: true },
               'x-component': 'Select.Single',
+              isSystem: 1,
               'x-component-props': {
                 placeholder: '请选择',
                 selectMode: 'jump',
@@ -117,6 +118,7 @@ const Page: React.FC = () => {
               title: '归属人员',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
+              isSystem: 1,
               'x-decorator-props': { required: true },
               'x-component': 'Select.Single',
               'x-component-props': {
@@ -220,6 +222,7 @@ const Page: React.FC = () => {
             name: 'region',
             title: '所在地区',
             type: 'Array<string | number>',
+            isSystem: 1,
             'x-decorator': 'FormItem',
             'x-decorator-props': { required: true },
             'x-component': 'Select.Single',
@@ -248,6 +251,7 @@ const Page: React.FC = () => {
         newSchema.push({
           name: 'follow',
           title: '跟进任务',
+          isSystem: 1,
           type: 'void',
           'x-decorator': 'FormItem',
           'x-component': 'FormGrid',
@@ -270,6 +274,7 @@ const Page: React.FC = () => {
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: true },
+              isSystem: 1,
               'x-component': 'Select.Single',
               'x-component-props': {
                 placeholder: '请选择',
@@ -309,6 +314,7 @@ const Page: React.FC = () => {
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: false, help: '任务创建成功后将以系统消息通知用户' },
               'x-component': 'Select.Multi',
+              isSystem: 1,
               'x-component-props': {
                 placeholder: '请选择',
                 selectMode: 'jump',
@@ -360,7 +366,8 @@ const Page: React.FC = () => {
         'followTime',
         'taskFollowUserId',
         'notifyUserList',
-        'sysIdentityConfigIds'
+        'sysIdentityConfigIds',
+        'principalUserId'
       ];
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
       const params = {
