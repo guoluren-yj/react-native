@@ -1,7 +1,9 @@
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { pxTransform } from '@tarojs/taro';
+import Taro from '@tarojs/taro';
 import { useState } from 'react';
+
+import { pxTransformNumber } from '@/utils/tools';
 
 import FileList from '../file-list';
 import SelectPhotoModal from '../select-photo';
@@ -24,9 +26,12 @@ const Component = (props: ComponentProps) => {
     <>
       <View className='flex flex-col justify-end'>
         {!disabled && (
-          <Button style={{ width: Number(pxTransform(200)), marginLeft: 'auto' }} onPress={() => setShowModal(true)}>
+          <Button
+            style={{ width: pxTransformNumber(200), height: pxTransformNumber(60), marginLeft: 'auto' }}
+            onPress={() => setShowModal(true)}
+          >
             <View className=' flex flex-row  items-center'>
-              <Icon name='cloud-upload' style={{ marginRight: Number(pxTransform(10)) }} />
+              <Icon name='cloud-upload' style={{ marginRight: pxTransformNumber(10) }} />
               <Text className=' text-subtitle fs-24'>上传文件</Text>
             </View>
           </Button>
@@ -39,6 +44,7 @@ const Component = (props: ComponentProps) => {
           }}
         />
       </View>
+
       {showModal && (
         <SelectPhotoModal
           max={max || 1}

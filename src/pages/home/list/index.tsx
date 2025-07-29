@@ -218,7 +218,7 @@ const Home = () => {
           <View className={styles['page']}>
             <TabView />
             <CalendarView currentSelectAction={currentSelectDayAction} />
-            <View className={styles['page__list']}>
+            <View className={`${styles['page__list']}`}>
               <FlatList
                 data={homeData}
                 keyExtractor={(item) => item.id}

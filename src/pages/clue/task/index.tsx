@@ -60,7 +60,10 @@ const Page: React.FC = () => {
         title: '关联业务',
         url: '/tenantLeads/pageList',
         pageUrl: '/pages/common/select-personnel/index',
-        name: 'bizId'
+        name: 'bizId',
+        params: {
+          isTransformCustomer: 0
+        }
       }
     }
   };

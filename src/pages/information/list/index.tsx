@@ -32,7 +32,6 @@ const Information = () => {
 
   useEffect(() => {
     Taro.eventCenter.on('MessageEvent', (data) => {
-      console.log('收到事件:', data);
       handleRefresh();
     });
     return () => {
@@ -125,16 +124,16 @@ const Information = () => {
   const deleteMessage = async () => {
     try {
       Taro.showLoading({ title: '删除中...', mask: true });
-      const res = await delMsg(currentItem.current.id);
-      if (res?.result === 0) {
-        setTimeout(() => {
-          Taro.showToast({
-            icon: 'success',
-            title: '删除成功'
-          });
-        }, 500);
-        handleRefresh();
-      }
+      // const res = await delMsg(currentItem.current.id);
+      // if (res?.result === 0) {
+      //   setTimeout(() => {
+      //     Taro.showToast({
+      //       icon: 'success',
+      //       title: '删除成功'
+      //     });
+      //   }, 500);
+      Taro.eventCenter.trigger('MessageEvent', { data: 8 });
+      // }
     } catch (error) {
     } finally {
       Taro.hideLoading();
@@ -168,14 +167,14 @@ const Information = () => {
   };
 
   return (
-    <View className='page-container '>
+    <View className='page-container'>
       {/* <PlayerButton
         time={45}
         url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
       /> */}
       {/* <UploadButton isFile /> */}
       <TabView selectedAction={selectedAction} selectedCategoryId={selectedCategoryId} />
-      <View className='flex flex-col'>
+      <View className='flex flex-col flex-1'>
         <FlatList
           data={informationReload}
           keyExtractor={(item) => item.id}
@@ -193,7 +192,10 @@ const Information = () => {
           footerButtons={[
             {
               text: '取消',
-              onPress: () => {}
+              style: { color: '#999' },
+              onPress: () => {
+                setDeleteAlertVisible(false);
+              }
             },
             {
               text: '确定',

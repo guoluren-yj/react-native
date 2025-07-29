@@ -1,9 +1,10 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
 
+import { mergeTheme } from '@/theme';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
@@ -106,6 +107,17 @@ const Page: React.FC = () => {
     service: loadClueList
   });
 
+  /** 是否筛选 */
+  const isFilter = useMemo(() => {
+    return Object.keys(clueFilterParams)?.some((key) => {
+      if (key === 'extJson') {
+        return clueFilterParams[key] !== '[]';
+      } else {
+        return clueFilterParams[key] != null;
+      }
+    });
+  }, [clueFilterParams]);
+
   /** 下拉刷新 */
   const handleRefresh = async () => {
     setRefreshing(true);
@@ -149,8 +161,8 @@ const Page: React.FC = () => {
             Taro.navigateTo({ url: '/pages/clue/manage/list-filter/index' });
           }}
         >
-          <Text className='text-btn'>筛选</Text>
-          <Icon name='filter' />
+          <Text className={`text-btn ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
+          <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
         </View>
       </View>
 

@@ -33,10 +33,13 @@ type PageProps = {
   id: string; // 任务id
   bizType: string; // 1：线索；2：客户；
 };
+
 const Component = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
   const pageRouter = useRouter<PageProps>();
   const { bizType, id } = pageRouter.params;
+
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
   const [taskInfo, setTaskInfo] = useState<any>({ id, taskStatus: 0 });
   const [schemaValue, setSchemaValue] = useState<any>({});

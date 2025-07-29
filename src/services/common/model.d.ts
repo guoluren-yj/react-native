@@ -156,5 +156,11 @@ declare namespace API {
       /** 是否系统字段(基础字段) */
       isSystem?: number;
     };
+
+    type FileType = {
+      fileName: string;
+      fileUrl: string;
+      fileType?: string;
+    } & Recordable;
   }
 }

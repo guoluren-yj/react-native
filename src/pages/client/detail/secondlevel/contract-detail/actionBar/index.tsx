@@ -12,6 +12,8 @@ import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { terminateCustomerContract } from '@/services/client';
 
+import { handleDownload } from '@/components/upload/upload-button/down';
+
 import styles from './index.module.scss';
 
 const stylesSt = StyleSheet.create({
@@ -30,7 +32,9 @@ type Props = {
 
 export default (props: Props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
   const { detail, loadDetail, contactsId } = props;
+
   const [visible, setVisible] = useState(false);
 
   const footerButtons = [
@@ -66,7 +70,12 @@ export default (props: Props) => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View className='flex flex-col items-center' onClick={() => {}}>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            handleDownload(detail['1207000,attachments']);
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
           </View>

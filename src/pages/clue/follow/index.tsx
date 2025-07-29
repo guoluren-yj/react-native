@@ -103,7 +103,7 @@ const Page: React.FC = () => {
         {
           name: '1103000,follow_time',
           'x-component-props': {
-            minDateQuick: 'Today',
+            maxDateQuick: 'Today',
             precision: 'minute'
           }
         }

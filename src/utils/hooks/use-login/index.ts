@@ -147,7 +147,8 @@ const useLogin = (props?: LoginProps) => {
         const isHas = res.data.records.find((i: any) => i.appId === APP_ID);
         if (isHas) {
           Taro.showToast({
-            title: '登录失败，您暂无当前应用权限，请联系贵司管理员！'
+            title: '登录失败，您暂无当前应用权限，请联系贵司管理员！',
+            icon: 'none'
           });
           return;
         }
