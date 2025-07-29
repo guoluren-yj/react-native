@@ -118,7 +118,6 @@ const Component = () => {
       setSchema(newSchema);
       getDetail();
     } catch (error) {
-      console.log(error);
     } finally {
       Taro.hideLoading();
     }
