@@ -1,9 +1,10 @@
 import { Button, Icon, Modal } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import { pxTransform } from '@tarojs/taro';
+import Taro from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 
 import { mergeTheme } from '@/theme';
+import { getExtFromPathParam, goPreview, pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
@@ -39,6 +40,14 @@ const Component = (props: ComponentProps) => {
     onChange(newData);
   };
 
+  /** 预览 */
+  const handlePreview = (row: FileListType) => {
+    goPreview({
+      fileUrl: row.url,
+      fileName: row.name
+    });
+  };
+
   const footerButtons = [
     { text: '取消', onPress: () => setVisible(false) },
     {
@@ -58,17 +67,18 @@ const Component = (props: ComponentProps) => {
               key={idenx}
               style={{
                 marginLeft: 'auto',
-                marginTop: Number(pxTransform(24)),
-                borderRadius: Number(pxTransform(38)),
-                height: Number(pxTransform(50)),
+                marginTop: pxTransformNumber(24),
+                borderRadius: pxTransformNumber(38),
+                height: pxTransformNumber(50),
                 borderColor: ThemeColor
               }}
             >
-              <View className='flex flex-row items-center '>
+              <View className='flex flex-row items-center'>
                 <Text
                   className={`text-subtitle fs-24 ${!disabled && styles['component-title']}`}
                   numberOfLines={1}
                   style={{ color: ThemeColor }}
+                  onClick={() => handlePreview(item)}
                 >
                   {item.name || item.fileName}
                 </Text>

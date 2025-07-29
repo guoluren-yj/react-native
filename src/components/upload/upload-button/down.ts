@@ -1,3 +1,4 @@
+import Taro from '@tarojs/taro';
 import { Alert, Linking, Platform } from 'react-native';
 import RNFS from 'react-native-fs';
 import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
@@ -41,28 +42,37 @@ export const currentFileExists = async (filePath: string) => {
   // 3. 检查文件是否已存在
   const fileExists = await RNFS.exists(filePath);
   if (fileExists) {
-    console.log('文件已存在');
+    console.info('文件已存在');
     return true;
   }
   return false;
 };
 
-const downloadFile = async (url: string, filename: string) => {
+/** 下载文件 */
+const downloadFile = async (fileUrl: string, fileName = '') => {
   try {
+    console.info('开始下载文件 ====>', fileName);
+    const name = `${new Date().getTime()}-${fileName || ''}`;
+    const url = fileUrl || '';
+
     // 1. 检查权限
     const hasPermission = await checkDownloadPermission();
-    if (!hasPermission) throw new Error('Permission denied');
+    if (!hasPermission) {
+      return Promise.reject();
+    }
 
     // 2. 获取下载路径
     const downloadDir = Platform.select({
       ios: DownloadDirectoryPath,
       android: DownloadDirectoryPath
     });
-    const filePath = `${downloadDir}/${filename}`;
+
+    const filePath = `${downloadDir}/${name}`;
 
     // 3. 检查文件是否已存在
-    if (await currentFileExists(filePath)) {
-      console.log('文件已存在，直接返回路径');
+    const isSameName = await currentFileExists(filePath);
+    if (isSameName) {
+      console.info('文件已存在 ====>', name);
       return filePath;
     }
 
@@ -71,18 +81,15 @@ const downloadFile = async (url: string, filename: string) => {
       fromUrl: url,
       toFile: filePath,
       background: true,
-      discretionary: true, // iOS 后台下载
-      progress: (res: any) => {
-        const percent = ((res.bytesWritten / res.contentLength) * 100).toFixed(1);
-        console.log(`下载进度: ${percent}%`);
-      }
+      discretionary: true // iOS 后台下载
     };
 
     const download = RNFS.downloadFile(options);
     const { statusCode } = await download.promise;
 
     if (statusCode !== 200) {
-      throw new Error(`下载失败，状态码: ${statusCode}`);
+      console.info('下载失败, 错误码 ====>', statusCode);
+      return Promise.reject(statusCode);
     }
 
     const documentDir = Platform.select({
@@ -90,26 +97,29 @@ const downloadFile = async (url: string, filename: string) => {
       android: DocumentDirectoryPath
     });
 
-    const targetPath = `${documentDir}/${filename}`;
+    const targetPath = `${documentDir}/${name}`;
 
     // 复制文件到app沙盒用于打开文档
     await RNFS.copyFile(filePath, targetPath);
 
-    console.log('文件复制完成');
+    console.info('文件下载完成 ====>', fileName);
 
     return filePath;
   } catch (err) {
-    console.error('下载出错:', err);
-    throw err;
+    console.info('文件下载错误 ====>', err);
+    return Promise.reject(err);
   }
 };
 
-export const handleDownload = async (url: string, fileName: string) => {
+/** 处理下载 */
+export const handleDownload = async (fileList: API.Common.FileType[]) => {
   try {
-    const fileUrl = url;
-    const savedPath = await downloadFile(fileUrl, fileName);
-    console.log('下载完成', `文件已保存到: ${savedPath}`, [{ text: '确定' }]);
+    await Promise.all([...fileList?.map((item) => downloadFile(item.fileUrl, item.fileName))]);
+    Taro.showToast({
+      title: '下载完成',
+      icon: 'none'
+    });
   } catch (err: any) {
-    console.log('下载失败', err.message);
+    console.info('下载失败', err);
   }
 };

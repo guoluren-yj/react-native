@@ -12,6 +12,8 @@ import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { delTenantCustomerInvoice } from '@/services/client';
 
+import { handleDownload } from '@/components/upload/upload-button/down';
+
 import styles from './index.module.scss';
 
 const stylesSt = StyleSheet.create({
@@ -75,7 +77,12 @@ export default (props: Props) => {
             查看发票
           </Text>
         </View>
-        <View className='flex flex-col items-center' onClick={() => {}}>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            handleDownload(detail['1206000,attachment_list']);
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
