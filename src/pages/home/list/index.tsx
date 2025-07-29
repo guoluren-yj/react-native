@@ -125,18 +125,26 @@ const Home = () => {
     try {
       await getStorage(StorageKeys.AppFirst);
       try {
-        await getStorage(StorageKeys.TenantId);
-        handleRefresh(false);
-      } catch {
-        if (loginShowRef.current) {
+        const res = await getStorage(StorageKeys.TenantId);
+        if (!res) {
+          showLoginAlert();
           return;
         }
-        loginShowRef.current = true;
-        setLoginVisible(true);
+        handleRefresh(false);
+      } catch {
+        showLoginAlert();
       }
     } catch {
       setVisibleAgreement(true);
     }
+  };
+
+  const showLoginAlert = () => {
+    if (loginShowRef.current) {
+      return;
+    }
+    loginShowRef.current = true;
+    setLoginVisible(true);
   };
 
   const redirectToLogin = () => {
