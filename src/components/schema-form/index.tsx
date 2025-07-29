@@ -2,6 +2,7 @@ import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { mergeTheme } from '@/theme';
 import {
@@ -33,6 +34,8 @@ type ComponentProps = {
 };
 
 const Component = forwardRef((props: ComponentProps, refs: any) => {
+  const insets = useSafeAreaInsets();
+
   const { defaultValue, hideBlock = false, schema, onChange, onValuesChange } = props;
 
   const [form] = Form.useForm();
@@ -387,7 +390,12 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
         </Form>
       </ScrollView>
 
-      <View className={`${styles['component__action']} line-top`}>
+      <View
+        className={`${styles['component__action']} line-top`}
+        style={{
+          paddingBottom: insets.bottom
+        }}
+      >
         <Button
           className='flex-1'
           style={{ borderRadius: 999 }}

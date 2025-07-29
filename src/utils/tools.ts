@@ -27,7 +27,7 @@ export const mappingFilterMulti = (
   }
   const valueList = typeof keyValue === 'string' ? keyValue?.split(string || ',') : [];
   const obj = valueList
-    ?.map((val) => list?.find((item: any) => item[keyName ? keyName : 'dataKey'] === val))
+    ?.map((val) => list?.find((item: any) => item[keyName ? keyName : 'dataKey'] == val))
     ?.filter((item) => item);
   return obj?.map((item) => item?.[valueName ? valueName : 'dataValue'])?.join(string || ',');
 };

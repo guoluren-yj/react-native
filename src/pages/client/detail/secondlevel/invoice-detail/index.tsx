@@ -85,9 +85,9 @@ const Component = () => {
         },
         fullDict
       );
-
       setBaseInfo({
-        ...newValue
+        ...newValue,
+        '1206000,handled_by_id': newValue['1206000,handled_by_id_value']
       });
     } catch (error) {
       console.info(error);

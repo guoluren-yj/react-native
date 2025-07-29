@@ -1,6 +1,6 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
+import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
@@ -10,6 +10,7 @@ import { queryTenantCustomerInvoiceByTenantCustomerId } from '@/services/client'
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
+import Empty from '@/components/empty';
 import SchemaView from '@/components/schema-view';
 
 import InvoiceInformationCard from './invoiceInformation-card';
@@ -70,19 +71,23 @@ const Component: React.FC<Props> = (props) => {
     } catch (error) {}
   };
 
+  useDidHide(() => {
+    setList([]);
+  });
+
   return (
     <View className={`${styles['page']}`}>
-      {schema.map?.((schemaItem: any, idx: number) => {
+      {schema.map?.((schemaItem: any) => {
         return (
-          <View key={idx}>
+          <View key={schemaItem.title}>
             <CardTitle text={schemaItem.title} noPt />
-            {list.map((item: any, key: any) => {
+            {[...list]?.map((item: any) => {
               const formatValue: any = {};
               Object.keys(item).forEach((keys: string) => {
                 formatValue[camelToSnake(keys)] = item[keys];
               });
               return (
-                <View key={key} className='mb-10'>
+                <View key={item.id} className='mb-10'>
                   <InvoiceInformationCard
                     schemaValue={formatValue}
                     onClick={() => {
@@ -97,6 +102,11 @@ const Component: React.FC<Props> = (props) => {
           </View>
         );
       })}
+      {list.length === 0 ? (
+        <View className='flex flex-col items-center justify-center'>
+          <Empty />
+        </View>
+      ) : null}
     </View>
   );
 };

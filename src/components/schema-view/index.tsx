@@ -5,8 +5,8 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { formatToMinute } from '@/utils/date-util';
-import { getTextByDict } from '@/utils/tools';
+import { DATE_FORMAT, DATE_TIME_FORMAT, DATE_TIME_MINUTE_FORMAT, formatToMinute } from '@/utils/date-util';
+import { getTextByDict, mappingFilterMulti } from '@/utils/tools';
 
 import Attachments from '@/components/attachments';
 import StarRating from '@/components/star-rating';
@@ -31,14 +31,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       const isMulti = schemaRow['x-component']?.includes('Multi');
       if (isMulti) {
         formComponent =
-          `${schemaValue[schemaRow.name]}`?.split(',')?.map((item: any, index) => {
-            return `${getTextByDict(fullDict[schemaRow['x-component-props']?.metaValue], `${item}`)}${index > 1 ? ',' : ''}`;
-          }) ?? '-';
+          mappingFilterMulti(fullDict[schemaRow['x-component-props']?.metaValue], `${schemaValue[schemaRow.name]}`) ||
+          '-';
       } else {
-        formComponent = getTextByDict(
-          fullDict[schemaRow['x-component-props']?.metaValue],
-          `${schemaValue[schemaRow.name]}`
-        );
+        formComponent =
+          getTextByDict(fullDict[schemaRow['x-component-props']?.metaValue], `${schemaValue[schemaRow.name]}`) || '-';
       }
     }
 
@@ -55,11 +52,29 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     if (schemaRow['x-component']?.includes('Input') && !formComponent) {
-      formComponent = schemaValue[schemaRow.name] ?? '-';
+      formComponent =
+        typeof schemaValue[schemaRow.name] === 'string'
+          ? schemaValue[schemaRow.name].trim()
+          : schemaValue[schemaRow.name] || '-';
     }
 
     if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {
-      formComponent = schemaValue[schemaRow.name] ? formatToMinute(schemaValue[schemaRow.name]) : '-';
+      const COMPONENT_TO_PRECISION: any = {
+        'DatePicker.Time': 'minute'
+      };
+
+      const FORMAT_MAP: any = {
+        day: DATE_FORMAT,
+        minute: DATE_TIME_MINUTE_FORMAT,
+        second: DATE_TIME_FORMAT
+      };
+
+      const precision =
+        schemaRow['x-component-props']?.precision || COMPONENT_TO_PRECISION[schemaRow['x-component']] || 'day';
+
+      formComponent = schemaValue[schemaRow.name]
+        ? formatToMinute(schemaValue[schemaRow.name], FORMAT_MAP[precision])
+        : '-';
     }
 
     if (schemaRow['x-component-props']?.metaType === 'star') {
