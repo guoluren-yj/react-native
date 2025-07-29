@@ -1,6 +1,6 @@
 import { WebView } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import { useState } from 'react';
 
 type PageProps = {
   url: string;
@@ -13,14 +13,17 @@ const Page = () => {
 
   const [webUrl, setUrl] = useState<any>();
 
-  useEffect(() => {
-    if (url) {
+  useLoad(() => {
+    if (title) {
       Taro.setNavigationBarTitle({
         title: title
       });
+    }
+    if (url) {
+      console.info('预览地址 ====>', decodeURIComponent(url));
       setUrl(url);
     }
-  }, []);
+  });
 
   const onMessage = () => {};
 

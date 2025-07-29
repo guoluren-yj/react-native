@@ -122,3 +122,29 @@ export const getSplitStr = (str: string | undefined, length: number) => {
   }
   return '-';
 };
+
+/** 预览 */
+export const goPreview = (file: API.Common.FileType) => {
+  const fileType = getExtFromPathParam(file.fileUrl);
+  if (['pdf'].includes(fileType)) {
+    const url = encodeURIComponent(
+      `https://preuploadv2.viphrm.com/filemanager/viewer.html?file=${encodeURIComponent(file.fileUrl)}`
+    );
+    Taro.navigateTo({
+      url: `/pages/common/webview/index?url=${url}`
+    });
+  }
+  if (['jpg', 'jpeg', 'png'].includes(fileType)) {
+    Taro.navigateTo({
+      url: `/pages/common/webview/index?url=${file.fileUrl}`
+    });
+  }
+  if (['doc', 'docx'].includes(fileType)) {
+    const url = encodeURIComponent(
+      `https://view.officeapps.live.com/op/embed.aspx?src=${file.fileUrl + '&onlyPreview=1'}}`
+    );
+    Taro.navigateTo({
+      url: `/pages/common/webview/index?url=${url}`
+    });
+  }
+};

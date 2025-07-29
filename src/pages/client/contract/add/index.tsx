@@ -8,6 +8,7 @@ import type { RootState } from '@/store';
 import { isStartTimeLimitEndTime } from '@/utils/date-util';
 import {
   blockToSchema,
+  extJsonToObject,
   formatSchemaToValue,
   formatValueToSchema,
   getApiFieldByBlockCode,
@@ -46,10 +47,12 @@ const Page: React.FC = () => {
 
   const mergeSchemaConfig: any = [
     {
+      name: '1207000',
       blockCode: 1207000,
       editFeild: [
         {
           name: '1207000,contracting_party_id',
+          isSystem: 1,
           'x-component-props': {
             metaType: 'url',
             metaValue: '/companyOrg/queryPage/relevanceCompany',
@@ -77,6 +80,7 @@ const Page: React.FC = () => {
       pushFeild: [
         {
           name: '1207000,attachments',
+          isSystem: 1,
           title: '合同附件',
           'x-decorator': 'FormItem',
           'x-decorator-props': { required: true },
@@ -113,11 +117,13 @@ const Page: React.FC = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryCustomerContractDetail({ id: contactsId });
       const result: any = res?.data ?? {};
-      const values: any = {};
-      CREATE_BLOCK.split(',').forEach((item) => {
-        values[item] = result ?? {};
-      });
-      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1207000': { ...result, ...extJsonToObject(result?.extJson) }
+        },
+        fullDict
+      );
       setFormValue({
         '1201000,company_name': result?.companyName,
         ...newValue,

@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store';
 import {
   blockToSchema,
+  extJsonToObject,
   formatSchemaToValue,
   formatValueToSchema,
   getApiFieldByBlockCode,
@@ -97,11 +98,13 @@ const Page: React.FC = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await getTenantCustomerInvoiceDetail({ id: invoiceId ?? '' });
       const result: any = res?.data ?? {};
-      const values: any = {};
-      CREATE_BLOCK.split(',').forEach((item) => {
-        values[item] = result ?? {};
-      });
-      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1206000': { ...result, ...extJsonToObject(result?.extJson) }
+        },
+        fullDict
+      );
       setFormValue({
         ...newValue,
         '1206000,handled_by_id': [{ dataKey: result?.handledById, dataValue: result?.handledByIdValue }],
@@ -141,6 +144,7 @@ const Page: React.FC = () => {
   const handleSubmit = async (result: any) => {
     try {
       const { invoice } = formatSchemaToValue(schema, result, FIXED_FIELD);
+
       const params: any = {
         id: invoiceId ?? null,
         tenantCustomerId: tenantCustomerId,

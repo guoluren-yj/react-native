@@ -1,13 +1,46 @@
+import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
+
+import { mergeTheme } from '@/theme/index';
+import { getExtFromPathParam, goPreview } from '@/utils/tools';
+
+import styles from './index.module.scss';
 
 export default (props: { data: any }) => {
+  const getFileIcon = (fileType: string) => {
+    const fileIcon: any = {
+      jpg: 'file-image',
+      jpeg: 'file-image',
+      png: 'file-image',
+      pdf: 'file-pdf',
+      doc: 'file-word'
+    };
+    return fileIcon[fileType] ?? 'file';
+  };
+
   return (
-    <View>
+    <View className={`${styles['component']}`}>
       {props.data?.map((item: any) => {
         return (
-          <Text key={item.fileName} className='text-tip text-link'>
-            {item?.fileName?.length > 20 ? item?.fileName?.substring(0, 20) + '...' : item?.fileName}
-          </Text>
+          <View
+            className={`${styles['component__file-item']} mb-20 flex flex-row items-center border-outline rounded`}
+            style={{ borderColor: mergeTheme.colorBrand6 }}
+            key={item.fileName}
+            onClick={() => {
+              goPreview(item);
+            }}
+          >
+            <Icon
+              className='mr-10'
+              name={getFileIcon(getExtFromPathParam(item.fileUrl))}
+              size='xs'
+              color={mergeTheme.colorBrand6}
+            />
+            <Text className='text-tip text-link' numberOfLines={1}>
+              {item?.fileName}
+            </Text>
+          </View>
         );
       })}
     </View>

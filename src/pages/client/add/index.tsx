@@ -251,9 +251,9 @@ const Page: React.FC = () => {
 
       if (!leadsId && !clientId) {
         newSchema.push({
-          name: '1202000',
+          name: '1209000',
           title: '跟进任务',
-          blockCode: 1202000,
+          blockCode: 1209000,
           isSystem: 1,
           type: 'void',
           'x-decorator': 'FormItem',
@@ -437,7 +437,7 @@ const Page: React.FC = () => {
           name: result['1203000,name'],
           phone: result['1203000,phone'],
           email: result['1203000,email'],
-          roleType: result['1203000,role_type'][0]?.dataKey,
+          roleType: result['1203000,role_type'] && result['1203000,role_type'][0]?.dataKey,
           extJson: extJson.addCustomerContactVo?.extJson
         }
       };
