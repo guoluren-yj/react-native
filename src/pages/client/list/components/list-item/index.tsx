@@ -152,7 +152,7 @@ export default (props: { search?: Boolean; row?: any }) => {
         baseInfo={{
           phone: row.phone,
           id: row.id,
-          bizType: '1'
+          bizType: '2'
         }}
         onCancel={() => setCallPhoneVisible(false)}
       />

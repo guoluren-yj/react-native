@@ -3,7 +3,7 @@ import Taro, { pxTransform } from '@tarojs/taro';
 import { useSelector } from 'react-redux';
 
 import { RootState } from '@/store';
-import { formatToDateTime } from '@/utils/date-util';
+import { DATE_TIME_MINUTE_FORMAT, formatToDateTime } from '@/utils/date-util';
 import { getTextByDict } from '@/utils/tools';
 
 import styles from './index.module.scss';
@@ -33,14 +33,14 @@ const Component: React.FC<ComponentProps> = (props) => {
       }}
     >
       <View className={styles['home-item__top']}>
-        <Text className='text-title'>{formatToDateTime(row?.followTime)}</Text>
+        <Text className='text-title'>{formatToDateTime(row?.followTime, DATE_TIME_MINUTE_FORMAT)}</Text>
         <View className={styles['home-item__top-right']}>
           <View
             className={`${styles['home-item__top-right-doc']}`}
             style={{ backgroundColor: MapStatus[row?.taskStatus || 0] }}
           />
           <Text
-            className='text-subtitle'
+            className='text-content'
             style={{
               color: MapStatus[row?.taskStatus || 0],
               marginLeft: Number(pxTransform(8))
@@ -51,11 +51,11 @@ const Component: React.FC<ComponentProps> = (props) => {
         </View>
       </View>
       <View className='flex flex-row items-center  justify-between ps-8'>
-        <Text className='text-subtitle' style={{ width: '74%' }} numberOfLines={1}>
+        <Text className='text-content' style={{ width: '74%' }} numberOfLines={1}>
           {row?.companyName || '-'}
         </Text>
         <Text
-          className='text-subtitle'
+          className='text-content'
           style={{
             width: '25%',
             textAlign: 'right'
@@ -65,7 +65,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           {row?.followUpName || '-'}
         </Text>
       </View>
-      <Text className='text-title' numberOfLines={1}>
+      <Text className='text-subtitle' numberOfLines={1}>
         {row?.taskContent || '-'}
       </Text>
     </View>
