@@ -202,9 +202,7 @@ const Page: React.FC = () => {
                   title: '选择客户',
                   url: '/tenantCustomer/queryTenantCustomerPage',
                   pageUrl: '/pages/common/select-personnel/index',
-                  name: '1202000,related_customer_id',
-                  customHost: 'Local',
-                  customService: 'Crm'
+                  name: '1202000,related_customer_id'
                 }
               };
             }

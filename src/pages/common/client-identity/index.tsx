@@ -86,10 +86,7 @@ const Page: React.FC = () => {
       });
       const res = await post<API.Common.QueryTenantFieldsByBlockRes>(
         '/sysIdentityConfig/queryAllEnableSysIdentityConfig',
-        { ...selectPageData?.params, keyWord },
-        {
-          customHost: 'Local'
-        }
+        { ...selectPageData?.params, keyWord }
       );
       setList(renameKeys(res?.data?.records) || []);
       Taro.hideLoading();

@@ -120,9 +120,7 @@ const Page: React.FC<PageProps> = () => {
               title: '选择客户',
               url: '/tenantCustomer/queryTenantCustomerPage',
               pageUrl: '/pages/common/select-personnel/index',
-              name: 'sysIdentityConfigIds',
-              customHost: 'Local',
-              customService: 'Crm'
+              name: 'sysIdentityConfigIds'
             }
           },
           'x-validator': [],
