@@ -25,7 +25,6 @@ const Page: React.FC = () => {
 
   useDidShow(() => {
     const newValue: any = getData('clientFilter');
-    console.log('newValue===>', newValue);
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));
       currentFilter.current = copy;
@@ -136,7 +135,7 @@ const Page: React.FC = () => {
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
       <View className={styles['page__header']}>
         <View
-          className='h-full flex flex-row items-center'
+          className='page-header-side'
           onClick={() => {
             Taro.navigateTo({
               url: `/pages/client/search/index?pageCount=1`
@@ -157,7 +156,6 @@ const Page: React.FC = () => {
           <Icon name='filter' />
         </View>
       </View>
-
       <View className={styles['page__total']}>
         <View className='flex flex-row text-btn'>共{clientPagination.total ?? 0}条</View>
         <View

@@ -1,11 +1,11 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import { title } from 'process';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
+import { getDateTiem } from '@/utils/date-util';
 import { blockToSchema, formatSchemaToValue, mergeSchema } from '@/utils/schema';
 import { getTextByDict } from '@/utils/tools';
 
@@ -19,7 +19,13 @@ import styles from './index.module.scss';
 /** 创建区块 */
 const CREATE_BLOCK = '1101000,1102000,1104000';
 /** 固定字段 */
-const FIXED_FIELD = ['1101000,companyName', '1101000,status', '1104000,isCreateLastFollow', '1104000,notifyPersons'];
+const FIXED_FIELD = [
+  '1101000,companyName',
+  '1101000,status',
+  '1104000,isCreateLastFollow',
+  '1104000,notifyPersons',
+  '1104000,followUp'
+];
 
 type PageProps = {
   clientId?: string;
@@ -28,6 +34,7 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
+  const user = useSelector((state: RootState) => state.user);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
@@ -119,10 +126,15 @@ const Page: React.FC = () => {
             minDateQuick: 'Today',
             precision: 'minute'
           }
-        },
+        }
+      ],
+      pushFeild: [
         {
-          name: '1104000,follow_up',
+          name: '1104000,followUp',
+          title: '跟进人员',
+          'x-decorator': 'FormItem',
           'x-decorator-props': { required: true },
+          'x-component': 'Select.Single',
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenant/getTenantEmployee',
@@ -132,12 +144,24 @@ const Page: React.FC = () => {
               title: '选择跟进人员',
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
-              name: '1104000,follow_up'
+              name: '1104000,followUp'
+            }
+          },
+          'x-reactions': {
+            dependencies: {
+              property: 'value',
+              source: '1104000,isCreateLastFollow',
+              name: 'value'
+            },
+            fulfill: {
+              state: {
+                visible: (depValue: any) => {
+                  return depValue === true;
+                }
+              }
             }
           }
-        }
-      ],
-      pushFeild: [
+        },
         {
           name: '1104000,notifyPersons',
           title: '通知人员',
@@ -179,6 +203,8 @@ const Page: React.FC = () => {
 
   useLoad(() => {
     setDefaultValue({
+      '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
+      '1104000,follow_time': getDateTiem(),
       '1101000,companyName': clientId ? [{ dataKey: clientId, dataValue: clientName }] : [],
       '1101000,status': clientStatus
         ? [{ dataKey: clientStatus, dataValue: getTextByDict(fullDict['crm.leads.status'], `${clientStatus}`) }]
@@ -255,7 +281,9 @@ const Page: React.FC = () => {
         }
       };
       if (formatValues.followTaskInfo['isCreateLastFollow'] !== 1) {
-        params.followTaskInfo = null;
+        params.followTaskInfo = {
+          isCreateLastFollow: 0
+        };
       }
       await addFollowUpRecord(params);
       Taro.showToast({

@@ -41,11 +41,11 @@ export default (props: { search?: Boolean; row?: any }) => {
           </View>
         </View>
         <View className='flex flex-row justify-between mb-10'>
-          <View className='flex flex-row justify-between mb-10'>
+          <View className='flex flex-row justify-between'>
             <Text>最后跟进：</Text>
             <Text>{formatToMinute(row?.lastFollowTime) || '-'}</Text>
           </View>
-          <View className='mb-10'>
+          <View>
             <Text>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</Text>
           </View>
         </View>

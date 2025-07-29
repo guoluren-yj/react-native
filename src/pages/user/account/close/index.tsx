@@ -41,7 +41,6 @@ const LogoffAccount = () => {
         if (res.confirm) {
           reset();
         } else if (res.cancel) {
-          console.log('用户点击取消');
         }
       }
     });

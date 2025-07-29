@@ -12,7 +12,8 @@ import {
   filterEmptyBlock,
   formatSchemaToValue,
   formatValueToSchema,
-  getApiFieldByBlockCode
+  getApiFieldByBlockCode,
+  mergeSchema
 } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
@@ -34,7 +35,7 @@ const CREATE_BLOCK = '1101000,1102000,1104000';
 /** 编辑区块 */
 const EDIT_BLOCK = '1101000,1102000';
 /** 固定字段 */
-const FIXED_FIELD = ['1104000,isCreateLastFollow', '1104000,notifyPersons'];
+const FIXED_FIELD = ['1104000,isCreateLastFollow', '1104000,notifyPersons', '1104000,followUp'];
 
 const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
@@ -45,6 +46,120 @@ const Page: React.FC = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<any>({});
   const [visible, setVisible] = useState<any>(null);
+
+  const fixedSchema: API.Common.SchemaConfig[] = [];
+
+  const mergeSchemaConfig: any = [
+    {
+      blockCode: 1101000,
+      editFeild: [
+        {
+          name: '1101000,company_name',
+          'x-component-props': { leadsId: detailId }
+        }
+      ]
+    },
+    {
+      blockCode: 1104000,
+      filterFeild: ['1104000,task_status'],
+      editFeild: [
+        {
+          name: '1104000,task_content',
+          title: '',
+          'x-component-props': {
+            title: '',
+            placeholder: '跟进任务内容'
+          }
+        },
+        {
+          name: '1104000,follow_time',
+          'x-component-props': {
+            minDateQuick: 'Today',
+            precision: 'minute'
+          }
+        }
+      ],
+      unshiftFeild: [
+        {
+          name: '1104000,isCreateLastFollow',
+          title: '创建下次跟进任务',
+          type: 'string',
+          'x-decorator': 'FormItem',
+          'x-component': 'Switch'
+        }
+      ],
+      pushFeild: [
+        {
+          name: '1104000,followUp',
+          title: '跟进人员',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { required: true },
+          'x-component': 'Select.Single',
+          'x-component-props': {
+            metaType: 'url',
+            metaValue: '/tenant/getTenantEmployee',
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择跟进人员',
+              url: '/tenant/getTenantEmployee',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: '1104000,followUp'
+            }
+          },
+          'x-reactions': {
+            dependencies: {
+              property: 'value',
+              source: '1104000,isCreateLastFollow',
+              name: 'value'
+            },
+            fulfill: {
+              state: {
+                visible: (depValue: any) => {
+                  return depValue === true;
+                }
+              }
+            }
+          }
+        },
+        {
+          name: '1104000,notifyPersons',
+          title: '通知人员',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
+          'x-component': 'Select.Multi',
+          'x-component-props': {
+            metaType: 'url',
+            metaValue: '/tenant/getTenantEmployee',
+            labelKey: 'notifyPersonName',
+            valueKey: 'notifyPersonId',
+            placeholder: '请选择',
+            selectMode: 'jump',
+            selectConfig: {
+              title: '选择通知人员',
+              url: '/tenant/getTenantEmployee',
+              pageUrl: '/pages/common/select-personnel/index',
+              name: '1104000,notifyPersons'
+            }
+          },
+          'x-reactions': {
+            dependencies: {
+              property: 'value',
+              source: '1104000,isCreateLastFollow',
+              name: 'value'
+            },
+            fulfill: {
+              state: {
+                visible: (depValue: any) => {
+                  return depValue === true;
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ];
 
   useLoad(() => {
     getSchemaConfig();
@@ -89,119 +204,30 @@ const Page: React.FC = () => {
         isEnable: 1
       });
 
-      const sourceSchema: API.Common.SchemaConfig[] = [...filterEmptyBlock(blockToSchema(res.data.records, 'form'))];
-
       const newSchema: API.Common.SchemaConfig[] =
-        sourceSchema
-          .filter((item) => item.name !== 1104000)
-          ?.map((item) => {
-            const schemaItem = { ...item };
-            if (item.name === '1104000,follow_content') {
-              schemaItem.title = '';
-              schemaItem['x-component-props']!.reqParams = {
-                leadsId: detailId
-              };
-            }
-            return schemaItem;
-          }) ?? [];
-
-      if (!detailId) {
-        const taskSchema =
-          sourceSchema
-            .find((item) => item.name === 1104000)
-            ?.properties?.filter((item) => item.blockCode === 1104000 && item.name !== '1104000,task_status')
-            ?.map((item) => {
-              const schemaItem = { ...item };
-              if (item.name === '1104000,follow_content') {
-                schemaItem.title = '';
-                schemaItem['x-component-props']!.placeholder = '跟进任务内容';
-              }
-              if (item.name === '1104000,follow_up') {
-                schemaItem['x-component-props']!.selectMode = 'jump';
-                schemaItem['x-component-props']!.selectConfig = {
-                  title: '选择跟进人员',
-                  url: '/tenant/getTenantEmployee',
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: '1104000,follow_up'
-                };
-              }
-              schemaItem['x-reactions'] = {
-                dependencies: {
-                  property: 'value',
-                  source: '1104000,isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              };
-              return schemaItem;
-            }) ?? [];
-
-        newSchema.push({
-          name: 1104000,
-          title: '跟进任务',
-          'x-decorator': 'FormItem',
-          'x-component': 'FormGrid',
-          properties: [
-            {
-              name: '1104000,isCreateLastFollow',
-              title: '创建下次跟进任务',
-              'x-decorator': 'FormItem',
-              'x-component': 'Switch'
-            },
-            ...taskSchema,
-            {
-              name: '1104000,notifyPersons',
-              title: '通知人员',
-              'x-decorator': 'FormItem',
-              'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
-              'x-component': 'Select.Multi',
-              'x-component-props': {
-                metaType: 'url',
-                metaValue: '/tenant/getTenantEmployee',
-                placeholder: '请选择',
-                selectMode: 'jump',
-                selectConfig: {
-                  title: '选择',
-                  url: '/tenant/getTenantEmployee',
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: '1104000,notifyPersons'
-                },
-                labelKey: 'notifyPersonName',
-                valueKey: 'notifyPersonId'
-              },
-              'x-reactions': {
-                dependencies: {
-                  property: 'value',
-                  source: '1104000,isCreateLastFollow',
-                  name: 'value'
-                },
-                fulfill: {
-                  state: {
-                    visible: (depValue: any) => {
-                      return depValue === true;
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        });
-      }
+        mergeSchema(filterEmptyBlock(blockToSchema(res.data.records, 'form')), mergeSchemaConfig) ?? [];
 
       newSchema?.forEach((item) => {
-        item.properties?.forEach((sub) => {
-          if (detailId && sub.name === '1101000,company_name' && sub['x-component-props']) {
-            sub['x-component-props'].reqParams = {
-              leadsId: detailId
-            };
-          }
-        });
+        if (item.name === 1104000) {
+          item?.properties?.forEach((sub) => {
+            if (sub.name !== '1104000,isCreateLastFollow') {
+              sub['x-reactions'] = {
+                dependencies: {
+                  property: 'value',
+                  source: '1104000,isCreateLastFollow',
+                  name: 'value'
+                },
+                fulfill: {
+                  state: {
+                    visible: (depValue: any) => {
+                      return depValue === true;
+                    }
+                  }
+                }
+              };
+            }
+          });
+        }
       });
 
       setSchema(newSchema);

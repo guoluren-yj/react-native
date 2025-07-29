@@ -11,20 +11,26 @@ import {
   filterEmptyBlock,
   formatSchemaToValue,
   formatValueToSchema,
-  getFieldSchemaMap
+  getApiFieldByBlockCode
 } from '@/utils/schema';
 
 import { editTenantCustomer, queryTenantCustomerDetail, saveOrUpdate } from '@/services/client';
-import { convertCustomer } from '@/services/clue';
+import { convertCustomer, queryDetail } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import SchemaForm from '@/components/schema-form';
 
 import styles from './index.module.scss';
 
+/** 编辑区块 */
+const CLUE_EDIT_BLOCK = '1101000,1102000';
+
 type PageProps = {
+  /** 线索id 转客户时 回显部分表单值 */
   leadsId?: string;
+  /** 被转客户租户id 转客户时回显表单配置 */
   fromTenantId?: string;
+  /** 客户id 客户编辑回显 */
   clientId: string;
 };
 
@@ -39,16 +45,30 @@ const Page: React.FC = () => {
 
   useLoad(() => {
     getSchemaConfig();
+    if (leadsId) {
+      Taro.setNavigationBarTitle({
+        title: '转为客户'
+      });
+    }
+    if (clientId) {
+      Taro.setNavigationBarTitle({
+        title: '编辑客户'
+      });
+    }
   });
 
   useEffect(() => {
-    if ((clientId || leadsId) && schema && fullDict) {
-      Taro.setNavigationBarTitle({
-        title: leadsId ? '转为客户' : '编辑客户'
-      });
+    if (clientId && schema && fullDict) {
       loadDetail(schema);
     }
   }, [schema, clientId, fullDict]);
+
+  useEffect(() => {
+    if (leadsId && schema && fullDict) {
+      loadClueDetail(schema);
+    }
+  }, [schema, leadsId, fullDict]);
+
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
@@ -339,7 +359,8 @@ const Page: React.FC = () => {
         'taskContent',
         'followTime',
         'taskFollowUserId',
-        'notifyUserList'
+        'notifyUserList',
+        'sysIdentityConfigIds'
       ];
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
       const params = {
@@ -452,7 +473,7 @@ const Page: React.FC = () => {
     }
   };
 
-  /** 加载详情 */
+  /** 加载客户详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
@@ -509,6 +530,25 @@ const Page: React.FC = () => {
       };
       detailRef.current = values;
       setFormValue(values);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
+
+  /** 加载线索详情 */
+  const loadClueDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
+    try {
+      Taro.showLoading({ title: '加载中...', mask: true });
+      const res = await queryDetail({ id: leadsId });
+      const result: any = res?.data?.extra ?? {};
+      const values: any = {};
+      CLUE_EDIT_BLOCK.split(',').forEach((item) => {
+        values[item] = result[getApiFieldByBlockCode(item)] ?? {};
+      });
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      setFormValue(newValue);
     } catch (error) {
       console.info(error);
     } finally {

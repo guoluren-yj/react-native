@@ -10,6 +10,7 @@ import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { blockToSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -35,6 +36,7 @@ type PageProps = {
 };
 
 const Page: React.FC<PageProps> = () => {
+  const { statusBarHeight } = useWindowInfo();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { id, clientDetail } = pageRouter.params;
@@ -74,7 +76,7 @@ const Page: React.FC<PageProps> = () => {
   };
 
   return (
-    <View className={`${styles['page']} page-container`}>
+    <View className={`${styles['page']} page-container`} style={{ paddingTop: statusBarHeight }}>
       {/* 顶部信号区颜色 */}
       <StatusBar
         backgroundColor='#2660FF' // 背景色
@@ -115,7 +117,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               邮箱
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.email}</Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.email || '-'}</Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>
