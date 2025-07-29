@@ -1,9 +1,11 @@
-import { Steps, WingBlank } from '@ant-design/react-native';
+import { Steps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
-import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { blockToSchema } from '@/utils/schema';
+import type { RootState } from '@/store';
+import { blockToSchema, extJsonToObject, formatValueToSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantCustomerContactFollowsPage, queryTenantCustomerFollowsPage } from '@/services/client';
@@ -25,6 +27,7 @@ type Props = {
 };
 
 export default (props: Props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { moduleCode, detailId, isContact } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
@@ -75,13 +78,11 @@ export default (props: Props) => {
               ...item,
               properties: [
                 ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
-                  console.log('feild', feild);
                   const flag = obj.filterFeild?.includes(feild.name);
                   if (flag) {
                     // 筛选没有返回的字段
                     setCustomSchemaFeild((pre) => {
                       return pre.map((customFeild: any) => {
-                        console.log('customFeild', customFeild);
                         if (customFeild.blockCode === feild.name) {
                           // 把过滤掉的字段放到fillFeild
                           customFeild.fillFeild?.push(feild.name);
@@ -102,16 +103,13 @@ export default (props: Props) => {
         })
       ];
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   /** 加载详情 */
   const loadDetail = async () => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      console.log('detailId====>', detailId);
       const res = !isContact
         ? await queryTenantCustomerFollowsPage({
             id: detailId,
@@ -151,24 +149,28 @@ export default (props: Props) => {
                     follow_name: item.createName,
                     follow_content: item.followContent,
                     follow_time: item.createTime,
-                    contactsName: item.contactsName
+                    contactsName: item.contactsName,
+                    follow_type: item.followType
                   }}
                 />
-                {/* <View className={`${styles['component__list-item']}`}>
+                <View className={`${styles['component__list-item']}`}>
                   {schema.map?.((schemaItem: any, idx: number) => {
+                    const values = item?.extJson
+                      ? formatValueToSchema(
+                          schema,
+                          {
+                            '1208000': { ...extJsonToObject(item?.extJson) }
+                          },
+                          fullDict
+                        )
+                      : {};
                     return (
                       <View key={idx}>
-                        <SchemaView
-                          schema={schemaItem?.properties}
-                          schemaValue={{
-                            searchUserIds: '123',
-                            groupCodes: '456'
-                          }}
-                        />
+                        <SchemaView schema={schemaItem?.properties} schemaValue={values} />
                       </View>
                     );
                   })}
-                </View> */}
+                </View>
               </View>
             }
             renderIcon={() => {

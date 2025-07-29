@@ -5,7 +5,13 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { blockToSchema, filterEmptyBlock, formatValueToSchema, getFieldSchemaMap } from '@/utils/schema';
+import {
+  blockToSchema,
+  extJsonToObject,
+  filterEmptyBlock,
+  formatSchemaToValue,
+  formatValueToSchema
+} from '@/utils/schema';
 
 import { addTenantCustomerTask } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -72,6 +78,7 @@ const Page: React.FC<PageProps> = () => {
           'x-decorator': 'FormItem',
           'x-decorator-props': { required: true },
           'x-component': 'Select.Single',
+          isSystem: 1,
           'x-component-props': {
             placeholder: '请选择',
             selectMode: 'jump',
@@ -95,6 +102,7 @@ const Page: React.FC<PageProps> = () => {
           name: 'notifyUserList',
           title: '通知人员',
           'x-decorator': 'FormItem',
+          isSystem: 1,
           'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
           'x-component': 'Select.Multi',
           'x-component-props': {
@@ -125,6 +133,7 @@ const Page: React.FC<PageProps> = () => {
           type: 'Array<string | number>',
           'x-decorator': 'FormItem',
           'x-decorator-props': { required: true },
+          isSystem: 1,
           'x-component': 'Select.Single',
           'x-component-props': {
             placeholder: '请选择',
@@ -134,7 +143,10 @@ const Page: React.FC<PageProps> = () => {
               title: '选择客户',
               url: '/tenantCustomer/queryTenantCustomerPage',
               pageUrl: '/pages/common/select-personnel/index',
-              name: 'sysIdentityConfigIds'
+              name: 'sysIdentityConfigIds',
+              params: {
+                permissionLimitFlag: 0
+              }
             }
           },
           'x-validator': [],
@@ -143,7 +155,7 @@ const Page: React.FC<PageProps> = () => {
       }
 
       newSchema.push({
-        name: 'follow',
+        name: '1209000',
         title: '跟进任务',
         type: 'void',
         'x-decorator': 'FormItem',
@@ -163,14 +175,9 @@ const Page: React.FC<PageProps> = () => {
       return;
     }
     try {
-      const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
-      const addCustomerCustomerJson: any = {};
-      const fixedField = ['isCreateLastFollow', 'taskContent', 'followTime', 'taskFollowUserId', 'notifyUserList'];
-      schema.forEach((item) => {
-        if (item.blockCode === 1209000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          addCustomerCustomerJson[item.name] = result[item.name] ?? null;
-        }
-      });
+      const FIXED_FIELD: any = ['taskFollowUserId', 'notifyUserList'];
+
+      const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
 
       const params = {
         tenantCustomerId: (result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey) || id,
@@ -184,7 +191,7 @@ const Page: React.FC<PageProps> = () => {
             userName: item.dataValue || ''
           };
         }),
-        extJson: '{}'
+        extJson: extJson?.addCustomerTaskVo?.extJson || '[]'
       };
       await addTenantCustomerTask(params);
       Taro.showToast({
@@ -221,12 +228,26 @@ const Page: React.FC<PageProps> = () => {
       const result: any = res?.data?.extra ?? {};
       const values: any = {};
       values['1209000'] = result ?? {};
-      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1209000': { ...result, ...extJsonToObject(result?.extJson) }
+        },
+        fullDict
+      );
+
+      const notifyPersons = result.notifyPersons
+        ? result.notifyPersons?.map((item: any) => ({
+            dataKey: item.notifyPersonId,
+            dataValue: item.notifyPersonName
+          }))
+        : null;
+
       setDefaultValue({
         ...newValue,
         taskFollowUserId: [{ dataKey: result.followUpId, dataValue: result.followUpName }],
         sysIdentityConfigIds: [{ dataKey: -1, dataValue: result.companyName }],
-        notifyUserList: [{ dataKey: -1, dataValue: result.companyName }]
+        notifyUserList: notifyPersons
       });
     } catch (error) {
       console.info(error);
@@ -240,11 +261,16 @@ const Page: React.FC<PageProps> = () => {
       Taro.showLoading({
         title: '操作中..'
       });
+
+      const FIXED_FIELD: any[] = [];
+      const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
+
       const res: any = await editTask({
         taskId: defaultValue['1209000,id'],
         taskStatus: defaultValue['1209000,task_status'],
         followContent: result['1209000,task_content'],
-        followTime: result['1209000,follow_time']
+        followTime: result['1209000,follow_time'],
+        extJson: extJson?.addCustomerTaskVo?.extJson || '[]'
       });
       if (res.result === 0) {
         setTimeout(() => {

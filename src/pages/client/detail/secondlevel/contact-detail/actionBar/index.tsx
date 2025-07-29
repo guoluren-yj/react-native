@@ -81,6 +81,14 @@ export default (props: Props) => {
                   dataKey: clientDetailObj?.id,
                   dataValue: clientDetailObj?.companyName
                 }
+              ],
+
+              star_rating: clientDetailObj?.starRating,
+              stage: [
+                {
+                  dataKey: clientDetailObj?.stage,
+                  dataValue: getTextByDict(fullDict['crm.customer.stage'], `${clientDetailObj?.stage || ''}`)
+                }
               ]
             };
             Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}` });

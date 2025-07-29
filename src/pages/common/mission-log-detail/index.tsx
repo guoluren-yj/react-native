@@ -3,8 +3,10 @@ import { View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native';
+import { useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock } from '@/utils/schema';
+import type { RootState } from '@/store';
+import { blockToSchema, extJsonToObject, formatValueToSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -32,6 +34,7 @@ type PageProps = {
   bizType: string; // 1：线索；2：客户；
 };
 const Component = () => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { bizType, id } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
@@ -79,6 +82,7 @@ const Component = () => {
 
   useDidShow(() => {
     getSchemaConfig();
+    getDetail();
   });
 
   /** 加载页面配置 */
@@ -127,8 +131,19 @@ const Component = () => {
     const taskRes = await queryTaskDetail(id, bizType);
     if (taskRes.result === 0) {
       setTaskInfo(taskRes.data?.extra);
+
+      const values = taskRes.data?.extra?.extJson
+        ? formatValueToSchema(
+            schema,
+            {
+              '1209000': { ...extJsonToObject(taskRes.data?.extra?.extJson) }
+            },
+            fullDict
+          )
+        : {};
       setSchemaValue({
         ...taskRes.data?.extra,
+        ...values,
         createTime: taskRes.data?.extra?.createTime,
         [`${PageConfig[bizType].blockCode},follow_time`]: taskRes.data?.extra?.followTime,
         [`${PageConfig[bizType].blockCode},task_status`]: taskRes.data?.extra?.taskStatus,

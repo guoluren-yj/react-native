@@ -456,10 +456,9 @@ export const formatSchemaToValue = (schema: API.Common.SchemaConfig[], values: a
 
       // 处理 基础字段 和 自定义字段 分开存放
       if (fieldSchema.isSystem || fixedField?.includes(fieldSchema.name as string)) {
-        console.log(1111, fieldSchema.isSystem, camelFieldName, fixedField);
         newFieldValue[camelFieldName] = formatValue ?? null;
       } else {
-        if (!fixedField?.includes(fieldSchema.name as string) || formatValue) {
+        if (!fixedField?.includes(fieldSchema.name as string) && formatValue) {
           extJson.push({
             fieldCode: apiFieldName,
             fieldValue: Array.isArray(formatValue) ? formatValue.map((val: any) => val.dataKey) : formatValue
