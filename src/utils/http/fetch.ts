@@ -46,13 +46,6 @@ export const fetchApi = <T = any>(
 
   // 发出请求
   return new Promise((resolve, reject) => {
-    if (!getToken()) {
-      putLog('error', 'request', `接口地址：${Full_URL}, 错误信息：用户未登录`);
-      return reject({
-        result: BUSINESS_CODE.AUTHENTICATE,
-        detail: BUSINESS_MESSAGE[BUSINESS_CODE.AUTHENTICATE]
-      });
-    }
     Taro.request({
       url: Full_URL,
       method,

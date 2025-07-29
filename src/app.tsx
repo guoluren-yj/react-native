@@ -9,6 +9,11 @@ import { initDateUtil } from '@/utils/date-util';
 import useLogin from '@/utils/hooks/use-login';
 import { initLanguage } from '@/utils/i18n';
 
+import UpdateApp from './components/update-app';
+import { compareVersions, loadVersion } from './components/update-app/update';
+
+import { VERSION } from './constants/application';
+
 import './app.scss';
 
 // 初始化i18next配置
@@ -30,17 +35,19 @@ const App: React.FC<AppProps> = (props) => {
   /** 当前语言 */
   const lang = store.getState()?.locale.language;
 
+  const [app, setApp] = useState({ appVisible: false, versionInfo: {} });
+
   /** 应用启动 */
   useLaunch(async () => {
     console.info('<==== app launched start ====>');
     initAppConfig();
     await initUserAuth();
+    await initUpdateProgram();
     setIsInitAuth(true);
     initUserInfo();
     initDictionary();
     initSoket();
     initUserAppConfig();
-    initUpdateProgram();
     console.info('<==== app launched end ====>');
   });
 
@@ -52,6 +59,20 @@ const App: React.FC<AppProps> = (props) => {
   /** 初始化更新程序 */
   const initUpdateProgram = () => {
     // todo
+    return new Promise(async (resolve, reject) => {
+      try {
+        const res = await loadVersion();
+        if (res.result === 0) {
+          if (compareVersions(res.data.version, VERSION) > 0) {
+            setApp({ appVisible: true, versionInfo: res.data });
+            reject();
+          }
+        }
+        resolve(true);
+      } catch (error) {
+        resolve(true);
+      }
+    });
   };
 
   return (
@@ -59,6 +80,14 @@ const App: React.FC<AppProps> = (props) => {
       {/* 多语言、主题配置 */}
       <AntdProvider locale={lang} theme={mergeTheme}>
         {isInitAuth ? children : null}
+        <UpdateApp
+          visible={app.appVisible}
+          versionInfo={app.versionInfo}
+          onCancel={() => {
+            setApp({ appVisible: false, versionInfo: {} });
+            setIsInitAuth(true);
+          }}
+        />
       </AntdProvider>
     </Provider>
   );
