@@ -149,7 +149,7 @@ export default (props: Props) => {
         baseInfo={{
           phone: detail?.phone,
           id: clientDetail?.id,
-          bizType: '1'
+          bizType: '2'
         }}
         onCancel={() => setCallPhoneVisible(false)}
       />

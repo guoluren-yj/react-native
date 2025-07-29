@@ -65,7 +65,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
         baseInfo={{
           phone: schemaValue.phone,
           id: detail.id,
-          bizType: '1'
+          bizType: '2'
         }}
         onCancel={() => setCallPhoneVisible(false)}
       />
