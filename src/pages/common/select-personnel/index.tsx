@@ -91,7 +91,10 @@ const Page: React.FC = () => {
       if (selectPageData?.searchKey) {
         params[selectPageData.searchKey] = keyWord;
       }
-      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(selectPageData?.url, params);
+      const res = await post<API.Common.QueryTenantFieldsByBlockRes>(selectPageData?.url, params, {
+        customHost: selectPageData?.customHost ? selectPageData?.customHost : 'Local',
+        customService: selectPageData?.customService ? selectPageData?.customService : 'Crm'
+      });
       if ((!isRefresh && !res.data?.records?.length) || !res.data?.records) {
         Taro.showToast({
           title: '没有更多',

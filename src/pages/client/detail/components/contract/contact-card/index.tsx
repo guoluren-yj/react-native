@@ -33,7 +33,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>
             <Text className='text-content'>客户名称：</Text>
-            <Text className='text-content'>-</Text>
+            <Text className='text-content'>{schemaValue['company_name'] || '-'}</Text>
           </Text>
         </View>
         <View className='flex flex-row items-center'>

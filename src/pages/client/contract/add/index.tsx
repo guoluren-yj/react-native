@@ -65,6 +65,7 @@ const Page: React.FC = () => {
               searchKey: 'companyName',
               dataKey: 'memberCid',
               dataValue: 'name',
+              hideRole: true,
               params: {
                 orgCid: '288572',
                 orgId: '114'
