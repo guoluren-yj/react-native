@@ -1,4 +1,4 @@
-import { Button } from '@ant-design/react-native';
+import { Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
@@ -45,7 +45,7 @@ const Page: React.FC = () => {
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<any>({});
-  const [visible, setVisible] = useState<any>(null);
+  const [duplicateVisible, setDuplicateVisible] = useState<any>(null);
 
   const mergeSchemaConfig: any = [
     {
@@ -246,15 +246,17 @@ const Page: React.FC = () => {
         params.leadsInfo.id = detailId;
       }
       const res = await saveOrUpdate(params);
+
       if (res?.data?.records?.length) {
-        setVisible(res.data.records);
-      } else {
-        Taro.showToast({
-          title: '保存成功',
-          icon: 'none'
-        });
-        setData('clueNeedRefresh', {});
+        setDuplicateVisible(res.data.records);
+        return;
       }
+
+      Taro.showToast({
+        title: '保存成功',
+        icon: 'none'
+      });
+      setData('clueNeedRefresh', {});
       Taro.navigateBack();
     } catch (error) {
       console.info(error);
@@ -265,29 +267,44 @@ const Page: React.FC = () => {
     <View className={`${styles['page']} line-top`}>
       <SchemaForm defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
 
-      {visible && (
-        <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
-          {[...visible].map((item: any) => {
-            return (
-              <View className='mt-10 line-bottom ps-16' key={item.companyName}>
-                <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
-                <View className='flex flex-row justify-between items-center mb-10'>
-                  <Text className='text-btn'>{item.companyName || ''}</Text>
-                  <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
+      {!!duplicateVisible && (
+        <Modal
+          title='查重结果'
+          transparent
+          maskClosable
+          visible={duplicateVisible}
+          footer={[
+            {
+              text: '我知道了',
+              onPress: () => {
+                setDuplicateVisible(false);
+              }
+            }
+          ]}
+        >
+          <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
+            {[...duplicateVisible].map((item: any) => {
+              return (
+                <View className='mt-10 line-bottom ps-16' key={item.companyName}>
+                  <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
+                  <View className='flex flex-row justify-between items-center mb-10'>
+                    <Text className='text-btn'>{item.companyName || ''}</Text>
+                    <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
+                  </View>
+                  <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
+                    <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
+                  </View>
+                  <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
+                    <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
+                  </View>
+                  <View style={{ width: pxTransformNumber(430) }}>
+                    <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
+                  </View>
                 </View>
-                <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                  <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
-                </View>
-                <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                  <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
-                </View>
-                <View style={{ width: pxTransformNumber(430) }}>
-                  <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
-                </View>
-              </View>
-            );
-          })}
-        </ScrollView>
+              );
+            })}
+          </ScrollView>
+        </Modal>
       )}
     </View>
   );

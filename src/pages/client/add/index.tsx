@@ -12,6 +12,7 @@ import {
   formatValueToSchema,
   getApiFieldByBlockCode
 } from '@/utils/schema';
+import { getTextByDict } from '@/utils/tools';
 
 import { editTenantCustomer, queryTenantCustomerDetail, saveOrUpdate } from '@/services/client';
 import { convertCustomer, queryDetail } from '@/services/clue';
@@ -57,13 +58,13 @@ const Page: React.FC = () => {
   });
 
   useEffect(() => {
-    if (clientId && schema && fullDict) {
+    if (clientId && schema?.length && fullDict) {
       loadDetail(schema);
     }
   }, [schema, clientId, fullDict]);
 
   useEffect(() => {
-    if (leadsId && schema && fullDict) {
+    if (leadsId && schema?.length && fullDict) {
       loadClueDetail(schema);
     }
   }, [schema, leadsId, fullDict]);
@@ -565,7 +566,29 @@ const Page: React.FC = () => {
         values[item] = result[getApiFieldByBlockCode(item)] ?? {};
       });
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
-      setFormValue(newValue);
+
+      setFormValue({
+        '1201000,company_name': newValue['1101000,company_name'],
+        principalUserId: newValue['1101000,follow_up_id']
+          ? [
+              {
+                dataKey: newValue['1101000,follow_up_id'],
+                dataValue: newValue['1101000,follow_up_name']
+              }
+            ]
+          : [],
+        '1203000,email': newValue['1102000,email'],
+        '1203000,phone': newValue['1102000,phone'],
+        '1203000,role_type': newValue['1102000,role_type']
+          ? [
+              {
+                dataKey: newValue['1102000,role_type'],
+                dataValue: getTextByDict(fullDict['crm.roleType'], `${newValue['1102000,role_type']}`)
+              }
+            ]
+          : [],
+        '1203000,name': newValue['1102000,name']
+      });
     } catch (error) {
       console.info(error);
     } finally {
