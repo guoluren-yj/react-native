@@ -50,7 +50,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
           <Text className='text-tip'>手机号码：</Text>
           <Text className='text-tip'>{schemaValue?.phone}</Text>
         </View>
-        <View className='flex flex-row justify-between mb-10'>
+        <View className='flex flex-row justify-between mb-10 items-center'>
           <Text className='text-tip'>角色：</Text>
           <Text className='text-tip'>
             {!fillFeild?.includes('role_type') &&
