@@ -2,7 +2,7 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
-import { Platform } from 'react-native';
+import { Alert, NativeModules, PermissionsAndroid, Platform } from 'react-native';
 
 import { VERSION } from '@/constants/application';
 import { mergeTheme } from '@/theme';
@@ -12,6 +12,7 @@ import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 
 import styles from './index.module.scss';
 
+const ReactNativeManager = NativeModules.ReactNativeManager;
 // 判断 1.0.0 与 1.0.1 大小
 function compareVersions(v1: string, v2: string) {
   const parts1 = v1.split('.').map(Number);
@@ -58,6 +59,29 @@ const Version = () => {
     }
   };
 
+  const updateAction = async (updateUrl: string) => {
+    if (Platform.OS === 'android') {
+      const hasPermission = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE);
+      if (!hasPermission) {
+        Alert.alert('提示', '“畅派出行”想访问你的存储权限，请多次点击立即更新按钮后重试！', [
+          {
+            text: '知道了',
+            onPress: () => {}
+          }
+        ]);
+      }
+    }
+    if (!updateUrl) {
+      Taro.showToast({
+        title: '缺少下载地址',
+        icon: 'none'
+      });
+      return;
+    }
+    ReactNativeManager.showUpdate({ updateUrl });
+    // props.onCancel();
+  };
+
   const renderItem = (item: any, index: number) => {
     return (
       <View key={index} className={`${styles['page-item']}`}>
@@ -86,7 +110,11 @@ const Version = () => {
           style={{
             borderRadius: 32
           }}
-          disabled={!versionInfo.isNew}
+          // disabled={!versionInfo.isNew}
+          // onPress={() => updateAction('https://perkins.changpaitrip.com/apk/%E7%95%85%E6%B4%BE%E5%87%BA%E8%A1%8C_1.0.3.apk')}
+          // onPress={() =>
+          //   updateAction('https://perkins.changpaitrip.com/apk/%E7%95%85%E6%B4%BE%E5%87%BA%E8%A1%8C_1.0.3.apk')
+          // }
         >
           下载安装最新版本
         </Button>

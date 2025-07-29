@@ -226,6 +226,8 @@ const Page: React.FC<PageProps> = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryTaskDetail(detailId, '2');
       const result: any = res?.data?.extra ?? {};
+      const values: any = {};
+      values['1209000'] = result ?? {};
       const newValue = formatValueToSchema(
         schemaConfig,
         {
@@ -234,11 +236,18 @@ const Page: React.FC<PageProps> = () => {
         fullDict
       );
 
+      const notifyPersons = result.notifyPersons
+        ? result.notifyPersons?.map((item: any) => ({
+            dataKey: item.notifyPersonId,
+            dataValue: item.notifyPersonName
+          }))
+        : null;
+
       setDefaultValue({
         ...newValue,
         taskFollowUserId: [{ dataKey: result.followUpId, dataValue: result.followUpName }],
         sysIdentityConfigIds: [{ dataKey: -1, dataValue: result.companyName }],
-        notifyUserList: [{ dataKey: -1, dataValue: result.companyName }]
+        notifyUserList: notifyPersons
       });
     } catch (error) {
       console.info(error);
