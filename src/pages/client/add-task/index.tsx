@@ -222,11 +222,17 @@ const Page: React.FC<PageProps> = () => {
       const values: any = {};
       values['1209000'] = result ?? {};
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      const notifyPersons = result.notifyPersons
+        ? result.notifyPersons?.map((item: any) => ({
+            dataKey: item.notifyPersonId,
+            dataValue: item.notifyPersonName
+          }))
+        : null;
       setDefaultValue({
         ...newValue,
         taskFollowUserId: [{ dataKey: result.followUpId, dataValue: result.followUpName }],
         sysIdentityConfigIds: [{ dataKey: -1, dataValue: result.companyName }],
-        notifyUserList: [{ dataKey: -1, dataValue: result.companyName }]
+        notifyUserList: notifyPersons
       });
     } catch (error) {
       console.info(error);

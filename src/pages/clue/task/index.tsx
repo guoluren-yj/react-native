@@ -211,11 +211,17 @@ const Page: React.FC = () => {
       const values: any = {};
       values[CREATE_BLOCK] = result ?? {};
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      const notifyPersons = result.notifyPersons
+        ? result.notifyPersons?.map((item: any) => ({
+            dataKey: item.notifyPersonId,
+            dataValue: item.notifyPersonName
+          }))
+        : null;
       setDefaultValue({
         ...newValue,
         '1104000,followUp': [{ dataKey: result.followUpId, dataValue: result.followUpName }],
         bizId: [{ dataKey: -1, dataValue: result.companyName }],
-        '1104000,notifyPersons': [{ dataKey: -1, dataValue: result.companyName }]
+        '1104000,notifyPersons': notifyPersons
       });
     } catch (error) {
       console.info(error);
