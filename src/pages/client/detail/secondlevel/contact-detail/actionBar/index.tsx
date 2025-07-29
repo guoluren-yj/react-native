@@ -1,6 +1,7 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
+import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -10,6 +11,8 @@ import { iconSize } from '@/utils/const';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { deleteCustomerContact } from '@/services/client';
+
+import CallPhone from '@/components/call-phone/call-phone';
 
 import styles from './index.module.scss';
 
@@ -30,6 +33,7 @@ type Props = {
 export default (props: Props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { detail, clientDetail } = props;
+  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
 
   return (
     <View
@@ -89,7 +93,12 @@ export default (props: Props) => {
             写新跟进
           </Text>
         </View>
-        <View className='flex flex-col items-center'>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            setCallPhoneVisible(true);
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='phone' color={mergeTheme.colorGray10} size={iconSize} />
           </View>
@@ -127,6 +136,15 @@ export default (props: Props) => {
           </Text>
         </View>
       </View>
+      <CallPhone
+        visible={callPhoneVisible}
+        baseInfo={{
+          phone: detail?.phone,
+          id: clientDetail?.id,
+          bizType: '1'
+        }}
+        onCancel={() => setCallPhoneVisible(false)}
+      />
     </View>
   );
 };
