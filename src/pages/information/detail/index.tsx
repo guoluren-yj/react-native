@@ -1,7 +1,9 @@
-import { mergeTheme } from '@/theme';
 import { Text, View } from '@tarojs/components';
 import { useRouter } from '@tarojs/taro';
+import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+
+import { mergeTheme } from '@/theme';
 
 import { getMsgDetail } from '@/services/information';
 
@@ -22,11 +24,15 @@ const InformationDetail = () => {
 
   const getDetail = async () => {
     try {
+      Taro.showLoading({ title: '加载中...', mask: true });
       const res = await getMsgDetail({ id });
       if (res.result === 0) {
         setDetail(res.data);
       }
-    } catch (error) {}
+    } catch (error) {
+    } finally {
+      Taro.hideLoading();
+    }
   };
 
   return (
