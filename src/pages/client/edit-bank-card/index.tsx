@@ -1,11 +1,18 @@
-import type { RootState } from '@/store';
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, flatSchema, formatSchemaToValue, formatValueToSchema } from '@/utils/schema';
+import type { RootState } from '@/store';
+import {
+  blockToSchema,
+  extJsonToObject,
+  filterEmptyBlock,
+  flatSchema,
+  formatSchemaToValue,
+  formatValueToSchema
+} from '@/utils/schema';
 import { camelToSnake, pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantBankByTenantCustomerId, saveOrUpdateTenantCustomerBank } from '@/services/client';
@@ -42,16 +49,10 @@ const Page: React.FC = () => {
         return;
       }
       const result: any = res?.data ?? {};
-      console.log('result', result, newSchema);
-      const formatValue: any = {};
-      Object.keys(result).forEach((key) => {
-        formatValue[camelToSnake(key)] = result[key];
-      });
-
       const newValue = formatValueToSchema(
         newSchema,
         {
-          '1204000': formatValue ?? {}
+          '1204000': { ...result, ...extJsonToObject(result?.extJson) }
         },
         fullDict
       );
@@ -84,16 +85,18 @@ const Page: React.FC = () => {
 
   /** 提交 */
   const handleSubmit = async (res: any) => {
-    console.log(schema);
     const formatSchemaToValueObj = formatSchemaToValue(schema, res, []) || {};
-    console.log('formatSchemaToValueObj', formatSchemaToValueObj);
+
+    const FIXED_FIELD: any[] = [];
+    const extJson = formatSchemaToValue(schema, res, FIXED_FIELD);
+
     const params = {
       tenantCustomerId: tenantCustomerId,
       id: detailId.current || '',
-      ...formatSchemaToValueObj.bankCard
+      ...formatSchemaToValueObj.bankCard,
+      extJson: extJson?.bankCard?.extJson
     };
     // 编辑
-    console.log('params', params);
     await saveOrUpdateTenantCustomerBank(params);
     Taro.showToast({
       title: '操作成功',

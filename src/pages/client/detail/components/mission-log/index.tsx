@@ -52,7 +52,6 @@ const Component: React.FC<Props> = (props) => {
   const loadDetail = async () => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      console.log('detailId====>', detailId);
       const res = await queryTaskRecord({
         bizId: detailId,
         bizType: '2',
@@ -104,9 +103,7 @@ const Component: React.FC<Props> = (props) => {
       ];
 
       setSchema(newSchema);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (
@@ -131,13 +128,6 @@ const Component: React.FC<Props> = (props) => {
                       });
                     }}
                   />
-                  {/* <SchemaView
-                    schema={schemaItem?.properties}
-                    schemaValue={{
-                      searchUserIds: '123',
-                      groupCodes: '456'
-                    }}
-                  /> */}
                 </View>
               );
             })}

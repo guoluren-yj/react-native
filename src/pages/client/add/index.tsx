@@ -1,8 +1,7 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import {
@@ -214,8 +213,9 @@ const Page: React.FC = () => {
           }) ?? [];
 
       newSchema.push({
-        name: 'follow',
+        name: '1202000',
         title: '附加信息',
+        blockCode: 1202000,
         type: 'void',
         'x-decorator': 'FormItem',
         'x-component': 'FormGrid',
@@ -251,8 +251,9 @@ const Page: React.FC = () => {
 
       if (!leadsId && !clientId) {
         newSchema.push({
-          name: 'follow',
+          name: '1202000',
           title: '跟进任务',
+          blockCode: 1202000,
           isSystem: 1,
           type: 'void',
           'x-decorator': 'FormItem',
@@ -372,6 +373,7 @@ const Page: React.FC = () => {
         'principalUserId'
       ];
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
+
       const params = {
         tenantCustomerId: clientId,
         addCustomerCustomerVo: {
@@ -412,7 +414,7 @@ const Page: React.FC = () => {
           cityName: result['region'] && result['region'][0]?.children[0]?.label,
           districtId: result['region'] && result['region'][0]?.children[0]?.children[0]?.value,
           districtName: result['region'] && result['region'][0]?.children[0]?.children[0]?.label,
-          extJson: extJson.addCustomerContactVo?.extJson
+          extJson: extJson.addCustomerAdditionalVo?.extJson
         },
         addCustomerTaskVo:
           result['isCreateLastFollow'] && !leadsId && !clientId
@@ -492,8 +494,14 @@ const Page: React.FC = () => {
         schemaConfig,
         {
           '1201000': { ...(result || {}), ...extJsonToObject(result?.extJson) },
-          '1202000': result?.customerAdditionalResp ?? {},
-          '1203000': result?.primaryContactsResp ?? {}
+          '1202000': {
+            ...(result?.customerAdditionalResp || {}),
+            ...extJsonToObject(result?.customerAdditionalResp?.extJson)
+          },
+          '1203000': {
+            ...(result?.primaryContactsResp || {}),
+            ...extJsonToObject(result?.primaryContactsResp?.extJson)
+          }
         },
         fullDict
       );

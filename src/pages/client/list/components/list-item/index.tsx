@@ -83,6 +83,13 @@ export default (props: { search?: Boolean; row?: any }) => {
                       dataKey: id,
                       dataValue: companyName
                     }
+                  ],
+                  star_rating: row?.starRating,
+                  stage: [
+                    {
+                      dataKey: row?.stage,
+                      dataValue: getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)
+                    }
                   ]
                 };
                 Taro.navigateTo({
