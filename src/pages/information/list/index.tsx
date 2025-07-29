@@ -124,16 +124,17 @@ const Information = () => {
   const deleteMessage = async () => {
     try {
       Taro.showLoading({ title: '删除中...', mask: true });
-      // const res = await delMsg(currentItem.current.id);
-      // if (res?.result === 0) {
-      //   setTimeout(() => {
-      //     Taro.showToast({
-      //       icon: 'success',
-      //       title: '删除成功'
-      //     });
-      //   }, 500);
-      Taro.eventCenter.trigger('MessageEvent', { data: 8 });
-      // }
+      const res = await delMsg(currentItem.current.id);
+      if (res?.result === 0) {
+        setTimeout(() => {
+          Taro.showToast({
+            icon: 'success',
+            title: '删除成功'
+          });
+        }, 500);
+        handleRefresh();
+        // Taro.eventCenter.trigger('MessageEvent', { data: 8 });
+      }
     } catch (error) {
     } finally {
       Taro.hideLoading();
