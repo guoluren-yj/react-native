@@ -4,7 +4,7 @@ import Taro, { useDidShow, useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema } from '@/utils/schema';
-import { camelToSnake } from '@/utils/tools';
+import { camelToSnake, pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantCustomerInfoDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -164,7 +164,13 @@ const Component: React.FC<Props> = (props) => {
     <View className={`${styles['page']}`}>
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
-          <View key={idx}>
+          <View
+            key={idx}
+            style={{
+              paddingBottom: pxTransformNumber(40),
+              minHeight: pxTransformNumber(schemaItem?.properties.length * 95)
+            }}
+          >
             <CardTitle text={schemaItem.title} noPt />
             <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo, ...sysInfo }} />
           </View>
