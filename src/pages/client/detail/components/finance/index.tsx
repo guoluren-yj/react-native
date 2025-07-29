@@ -1,6 +1,6 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow, useLoad } from '@tarojs/taro';
+import Taro, { useDidHide, useDidShow, useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -50,12 +50,6 @@ const Component: React.FC<Props> = (props) => {
       // 需要新增的字段
       feild: [
         {
-          name: '1205000,mobile',
-          title: '电话',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input'
-        },
-        {
           name: '1205000,create_time',
           title: '录入时间',
           'x-decorator': 'FormItem',
@@ -70,8 +64,11 @@ const Component: React.FC<Props> = (props) => {
   }, []);
 
   useDidShow(() => {
+    getSchemaConfig();
     loadDetail(schema);
   });
+
+  useDidHide(() => {});
 
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
@@ -155,15 +152,21 @@ const Component: React.FC<Props> = (props) => {
 
   return (
     <View className={`${styles['page']}`}>
-      {schema.map?.((schemaItem: any, idx: number) => {
+      {schema.map?.((schemaItem: any) => {
         return (
-          <View key={idx} style={{ paddingBottom: pxTransformNumber(40) }}>
+          <View
+            key={schemaItem.title}
+            style={{
+              paddingBottom: pxTransformNumber(40),
+              minHeight: pxTransformNumber(schemaItem?.properties.length * 95)
+            }}
+          >
             <CardTitle text={schemaItem.title} noPt />
             <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo }} />
           </View>
         );
       })}
-      <InvoiceInformation detail={detail} tenantCustomerId={detail?.id} />
+      {detail?.id && <InvoiceInformation detail={detail} tenantCustomerId={detail?.id} />}
     </View>
   );
 };

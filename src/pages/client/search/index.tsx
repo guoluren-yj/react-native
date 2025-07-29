@@ -330,7 +330,7 @@ const Page: React.FC<PageProps> = () => {
                   borderBottomWidth: 0
                 }
               }}
-              onChange={(tabData, index) => {
+              onTabClick={(tabData, index) => {
                 pageIndex.current = 1;
                 activeRef.current = Number(index);
                 setActiveIndex(index);

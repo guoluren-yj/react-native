@@ -68,6 +68,20 @@ const Component = () => {
       ],
       pushFeild: [
         {
+          name: '1207000,contract_status',
+          title: '合同状态',
+          'x-decorator': 'FormItem',
+          'x-decorator-props': {},
+          'x-component': 'Dict',
+          'x-component-props': {
+            placeholder: '请选择',
+            selectMode: 'modal',
+            metaType: 'enum',
+            metaValue: 'crm.contract.status',
+            selectConfig: {}
+          }
+        },
+        {
           name: '1207000,attachments',
           title: '合同附件',
           'x-decorator': 'FormItem',

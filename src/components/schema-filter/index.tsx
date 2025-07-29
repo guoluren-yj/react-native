@@ -2,6 +2,7 @@ import { Button, DatePicker, Form, Input, List } from '@ant-design/react-native'
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useRef } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getDateTiem } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
@@ -24,6 +25,7 @@ type ComponentProps = {
 
 const Component: React.FC<ComponentProps> = (props) => {
   const { defaultValue, schema, onChange, getRef, onFieldsChange } = props;
+  const insets = useSafeAreaInsets();
 
   const [form] = Form.useForm();
 
@@ -223,7 +225,12 @@ const Component: React.FC<ComponentProps> = (props) => {
         </Form>
       </ScrollView>
 
-      <View className={`${styles['component__action']} line-top`}>
+      <View
+        className={`${styles['component__action']} line-top`}
+        style={{
+          paddingBottom: insets.bottom
+        }}
+      >
         <Button
           className='flex-1'
           style={{ borderRadius: 999 }}

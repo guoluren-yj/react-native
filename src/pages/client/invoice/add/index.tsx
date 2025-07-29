@@ -73,7 +73,13 @@ const Page: React.FC = () => {
             max: 1,
             fileTypeKey: 'fileTypeDesc',
             isFile: true
-          }
+          },
+          'x-validator': [
+            {
+              required: true,
+              message: `请上传发票附件`
+            }
+          ]
         }
       ]
     }

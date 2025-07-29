@@ -437,7 +437,11 @@ const Page: React.FC = () => {
           name: result['1203000,name'],
           phone: result['1203000,phone'],
           email: result['1203000,email'],
-          roleType: result['1203000,role_type'] && result['1203000,role_type'][0]?.dataKey,
+          roleType:
+            (result['1203000,role_type'] &&
+              result['1203000,role_type'][0] &&
+              result['1203000,role_type'][0]?.dataKey) ||
+            '',
           extJson: extJson.addCustomerContactVo?.extJson
         }
       };

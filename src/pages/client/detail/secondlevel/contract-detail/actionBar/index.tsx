@@ -90,9 +90,9 @@ export default (props: Props) => {
           </Text>
         </View>
         <View
-          className={`flex flex-col items-center ${detail['1207000,contract_status'] == 0 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+          className={`flex flex-col items-center ${detail['1207000,contract_status'] == 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
           onClick={async () => {
-            if (detail['1207000,contract_status'] != 0) {
+            if (detail['1207000,contract_status'] != 1) {
               return;
             }
             setVisible(true);

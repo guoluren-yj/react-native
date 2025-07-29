@@ -103,7 +103,7 @@ const Page: React.FC<PageProps> = () => {
           title: '通知人员',
           'x-decorator': 'FormItem',
           isSystem: 1,
-          'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+          'x-decorator-props': { required: false, help: '任务创建成功后将以系统消息通知用户' },
           'x-component': 'Select.Multi',
           'x-component-props': {
             placeholder: '请选择',
@@ -116,12 +116,7 @@ const Page: React.FC<PageProps> = () => {
               name: 'notifyUserList'
             }
           },
-          'x-validator': [
-            {
-              required: true,
-              message: `请选择通知人员`
-            }
-          ],
+          'x-validator': [],
           'x-index': 2
         }
       ];

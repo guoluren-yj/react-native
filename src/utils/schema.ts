@@ -59,7 +59,7 @@ const LIST_ITEM_FIELD_TYPE_COMPONENT_MAP: any = {
   25: 'Select.Multi',
   30: 'Input',
   35: 'Input',
-  40: 'DatePicker.Time',
+  40: 'DatePicker',
   45: 'DatePicker.Time',
   90: 'Input',
   91: 'Input'

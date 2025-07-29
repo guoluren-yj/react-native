@@ -1,5 +1,5 @@
 import { Button, Form, Icon, Input } from '@ant-design/react-native';
-import { ScrollView, Text, View } from '@tarojs/components';
+import { ScrollView, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -128,7 +128,7 @@ const Page = (props: PageProps) => {
   return (
     <View className={`${styles['page']}`}>
       <View className={styles['page__scroll']}>
-        <ScrollView>
+        <ScrollView style={{ height: '100%' }}>
           <Form
             form={form}
             layout='horizontal'
