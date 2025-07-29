@@ -64,7 +64,7 @@ const Page: React.FC = () => {
       source: getFil(values['1101000,source']),
       status: getFil(values['1101000,status']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
-      groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
+      orgIds: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
       lastFollowTimeStart,
       lastFollowTimeEnd,
       extJson: JSON.stringify(extJson)

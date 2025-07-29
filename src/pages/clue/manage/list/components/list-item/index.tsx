@@ -20,7 +20,7 @@ type ComponentProps = {
 const Component: React.FC<ComponentProps> = (props) => {
   const { row, hasBtn } = props;
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
+  const [callPhoneVisible, setCallPhoneVisible] = useState(false);
 
   return (
     <View className={`${styles['component']} line-bottom `}>
@@ -139,6 +139,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           </Button>
         </View>
       )}
+
       <CallPhone
         visible={callPhoneVisible}
         baseInfo={{

@@ -13,6 +13,7 @@ import { getData, resetData, setData } from '@/utils/transform';
 
 import { deleteClue, receive, release, transferClue, updateStatus } from '@/services/clue';
 
+import CallPhone from '@/components/call-phone/call-phone';
 import ModalPopupSelect from '@/components/modal-popup-select';
 
 import clue_add_follow from '@/assets/images/clue/clue_add_follow.png';
@@ -55,6 +56,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     dict?: string;
     type?: string;
   }>({});
+  /** 拨打电话弹窗 */
+  const [callPhoneVisible, setCallPhoneVisible] = useState(false);
 
   const btns = [
     {
@@ -275,6 +278,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       });
     }
 
+    if (type === 'clue_call') {
+      setMoreVisible(false);
+      setCallPhoneVisible(true);
+    }
+
     if (type === 'clue_edit') {
       setMoreVisible(false);
       Taro.navigateTo({
@@ -426,6 +434,18 @@ const Component: React.FC<ComponentProps> = (props) => {
           onCancel={() => {
             setModalVisible(false);
           }}
+        />
+      )}
+
+      {!!detail && (
+        <CallPhone
+          visible={callPhoneVisible}
+          baseInfo={{
+            phone: detail.phone,
+            id: detail.id,
+            bizType: '1'
+          }}
+          onCancel={() => setCallPhoneVisible(false)}
         />
       )}
     </View>

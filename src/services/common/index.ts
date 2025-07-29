@@ -7,10 +7,7 @@ export const queryTenantFieldsByBlock = (data?: API.Common.QueryTenantFieldsByBl
 
 /** 公共-树字典 */
 export const queryGroupTree = (data?: any) => {
-  return post('/organizationalGroup/queryGroupTree', data, {
-    customHost: 'MossSmarthr',
-    customService: 'MossSmarthr'
-  });
+  return post('/organizationalGroup/queryGroupTreeByCid', data);
 };
 
 /** 公共-字典 */
