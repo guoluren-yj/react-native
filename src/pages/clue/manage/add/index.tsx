@@ -47,15 +47,17 @@ const Page: React.FC = () => {
   const [formValue, setFormValue] = useState<any>({});
   const [visible, setVisible] = useState<any>(null);
 
-  const fixedSchema: API.Common.SchemaConfig[] = [];
-
   const mergeSchemaConfig: any = [
     {
       blockCode: 1101000,
       editFeild: [
         {
           name: '1101000,company_name',
-          'x-component-props': { leadsId: detailId }
+          'x-component-props': {
+            reqParams: {
+              leadsId: detailId
+            }
+          }
         }
       ]
     },

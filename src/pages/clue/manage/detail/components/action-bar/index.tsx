@@ -185,13 +185,6 @@ const Component: React.FC<ComponentProps> = (props) => {
   /** 处理操作 */
   const handleOpertions = async (type: string) => {
     if (type === 'follow') {
-      if (detail.isTransformCustomer === 1) {
-        Taro.showToast({
-          title: '已转为客户，无法操作',
-          icon: 'none'
-        });
-        return;
-      }
       setMoreVisible(false);
       Taro.navigateTo({
         url: `/pages/clue/follow/index?clientId=${detail.id}&clientName=${detail.companyName}&clientStatus=${detail.status}`
@@ -199,13 +192,6 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     if (type === 'task') {
-      if (detail.isTransformCustomer === 1) {
-        Taro.showToast({
-          title: '已转为客户，无法操作',
-          icon: 'none'
-        });
-        return;
-      }
       setMoreVisible(false);
       Taro.navigateTo({
         url: `/pages/clue/task/index?clientId=${detail.id}`
@@ -213,13 +199,6 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
 
     if (type === 'change_client') {
-      if (detail.isTransformCustomer === 1) {
-        Taro.showToast({
-          title: '已转为客户，无法操作',
-          icon: 'none'
-        });
-        return;
-      }
       setMoreVisible(false);
       Taro.navigateTo({
         url: `/pages/client/add/index?leadsId=${detail.leadsInfo?.id ?? ''}&fromTenantId=${detail.leadsInfo?.fromTenantId ?? ''}`
@@ -320,7 +299,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
         <View
           className='flex flex-col items-center'
+          style={{ opacity: detail?.isTransformCustomer === 1 ? 0.5 : 1 }}
           onClick={() => {
+            if (detail?.isTransformCustomer === 1) {
+              return;
+            }
             handleOpertions('follow');
           }}
         >
@@ -334,7 +317,11 @@ const Component: React.FC<ComponentProps> = (props) => {
 
         <View
           className='flex flex-col items-center'
+          style={{ opacity: detail?.isTransformCustomer === 1 ? 0.5 : 1 }}
           onClick={() => {
+            if (detail?.isTransformCustomer === 1) {
+              return;
+            }
             handleOpertions('task');
           }}
         >
@@ -348,7 +335,11 @@ const Component: React.FC<ComponentProps> = (props) => {
 
         <View
           className='flex flex-col items-center'
+          style={{ opacity: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 ? 0.5 : 1 }}
           onClick={() => {
+            if (detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1) {
+              return;
+            }
             handleOpertions('change_client');
           }}
         >

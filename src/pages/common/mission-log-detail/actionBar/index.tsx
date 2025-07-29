@@ -27,8 +27,10 @@ type Tprops = {
   taskInfo: any;
   actionType: (type: number) => void; //  1 编辑 2，修改
 };
+
 export default (props: Tprops) => {
   const taskStatus = props?.taskInfo?.taskStatus || 0;
+
   const [showModal, setShowModal] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   const taskList = useRef<any>([]);
@@ -120,9 +122,9 @@ export default (props: Tprops) => {
       >
         <View className='flex flex-row justify-between items-center px-32 ps-8'>
           <View
-            className={`flex flex-col items-center ${![2, 3].includes(taskStatus) ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            className={`flex flex-col items-center ${![2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if ([2, 3].includes(taskStatus)) {
+              if ([2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1) {
                 return;
               }
               setShowModal(true);
@@ -136,9 +138,9 @@ export default (props: Tprops) => {
             </Text>
           </View>
           <View
-            className={`flex flex-col items-center ${[0].includes(taskStatus) ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            className={`flex flex-col items-center ${[0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if (![0].includes(taskStatus)) {
+              if (![0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1) {
                 return;
               }
               props.actionType(1);
@@ -152,9 +154,9 @@ export default (props: Tprops) => {
             </Text>
           </View>
           <View
-            className={`flex flex-col items-center ${[0, 3].includes(taskStatus) ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            className={`flex flex-col items-center ${[0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if (![0, 3].includes(taskStatus)) {
+              if (![0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1) {
                 return;
               }
               setDeleteModal(true);
