@@ -1,20 +1,22 @@
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
-import moduleName from '@/store';
 import { formatToMinute } from '@/utils/date-util';
 import { getSplitStr, getTextByDict } from '@/utils/tools';
 
+import CallPhone from '@/components/call-phone/call-phone';
 import StarRating from '@/components/star-rating';
 
 import styles from './index.module.scss';
 
 export default (props: { search?: Boolean; row?: any }) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
 
   const { row } = props;
 
@@ -125,6 +127,9 @@ export default (props: { search?: Boolean; row?: any }) => {
               }}
               size='small'
               type='ghost'
+              onPress={() => {
+                setCallPhoneVisible(true);
+              }}
             >
               <View className='flex flex-row'>
                 <Icon name='phone' size={18} />
@@ -134,6 +139,16 @@ export default (props: { search?: Boolean; row?: any }) => {
           </View>
         ) : null}
       </View>
+
+      <CallPhone
+        visible={callPhoneVisible}
+        baseInfo={{
+          phone: row.phone,
+          id: row.id,
+          bizType: '1'
+        }}
+        onCancel={() => setCallPhoneVisible(false)}
+      />
     </View>
   );
 };

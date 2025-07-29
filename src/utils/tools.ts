@@ -113,7 +113,7 @@ export const getCurrentPageUrl = () => {
 };
 
 /** 截取字符串 */
-export const getSplitStr = (str: string, length: number) => {
+export const getSplitStr = (str: string | undefined, length: number) => {
   if (typeof str === 'string') {
     if (str.length > length) {
       return str.slice(0, length) + '...';
