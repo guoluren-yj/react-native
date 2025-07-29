@@ -25,12 +25,17 @@
 
       &-slider-box {
         margin-top: 10px;
-        margin-left: 16px;
+        margin-left: 36px;
         flex: 1;
 
         &-top {
-          flex: 1;
-          margin-top: 20px;
+          width: 100%;
+        }
+
+        &-slider {
+          width: 110%;
+          margin-left: -5%;
+          // background-color: red;
         }
       }
     }

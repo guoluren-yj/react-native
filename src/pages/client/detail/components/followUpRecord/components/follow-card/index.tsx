@@ -1,13 +1,14 @@
-import type { RootState } from '@/store';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
 import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
+import PlayerButton from '@/components/player/player-button';
 import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
@@ -26,6 +27,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
               {!fillFeild?.includes('follow_type') &&
                 getTextByDict(fullDict['crm.followType'], `${schemaValue['follow_type']}`)}
             </View>
+            {schemaValue['duration'] && <PlayerButton time={schemaValue['duration']} url={schemaValue['recordUrl']} />}
           </View>
           <View className='flex flex-row items-center '>
             <Text>联系人：</Text>

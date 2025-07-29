@@ -10,10 +10,14 @@ import TrackPlayer, {
   useTrackPlayerEvents
 } from 'react-native-track-player';
 
+import { mergeTheme } from '@/theme';
+
 import PlayStartIcon from '@/assets/images/play_start.png';
 import PlayStopIcon from '@/assets/images/play_stop.png';
 
 import styles from './index.module.scss';
+
+const ThemeColor = mergeTheme.colorBrand6;
 
 // 格式化时间为 MM:SS
 export const formatTime = (seconds: number) => {
@@ -125,12 +129,13 @@ const PlayeSlider = (props: ComponentProps) => {
                 <Text className='fs-20 text-gray-6'>{formatTime(time)}</Text>
               </View>
               <Slider
-                className={styles['modal__center-content-slider']}
+                className={styles['modal__center-content-slider-box-slider']}
                 step={1}
                 value={position}
                 min={0}
                 max={time}
                 activeColor='#2660FF'
+                blockColor={ThemeColor}
                 onChange={onSlidingStart}
                 onChanging={onValueChange}
               />

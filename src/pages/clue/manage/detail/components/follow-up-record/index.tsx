@@ -122,7 +122,9 @@ const Component = (props: ComponentProps) => {
                     follow_name: item.createName ?? '-',
                     follow_content: item.followContent ?? '-',
                     follow_time: item.followTime,
-                    contactsName: item.name ?? '-'
+                    contactsName: item.name ?? '-',
+                    recordUrl: item.recordUrl,
+                    duration: item.duration
                   }}
                 />
                 <View className={`${styles['component__list-item']}`}>

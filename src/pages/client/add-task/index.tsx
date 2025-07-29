@@ -224,9 +224,9 @@ const Page: React.FC<PageProps> = () => {
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
       setDefaultValue({
         ...newValue,
-        '1104000,followUp': [{ dataKey: result.followUpId, dataValue: result.followUpName }],
-        bizId: [{ dataKey: -1, dataValue: result.companyName }],
-        '1104000,notifyPersons': [{ dataKey: -1, dataValue: result.companyName }]
+        taskFollowUserId: [{ dataKey: result.followUpId, dataValue: result.followUpName }],
+        sysIdentityConfigIds: [{ dataKey: -1, dataValue: result.companyName }],
+        notifyUserList: [{ dataKey: -1, dataValue: result.companyName }]
       });
     } catch (error) {
       console.info(error);
@@ -241,10 +241,10 @@ const Page: React.FC<PageProps> = () => {
         title: '操作中..'
       });
       const res: any = await editTask({
-        taskId: defaultValue['1104000,id'],
-        taskStatus: defaultValue['1104000,task_status'],
-        followContent: result['1104000,task_content'],
-        followTime: result['1104000,follow_time']
+        taskId: defaultValue['1209000,id'],
+        taskStatus: defaultValue['1209000,task_status'],
+        followContent: result['1209000,task_content'],
+        followTime: result['1209000,follow_time']
       });
       if (res.result === 0) {
         setTimeout(() => {
