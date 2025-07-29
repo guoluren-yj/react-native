@@ -3,7 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
 
-import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
+import { blockToSchema, filterEmptyBlock, formatSchemaToValue, formatValueToSchema } from '@/utils/schema';
 
 import { addTenantCustomerFollow, queryCustomerContacts } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -57,14 +57,14 @@ const Page: React.FC<PageProps> = () => {
     try {
       const res1 = await queryTenantFieldsByBlock({
         moduleCode: 1200000,
-        blockCode: 1208000,
+        blockCode: '1208000',
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1
       });
       const res2 = await queryTenantFieldsByBlock({
         moduleCode: 1200000,
-        blockCode: 1209000,
+        blockCode: '1209000',
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1
@@ -73,6 +73,7 @@ const Page: React.FC<PageProps> = () => {
         {
           // 对应区块的name
           blockCode: 1208000,
+          name: '1208000',
           // 需要新增的字段
           feild: [
             {
@@ -82,6 +83,7 @@ const Page: React.FC<PageProps> = () => {
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: true },
               'x-component': 'Select.Single',
+              isSystem: 1,
               'x-component-props': {
                 placeholder: '请选择',
                 selectMode: 'jump',
@@ -109,6 +111,7 @@ const Page: React.FC<PageProps> = () => {
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: true },
+              isSystem: 1,
               'x-component': 'Select.Single',
               'x-component-props': {
                 placeholder: '请选择',
@@ -132,6 +135,7 @@ const Page: React.FC<PageProps> = () => {
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: false },
+              isSystem: 1,
               'x-component': 'Select.Star',
               'x-component-props': {},
               'x-validator': [],
@@ -187,7 +191,7 @@ const Page: React.FC<PageProps> = () => {
           }) ?? [];
 
       newSchema.push({
-        name: 'follow',
+        name: '1209000',
         title: '跟进任务',
         type: 'void',
         'x-decorator': 'FormItem',
@@ -199,6 +203,7 @@ const Page: React.FC<PageProps> = () => {
             type: 'string',
             'x-decorator': 'FormItem',
             'x-decorator-props': { required: true },
+            isSystem: 1,
             'x-component': 'Switch',
             'x-component-props': {},
             'x-validator': [],
@@ -211,6 +216,7 @@ const Page: React.FC<PageProps> = () => {
             type: 'Array<string | number>',
             'x-decorator': 'FormItem',
             'x-decorator-props': { required: true },
+            isSystem: 1,
             'x-component': 'Select.Single',
             'x-component-props': {
               placeholder: '请选择',
@@ -249,6 +255,7 @@ const Page: React.FC<PageProps> = () => {
             title: '通知人员',
             'x-decorator': 'FormItem',
             'x-decorator-props': { required: true, help: '任务创建成功后将以系统消息通知用户' },
+            isSystem: 1,
             'x-component': 'Select.Multi',
             'x-component-props': {
               placeholder: '请选择',
@@ -260,12 +267,6 @@ const Page: React.FC<PageProps> = () => {
                 name: 'notifyUserList'
               }
             },
-            'x-validator': [
-              {
-                required: true,
-                message: `请选择通知人员`
-              }
-            ],
             'x-index': 2,
             'x-reactions': {
               dependencies: {
@@ -293,22 +294,9 @@ const Page: React.FC<PageProps> = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
-      const FIELD_TO_SCHEMA = getFieldSchemaMap(schema);
-      const addCustomerCustomerJson: any = {};
-      const contactsInfoExtJson: any = {};
-      const followTaskInfoExtJson: any = {};
-      const fixedField = ['isCreateLastFollow', 'taskContent', 'followTime', 'taskFollowUserId', 'notifyUserList'];
-      schema.forEach((item) => {
-        if (item.blockCode === 1201000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          addCustomerCustomerJson[item.name] = result[item.name] ?? null;
-        }
-        if (item.blockCode === 1203000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          contactsInfoExtJson[item.name] = result[item.name] ?? null;
-        }
-        if (item.blockCode === 1203000 && !item.isSystem && !fixedField.includes(item.name as string)) {
-          followTaskInfoExtJson[item.name] = result[item.name] ?? null;
-        }
-      });
+      const FIXED_FIELD: any[] = [];
+
+      const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
 
       const params = {
         tenantCustomerId: result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey,
@@ -319,7 +307,7 @@ const Page: React.FC<PageProps> = () => {
         contactsName: result['1208000,contacts_id'] && result['1208000,contacts_id'][0]?.dataKey,
         customerStarRating: result['star_rating'],
         customerStage: result['stage'] && result['stage'][0]?.dataKey,
-        extJson: '{}',
+        extJson: extJson.follow?.extJson,
         addTenantCustomerTaskVO: result['isCreateLastFollow']
           ? {
               tenantCustomerId: result['sysIdentityConfigIds'] && result['sysIdentityConfigIds'][0]?.dataKey,
@@ -334,7 +322,7 @@ const Page: React.FC<PageProps> = () => {
                   userName: item.dataValue || ''
                 };
               }),
-              extJson: '{}'
+              extJson: extJson.addCustomerTaskVo?.extJson
             }
           : null
       };
