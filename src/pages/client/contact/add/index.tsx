@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { blockToSchema, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
+import { blockToSchema, extJsonToObject, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
 
 import { addCustomerContact, editCustomerContact, queryCustomerContactDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -63,15 +63,19 @@ const Page: React.FC = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryCustomerContactDetail({ id: contactId });
       const result: any = res?.data ?? {};
-      const values: any = {};
-      CREATE_BLOCK.split(',').forEach((item) => {
-        values[item] = result ?? {};
-      });
-      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1203000': { ...result, ...extJsonToObject(result?.extJson) },
+          '1201000': { companyName: result?.companyName }
+        },
+        fullDict
+      );
+
       setFormValue({
         '1201000,company_name': result?.companyName,
         ...newValue,
-        '1207000,contracting_party_id': [
+        '1203000,contracting_party_id': [
           { dataKey: result?.contractingPartyId, dataValue: result?.contractingPartyIdValue }
         ]
       });

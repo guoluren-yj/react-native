@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store';
 import {
   blockToSchema,
+  extJsonToObject,
   formatSchemaToValue,
   formatValueToSchema,
   getApiFieldByBlockCode,
@@ -77,11 +78,16 @@ const Component = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await getTenantCustomerInvoiceDetail({ id: invoiceId });
       const result: any = res?.data ?? {};
-      const values: any = {};
-      values['1206000'] = result;
-      const newBaseInfo = formatValueToSchema(schemaConfig, values, fullDict);
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1206000': { ...result, ...extJsonToObject(result?.extJson) }
+        },
+        fullDict
+      );
+
       setBaseInfo({
-        ...newBaseInfo
+        ...newValue
       });
     } catch (error) {
       console.info(error);

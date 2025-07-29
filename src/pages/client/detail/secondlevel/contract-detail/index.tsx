@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store';
 import {
   blockToSchema,
+  extJsonToObject,
   formatSchemaToValue,
   formatValueToSchema,
   getApiFieldByBlockCode,
@@ -94,14 +95,18 @@ const Component = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryCustomerContractDetail({ id: contactsId });
       const result: any = res?.data ?? {};
-      const values: any = {};
-      values['1207000'] = result;
-      values['1201000'] = { companyName: result?.companyName };
-      const newBaseInfo = formatValueToSchema(schemaConfig, values, fullDict);
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1207000': { ...result, ...extJsonToObject(result?.extJson) },
+          '1201000': { companyName: result?.companyName }
+        },
+        fullDict
+      );
 
       setBaseInfo({
-        ...newBaseInfo,
-        '1207000,contracting_party_id': newBaseInfo['1207000,contracting_party_id_value']
+        ...newValue,
+        '1207000,contracting_party_id': newValue['1207000,contracting_party_id_value']
       });
     } catch (error) {
       console.info(error);
