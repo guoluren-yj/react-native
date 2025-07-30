@@ -64,24 +64,22 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderColor: '#fff'
               }
             }}
+            style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            onPress={() => {
+              if (row.isTransformCustomer === 1) {
+                return;
+              }
+              Taro.navigateTo({
+                url: `/pages/clue/follow/index?clientId=${row.id ?? ''}&clientName=${row.companyName ?? ''}&clientStatus=${row.status ?? ''}`
+              });
+            }}
           >
-            <View className='flex flex-row items-center' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
+            <View className='flex flex-row items-center'>
               <Icon className='mr-10' name='edit' />
-              <Text
-                className='text-btn'
-                onClick={() => {
-                  if (row.isTransformCustomer === 1) {
-                    return;
-                  }
-                  Taro.navigateTo({
-                    url: `/pages/clue/follow/index?clientId=${row.id ?? ''}&clientName=${row.companyName ?? ''}&clientStatus=${row.status ?? ''}`
-                  });
-                }}
-              >
-                跟进
-              </Text>
+              <Text className='text-btn'>跟进</Text>
             </View>
           </Button>
+
           <Button
             disabled={row.isTransformCustomer === 1}
             type='ghost'
@@ -96,24 +94,22 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderColor: '#fff'
               }
             }}
+            style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            onPress={() => {
+              if (row.isTransformCustomer === 1) {
+                return;
+              }
+              Taro.navigateTo({
+                url: `/pages/clue/task/index?clientId=${row.id ?? ''}`
+              });
+            }}
           >
-            <View className='flex flex-row items-center' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
+            <View className='flex flex-row items-center'>
               <Icon className='mr-10' name='folder-add' />
-              <Text
-                className='text-btn'
-                onClick={() => {
-                  if (row.isTransformCustomer === 1) {
-                    return;
-                  }
-                  Taro.navigateTo({
-                    url: `/pages/clue/task/index?clientId=${row.id ?? ''}`
-                  });
-                }}
-              >
-                任务
-              </Text>
+              <Text className='text-btn'>任务</Text>
             </View>
           </Button>
+
           <Button
             disabled={row.isTransformCustomer === 1}
             type='ghost'
@@ -128,17 +124,15 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderColor: '#fff'
               }
             }}
+            style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            onPress={() => {
+              if (row.isTransformCustomer === 1) {
+                return;
+              }
+              setCallPhoneVisible(true);
+            }}
           >
-            <View
-              className='flex flex-row items-center'
-              style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
-              onClick={() => {
-                if (row.isTransformCustomer === 1) {
-                  return;
-                }
-                setCallPhoneVisible(true);
-              }}
-            >
+            <View className='flex flex-row items-center'>
               <Icon className='mr-10' name='phone' />
               <Text className='text-btn'>电话</Text>
             </View>
