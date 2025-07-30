@@ -47,14 +47,12 @@ const Component = () => {
           name: '1206000,create_time',
           title: '创建时间',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'DatePicker.Time'
         },
         {
           name: '1206000,attachment_list',
           title: '合同附件',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'attachments',
           'x-component-props': {
             fileTypeKey: 'fileTypeDesc',

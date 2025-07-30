@@ -67,7 +67,6 @@ const Page: React.FC = () => {
           name: '1206000,attachmentVOList',
           title: '发票附件',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'Upload',
           'x-component-props': {
             max: 1,

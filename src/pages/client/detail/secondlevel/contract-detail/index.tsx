@@ -85,7 +85,6 @@ const Component = () => {
           name: '1207000,attachments',
           title: '合同附件',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'attachments',
           'x-component-props': {
             fileTypeKey: 'fileTypeDesc',
@@ -145,13 +144,11 @@ const Component = () => {
               name: '1201000,company_name',
               title: '客户名称',
               'x-decorator': 'FormItem',
-              'x-decorator-props': {
-                required: true
-              },
               'x-component': 'Input',
               'x-component-props': {
                 disabled: true
-              }
+              },
+              'x-validator': [{ required: true, message: '请选择客户' }]
             }
           ]
         },

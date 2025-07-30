@@ -76,7 +76,6 @@ const Page: React.FC<PageProps> = () => {
           title: '跟进人员',
           type: 'Array<string | number>',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'Select.Single',
           isSystem: 1,
           'x-component-props': {
@@ -103,7 +102,7 @@ const Page: React.FC<PageProps> = () => {
           title: '通知人员',
           'x-decorator': 'FormItem',
           isSystem: 1,
-          'x-decorator-props': { required: false, help: '任务创建成功后将以系统消息通知用户' },
+          'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
           'x-component': 'Select.Multi',
           'x-component-props': {
             placeholder: '请选择',
@@ -115,9 +114,7 @@ const Page: React.FC<PageProps> = () => {
               pageUrl: '/pages/common/select-personnel/index',
               name: 'notifyUserList'
             }
-          },
-          'x-validator': [],
-          'x-index': 2
+          }
         }
       ];
 
@@ -127,7 +124,6 @@ const Page: React.FC<PageProps> = () => {
           title: '关联业务',
           type: 'Array<string | number>',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           isSystem: 1,
           'x-component': 'Select.Single',
           'x-component-props': {
@@ -144,8 +140,12 @@ const Page: React.FC<PageProps> = () => {
               }
             }
           },
-          'x-validator': [],
-          'x-index': 2
+          'x-validator': [
+            {
+              required: true,
+              message: `请选择关联业务`
+            }
+          ]
         });
       }
 
