@@ -4,6 +4,7 @@ import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, formatSchemaToValue, formatValueToSchema } from '@/utils/schema';
+import { setData } from '@/utils/transform';
 
 import { addTenantCustomerFollow, queryCustomerContacts } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -15,10 +16,11 @@ import styles from './index.module.scss';
 type PageProps = {
   defaultValue: any;
   id?: string;
+  from?: 'changeTaskStatus';
 };
 const Page: React.FC<PageProps> = () => {
   const pageRouter = useRouter<PageProps>();
-  const { defaultValue, id } = pageRouter.params;
+  const { defaultValue, id, from } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [values, setValues] = useState<any>(defaultValue ? JSON.parse(defaultValue) : {});
 
@@ -87,7 +89,7 @@ const Page: React.FC<PageProps> = () => {
               'x-component-props': {
                 placeholder: '请选择',
                 selectMode: 'jump',
-                disabled: !!id,
+                disabled: !!id || from,
                 selectConfig: {
                   title: '选择客户',
                   url: '/tenantCustomer/queryTenantCustomerPage',
@@ -336,6 +338,9 @@ const Page: React.FC<PageProps> = () => {
         duration: 1500
       });
 
+      if (from === 'changeTaskStatus') {
+        setData('taskDetailStatusToComplete', true);
+      }
       setTimeout(() => {
         Taro.navigateBack({
           delta: 1

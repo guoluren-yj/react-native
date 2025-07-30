@@ -1,7 +1,7 @@
 import { Badge } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 
 import { messageCategory } from '@/services/information';
 
@@ -11,22 +11,12 @@ type TProps = {
   selectedAction: (selectedTab: number) => void;
   selectedCategoryId: number;
 };
-const TabView = (props: TProps) => {
+const TabView = forwardRef((props: TProps, ref: any) => {
   const { selectedAction, selectedCategoryId } = props;
   const [tabs, setTabs] = useState<any[]>([]);
-
-  useEffect(() => {
-    Taro.eventCenter.on('MessageEvent', (data) => {
-      getMessageCategory();
-    });
-    // return () => {
-    //   Taro.eventCenter.off('MessageEvent');
-    // };
-  }, [selectedAction, selectedCategoryId]);
-
-  useDidShow(() => {
-    getMessageCategory();
-  });
+  useImperativeHandle(ref, () => ({
+    getMessageCategory
+  }));
 
   const getMessageCategory = async (init = false) => {
     try {
@@ -75,6 +65,6 @@ const TabView = (props: TProps) => {
       ))}
     </View>
   );
-};
+});
 
 export default TabView;

@@ -47,6 +47,9 @@ type TransferDataType = {
   clueNeedRefresh: any;
   clientFilter: any;
   taskDetailStatusToComplete: any;
+  cleanHomeFilter: any;
+  cleanClueFilter: any;
+  cleanClientFilter: any;
 };
 
 type Keys = keyof TransferDataType;
@@ -58,7 +61,10 @@ const transferData: TransferDataType = {
   clueFilter: null,
   clueNeedRefresh: null,
   clientFilter: null,
-  taskDetailStatusToComplete: null
+  taskDetailStatusToComplete: null,
+  cleanHomeFilter: null,
+  cleanClueFilter: null,
+  cleanClientFilter: null
 };
 
 export const setData = (key: Keys, data: any) => {

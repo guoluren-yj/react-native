@@ -35,7 +35,7 @@ function checkWs() {
   if ([2, 3].includes(socketTask.readyState)) {
     //closing 或 closed
     console.info('心跳重连...');
-    socketTask?.close();
+    socketTask?.close && socketTask?.close();
     socketTask = null;
     openWs(getUrl);
     return;
@@ -50,7 +50,7 @@ const stop = (openWsFn?: any) => {
   isSocketClose = true;
   clearInterval(heartbeatInterval);
   clearInterval(againTimer); //断线重连定时器
-  socketTask?.close(); // 确保已经关闭后再重新打开
+  socketTask?.close && socketTask?.close(); // 确保已经关闭后再重新打开
   socketTask = null;
   openWsFn?.();
   console.info('关闭Socket');

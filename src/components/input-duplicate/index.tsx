@@ -35,12 +35,12 @@ const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const {
-    placeholder = '请输入',
+    placeholder = '',
     uiProps = {},
     reqUrl = '',
     reqField = '',
     reqParams = {},
-    disabled,
+    disabled = false,
     onChange
   } = props;
 
