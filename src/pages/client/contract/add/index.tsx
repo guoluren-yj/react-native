@@ -83,13 +83,18 @@ const Page: React.FC = () => {
           isSystem: 1,
           title: '合同附件',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'Upload',
           'x-component-props': {
             max: 5,
             fileTypeKey: 'fileTypeDesc',
             isFile: true
-          }
+          },
+          'x-validator': [
+            {
+              required: true,
+              message: `请上传合同附件`
+            }
+          ]
         }
       ]
     }
@@ -165,10 +170,13 @@ const Page: React.FC = () => {
             {
               name: '1201000,company_name',
               title: '客户名称',
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请输入客户名称`
+                }
+              ],
               'x-decorator': 'FormItem',
-              'x-decorator-props': {
-                required: true
-              },
               'x-component': 'Input',
               'x-component-props': {
                 disabled: true
