@@ -81,15 +81,6 @@ const Page: React.FC<PageProps> = () => {
     loadDetail();
   }, []);
 
-  /** 加载页面配置 */
-  const getSchemaConfig = async () => {
-    try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1 });
-      const newSchema: API.Common.SchemaConfig[] = [];
-      setSchema([...newSchema, ...blockToSchema(res.data.records, 'listItem')]);
-    } catch (error) {}
-  };
-
   const onRefresh = async () => {
     setRefreshing(true);
     loadDetail();

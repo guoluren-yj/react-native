@@ -201,7 +201,8 @@ declare namespace API {
     }>;
 
     type PlatformShareInfoReq = {
-      tenantCustomerId: string;
+      customerId?: string;
+      leadsId: string;
     };
   }
 }

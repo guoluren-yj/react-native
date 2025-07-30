@@ -99,10 +99,6 @@ const Component = () => {
     getSchemaConfig();
   }, []);
 
-  useDidShow(() => {
-    loadDetail(schema);
-  });
-
   /** 加载详情 */
   const loadDetail = async (schemaConfig: any) => {
     try {

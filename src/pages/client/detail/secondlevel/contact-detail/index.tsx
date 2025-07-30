@@ -59,10 +59,6 @@ const Page: React.FC<PageProps> = () => {
     }
   };
 
-  useEffect(() => {
-    loadDetail();
-  }, []);
-
   useDidShow(() => {
     loadDetail();
   });
@@ -134,13 +130,15 @@ const Page: React.FC<PageProps> = () => {
       </View>
 
       {/* tab内容区 */}
-      <ScrollView
-        key={activeIndex}
-        style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-      >
-        {detail?.id && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} isContact />}
-      </ScrollView>
+      <View className={`${styles['page__tab-content']}`}>
+        <ScrollView
+          key={activeIndex}
+          style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+        >
+          {detail?.id && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} isContact />}
+        </ScrollView>
+      </View>
 
       {/* 操作栏 */}
       <ActionBar detail={detail} loadDetail={loadDetail} clientDetail={clientDetail} />

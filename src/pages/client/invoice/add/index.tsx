@@ -34,6 +34,7 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
+  const user = useSelector((state: RootState) => state.user);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
@@ -51,7 +52,6 @@ const Page: React.FC = () => {
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenant/getTenantEmployee',
-            placeholder: '请选择',
             selectMode: 'jump',
             selectConfig: {
               title: '选择人员',
@@ -86,6 +86,11 @@ const Page: React.FC = () => {
   ];
 
   useLoad(() => {
+    if (!invoiceId) {
+      setFormValue({
+        '1206000,handled_by_id': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
+      });
+    }
     getSchemaConfig();
   });
 

@@ -1,6 +1,5 @@
-import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
 import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
@@ -15,21 +14,22 @@ import SchemaView from '@/components/schema-view';
 import styles from './index.module.scss';
 
 type PageProps = {
+  leadsId: string;
   tenantCustomerId: string;
   fromTenantId: string;
 };
 
 const Page = () => {
   const pageRouter = useRouter<PageProps>();
-  const { tenantCustomerId = '', fromTenantId = '' } = pageRouter.params;
+  const { tenantCustomerId = '', fromTenantId = '', leadsId = '' } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
 
-  useEffect(() => {
+  useLoad(() => {
     getSchemaConfig();
     loadDetail();
-  }, []);
+  });
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -104,7 +104,8 @@ const Page = () => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await platformShareInfo({
-        tenantCustomerId
+        customerId: tenantCustomerId,
+        leadsId: leadsId
       });
       const result: any = res?.data ?? {};
       const formatBaseInfo: any = {};
@@ -124,7 +125,7 @@ const Page = () => {
       const { provinceName, cityName, districtName, relatedCustomerName } = result.extra.customerAdditionalResp;
       formatBaseInfo[`1202000,customer_additional`] = `${provinceName}${cityName}${districtName || ''}`;
       // 关联客户
-      formatBaseInfo[`1202000,related_customer_id`] = `${relatedCustomerName}`;
+      formatBaseInfo[`1202000,related_customer_id`] = relatedCustomerName;
 
       setBaseInfo(formatBaseInfo);
     } catch (error) {

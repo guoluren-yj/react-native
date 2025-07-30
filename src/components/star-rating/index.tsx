@@ -23,7 +23,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   });
 
   return (
-    <View className={`${styles['component']} flex-right`}>
+    <View className={`${styles['component']}`}>
       {arr.map((item, index: number) => {
         return (
           <View

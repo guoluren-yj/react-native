@@ -168,7 +168,7 @@ const Component: React.FC<Props> = (props) => {
             key={idx}
             style={{
               paddingBottom: pxTransformNumber(40),
-              minHeight: pxTransformNumber(schemaItem?.properties.length * 95)
+              minHeight: pxTransformNumber(schemaItem?.properties.length * 83.5)
             }}
           >
             <CardTitle text={schemaItem.title} noPt />
