@@ -7,7 +7,7 @@ import { store } from '@/store';
 import { mergeTheme } from '@/theme';
 import { initDateUtil } from '@/utils/date-util';
 import useLogin from '@/utils/hooks/use-login';
-import { initLanguage } from '@/utils/i18n';
+import { initI18N, initLanguage } from '@/utils/i18n';
 
 import UpdateApp from './components/update-app';
 import { compareVersions, loadVersion } from './components/update-app/update';
@@ -17,7 +17,7 @@ import { VERSION } from './constants/application';
 import './app.scss';
 
 // 初始化i18next配置
-initLanguage();
+initI18N();
 // 初始化时间工具
 initDateUtil();
 
@@ -41,8 +41,9 @@ const App: React.FC<AppProps> = (props) => {
   useLaunch(async () => {
     console.info('<==== app launched start ====>');
     initAppConfig();
+    initLanguage();
     await initUserAuth();
-    await initUpdateProgram();
+    // await initUpdateProgram();
     setIsInitAuth(true);
     initUserInfo();
     initDictionary();

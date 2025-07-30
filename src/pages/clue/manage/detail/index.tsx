@@ -97,7 +97,9 @@ const Page: React.FC = () => {
         >
           <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
         </View>
-        <View className='page-header-title text-white'>{detail?.companyName ?? ''}</View>
+        <Text className='page-header-title text-white' style={{ lineHeight: pxTransformNumber(90) }} numberOfLines={1}>
+          {detail?.companyName ?? ''}
+        </Text>
         <View className='page-header-side'></View>
       </View>
 
