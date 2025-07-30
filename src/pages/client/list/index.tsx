@@ -90,7 +90,11 @@ const Page: React.FC = () => {
       };
     } catch (error) {
       console.info(error);
-      return Promise.reject();
+      return {
+        total: 0,
+        totalPages: 0,
+        list: []
+      };
     } finally {
       Taro.hideLoading();
       setRefreshing(false);
