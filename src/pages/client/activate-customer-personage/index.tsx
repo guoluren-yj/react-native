@@ -2,12 +2,13 @@ import { Button, Form, Icon, Input } from '@ant-design/react-native';
 import { ScrollView, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+import { KeyboardAvoidingView } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
-import { camelToSnake, getExtFromPathParam, getTextByDict, snakeToCamel } from '@/utils/tools';
+import { camelToSnake, getExtFromPathParam, getTextByDict, pxTransformNumber, snakeToCamel } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { activeTenantCustome, queryCustomerContacts } from '@/services/client';
@@ -127,113 +128,115 @@ const Page = (props: PageProps) => {
 
   return (
     <View className={`${styles['page']}`}>
-      <View className={styles['page__scroll']}>
-        <ScrollView style={{ height: '100%' }}>
-          <Form
-            form={form}
-            layout='horizontal'
-            initialValues={{
-              person: ''
-            }}
-          >
-            <Form.Item
-              label='客户管理员信息'
-              name='person'
-              wrapperStyle={{ alignItems: 'flex-end' }}
-              rules={[{ required: true, message: '客户管理员信息不能为空' }]}
-              onPress={() => {
-                setData('selectPageData', {
-                  defaultValue: [],
-                  mode: 'single',
-                  title: '选择人员',
-                  url: '/tenantContacts/queryCustomerContacts',
-                  params: {
-                    id
-                  },
-                  pageUrl: '/pages/common/select-personnel/index',
-                  name: 'person'
-                });
-                Taro.navigateTo({
-                  url: '/pages/common/select-personnel/index'
-                });
+      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(100)}>
+        <View className={styles['page__scroll']}>
+          <ScrollView style={{ height: '100%' }}>
+            <Form
+              form={form}
+              layout='horizontal'
+              initialValues={{
+                person: ''
               }}
             >
-              <Input
-                type='number'
-                disabled
-                placeholder='请选择客户管理员信息'
-                textAlign='right'
-                suffix={<Icon name='right' color={mergeTheme.border_color_base} size={iconSize} />}
-              />
-            </Form.Item>
-            {!isCompany ? (
-              <>
-                <Form.Item
-                  label='请上传客户身份证'
-                  name='uploadAvatarCard'
-                  wrapperStyle={{ alignItems: 'flex-end' }}
-                  rules={[{ required: true, message: '请上传客户身份证' }]}
-                  layout='vertical'
-                >
-                  <UploadAvatarCard />
-                </Form.Item>
-                <Form.Item
-                  label='身份证号码'
-                  name='cardNo'
-                  wrapperStyle={{ alignItems: 'flex-end' }}
-                  rules={[
-                    { required: true, message: '身份证号码不能为空' },
-                    {
-                      pattern: /^[1-9]\d{5}(18|19|20)\d{2}((0[1-9])|(1[0-2]))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/,
-                      message: '身份证号码格式错误'
-                    }
-                  ]}
-                >
-                  <Input type='number' placeholder='请输入身份证号码' textAlign='right' />
-                </Form.Item>
-              </>
-            ) : (
-              <>
-                <Form.Item
-                  label='请上传企业营业执照'
-                  name='uploadAvatarCard'
-                  wrapperStyle={{ alignItems: 'flex-end' }}
-                  rules={[{ required: true, message: '请上传企业营业执照' }]}
-                  layout='vertical'
-                >
-                  <UploadAvatarCardCompany />
-                </Form.Item>
-                <Form.Item
-                  label='统一社会信用代码'
-                  name='businessLicenseCode'
-                  wrapperStyle={{ alignItems: 'flex-end' }}
-                  rules={[
-                    { required: true, message: '统一社会信用代码不能为空' },
-                    {
-                      pattern: /^[0-9A-HJ-NP-Za-hj-np-z]{18}$/,
-                      message: '请输入18位社会信用代码'
-                    }
-                  ]}
-                >
-                  <Input placeholder='请输入统一社会信用代码' textAlign='right' />
-                </Form.Item>
-              </>
-            )}
-          </Form>
-        </ScrollView>
-      </View>
-      <View className={styles['page__bottom']}>
-        <Button
-          type='primary'
-          style={{
-            borderRadius: 32,
-            width: '100%'
-          }}
-          onPress={onSubmit}
-        >
-          确定
-        </Button>
-      </View>
+              <Form.Item
+                label='客户管理员信息'
+                name='person'
+                wrapperStyle={{ alignItems: 'flex-end' }}
+                rules={[{ required: true, message: '客户管理员信息不能为空' }]}
+                onPress={() => {
+                  setData('selectPageData', {
+                    defaultValue: [],
+                    mode: 'single',
+                    title: '选择人员',
+                    url: '/tenantContacts/queryCustomerContacts',
+                    params: {
+                      id
+                    },
+                    pageUrl: '/pages/common/select-personnel/index',
+                    name: 'person'
+                  });
+                  Taro.navigateTo({
+                    url: '/pages/common/select-personnel/index'
+                  });
+                }}
+              >
+                <Input
+                  type='number'
+                  disabled
+                  placeholder='请选择客户管理员信息'
+                  textAlign='right'
+                  suffix={<Icon name='right' color={mergeTheme.border_color_base} size={iconSize} />}
+                />
+              </Form.Item>
+              {!isCompany ? (
+                <>
+                  <Form.Item
+                    label='请上传客户身份证'
+                    name='uploadAvatarCard'
+                    wrapperStyle={{ alignItems: 'flex-end' }}
+                    rules={[{ required: true, message: '请上传客户身份证' }]}
+                    layout='vertical'
+                  >
+                    <UploadAvatarCard />
+                  </Form.Item>
+                  <Form.Item
+                    label='身份证号码'
+                    name='cardNo'
+                    wrapperStyle={{ alignItems: 'flex-end' }}
+                    rules={[
+                      { required: true, message: '身份证号码不能为空' },
+                      {
+                        pattern: /^[1-9]\d{5}(18|19|20)\d{2}((0[1-9])|(1[0-2]))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/,
+                        message: '身份证号码格式错误'
+                      }
+                    ]}
+                  >
+                    <Input type='number' placeholder='请输入身份证号码' textAlign='right' />
+                  </Form.Item>
+                </>
+              ) : (
+                <>
+                  <Form.Item
+                    label='请上传企业营业执照'
+                    name='uploadAvatarCard'
+                    wrapperStyle={{ alignItems: 'flex-end' }}
+                    rules={[{ required: true, message: '请上传企业营业执照' }]}
+                    layout='vertical'
+                  >
+                    <UploadAvatarCardCompany />
+                  </Form.Item>
+                  <Form.Item
+                    label='统一社会信用代码'
+                    name='businessLicenseCode'
+                    wrapperStyle={{ alignItems: 'flex-end' }}
+                    rules={[
+                      { required: true, message: '统一社会信用代码不能为空' },
+                      {
+                        pattern: /^[0-9A-HJ-NP-Za-hj-np-z]{18}$/,
+                        message: '请输入18位社会信用代码'
+                      }
+                    ]}
+                  >
+                    <Input placeholder='请输入统一社会信用代码' textAlign='right' />
+                  </Form.Item>
+                </>
+              )}
+            </Form>
+          </ScrollView>
+        </View>
+        <View className={styles['page__bottom']}>
+          <Button
+            type='primary'
+            style={{
+              borderRadius: 32,
+              width: '100%'
+            }}
+            onPress={onSubmit}
+          >
+            确定
+          </Button>
+        </View>
+      </KeyboardAvoidingView>
     </View>
   );
 };

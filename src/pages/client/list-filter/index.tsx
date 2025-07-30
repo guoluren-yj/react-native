@@ -3,6 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useRef, useState } from 'react';
 
+import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import { blockToSchema, flatSchema } from '@/utils/schema';
 import { getData, resetData, setData } from '@/utils/transform';
 
@@ -142,6 +143,9 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
+      if (!validateCallback?.()) {
+        return;
+      }
       setData('clientFilter', {
         values: result,
         schema: schema
@@ -152,9 +156,27 @@ const Page: React.FC = () => {
     }
   };
 
+  const validateCallback = () => {
+    const values = formRef.current.getFieldsValue();
+    const { lastFollow } = values;
+    if (lastFollow) {
+      if (formatToDate(lastFollow[0]) === formatToDate(lastFollow[1])) {
+        return true;
+      }
+      if (isStartTimeLimitEndTime(lastFollow[0], lastFollow[1])) {
+        Taro.showToast({
+          title: '开始时间不能大于结束时间',
+          icon: 'none'
+        });
+        return false;
+      }
+    }
+    return true;
+  };
+
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaFilter schema={schema} onChange={handleSubmit} getRef={(ref) => (formRef.current = ref)}></SchemaFilter>
+      <SchemaFilter schema={schema} onChange={handleSubmit} getRef={(ref) => (formRef.current = ref)} />
     </View>
   );
 };

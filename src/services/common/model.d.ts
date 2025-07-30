@@ -162,5 +162,14 @@ declare namespace API {
       fileUrl: string;
       fileType?: string;
     } & Recordable;
+
+    type PermissionListType = {
+      /** 主键id */
+      id: number;
+      /** 权限编码 */
+      code: string;
+      /** 权限名称 */
+      name: string;
+    };
   }
 }

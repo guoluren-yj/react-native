@@ -1,6 +1,11 @@
 import { Image, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { Modal } from 'react-native';
+import { useSelector } from 'react-redux';
+
+import { APP_CODE } from '@/constants/application';
+import { RootState } from '@/store';
+import { getPermission } from '@/utils/tools';
 
 import AddClientIcon from '@/assets/images/home_add_client.png';
 import AddTaskClientIcon from '@/assets/images/home_add_cllient_task.png';
@@ -44,8 +49,8 @@ type TProps = {
 };
 
 const AddModal = (props: TProps) => {
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { visible, onClose } = props;
-
   const action = (item: any, index: number) => {
     onClose();
     switch (index) {

@@ -94,7 +94,7 @@ const ModalPopup = (props: Props) => {
   const findNodeById = (tree: any, targetId: string): any => {
     for (const node of tree) {
       // 只查找最后一级子节点
-      if (node.id === targetId && !node?.children.length) {
+      if (node.id === targetId) {
         return {
           dataKey: node.id,
           dataValue: node.name

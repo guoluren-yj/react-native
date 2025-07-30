@@ -369,7 +369,7 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
                   dataValue: val
                 }
               ]
-            : null;
+            : [];
 
           // 处理多选字段
           if (configMap[fieldName]?.['x-component'] === 'Select.Multi') {

@@ -151,13 +151,14 @@ const ModalPopup = (props: Props) => {
           <View className={`${styles['page__content__header']} flex flex-row justify-between items-center line-bottom`}>
             <View
               className={`${styles['page__content__header__cancel']} fs-28`}
-              style={{ opacity: isHeaderCancel ? 1 : 0 }}
-              onClick={() => {
-                if (!isHeaderCancel) {
-                  return;
-                }
-                onCancel();
-              }}
+              // style={{ opacity: isHeaderCancel ? 1 : 0 }}
+              style={{ opacity: 0 }}
+              // onClick={() => {
+              //   if (!isHeaderCancel) {
+              //     return;
+              //   }
+              //   onCancel();
+              // }}
             >
               取消
             </View>
@@ -212,7 +213,7 @@ const ModalPopup = (props: Props) => {
               })}
             </ScrollView>
 
-            {!isHeaderCancel && (
+            {/* {!isHeaderCancel && (
               <View
                 className={`${styles['page__content__container__item']} flex flex-col justify-center items-center`}
                 onClick={() => {
@@ -222,7 +223,7 @@ const ModalPopup = (props: Props) => {
                 <View className={`${styles['page__content__container__underline']}`}></View>
                 <View className={`${styles['page__content__header__cancel']} fs-28`}>取消</View>
               </View>
-            )}
+            )} */}
           </View>
         </View>
       </View>

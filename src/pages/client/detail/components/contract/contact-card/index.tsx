@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
+import { formatToDate } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import SchemaView from '@/components/schema-view';
@@ -54,7 +55,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>
             <Text className='text-content'>签约日期：</Text>
-            <Text className='text-content'>{schemaValue['sign_date'] || '-'}</Text>
+            <Text className='text-content'>{formatToDate(schemaValue['sign_date']) || '-'}</Text>
           </Text>
         </View>
       </View>
@@ -62,7 +63,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
         <View className='flex flex-row items-center'>
           <Text className='text-content'>合同日期：</Text>
           <Text className='text-content'>
-            {schemaValue['start_date'] || '-'} - {schemaValue['end_date'] || '-'}
+            {formatToDate(schemaValue['start_date']) || '-'} - {formatToDate(schemaValue['end_date']) || '-'}
           </Text>
         </View>
         <Icon name='right' color={mergeTheme.colorGray10} size={iconSize} style={{ opacity: 0.5 }} />

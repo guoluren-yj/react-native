@@ -88,13 +88,13 @@ const Page: React.FC = () => {
             max: 5,
             fileTypeKey: 'fileTypeDesc',
             isFile: true
-          }
-          // 'x-validator': [
-          //   {
-          //     required: true,
-          //     message: `请上传合同附件`
-          //   }
-          // ]
+          },
+          'x-validator': [
+            {
+              required: true,
+              message: `请上传合同附件`
+            }
+          ]
         }
       ]
     }

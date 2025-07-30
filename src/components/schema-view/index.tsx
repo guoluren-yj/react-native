@@ -92,7 +92,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           <View
             className={`text-subtitle ml-24 ${styles['component__list-item-rigth-text']} flex flex-row justify-end items-end`}
           >
-            {formComponent}
+            {formComponent || '-'}
           </View>
         </View>
       </View>

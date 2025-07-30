@@ -9,7 +9,9 @@ export enum StorageKeys {
   Cid = 'authorized-cid',
   TenantId = 'authorized-tenantId',
   Lang = 'lang-config',
-  AppFirst = 'app-first'
+  AppFirst = 'app-first',
+  SearchClient = 'search-client',
+  SearchClue = 'search-clue'
 }
 
 /** 设置全局本地长缓存 */
