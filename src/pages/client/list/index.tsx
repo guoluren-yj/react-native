@@ -121,7 +121,9 @@ const Page: React.FC = () => {
 
   /** 是否筛选 */
   const isFilter = useMemo(() => {
-    return Object.keys(clientFilterParams).length > 2;
+    const newArr = Object.values(clientFilterParams).filter((item) => item != undefined);
+    const newFilter = Object.keys(newArr).length > 2;
+    return newFilter;
   }, [clientFilterParams]);
 
   /** 下拉刷新 */

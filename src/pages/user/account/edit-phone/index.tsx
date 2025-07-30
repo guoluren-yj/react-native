@@ -68,7 +68,7 @@ const EditPhone = () => {
         });
         return;
       }
-      const res = await fetchApi('GET', `/auth/commonCode?userName=${user.userInfo.loginAccount}&case=8&type=1`, null, {
+      const res = await fetchApi('GET', `/auth/commonCode?userName=${userName}&case=8&type=1`, null, {
         customHost: 'Recruit',
         customService: 'MossRecruit'
       });
