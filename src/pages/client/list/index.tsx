@@ -58,8 +58,8 @@ const Page: React.FC = () => {
     let lastFollowTimeStart;
     let lastFollowTimeEnd;
     if (values.lastFollow) {
-      lastFollowTimeStart = formatToDate(values.lastFollow[0]);
-      lastFollowTimeEnd = formatToDate(values.lastFollow[1]);
+      lastFollowTimeStart = values.lastFollow[0];
+      lastFollowTimeEnd = values.lastFollow[1];
     }
     const params: any = {
       customerClass: getFil(values.customerClass),
