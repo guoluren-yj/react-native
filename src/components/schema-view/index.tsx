@@ -55,7 +55,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       formComponent =
         typeof schemaValue[schemaRow.name] === 'string'
           ? schemaValue[schemaRow.name].trim()
-          : schemaValue[schemaRow.name] || '-';
+          : (schemaValue[schemaRow.name] ?? '-');
     }
 
     if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {

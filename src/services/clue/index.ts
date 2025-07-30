@@ -17,7 +17,7 @@ export const queryDetail = (data?: API.Clue.QueryDetailReq) => {
 
 /** 线索-详情-共享平台信息 */
 export const platformShareInfo = (data: API.Clue.PlatformShareInfoReq) => {
-  return get<API.Client.QueryDetailRes>(`/tenantLeads/platformShareInfo/${data.tenantCustomerId}`);
+  return post<API.Client.QueryDetailRes>(`/tenantLeads/platformShareInfo`, data);
 };
 
 /** 线索-详情-tab跟进记录 */
