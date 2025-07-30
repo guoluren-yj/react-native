@@ -1,7 +1,9 @@
 import Taro from '@tarojs/taro';
 
 import { getCid, getFirst, getTenantId, getToken } from '@/utils/auth';
+import { getCurrentTimezone } from '@/utils/date-util';
 import { loginAuthInvalid } from '@/utils/hooks/use-login/helper';
+import { getCurrentLang } from '@/utils/i18n';
 
 import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, HttpMethods, MAIN_MIME } from './constants';
 import { getUrl, putLog } from './helper';
@@ -27,7 +29,9 @@ export const fetchApi = <T = any>(
     'Content-Type': MAIN_MIME,
     Authorization: token,
     Mscid: cid,
-    tenantId: tenantId
+    tenantId: tenantId,
+    lang: getCurrentLang(),
+    'x-timezone': getCurrentTimezone()
   };
   if (!token) {
     delete headers.Authorization;

@@ -2,8 +2,10 @@ import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { blockToSchema } from '@/utils/schema';
+import type { RootState } from '@/store';
+import { blockToSchema, formatValueToSchema, getApiFieldByBlockCode } from '@/utils/schema';
 import { camelToSnake } from '@/utils/tools';
 
 import { queryDetail } from '@/services/clue';
@@ -18,33 +20,41 @@ type ComponentProps = {
   detailId: string;
 };
 const Component: React.FC<ComponentProps> = (props) => {
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
   const { detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
-  const [values, setValues] = useState<API.Clue.QueryDetailRow>({});
+  const [formValue, setFormValue] = useState<API.Clue.QueryDetailRow>({});
 
-  useEffect(() => {
-    if (detailId != null) {
-      loadDetail();
-    }
-  }, [detailId]);
+  /** 回显区块 */
+  const VIEW_BLOCK = '1101000,1102000';
 
   useEffect(() => {
     getSchemaConfig();
   }, []);
 
+  useEffect(() => {
+    if (detailId && schema && fullDict) {
+      Taro.setNavigationBarTitle({
+        title: '编辑线索'
+      });
+      loadDetail(schema);
+    }
+  }, [schema, detailId, fullDict]);
+
   /** 加载详情 */
-  const loadDetail = async () => {
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryDetail({ id: detailId });
       const result: any = res?.data?.extra ?? {};
-      const formatValue: any = {};
-      Object.keys(result).forEach((key) => {
-        formatValue[camelToSnake(key)] = result[key];
+      const values: any = {};
+      VIEW_BLOCK.split(',').forEach((item) => {
+        values[item] = result[getApiFieldByBlockCode(item)] ?? {};
       });
-
-      setValues(formatValue);
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+      setFormValue(newValue);
     } catch (error) {
       console.info(error);
     } finally {
@@ -61,43 +71,43 @@ const Component: React.FC<ComponentProps> = (props) => {
       'x-component': 'FormGrid',
       properties: [
         {
-          name: 'id',
+          name: '1101000,id',
           title: '系统编号',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'create_name',
+          name: '1101000,create_name',
           title: '创建人员',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'follow_up_name',
-          title: '当前归属人',
+          name: '1101000,former_follow_up_name',
+          title: '前归属人',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
-          name: 'create_time',
+          name: '1101000,create_time',
           title: '创建时间',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
-          name: 'update_time',
+          name: '1101000,update_time',
           title: '更新时间',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
-          name: 'last_follow_time',
+          name: '1101000,last_follow_time',
           title: '最后跟进',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
-          name: 'next_follow_time',
+          name: '1101000,next_follow_time',
           title: '下次跟进',
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
@@ -112,15 +122,14 @@ const Component: React.FC<ComponentProps> = (props) => {
       const res = await queryTenantFieldsByBlock({
         moduleCode: 1100000,
         isDetail: 1,
-        blockCode: '1101000,1102000',
+        blockCode: VIEW_BLOCK,
         isEnableBlock: 1,
         isEnable: 1
       });
       const newSchema = blockToSchema(res.data.records, 'listItem', true);
+
       setSchema([...newSchema, ...fixedSchema]);
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   };
 
   return (
@@ -129,7 +138,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         return (
           <View key={schemaItem.name}>
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={schemaItem?.properties || []} schemaValue={values} />
+            <SchemaView schema={schemaItem?.properties || []} schemaValue={formValue} />
           </View>
         );
       })}

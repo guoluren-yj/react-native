@@ -7,11 +7,23 @@ export const DATE_TIME_MINUTE_FORMAT = 'YYYY-MM-DD HH:mm';
 export const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
 export const DATE_FORMAT = 'YYYY-MM-DD';
 
+/** 用户当前时区 */
+let currentTimezone = '';
+
 /** 初始化时间工具 */
 export const initDateUtil = () => {
   dayjs.extend(utc);
   dayjs.extend(timezone);
   dayjs.extend(customParseFormat);
+};
+
+/** 获取用户当前时区 */
+export const getCurrentTimezone = () => {
+  if (currentTimezone) {
+    return currentTimezone;
+  } else {
+    return dayjs.tz.guess() ?? '';
+  }
 };
 
 /** 是否是有效时间格式 */

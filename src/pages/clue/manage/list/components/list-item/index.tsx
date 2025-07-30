@@ -31,7 +31,9 @@ const Component: React.FC<ComponentProps> = (props) => {
         }}
       >
         <View className='flex flex-row justify-between mb-10'>
-          <View className='text-title'>{row.companyName ?? '-'}</View>
+          <Text className='text-title' style={{ maxWidth: '70%' }} numberOfLines={1}>
+            {row.companyName ?? '-'}
+          </Text>
           <View className='text-content'>
             {row.status ? getTextByDict(fullDict['crm.leads.status'], `${row.status}`) : '-'}
           </View>
