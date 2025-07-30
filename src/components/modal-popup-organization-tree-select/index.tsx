@@ -1,8 +1,7 @@
 import { Icon, Modal } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView } from 'react-native';
 import { type TreeNode, TreeView, type TreeViewRef } from 'react-native-tree-multi-select';
 
 import { mergeTheme } from '@/theme';
@@ -172,45 +171,55 @@ const ModalPopup = (props: Props) => {
           </View>
           <View className={`${styles['page__content__container']}`}>
             <ScrollView
+              scrollX
+              scrollY
+              scrollWithAnimation
               style={{
                 backgroundColor: '#fff',
-                height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(300)
+                minHeight: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(300)
               }}
             >
-              <TreeView
-                ref={treeViewRef}
-                preselectedIds={selectData.current}
-                indentationMultiplier={30}
-                data={groupTree}
-                onCheck={handleSelectionChange}
-                onExpand={handleExpanded}
-                ExpandCollapseIconComponent={(expandCollapse) => {
-                  return (
-                    <View className='flex text-link flex-row'>
-                      {expandCollapse.isExpanded ? (
-                        <View className='flex text-link flex-row'>
-                          收起
-                          <Icon name='down' size={iconSize} color={mergeTheme.color_link} />
-                        </View>
-                      ) : (
-                        <View className='flex text-link flex-row'>
-                          展开
-                          <Icon name='right' size={iconSize} color={mergeTheme.color_link} />
-                        </View>
-                      )}
-                    </View>
-                  );
+              <View
+                style={{
+                  backgroundColor: '#fff',
+                  minWidth: 1000
                 }}
-                checkBoxViewStyleProps={{
-                  textProps: {
-                    style: {
-                      fontSize: pxTransformNumber(30),
-                      color: '#333',
-                      width: '100%'
+              >
+                <TreeView
+                  ref={treeViewRef}
+                  preselectedIds={selectData.current}
+                  indentationMultiplier={30}
+                  data={groupTree}
+                  onCheck={handleSelectionChange}
+                  onExpand={handleExpanded}
+                  ExpandCollapseIconComponent={(expandCollapse) => {
+                    return (
+                      <View className='flex text-link flex-row'>
+                        {expandCollapse.isExpanded ? (
+                          <View className='flex text-link flex-row'>
+                            收起
+                            <Icon name='down' size={iconSize} color={mergeTheme.color_link} />
+                          </View>
+                        ) : (
+                          <View className='flex text-link flex-row'>
+                            展开
+                            <Icon name='right' size={iconSize} color={mergeTheme.color_link} />
+                          </View>
+                        )}
+                      </View>
+                    );
+                  }}
+                  checkBoxViewStyleProps={{
+                    textProps: {
+                      style: {
+                        fontSize: pxTransformNumber(30),
+                        color: '#333',
+                        width: '100%'
+                      }
                     }
-                  }
-                }}
-              />
+                  }}
+                />
+              </View>
             </ScrollView>
             {!isHeaderCancel && (
               <View
