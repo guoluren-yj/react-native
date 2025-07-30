@@ -22,7 +22,7 @@ const Page: React.FC = () => {
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
-  const currentFilter = useRef();
+  const currentFilter = useRef<any>();
 
   useDidShow(() => {
     const newValue: any = getData('clueFilter');
@@ -35,6 +35,11 @@ const Page: React.FC = () => {
     if (getData('clueNeedRefresh')) {
       clueReload();
       resetData('clueNeedRefresh');
+    }
+    if (getData('cleanClueFilter')) {
+      currentFilter.current = null;
+      clueFilterChange({}, true);
+      resetData('cleanClueFilter');
     }
   });
 
@@ -67,8 +72,8 @@ const Page: React.FC = () => {
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       orgIds: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
       lastFollowTimeStart,
-      lastFollowTimeEnd,
-      extJson: JSON.stringify(extJson)
+      lastFollowTimeEnd
+      // extJson: JSON.stringify(extJson)
     };
 
     return params;
@@ -109,13 +114,7 @@ const Page: React.FC = () => {
 
   /** 是否筛选 */
   const isFilter = useMemo(() => {
-    return Object.keys(clueFilterParams)?.some((key) => {
-      if (key === 'extJson') {
-        return clueFilterParams[key] !== '[]';
-      } else {
-        return clueFilterParams[key] != null;
-      }
-    });
+    return Object.keys(clueFilterParams).length > 2;
   }, [clueFilterParams]);
 
   /** 下拉刷新 */

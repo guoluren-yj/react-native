@@ -195,9 +195,23 @@ export default (props: Tprops) => {
           list={taskList.current}
           onConfirm={(res: any) => {
             const { dataKey: newTaskStatus } = res[0];
-            if (newTaskStatus === 2) {
+            if (newTaskStatus === 2 && taskInfo.bizType === 1) {
               Taro.navigateTo({
                 url: `/pages/clue/follow/index?clientId=${taskInfo.businessId ?? ''}&clientName=${taskInfo?.companyName ?? ''}&clientStatus=${taskInfo.businessStatus ?? ''}&from=changeTaskStatus`
+              });
+              return;
+            }
+            if (newTaskStatus === 2 && taskInfo.bizType === 2) {
+              const params = {
+                sysIdentityConfigIds: [
+                  {
+                    dataKey: taskInfo?.businessId,
+                    dataValue: taskInfo?.companyName
+                  }
+                ]
+              };
+              Taro.navigateTo({
+                url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&from=changeTaskStatus`
               });
               return;
             }

@@ -1,13 +1,13 @@
-import { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Icon } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import dayjs from 'dayjs';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import { useSelector } from 'react-redux';
 
+import { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { getTenantId } from '@/utils/auth';
 import { currentDateToUTC, formatToDate, getUtcTime } from '@/utils/date-util';
 import { StorageKeys, getStorage } from '@/utils/storage';
@@ -62,21 +62,26 @@ const getCurrentWeekDates = (selectedToday: string) => {
 };
 
 type TProps = {
+  isFilter: boolean;
   currentSelectAction: (date: string) => void;
 };
 
-const Calender = (props: TProps) => {
+const Calender = forwardRef((props: TProps, ref: any) => {
   const homeFilter = useSelector((state: RootState) => state.home.homeFilter);
-  const { currentSelectAction } = props;
+  const { currentSelectAction, isFilter } = props;
   const [isWeek, setIsWeek] = useState<boolean>(true);
   const [selected, setSelected] = useState(INITIAL_DATE);
   const [current, setCurrent] = useState(INITIAL_DATE);
   const [weekList, setWeekList] = useState(getCurrentWeekDates(INITIAL_DATE));
   const [tipDays, setTipDays] = useState<any>({});
 
-  useDidShow(() => {
+  useImperativeHandle(ref, () => ({
+    loadData
+  }));
+
+  const loadData = () => {
     getTaskCalenda(INITIAL_DATE);
-  });
+  };
 
   useEffect(() => {
     setWeekList(getCurrentWeekDates(selected));
@@ -195,8 +200,8 @@ const Calender = (props: TProps) => {
             Taro.navigateTo({ url: '/pages/home/list-filter/index' });
           }}
         >
-          <Text className={styles['calender__change-right-title']}>筛选</Text>
-          <Icon name='filter' />
+          <Text className={`${styles['calender__change-right-title']} ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
+          <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
         </View>
       </View>
     );
@@ -263,6 +268,6 @@ const Calender = (props: TProps) => {
       </View>
     </View>
   );
-};
+});
 
 export default Calender;
