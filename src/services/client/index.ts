@@ -50,6 +50,11 @@ export const saveOrUpdate = (data?: API.Client.SaveOrUpdateReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/addTenantCustomer`, data);
 };
 
+/** 客户-查重 */
+export const checkDuplicate = (data?: any) => {
+  return post<API.Client.SaveOrUpdateRes>(`/tenantLeads/checkDuplicate`, data);
+};
+
 /** 客户-列表页面-编辑 */
 export const editTenantCustomer = (data?: API.Client.SaveOrUpdateReq) => {
   return post<API.Client.SaveOrUpdateRes>(`/tenantCustomer/editeTenantCustomer/${data?.tenantCustomerId}`, data);

@@ -40,6 +40,8 @@ const Page: React.FC<PageProps> = () => {
     borderColor: '#e8e8e8'
   });
 
+  const timeRef = useRef(false);
+
   const placeHolderText: any = {
     '1': '输入客户全称、简称',
     '0': '输入线索全称、简称'
@@ -47,8 +49,17 @@ const Page: React.FC<PageProps> = () => {
 
   const pageIndex = useRef<number>(1);
 
+  // 下拉加载在1s内重复触发
+  const clearTime = () => {
+    timeRef.current = true;
+    setTimeout(() => {
+      timeRef.current = false;
+    }, 1000);
+  };
+
   /** 加载线索列表 */
   const loadList = async (searchKey: string, isRefresh?: boolean) => {
+    clearTime();
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       if (activeRef.current == 1) {
@@ -101,6 +112,9 @@ const Page: React.FC<PageProps> = () => {
   const tabs2 = [{ title: '线索' }, { title: '客户' }];
 
   const onEndReached = async () => {
+    if (timeRef.current) {
+      return;
+    }
     pageIndex.current += 1;
     loadList(value, false);
   };

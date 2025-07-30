@@ -124,6 +124,7 @@ const Page: React.FC = () => {
         },
         fullDict
       );
+
       setFormValue({
         '1201000,company_name': result?.companyName,
         ...newValue,
@@ -201,7 +202,7 @@ const Page: React.FC = () => {
         extJson: contract?.extJson,
         contractingPartyId: contract?.contractingPartyId?.personId,
         contractingPartyIdValue: contract?.contractingPartyId?.personName,
-        productIds: contract?.productIds && contract?.productIds?.split(',')
+        productIds: (contract?.productIds && contract?.productIds?.split(',')) || null
       };
       if (contactsId) {
         await editCustomerContract(params);

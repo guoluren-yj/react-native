@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
+import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import CallPhone from '@/components/call-phone/call-phone';
@@ -35,9 +36,14 @@ const Component: React.FC<ComponentProps> = (props) => {
             {row.status ? getTextByDict(fullDict['crm.leads.status'], `${row.status}`) : '-'}
           </View>
         </View>
-        <View className='flex flex-row items-center text-content mb-10'>联系人姓名：{row.name ?? '-'}</View>
-        <View className='flex flex-row justify-between mb-20'>
-          <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>
+        {!hasBtn && (
+          <View className='flex flex-row items-center text-content mb-10'>
+            最后跟进时间：{formatToMinute(row.lastFollowTime) || '-'}
+          </View>
+        )}
+        {hasBtn && <View className='flex flex-row items-center text-content mb-10'>联系人姓名：{row.name ?? '-'}</View>}
+        <View className='flex flex-row justify-between mb-10'>
+          {hasBtn && <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>}
           <View className='flex flex-row items-center text-content'>归属：{row.followUpName ?? '-'}</View>
         </View>
       </View>
