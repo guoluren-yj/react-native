@@ -38,9 +38,11 @@ export default (props: { search?: Boolean; row?: any }) => {
       >
         <View className='flex flex-row justify-between mb-10'>
           <View className='text-title'>{getSplitStr(row?.companyName, 15)}</View>
-          <View>
-            <Text>{getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}</Text>
-          </View>
+          {!props.search && (
+            <View>
+              <Text>{getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}</Text>
+            </View>
+          )}
         </View>
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row justify-between'>
@@ -85,12 +87,14 @@ export default (props: { search?: Boolean; row?: any }) => {
                     }
                   ],
                   star_rating: row?.starRating,
-                  stage: [
-                    {
-                      dataKey: row?.stage,
-                      dataValue: getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)
-                    }
-                  ]
+                  stage: row?.stage
+                    ? [
+                        {
+                          dataKey: row?.stage,
+                          dataValue: getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)
+                        }
+                      ]
+                    : null
                 };
                 Taro.navigateTo({
                   url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}`

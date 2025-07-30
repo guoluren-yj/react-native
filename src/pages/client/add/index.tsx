@@ -40,8 +40,16 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
-  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-  const [formValue, setFormValue] = useState<any>({});
+  const { fullDict, user } = useSelector((state: RootState) => {
+    return {
+      fullDict: state.dict.fullDict,
+      user: state.user
+    };
+  });
+  const [formValue, setFormValue] = useState<any>({
+    isCreateLastFollow: false,
+    taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
+  });
   const pageRouter = useRouter<PageProps>();
   const { leadsId, clientId, fromTenantId = '', enableUpdateName } = pageRouter.params;
 
@@ -78,6 +86,10 @@ const Page: React.FC = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
+      Taro.showLoading({
+        title: '加载中',
+        mask: true
+      });
       const res = await queryTenantFieldsByBlock({
         moduleCode: 1200000,
         isEditor: 1,
@@ -88,6 +100,7 @@ const Page: React.FC = () => {
           ? '1209000,1208000,1207000,1206000,1205000,1204000'
           : '1208000,1207000,1206000,1205000,1204000'
       });
+      Taro.hideLoading();
       const customSchemaFeild: any[] = [
         {
           // 对应区块的name
@@ -167,7 +180,10 @@ const Page: React.FC = () => {
             if (sub.name == '1201000,company_name') {
               sub['x-component-props'] = {
                 ...(sub['x-component-props'] || {}),
-                disabled: enableUpdateName == '0'
+                disabled: enableUpdateName == '0',
+                reqParams: {
+                  customerId: clientId
+                }
               };
             }
           });
@@ -376,6 +392,7 @@ const Page: React.FC = () => {
 
       setSchema([...newSchema]);
     } catch (error) {
+      Taro.hideLoading();
       console.info(error);
     }
   };
@@ -386,13 +403,14 @@ const Page: React.FC = () => {
       Taro.showLoading({
         title: '查重中...'
       });
-      const res: any = await checkDuplicate({ companyName: companyName });
+      const res: any = await checkDuplicate({ companyName: companyName, customerId: clientId, leadsId: leadsId });
       Taro.hideLoading();
       if (res?.data?.records?.length) {
         setDuplicateVisible(res?.data?.records);
         return true;
       }
     } catch (error) {
+      Taro.hideLoading();
       console.info(error);
     }
   };
@@ -412,11 +430,9 @@ const Page: React.FC = () => {
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
 
       // 添加和转移客户的客户名称不能重复
-      if (!clientId) {
-        const flag = await handleCheckDuplicate(result['1201000,company_name']);
-        if (flag) {
-          return;
-        }
+      const flag = await handleCheckDuplicate(result['1201000,company_name']);
+      if (flag) {
+        return;
       }
 
       const params = {
@@ -557,6 +573,7 @@ const Page: React.FC = () => {
       const values = {
         ...newValue,
         ...extJsonToObject(result?.extJson),
+        isCreateLastFollow: false,
         sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
           return {
             dataKey: Number(item?.identityId),
@@ -592,7 +609,8 @@ const Page: React.FC = () => {
             label: result?.customerAdditionalResp?.provinceName,
             value: result?.customerAdditionalResp?.provinceId
           }
-        ]
+        ],
+        taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
       };
       detailRef.current = values;
       setFormValue(values);
@@ -616,6 +634,7 @@ const Page: React.FC = () => {
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
 
       setFormValue({
+        isCreateLastFollow: false,
         '1201000,company_name': newValue['1101000,company_name'],
         principalUserId: newValue['1101000,follow_up_id']
           ? [
@@ -635,7 +654,8 @@ const Page: React.FC = () => {
               }
             ]
           : [],
-        '1203000,name': newValue['1102000,name']
+        '1203000,name': newValue['1102000,name'],
+        taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
       });
     } catch (error) {
       console.info(error);
@@ -646,11 +666,7 @@ const Page: React.FC = () => {
 
   return (
     <View className={`${styles['page']} line-top`}>
-      <SchemaForm
-        defaultValue={{ isCreateLastFollow: false, ...formValue }}
-        schema={schema}
-        onChange={handleSubmit}
-      ></SchemaForm>
+      <SchemaForm defaultValue={formValue} schema={schema} onChange={handleSubmit}></SchemaForm>
 
       {!!duplicateVisible && (
         <Modal

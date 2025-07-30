@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { goPreview, pxTransformNumber } from '@/utils/tools';
 
 import { delTenantCustomerInvoice } from '@/services/client';
 
@@ -69,7 +69,15 @@ export default (props: Props) => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View className='flex flex-col items-center' onClick={() => {}}>
+        <View
+          className='flex flex-col items-center'
+          onClick={() => {
+            if (!detail['1206000,attachment_list']) {
+              return;
+            }
+            goPreview(detail['1206000,attachment_list'][0]);
+          }}
+        >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='file-search' color={mergeTheme.colorGray10} size={iconSize} />
           </View>

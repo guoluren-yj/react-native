@@ -13,7 +13,7 @@ import {
   getApiFieldByBlockCode,
   mergeSchema
 } from '@/utils/schema';
-import { camelToSnake } from '@/utils/tools';
+import { pxTransformNumber } from '@/utils/tools';
 
 import { queryCustomerContractDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -99,6 +99,10 @@ const Component = () => {
     getSchemaConfig();
   }, []);
 
+  useDidShow(() => {
+    loadDetail(schema);
+  });
+
   /** 加载详情 */
   const loadDetail = async (schemaConfig: any) => {
     try {
@@ -167,8 +171,12 @@ const Component = () => {
     <View className={`${styles['page']} page-container`}>
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
-          <View key={idx}>
-            <View>
+          <View key={new Date().getTime()}>
+            <View
+              style={{
+                minHeight: pxTransformNumber(schemaItem?.properties.length * 83.5)
+              }}
+            >
               <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
             </View>
           </View>

@@ -146,7 +146,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         <View
           className={`${styles['component__placeholder']} text-placeholder ${textAlign === 'right' ? styles['component__placeholder--right'] : ''}`}
         >
-          {placeholder}
+          {placeholder || '请选择'}
         </View>
       ) : (
         <ScrollView className={styles['component__value']} scrollLeft={scrollLeft} scrollX scrollWithAnimation>

@@ -2,8 +2,10 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, formatSchemaToValue, formatValueToSchema } from '@/utils/schema';
+import type { RootState } from '@/store';
+import { blockToSchema, filterEmptyBlock, formatSchemaToValue } from '@/utils/schema';
 import { setData } from '@/utils/transform';
 
 import { addTenantCustomerFollow, queryCustomerContacts } from '@/services/client';
@@ -18,7 +20,9 @@ type PageProps = {
   id?: string;
   from?: 'changeTaskStatus';
 };
+
 const Page: React.FC<PageProps> = () => {
+  const user = useSelector((state: RootState) => state.user);
   const pageRouter = useRouter<PageProps>();
   const { defaultValue, id, from } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
@@ -43,6 +47,7 @@ const Page: React.FC<PageProps> = () => {
       if (person) {
         setValues({
           ...values,
+          isCreateLastFollow: false,
           '1208000,contacts_id': [
             {
               dataKey: person.id,
@@ -57,6 +62,10 @@ const Page: React.FC<PageProps> = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
+      Taro.showLoading({
+        title: '加载中',
+        mask: true
+      });
       const res1 = await queryTenantFieldsByBlock({
         moduleCode: 1200000,
         blockCode: '1208000',
@@ -71,6 +80,7 @@ const Page: React.FC<PageProps> = () => {
         isEnableBlock: 1,
         isEnable: 1
       });
+      Taro.hideLoading();
       const customSchemaFeild: any[] = [
         {
           // 对应区块的name
@@ -289,6 +299,7 @@ const Page: React.FC<PageProps> = () => {
       });
       setSchema(newSchema);
     } catch (error) {
+      Taro.hideLoading();
       console.info(error);
     }
   };
@@ -354,7 +365,11 @@ const Page: React.FC<PageProps> = () => {
   return (
     <View className={`${styles['page']} line-top`}>
       <SchemaForm
-        defaultValue={{ isCreateLastFollow: false, ...values }}
+        defaultValue={{
+          isCreateLastFollow: false,
+          ...values,
+          taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
+        }}
         schema={schema}
         onChange={handleSubmit}
       ></SchemaForm>

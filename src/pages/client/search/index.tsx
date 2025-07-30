@@ -1,12 +1,13 @@
 import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad, useRouter } from '@tarojs/taro';
+import Taro, { useDidHide, useLoad, useRouter } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
+import { StorageKeys, getStorage, removeStorage, setStorage } from '@/utils/storage';
 import { pxTransformNumber } from '@/utils/tools';
 
 import { tenantLeadsList as tenantLeadsListClient } from '@/services/client';
@@ -31,7 +32,7 @@ const Page: React.FC<PageProps> = () => {
     client: [],
     clue: []
   });
-  const [isHistory, setIsHistory] = useState(false);
+  const [isHistory, setIsHistory] = useState(true);
   const [activeIndex, setActiveIndex] = useState<any>(0);
   const activeRef = useRef<number>(0);
   const [historyData, setHistoryData] = useState<string[]>([]);
@@ -57,12 +58,21 @@ const Page: React.FC<PageProps> = () => {
     }, 1000);
   };
 
+  // 筛选已有历史数据
+  const filterHistory = (searchKey: string) => {
+    const newHistoryData = historyData.filter((item) => item !== searchKey);
+    newHistoryData.unshift(searchKey);
+    return newHistoryData.slice(0, 6);
+  };
+
   /** 加载线索列表 */
   const loadList = async (searchKey: string, isRefresh?: boolean) => {
     clearTime();
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       if (activeRef.current == 1) {
+        setStorage(StorageKeys.SearchClient, filterHistory(searchKey));
+
         const res1 = await tenantLeadsListClient({ searchKey: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
         if (!isRefresh && !res1.data?.records?.length) {
           Taro.showToast({
@@ -79,6 +89,7 @@ const Page: React.FC<PageProps> = () => {
           clue: list.clue
         });
       } else {
+        setStorage(StorageKeys.SearchClue, filterHistory(searchKey));
         const res2 = await tenantLeadsListClue({ companyName: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
         if (!isRefresh && !res2.data?.records?.length) {
           Taro.showToast({
@@ -102,11 +113,23 @@ const Page: React.FC<PageProps> = () => {
     }
   };
 
+  useDidHide(() => {
+    Taro.hideLoading();
+  });
+
   useEffect(() => {
     setActiveIndex(Number(pageCount));
     activeRef.current = Number(pageCount);
     pageIndex.current = 1;
-    loadList('', true);
+    if (activeRef.current == 1) {
+      getStorage(StorageKeys.SearchClient, (data: any) => {
+        setHistoryData(data || []);
+      });
+    } else {
+      getStorage(StorageKeys.SearchClue, (data: any) => {
+        setHistoryData(data || []);
+      });
+    }
   }, [pageCount]);
 
   const tabs2 = [{ title: '线索' }, { title: '客户' }];
@@ -182,6 +205,7 @@ const Page: React.FC<PageProps> = () => {
         {/* 输入框 */}
         <Input
           value={value}
+          maxLength={20}
           styles={{
             prefix: { paddingLeft: pxTransformNumber(10) },
             clearIcon: {
@@ -237,7 +261,7 @@ const Page: React.FC<PageProps> = () => {
             loadList(value, true);
           }}
           onChangeText={(val) => {
-            setValue(val);
+            setValue(val?.slice(0, 20));
           }}
           onFocus={() => {
             setBorder({
@@ -261,7 +285,7 @@ const Page: React.FC<PageProps> = () => {
       {isHistory ? (
         <View className='page-container px-32'>
           <View className='flex flex-row justify-between items-center mt-10 mb-10'>
-            <Text className='fs-28'>历史搜索</Text>
+            <Text className='text-card-content'>历史搜索</Text>
             <View
               className='flex flex-row items-center'
               onClick={() => {
@@ -271,6 +295,11 @@ const Page: React.FC<PageProps> = () => {
                   confirmColor: '#2660FF',
                   success: function (res) {
                     if (res.confirm) {
+                      if (activeRef.current == 1) {
+                        removeStorage(StorageKeys.SearchClient);
+                      } else {
+                        removeStorage(StorageKeys.SearchClue);
+                      }
                       setHistoryData([]);
                     } else if (res.cancel) {
                     }
@@ -282,8 +311,8 @@ const Page: React.FC<PageProps> = () => {
               <Text>清空</Text>
             </View>
           </View>
-          {historyData && historyData.length > 0 ? (
-            historyData.map((item: string, idx: number) => (
+          {historyData && historyData?.length > 0 ? (
+            historyData?.map((item: string, idx: number) => (
               <View
                 key={idx}
                 style={{
@@ -291,6 +320,7 @@ const Page: React.FC<PageProps> = () => {
                   borderColor: '#e8e8e8'
                 }}
                 onClick={() => {
+                  loadList(item, true);
                   setValue(item);
                   setIsHistory(false);
                   setBorder({
@@ -307,14 +337,12 @@ const Page: React.FC<PageProps> = () => {
                   }, 3000);
                 }}
               >
-                <Text style={{ color: '#999', fontSize: pxTransformNumber(32) }} className='ps-16'>
-                  {item}
-                </Text>
+                <Text className='ps-16'>{item}</Text>
               </View>
             ))
           ) : (
-            <View className='px-24 py-24'>
-              <Text style={{ color: '#ccc', fontSize: pxTransformNumber(32) }}>暂无历史搜索</Text>
+            <View className='px-24 pt-10'>
+              <Text className='text-tip'>暂无历史搜索</Text>
             </View>
           )}
         </View>
@@ -325,6 +353,7 @@ const Page: React.FC<PageProps> = () => {
         >
           <View style={{ width: '30%', height: 40 }} className='ml-24'>
             <Tabs
+              // renderTab={(item) => renderTab(item)}
               tabs={tabs2}
               page={Number(pageCount)}
               swipeable={false}
