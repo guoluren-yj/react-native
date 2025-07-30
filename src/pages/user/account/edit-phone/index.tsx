@@ -115,7 +115,7 @@ const EditPhone = () => {
                     setIsShow(!isShow);
                   }}
                 >
-                  <Image src={!isShow ? EyeYesIcon : EyeNoIcon} className={`${styles['page-eye-box-bt']}`} />
+                  <Image src={isShow ? EyeYesIcon : EyeNoIcon} className={`${styles['page-eye-box-bt']}`} />
                 </Text>
               </Button>
             }

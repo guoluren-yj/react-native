@@ -148,3 +148,11 @@ export const goPreview = (file: API.Common.FileType) => {
     });
   }
 };
+
+/**
+ * 查询按钮是否有权限
+ * @param  list  权限列表
+ * @param  code  权限的编码
+ */
+export const getPermission = (list: API.Common.PermissionListType[], code: string) =>
+  list.find((ele: API.Common.PermissionListType) => ele.code === code);

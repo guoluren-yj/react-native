@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { APP_ID } from '@/constants/application';
 import { store } from '@/store';
 import { getAreaDictionary, getDictionary } from '@/store/reducer/dict';
-import { getQueryConfig, getUserInfo as getStoreUserInfo } from '@/store/reducer/user';
+import { getQueryConfig, getQueryFunctionCodeList, getUserInfo as getStoreUserInfo } from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
 import { getToken, initAuth, setCid, setTenantId } from '@/utils/auth';
 import { getWSStr, openWs, stop } from '@/utils/soket';
@@ -54,6 +54,11 @@ const useLogin = (props?: LoginProps) => {
   /** 获取用户业务配置 */
   const getUserConfig = () => {
     return store.dispatch(getQueryConfig()).unwrap();
+  };
+
+  /** 获取功能权限配置 */
+  const getFunctionCodeConfig = () => {
+    return store.dispatch(getQueryFunctionCodeList()).unwrap();
   };
 
   /** 清除登录信息 */
@@ -114,6 +119,14 @@ const useLogin = (props?: LoginProps) => {
   /** 初始化用户App配置 */
   const initUserAppConfig = () => {
     // todo
+    try {
+      console.info('初始化用户App配置开始 ====>');
+      getFunctionCodeConfig();
+    } catch (error) {
+      console.info('初始化用户App配置错误 ====>', error);
+    } finally {
+      console.info('<==== 初始化用户App配置结束 ====>');
+    }
   };
 
   /** 校验app权限 */
@@ -145,8 +158,9 @@ const useLogin = (props?: LoginProps) => {
       const res = await getUserAppAuth();
       Taro.hideLoading();
       if (res.result === 0) {
-        const isHas = res.data.records.find((i: any) => i.appId === APP_ID);
-        if (isHas) {
+        const isHas = res.data.records.find((i: any) => i.appCode === APP_ID);
+        console.log(isHas, 'isHas');
+        if (!isHas) {
           Taro.showToast({
             title: '登录失败，您暂无当前应用权限，请联系贵司管理员！',
             icon: 'none'

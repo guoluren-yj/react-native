@@ -1,12 +1,13 @@
 import { PayloadAction, createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-import { getClientUserInfo, queryConfig } from '@/services/user';
+import { getClientUserInfo, getUserFunctionList, queryConfig } from '@/services/user';
 
 type UserState = {
   userInfo: any;
   companyInfo: any;
   tenantInfo: any;
   businessParameters: any;
+  functionCodeList: any;
 };
 
 export const userSlice = createSlice({
@@ -15,7 +16,8 @@ export const userSlice = createSlice({
     userInfo: {},
     companyInfo: {},
     tenantInfo: {},
-    businessParameters: {}
+    businessParameters: {},
+    functionCodeList: []
   } as UserState,
   reducers: {
     setUserInfo: (state, action: PayloadAction<any>) => {
@@ -30,11 +32,15 @@ export const userSlice = createSlice({
     setBusinessParameters: (state, action: PayloadAction<any>) => {
       state.businessParameters = action.payload || {};
     },
+    setFunctionCodeList: (state, action: PayloadAction<any>) => {
+      state.functionCodeList = action.payload || {};
+    },
     resetUserInfo: (state) => {
       state.userInfo = {};
       state.companyInfo = {};
       state.tenantInfo = {};
       state.businessParameters = {};
+      state.functionCodeList = [];
     }
   },
   extraReducers: (builder) => {
@@ -63,6 +69,9 @@ export const userSlice = createSlice({
     builder.addCase(getQueryConfig.fulfilled, (state, action) => {
       state.businessParameters = action.payload || {};
     });
+    builder.addCase(getQueryFunctionCodeList.fulfilled, (state, action) => {
+      state.functionCodeList = action.payload || {};
+    });
   }
 });
 
@@ -78,6 +87,16 @@ export const getQueryConfig = createAsyncThunk<UserState['businessParameters']>(
   return res?.data?.extra ?? {};
 });
 
-export const { resetUserInfo, setUserInfo, setBusinessParameters, setCompanyInfo, setTenantInfo } = userSlice.actions;
+/** 获取用户功能权限配置 */
+export const getQueryFunctionCodeList = createAsyncThunk<UserState['functionCodeList']>(
+  'user/getQueryFunctionList',
+  async () => {
+    const res = await getUserFunctionList();
+    return res?.data?.records ?? [];
+  }
+);
+
+export const { resetUserInfo, setUserInfo, setBusinessParameters, setCompanyInfo, setTenantInfo, setFunctionCodeList } =
+  userSlice.actions;
 
 export default userSlice.reducer;

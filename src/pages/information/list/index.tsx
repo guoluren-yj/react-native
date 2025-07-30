@@ -31,7 +31,6 @@ const Information = () => {
   });
 
   const refushPage = () => {
-    handleRefresh();
     tabRef.current?.getMessageCategory();
   };
 
