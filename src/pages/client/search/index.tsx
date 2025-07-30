@@ -44,8 +44,8 @@ const Page: React.FC<PageProps> = () => {
   const timeRef = useRef(false);
 
   const placeHolderText: any = {
-    '1': '输入客户全称、简称',
-    '0': '输入线索全称、简称'
+    '1': '输入客户名称',
+    '0': '输入线索名称'
   };
 
   const pageIndex = useRef<number>(1);
