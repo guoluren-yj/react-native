@@ -88,13 +88,13 @@ const Page: React.FC = () => {
             max: 5,
             fileTypeKey: 'fileTypeDesc',
             isFile: true
-          },
-          'x-validator': [
-            {
-              required: true,
-              message: `请上传合同附件`
-            }
-          ]
+          }
+          // 'x-validator': [
+          //   {
+          //     required: true,
+          //     message: `请上传合同附件`
+          //   }
+          // ]
         }
       ]
     }
@@ -195,10 +195,11 @@ const Page: React.FC = () => {
   const handleSubmit = async (result: any) => {
     try {
       const { contract } = formatSchemaToValue(schema, result, FIXED_FIELD);
+
       const isValidContractTime = isStartTimeLimitEndTime(contract.startDate, contract.endDate);
-      if (isValidContractTime === 'invalid' || isValidContractTime === false) {
+      if (isValidContractTime === 'invalid' || isValidContractTime) {
         Taro.showToast({
-          title: '结束日期不可小于开始日期',
+          title: '开始日期不能超过结束日期',
           icon: 'none'
         });
         return;
