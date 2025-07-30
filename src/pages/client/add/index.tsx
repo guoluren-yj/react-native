@@ -1,9 +1,12 @@
-import { View } from '@tarojs/components';
+import { Modal } from '@ant-design/react-native';
+import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
+import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
+import { formatToMinute, getDateTiem } from '@/utils/date-util';
 import {
   blockToSchema,
   extJsonToObject,
@@ -12,9 +15,9 @@ import {
   formatValueToSchema,
   getApiFieldByBlockCode
 } from '@/utils/schema';
-import { getTextByDict } from '@/utils/tools';
+import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
-import { editTenantCustomer, queryTenantCustomerDetail, saveOrUpdate } from '@/services/client';
+import { checkDuplicate, editTenantCustomer, queryTenantCustomerDetail, saveOrUpdate } from '@/services/client';
 import { convertCustomer, queryDetail } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
@@ -32,16 +35,19 @@ type PageProps = {
   fromTenantId?: string;
   /** 客户id 客户编辑回显 */
   clientId: string;
+  // 编辑客户时不能改客户名称
+  enableUpdateName: string;
 };
 
 const Page: React.FC = () => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const [formValue, setFormValue] = useState<any>({});
   const pageRouter = useRouter<PageProps>();
-  const { leadsId, clientId, fromTenantId = '' } = pageRouter.params;
+  const { leadsId, clientId, fromTenantId = '', enableUpdateName } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const detailRef = useRef<any>(null);
+  const [duplicateVisible, setDuplicateVisible] = useState<any>(null);
 
   useLoad(() => {
     getSchemaConfig();
@@ -154,6 +160,19 @@ const Page: React.FC = () => {
       const newSchema: API.Common.SchemaConfig[] = filterEmptyBlockSchema.filter(
         (item) => item.name !== 1209000 && item.name !== 1202000
       );
+
+      newSchema?.forEach((item) => {
+        if (item.name == 1201000) {
+          item?.properties?.forEach((sub) => {
+            if (sub.name == '1201000,company_name') {
+              sub['x-component-props'] = {
+                ...(sub['x-component-props'] || {}),
+                disabled: enableUpdateName == '0'
+              };
+            }
+          });
+        }
+      });
 
       const taskSchema =
         filterEmptyBlockSchema
@@ -361,6 +380,23 @@ const Page: React.FC = () => {
     }
   };
 
+  /** 查重 */
+  const handleCheckDuplicate = async (companyName: string) => {
+    try {
+      Taro.showLoading({
+        title: '查重中...'
+      });
+      const res: any = await checkDuplicate({ companyName: companyName });
+      Taro.hideLoading();
+      if (res?.data?.records?.length) {
+        setDuplicateVisible(res?.data?.records);
+        return true;
+      }
+    } catch (error) {
+      console.info(error);
+    }
+  };
+
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
@@ -374,6 +410,14 @@ const Page: React.FC = () => {
         'principalUserId'
       ];
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
+
+      // 添加和转移客户的客户名称不能重复
+      if (!clientId) {
+        const flag = await handleCheckDuplicate(result['1201000,company_name']);
+        if (flag) {
+          return;
+        }
+      }
 
       const params = {
         tenantCustomerId: clientId,
@@ -607,6 +651,46 @@ const Page: React.FC = () => {
         schema={schema}
         onChange={handleSubmit}
       ></SchemaForm>
+
+      {!!duplicateVisible && (
+        <Modal
+          title='查重结果'
+          transparent
+          maskClosable
+          visible={duplicateVisible}
+          footer={[
+            {
+              text: '我知道了',
+              onPress: () => {
+                setDuplicateVisible(false);
+              }
+            }
+          ]}
+        >
+          <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
+            {[...duplicateVisible].map((item: any) => {
+              return (
+                <View className='mt-10 line-bottom ps-16' key={item.companyName}>
+                  <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
+                  <View className='flex flex-row justify-between items-center mb-10'>
+                    <Text className='text-btn'>{item.companyName || ''}</Text>
+                    <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
+                  </View>
+                  <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
+                    <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
+                  </View>
+                  <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
+                    <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
+                  </View>
+                  <View style={{ width: pxTransformNumber(430) }}>
+                    <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
+                  </View>
+                </View>
+              );
+            })}
+          </ScrollView>
+        </Modal>
+      )}
     </View>
   );
 };

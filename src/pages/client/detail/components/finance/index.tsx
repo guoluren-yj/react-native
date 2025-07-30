@@ -40,7 +40,7 @@ const Component: React.FC<Props> = (props) => {
           name: '1204000,create_time',
           title: '录入时间',
           'x-decorator': 'FormItem',
-          'x-component': 'DatePicker'
+          'x-component': 'DatePicker.Time'
         }
       ]
     },
@@ -53,7 +53,7 @@ const Component: React.FC<Props> = (props) => {
           name: '1205000,create_time',
           title: '录入时间',
           'x-decorator': 'FormItem',
-          'x-component': 'DatePicker'
+          'x-component': 'DatePicker.Time'
         }
       ]
     }
@@ -158,7 +158,7 @@ const Component: React.FC<Props> = (props) => {
             key={schemaItem.title}
             style={{
               paddingBottom: pxTransformNumber(40),
-              minHeight: pxTransformNumber(schemaItem?.properties.length * 95)
+              minHeight: pxTransformNumber(schemaItem?.properties.length * 91)
             }}
           >
             <CardTitle text={schemaItem.title} noPt />

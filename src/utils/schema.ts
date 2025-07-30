@@ -373,13 +373,21 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
 
           // 处理多选字段
           if (configMap[fieldName]?.['x-component'] === 'Select.Multi') {
-            fieldValue =
-              `${values[item][sub]}`?.split(',')?.map((subKey) => {
-                return {
-                  dataKey: subKey,
-                  dataValue: getTextByDict(fullDict[configMap[fieldName]?.['x-component-props']?.metaValue], subKey)
-                };
-              }) || [];
+            fieldValue = `${values[item][sub]}`
+              ?.split(',')
+              ?.map((subKey) => {
+                const valMulti = getTextByDict(
+                  fullDict[configMap[fieldName]?.['x-component-props']?.metaValue],
+                  subKey
+                );
+                return valMulti
+                  ? {
+                      dataKey: subKey,
+                      dataValue: valMulti
+                    }
+                  : null;
+              })
+              .filter((v: any) => v);
           }
         } else {
           fieldValue = [values[item][sub]];

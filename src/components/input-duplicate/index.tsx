@@ -23,6 +23,7 @@ type ComponentProps = {
   defaultValue?: ValueType;
   placeholder?: string;
   reqUrl?: string;
+  disabled?: boolean;
   /** 查重字段 */
   reqField?: string;
   reqParams?: string;
@@ -33,7 +34,15 @@ type ComponentProps = {
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
-  const { placeholder = '请输入', uiProps = {}, reqUrl = '', reqField = '', reqParams = {}, onChange } = props;
+  const {
+    placeholder = '请输入',
+    uiProps = {},
+    reqUrl = '',
+    reqField = '',
+    reqParams = {},
+    disabled,
+    onChange
+  } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -66,6 +75,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View className={styles['component__value']}>
         <Input
           value={value}
+          disabled={disabled}
           onChange={(e: any) => {
             onChange?.(e.target.value ?? '');
           }}

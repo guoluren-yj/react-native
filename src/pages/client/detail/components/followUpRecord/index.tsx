@@ -135,7 +135,7 @@ export default (props: Props) => {
 
   return (
     <View style={{ marginRight: pxTransformNumber(20) }} className={`${styles['component']}`}>
-      <CardTitle text='跟进记录' />
+      <CardTitle text='跟进记录' noPt />
       <Steps size='small' current={list.length}>
         {[...list]?.map((item: any, index: any) => (
           <Step
@@ -148,7 +148,7 @@ export default (props: Props) => {
                   schemaValue={{
                     follow_name: item.createName,
                     follow_content: item.followContent,
-                    follow_time: item.createTime,
+                    follow_time: item.followTime,
                     contactsName: item.contactsName,
                     follow_type: item.followType
                   }}
