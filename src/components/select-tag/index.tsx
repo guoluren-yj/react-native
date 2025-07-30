@@ -1,5 +1,4 @@
-import { Icon, Tag } from '@ant-design/react-native';
-import type { TagProps } from '@ant-design/react-native';
+import { Icon } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
@@ -33,7 +32,7 @@ type ComponentProps = {
   selectMode?: 'modal' | 'treeModal' | 'jump' | 'areaPicker';
   selectConfig?: Recordable & { pageUrl: string; url: string };
   payload?: Recordable;
-  uiProps?: TagProps;
+  uiProps?: any;
   disabled?: boolean;
   onChange?: (value: ValueType) => void;
   form?: any;
@@ -138,7 +137,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   return (
     <View className={`${styles['component']} ${noStyle ? '' : 'border-outline'}`} onClick={handleSelect}>
       {!!title && (
-        <Text className={`${styles['component__label']} text-subtitle`} numberOfLines={1}>
+        <Text className={`${styles['component__label']} text-btn`} numberOfLines={1}>
           {title}
         </Text>
       )}
@@ -150,50 +149,34 @@ const Component: React.FC<ComponentProps> = (props) => {
         </View>
       ) : (
         <ScrollView className={styles['component__value']} scrollLeft={scrollLeft} scrollX scrollWithAnimation>
-          <View className={`${textAlign === 'right' ? styles['component__value-wrapper--right'] : ''}`}>
+          <View
+            className={`${styles['component__value-wrapper']} ${textAlign === 'right' ? styles['component__value-wrapper--right'] : ''}`}
+          >
             {Array.isArray(value) &&
               value?.map((item) => {
                 return (
                   <View
-                    className={`${textAlign ? styles['component__value--right'] : ''} mr-10`}
+                    className={`${styles['component__value-item']} ${disabled || uiProps.disabled ? styles['component__value-item--disabled'] : ''}`}
                     key={item[fieldName.valueName]}
                   >
-                    <Tag
-                      small
-                      styles={{
-                        normalText: {
-                          color: mergeTheme.colorGray12,
-                          fontSize: pxTransformNumber(28)
-                        },
-                        wrapSmall: {
-                          height: pxTransformNumber(64),
-                          borderColor: mergeTheme.colorGray5,
-                          borderRadius: pxTransformNumber(8),
-                          paddingLeft: pxTransformNumber(20),
-                          paddingRight: pxTransformNumber(10)
-                        }
-                      }}
-                      {...uiProps}
-                    >
-                      <Text className='text-subtitle'>
-                        {selectMode !== 'areaPicker' ? item[fieldName.keyName] : parseArea(item)}{' '}
-                      </Text>
-                      {!disabled && !uiProps.disabled && (
-                        <View
-                          className={styles['component__icon']}
-                          onClick={(e) => {
-                            e.stopPropagation?.();
-                            setValue((prev) => {
-                              const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
-                              onChange?.([...newValue]);
-                              return newValue;
-                            });
-                          }}
-                        >
-                          <Icon className='ml-20 fs-20' name='close' />
-                        </View>
-                      )}
-                    </Tag>
+                    <Text className='text-btn leading-32'>
+                      {selectMode !== 'areaPicker' ? item[fieldName.keyName] : parseArea(item)}{' '}
+                    </Text>
+                    {!disabled && !uiProps.disabled && (
+                      <View
+                        className={styles['component__value-item-icon']}
+                        onClick={(e) => {
+                          e.stopPropagation?.();
+                          setValue((prev) => {
+                            const newValue = prev.filter((v) => v[fieldName.valueName] !== item[fieldName.valueName]);
+                            onChange?.([...newValue]);
+                            return newValue;
+                          });
+                        }}
+                      >
+                        <Icon className='fs-24' name='close' />
+                      </View>
+                    )}
                   </View>
                 );
               })}
