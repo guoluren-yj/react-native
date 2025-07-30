@@ -1,12 +1,10 @@
-import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { blockToSchema, formatValueToSchema, getApiFieldByBlockCode } from '@/utils/schema';
-import { camelToSnake } from '@/utils/tools';
+import { blockToSchema, formatValueToSchema, getApiFieldByBlockCode, mergeSchema } from '@/utils/schema';
 
 import { queryDetail } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -30,15 +28,14 @@ const Component: React.FC<ComponentProps> = (props) => {
   /** 回显区块 */
   const VIEW_BLOCK = '1101000,1102000';
 
+  const mergeSchemaConfig: any = [];
+
   useEffect(() => {
     getSchemaConfig();
   }, []);
 
   useEffect(() => {
-    if (detailId && schema && fullDict) {
-      Taro.setNavigationBarTitle({
-        title: '编辑线索'
-      });
+    if (detailId && schema?.length && fullDict) {
       loadDetail(schema);
     }
   }, [schema, detailId, fullDict]);
@@ -126,7 +123,9 @@ const Component: React.FC<ComponentProps> = (props) => {
         isEnableBlock: 1,
         isEnable: 1
       });
-      const newSchema = blockToSchema(res.data.records, 'listItem', true);
+
+      const newSchema: API.Common.SchemaConfig[] =
+        mergeSchema(blockToSchema(res.data.records, 'listItem'), mergeSchemaConfig) ?? [];
 
       setSchema([...newSchema, ...fixedSchema]);
     } catch (error) {}

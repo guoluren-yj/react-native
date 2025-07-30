@@ -180,7 +180,8 @@ const Page: React.FC = () => {
                 ...(sub['x-component-props'] || {}),
                 disabled: enableUpdateName == '0',
                 reqParams: {
-                  customerId: clientId
+                  customerId: clientId,
+                  leadsId: leadsId
                 }
               };
             }
