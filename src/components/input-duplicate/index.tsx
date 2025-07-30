@@ -33,7 +33,7 @@ type ComponentProps = {
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
-  const { placeholder = '请输入', uiProps = {}, reqUrl = '', reqField = '', reqParams = {}, onChange } = props;
+  const { placeholder = '', uiProps = {}, reqUrl = '', reqField = '', reqParams = {}, onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,

@@ -45,7 +45,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   const {
     name,
     title = '',
-    placeholder = '请选择',
+    placeholder = '',
     fieldName = { keyName: 'dataValue', valueName: 'dataKey' },
     noStyle = false,
     metaValue = '',
