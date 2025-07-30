@@ -1,7 +1,7 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
-import { useRef, useState } from 'react';
+import Taro, { useDidShow, useLoad } from '@tarojs/taro';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 
 import useSearchTable from '@/utils/hooks/search-table';
@@ -21,7 +21,7 @@ const Page: React.FC = () => {
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
-  const currentFilter = useRef();
+  const currentFilter = useRef<any>();
 
   useDidShow(() => {
     const newValue: any = getData('clientFilter');
@@ -32,7 +32,11 @@ const Page: React.FC = () => {
       resetData('clientFilter');
       return;
     }
-
+    if (getData('cleanClientFilter')) {
+      currentFilter.current = null;
+      clientFilterChange({}, true);
+      resetData('cleanClientFilter');
+    }
     clientReload(1, 25);
   });
 
@@ -65,8 +69,8 @@ const Page: React.FC = () => {
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
       lastFollowTimeStart,
-      lastFollowTimeEnd,
-      extJson: JSON.stringify(extJson)
+      lastFollowTimeEnd
+      // extJson: JSON.stringify(extJson)
     };
 
     return params;
@@ -101,6 +105,7 @@ const Page: React.FC = () => {
     loading: clientLoading,
     tableData: clientData,
     onFilterChange: clientFilterChange,
+    filterParams: clientFilterParams,
     pagination: clientPagination,
     onReload: clientReload,
     onPageChange: clientPageChange,
@@ -108,6 +113,11 @@ const Page: React.FC = () => {
   } = useSearchTable({
     service: loadClientList
   });
+
+  /** 是否筛选 */
+  const isFilter = useMemo(() => {
+    return Object.keys(clientFilterParams).length > 2;
+  }, [clientFilterParams]);
 
   /** 下拉刷新 */
   const handleRefresh = async () => {
@@ -152,8 +162,8 @@ const Page: React.FC = () => {
             Taro.navigateTo({ url: '/pages/client/list-filter/index' });
           }}
         >
-          <Text className='text-btn'>筛选</Text>
-          <Icon name='filter' />
+          <Text className={`text-btn ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
+          <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
         </View>
       </View>
       <View className={styles['page__total']}>

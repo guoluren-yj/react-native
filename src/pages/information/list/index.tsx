@@ -24,15 +24,20 @@ const Information = () => {
   const [deleteAlertVisible, setDeleteAlertVisible] = useState(false);
   const currentItem = useRef<any>(null);
   const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
+  const tabRef = useRef<any>(null);
 
   useDidShow(() => {
-    handleRefresh();
-    // setCallPhoneVisible(true);
+    refushPage();
   });
+
+  const refushPage = () => {
+    handleRefresh();
+    tabRef.current?.getMessageCategory();
+  };
 
   useEffect(() => {
     Taro.eventCenter.on('MessageEvent', (data) => {
-      handleRefresh();
+      refushPage();
     });
     return () => {
       Taro.eventCenter.off('MessageEvent');
@@ -132,8 +137,7 @@ const Information = () => {
             title: '删除成功'
           });
         }, 500);
-        handleRefresh();
-        // Taro.eventCenter.trigger('MessageEvent', { data: 8 });
+        refushPage();
       }
     } catch (error) {
     } finally {
@@ -174,7 +178,11 @@ const Information = () => {
         url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'
       /> */}
       {/* <UploadButton isFile /> */}
-      <TabView selectedAction={selectedAction} selectedCategoryId={selectedCategoryId} />
+      <TabView
+        selectedAction={selectedAction}
+        selectedCategoryId={selectedCategoryId}
+        ref={(ref) => (tabRef.current = ref)}
+      />
       <View className='flex flex-col flex-1'>
         <FlatList
           data={informationReload}

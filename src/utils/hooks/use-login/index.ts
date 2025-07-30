@@ -9,6 +9,7 @@ import { getQueryConfig, getUserInfo as getStoreUserInfo } from '@/store/reducer
 import { mergeTheme } from '@/theme';
 import { getToken, initAuth, setCid, setTenantId } from '@/utils/auth';
 import { getWSStr, openWs, stop } from '@/utils/soket';
+import { setData } from '@/utils/transform';
 
 import { getUserAppAuth } from '@/services/user';
 
@@ -152,6 +153,11 @@ const useLogin = (props?: LoginProps) => {
           });
           return;
         }
+        // 清空tabPage筛选
+        setData('cleanHomeFilter', true);
+        setData('cleanClueFilter', true);
+        setData('cleanClientFilter', true);
+
         initUserInfo();
         initDictionary();
         Taro.reLaunch({

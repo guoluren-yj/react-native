@@ -2,17 +2,19 @@
 import { Button, Drawer, Icon, Tabs } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, StyleSheet } from 'react-native';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
+import { setHomeFilter } from '@/store/reducer/home';
 import { mergeTheme } from '@/theme';
 import { getCid } from '@/utils/auth';
 import { currentDateToUTC } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
+import { getData, resetData } from '@/utils/transform';
 
 import { queryTaskRecordByHomePage } from '@/services/home';
 
@@ -48,10 +50,35 @@ const Home = () => {
   const loginShowRef = useRef<boolean>(false);
   const [loginVisible, setLoginVisible] = useState<boolean>(false);
   const selectDayRef = useRef<string>('');
+  const dispatch = useDispatch();
+  /** 是否筛选 */
+  const [isFilter, setIsFilter] = useState<boolean>(false);
+  const calenderRef = useRef<any>(null);
 
   useDidShow(() => {
+    if (getData('cleanHomeFilter')) {
+      dispatch(
+        setHomeFilter({
+          userType: [],
+          taskStatus: [],
+          searchUserIds: [],
+          groupCodes: []
+        })
+      );
+      resetData('cleanHomeFilter');
+      return;
+    }
     checkLogin();
   });
+
+  useEffect(() => {
+    const newParams = getHomeFilterReq(homeFilter);
+    const newArr = Object.values(newParams).filter((item) => item != undefined);
+    const newFilter = Object.keys(newArr).length > 0;
+    setIsFilter(newFilter);
+    !newFilter && handleRefresh(false);
+    !newFilter && calenderRef.current?.loadData();
+  }, [homeFilter]);
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
@@ -60,12 +87,13 @@ const Home = () => {
   const loadHomeList = async (params: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-
-      const res = await queryTaskRecordByHomePage({
+      let newParams = {
         ...params,
         taskTime: selectDayRef.current,
         ...getHomeFilterReq(homeFilter)
-      });
+      };
+
+      const res = await queryTaskRecordByHomePage(newParams);
       return {
         total: res?.data?.totalCount ?? 0,
         totalPages: res?.data?.totalPages ?? 0,
@@ -131,6 +159,7 @@ const Home = () => {
           return;
         }
         handleRefresh(false);
+        calenderRef.current?.loadData();
       } catch {
         showLoginAlert();
       }
@@ -217,7 +246,11 @@ const Home = () => {
           <TopView />
           <View className={styles['page']}>
             <TabView />
-            <CalendarView currentSelectAction={currentSelectDayAction} />
+            <CalendarView
+              isFilter={isFilter}
+              currentSelectAction={currentSelectDayAction}
+              ref={(ref) => (calenderRef.current = ref)}
+            />
             <View className={`${styles['page__list']}`}>
               <FlatList
                 data={homeData}

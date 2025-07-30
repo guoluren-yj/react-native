@@ -174,8 +174,25 @@ const useSearchTable = (props: SearchTableProps) => {
   };
 
   /** 搜索 */
-  const onFilterChange = (params: any) => {
+  const onFilterChange = (params: any, isCover?: boolean) => {
     setFilterParams((value) => {
+      if (isCover) {
+        return {
+          ...params,
+          pageIndex: 1,
+          pageSize: initPagination.pageSize
+        };
+      }
+      return { ...value, ...params };
+    });
+    setFilterParams((value) => {
+      if (isCover) {
+        return {
+          ...params,
+          pageIndex: 1,
+          pageSize: initPagination.pageSize
+        };
+      }
       return { ...value, ...params };
     });
   };
