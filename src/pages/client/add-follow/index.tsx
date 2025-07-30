@@ -93,7 +93,6 @@ const Page: React.FC<PageProps> = () => {
               title: '客户名称',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
               'x-component': 'Select.Single',
               isSystem: 1,
               'x-component-props': {
@@ -122,7 +121,6 @@ const Page: React.FC<PageProps> = () => {
               title: '客户阶段',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
               isSystem: 1,
               'x-component': 'Select.Single',
               'x-component-props': {
@@ -214,7 +212,6 @@ const Page: React.FC<PageProps> = () => {
             title: '创建下次跟进任务',
             type: 'string',
             'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
             isSystem: 1,
             'x-component': 'Switch',
             'x-component-props': {},
@@ -227,7 +224,6 @@ const Page: React.FC<PageProps> = () => {
             title: '跟进人员',
             type: 'Array<string | number>',
             'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
             isSystem: 1,
             'x-component': 'Select.Single',
             'x-component-props': {

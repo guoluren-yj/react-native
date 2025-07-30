@@ -22,8 +22,9 @@ const TabView = forwardRef((props: TProps, ref: any) => {
     try {
       const res = await messageCategory();
       setTabs(res.data.records);
-
-      init && selectedAction(res.data.records[0].categoryId);
+      if (selectedCategoryId === 0) {
+        selectedAction(res.data.records[0].categoryId);
+      }
 
       let total = 0;
       res.data.records.forEach((item: any) => {

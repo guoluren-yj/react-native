@@ -12,28 +12,6 @@
     @include border(right, 1px, solid, $color-gray-5);
   }
 
-  &__value {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding-left: 24px;
-    height: 100%;
-
-    &--right {
-      justify-content: flex-end;
-    }
-
-    &-wrapper {
-      &--right {
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-end;
-        min-width: 490px;
-        padding-right: 20px;
-      }
-    }
-  }
-
   &__placeholder {
     flex: 1;
     padding: 0 24px;
@@ -46,11 +24,44 @@
     }
   }
 
-  &__icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  &__value {
     height: 100%;
-    width: 40px;
+
+    &-wrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding-left: 24px;
+      padding-right: 12px;
+      height: 100%;
+
+      &--right {
+        justify-content: flex-end;
+        min-width: 490px;
+      }
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      margin-right: 12px;
+      padding: 0 0 0 20px;
+      height: 64px;
+      border: 1px solid $color-gray-6;
+      border-radius: $radius-8;
+
+      &--disabled {
+        padding-right: 20px;
+      }
+
+      &-icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        width: 50px;
+      }
+    }
   }
 }

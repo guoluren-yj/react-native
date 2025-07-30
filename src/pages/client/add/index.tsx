@@ -112,7 +112,6 @@ const Page: React.FC = () => {
               title: '客户身份',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
               'x-component': 'Select.Single',
               isSystem: 1,
               'x-component-props': {
@@ -138,7 +137,6 @@ const Page: React.FC = () => {
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               isSystem: 1,
-              'x-decorator-props': { required: true },
               'x-component': 'Select.Single',
               'x-component-props': {
                 placeholder: '请选择',
@@ -262,7 +260,6 @@ const Page: React.FC = () => {
             type: 'Array<string | number>',
             isSystem: 1,
             'x-decorator': 'FormItem',
-            'x-decorator-props': { required: true },
             'x-component': 'Select.Single',
             'x-component-props': {
               placeholder: '请选择',
@@ -300,7 +297,6 @@ const Page: React.FC = () => {
               title: '创建下次跟进任务',
               type: 'string',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
               'x-component': 'Switch',
               'x-component-props': {},
               'x-validator': [],
@@ -312,7 +308,6 @@ const Page: React.FC = () => {
               title: '跟进人员',
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: true },
               isSystem: 1,
               'x-component': 'Select.Single',
               'x-component-props': {

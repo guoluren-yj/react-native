@@ -83,7 +83,6 @@ const Page: React.FC = () => {
           isSystem: 1,
           title: '合同附件',
           'x-decorator': 'FormItem',
-          'x-decorator-props': { required: true },
           'x-component': 'Upload',
           'x-component-props': {
             max: 5,
@@ -93,7 +92,7 @@ const Page: React.FC = () => {
           'x-validator': [
             {
               required: true,
-              message: `请上传发票附件`
+              message: `请上传合同附件`
             }
           ]
         }
@@ -171,10 +170,13 @@ const Page: React.FC = () => {
             {
               name: '1201000,company_name',
               title: '客户名称',
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请输入客户名称`
+                }
+              ],
               'x-decorator': 'FormItem',
-              'x-decorator-props': {
-                required: true
-              },
               'x-component': 'Input',
               'x-component-props': {
                 disabled: true
@@ -193,10 +195,11 @@ const Page: React.FC = () => {
   const handleSubmit = async (result: any) => {
     try {
       const { contract } = formatSchemaToValue(schema, result, FIXED_FIELD);
+
       const isValidContractTime = isStartTimeLimitEndTime(contract.startDate, contract.endDate);
-      if (isValidContractTime === 'invalid' || isValidContractTime === false) {
+      if (isValidContractTime === 'invalid' || isValidContractTime) {
         Taro.showToast({
-          title: '结束日期不可小于开始日期',
+          title: '开始日期不能超过结束日期',
           icon: 'none'
         });
         return;
