@@ -37,7 +37,7 @@ export default (props: Props) => {
   const { detail, loadDetail, invoiceId, tenantCustomerId } = props;
   const [visible, setVisible] = useState(false);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
-  const isLookInvoice = getPermission(btnList, `${APP_CODE}100030`);
+  // const isLookInvoice = getPermission(btnList, `${APP_CODE}100030`);
   const isDownInvoice = getPermission(btnList, `${APP_CODE}100031`);
   const isEditInvoice = getPermission(btnList, `${APP_CODE}100028`);
   const isDeleteInvoice = getPermission(btnList, `${APP_CODE}100029`);
@@ -75,7 +75,7 @@ export default (props: Props) => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View
+        {/* <View
           className='flex flex-col items-center'
           onClick={() => {
             if (!detail['1206000,attachment_list'] || !isLookInvoice) {
@@ -91,7 +91,7 @@ export default (props: Props) => {
           <Text className='text-content' style={stylesSt.textDefault}>
             查看发票
           </Text>
-        </View>
+        </View> */}
         <View
           className='flex flex-col items-center'
           onClick={() => {

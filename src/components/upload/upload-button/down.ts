@@ -1,3 +1,4 @@
+import DocumentPicker, { pick, types } from '@react-native-documents/picker';
 import Taro from '@tarojs/taro';
 import { Alert, Linking, Platform } from 'react-native';
 import RNFS from 'react-native-fs';
@@ -63,11 +64,11 @@ const downloadFile = async (fileUrl: string, fileName = '') => {
 
     // 2. 获取下载路径
     const downloadDir = Platform.select({
-      ios: DownloadDirectoryPath,
+      ios: DownloadDirectoryPath || RNFS.DocumentDirectoryPath,
       android: DownloadDirectoryPath
     });
 
-    const filePath = `${downloadDir}/${name}`;
+    const filePath = `${downloadDir}/crm${name}`;
 
     // 3. 检查文件是否已存在
     const isSameName = await currentFileExists(filePath);
@@ -114,12 +115,41 @@ const downloadFile = async (fileUrl: string, fileName = '') => {
 /** 处理下载 */
 export const handleDownload = async (fileList: API.Common.FileType[]) => {
   try {
-    await Promise.all([...fileList?.map((item) => downloadFile(item.fileUrl, item.fileName))]);
+    const res = await Promise.all([...fileList?.map((item) => downloadFile(item.fileUrl, item.fileName))]);
+    console.log(res, 'resresres');
     Taro.showToast({
       title: '下载完成',
       icon: 'none'
     });
+    if (Platform.OS === 'ios') {
+      exportDocumentPicker(res);
+    }
   } catch (err: any) {
     console.info('下载失败', err);
+  }
+};
+
+const exportDocumentPicker = async (filesToExport: any[]) => {
+  try {
+    // 先检查文件是否存在
+    // await checkFilesExist();
+
+    // 转换为 DocumentPicker 需要的格式：{ uri: 'file://path' }
+    const fileUris = filesToExport.map((path) => ({
+      uri: `file://${path}`, // 注意：必须添加 file:// 前缀！
+      name: path.split('/').pop(), // 提取文件名（可选）
+      type: '*/*' // 文件类型（可选）
+    }));
+
+    // 调用 DocumentPicker 导出
+    const results = await pick({
+      mode: 'import', // 关键：导出模式
+      allowMultiSelection: true, // 允许用户选择多个目标位置
+      files: fileUris // 要导出的文件列表
+    });
+
+    console.log('导出结果:', results);
+  } catch (err) {
+    console.error('导出错误:', err);
   }
 };

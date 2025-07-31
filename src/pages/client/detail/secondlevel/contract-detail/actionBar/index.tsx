@@ -34,7 +34,7 @@ type Props = {
 export default (props: Props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
-  const isDownContact = getPermission(btnList, `${APP_CODE}100031`);
+  const isDownContact = getPermission(btnList, `${APP_CODE}100048`);
   const isEditContact = getPermission(btnList, `${APP_CODE}100032`);
   const isNoContact = getPermission(btnList, `${APP_CODE}100033`);
 
@@ -81,6 +81,7 @@ export default (props: Props) => {
             if (!isDownContact) {
               return;
             }
+            console.log(detail, 'detaildetail');
             handleDownload(detail['1207000,attachments']);
           }}
           style={{ opacity: isDownContact ? 1 : 0.5 }}

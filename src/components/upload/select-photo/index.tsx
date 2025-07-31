@@ -23,6 +23,7 @@ type ComponentProps = {
 
 const Component = (props: ComponentProps) => {
   const { onChange, max = 1, onCancel, isFile = false } = props;
+  console.log('maxmaxmax111', max);
   const filesRef = useRef<any[]>([]);
   const [list, setList] = useState<any[]>([
     { dataKey: '0', dataValue: '相机' },
@@ -107,7 +108,7 @@ const Component = (props: ComponentProps) => {
       if (maxFiles - filesRef.current.length - result.length < 0) {
         Taro.showToast({
           icon: 'none',
-          title: `最多只能上传${maxFiles}张文件`,
+          title: `最多只能上传${maxFiles}个文件`,
           duration: 2000
         });
         return [];
@@ -248,7 +249,7 @@ const Component = (props: ComponentProps) => {
     const url =
       'https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202507/a89cc9e9749f4846ae0401ddf43b404f.pdf';
     const fileName = 'a89cc9e9749f4846ae0401ddf43b404f.pdf';
-    handleDownload(url, fileName);
+    // handleDownload(url, fileName);
   };
 
   return (

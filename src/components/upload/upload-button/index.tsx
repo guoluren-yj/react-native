@@ -1,14 +1,14 @@
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
+import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 
 import FileList from '../file-list';
 import SelectPhotoModal from '../select-photo';
 
-// todo 未完成工作，1、选择相册ios权限未处理，2下载批量，ios未验证，3，图片预览，4、批量下载封装
 type ComponentProps = {
   max?: number;
   isFile?: boolean; // 是否选择文件
@@ -19,16 +19,44 @@ type ComponentProps = {
 };
 
 const Component = (props: ComponentProps) => {
-  const { value = [], onChange, disabled, max, isFile } = props;
+  const { onChange, disabled, max = 1, isFile } = props;
+  const [value, setValue] = usePropsValue({
+    value: props.value || [],
+    defaultValue: props.value || []
+  });
   const [showModal, setShowModal] = useState(false);
+  const [curentList, setCurentList] = useState<any>([]);
+  useEffect(() => {
+    if (value && value.length > 0) {
+      setCurentList(
+        value.map((item) => {
+          return {
+            name: item.fileName || item.name,
+            url: item.fileUrl || item.url
+          };
+        })
+      );
+    }
+  }, [value]);
 
   return (
     <>
       <View className='flex flex-col justify-end'>
         {!disabled && (
           <Button
-            style={{ width: pxTransformNumber(200), height: pxTransformNumber(60), marginLeft: 'auto' }}
-            onPress={() => setShowModal(true)}
+            style={{ width: pxTransformNumber(240), height: pxTransformNumber(60), marginLeft: 'auto' }}
+            onPress={() => {
+              console.log('max1111', max);
+              console.log('curentList2222', curentList.length);
+              if (max - curentList.length <= 0) {
+                Taro.showToast({
+                  title: '最多只能上传' + max + '个文件',
+                  icon: 'none'
+                });
+                return;
+              }
+              setShowModal(true);
+            }}
           >
             <View className=' flex flex-row  items-center'>
               <Icon name='cloud-upload' style={{ marginRight: pxTransformNumber(10) }} />
@@ -38,8 +66,9 @@ const Component = (props: ComponentProps) => {
         )}
         <FileList
           {...props}
-          data={value}
+          data={curentList}
           onChange={(list: any) => {
+            setCurentList(list);
             onChange?.(list);
           }}
         />
@@ -47,13 +76,15 @@ const Component = (props: ComponentProps) => {
 
       {showModal && (
         <SelectPhotoModal
-          max={max || 1}
+          max={max - curentList.length}
           isFile={isFile}
           onCancel={() => {
             setShowModal(false);
           }}
           onChange={(list: any) => {
-            onChange?.(list);
+            const newList = curentList.concat(list);
+            setCurentList(newList);
+            onChange?.(newList);
           }}
         />
       )}

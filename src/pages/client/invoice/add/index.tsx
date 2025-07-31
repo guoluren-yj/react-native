@@ -115,6 +115,7 @@ const Page: React.FC = () => {
         },
         fullDict
       );
+      console.log(newValue, 'newValuenewValuenewValue');
       setFormValue({
         ...newValue,
         '1206000,handled_by_id': [{ dataKey: result?.handledById, dataValue: result?.handledByIdValue }],
