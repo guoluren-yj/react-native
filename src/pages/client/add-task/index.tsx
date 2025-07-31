@@ -1,8 +1,7 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import {
@@ -27,8 +26,12 @@ type PageProps = {
   detailId?: string;
 };
 const Page: React.FC<PageProps> = () => {
-  const user = useSelector((state: RootState) => state.user);
-  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const { fullDict, user } = useSelector((state: RootState) => {
+    return {
+      fullDict: state.dict.fullDict,
+      user: state.user
+    };
+  });
   const pageRouter = useRouter<PageProps>();
   const { id, detailId = '' } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
@@ -47,6 +50,10 @@ const Page: React.FC<PageProps> = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
+      Taro.showLoading({
+        title: '加载中',
+        mask: true
+      });
       const res2 = await queryTenantFieldsByBlock({
         moduleCode: 1200000,
         blockCode: 1209000,
@@ -54,6 +61,8 @@ const Page: React.FC<PageProps> = () => {
         isEnableBlock: 1,
         isEnable: 1
       });
+
+      Taro.hideLoading();
       const filterEmptyBlockSchema = [...filterEmptyBlock(blockToSchema(res2.data.records, 'form'))];
       const newSchema: API.Common.SchemaConfig[] = filterEmptyBlockSchema.filter((item) => item.name !== 1209000);
 
@@ -159,6 +168,7 @@ const Page: React.FC<PageProps> = () => {
       });
       setSchema(newSchema);
     } catch (error) {
+      Taro.hideLoading();
       console.info(error);
     }
   };

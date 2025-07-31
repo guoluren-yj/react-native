@@ -1,9 +1,10 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow, useLoad } from '@tarojs/taro';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, RefreshControl } from 'react-native';
+import Taro, { useDidShow } from '@tarojs/taro';
+import { useMemo, useRef, useState } from 'react';
+import { FlatList } from 'react-native';
 
+import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
@@ -37,7 +38,6 @@ const Page: React.FC = () => {
       clientFilterChange({}, true);
       resetData('cleanClientFilter');
     }
-    clientReload(1, 25);
   });
 
   const getFil = (item: any[]) => {

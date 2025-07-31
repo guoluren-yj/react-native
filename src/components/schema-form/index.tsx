@@ -165,7 +165,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
     // 时间 日期
     if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {
       const COMPONENT_TO_PRECISION: any = {
-        'DatePicker.Time': 'second'
+        'DatePicker.Time': 'minute'
       };
       const QUICK_TO_TIME: any = {
         Today: getDateTiem()

@@ -5,8 +5,12 @@ import { initReactI18next } from 'react-i18next';
 
 import enUS from '@/locales/en-US.ts';
 import zhCN from '@/locales/zh-CN.ts';
+import { store } from '@/store';
 import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 import { getSystemLanguage } from '@/utils/system';
+
+/** 当前语言 */
+let currentLang = '';
 
 enum LangEnum {
   EN = 'en',
@@ -31,7 +35,7 @@ const languageDetector = {
 
 /** 初始化i18next配置 */
 
-export const initLanguage = () => {
+export const initI18N = () => {
   i18n
     .use(languageDetector)
     .use(initReactI18next)
@@ -53,6 +57,34 @@ export const initLanguage = () => {
     });
 };
 
+/** 初始化语言 */
+export const initLanguage = async () => {
+  try {
+    const lang = await getStorage(StorageKeys.Lang);
+    if (lang) {
+      currentLang = lang;
+    } else {
+      currentLang = getSystemLanguage();
+      setCurrentLang(currentLang);
+    }
+  } catch (error) {
+    console.info('获取本地语言失败 ====>', error);
+    currentLang = getSystemLanguage();
+    setCurrentLang(currentLang);
+  }
+};
+
+/** 设置当前语言 */
+export const setCurrentLang = (lang: string) => {
+  currentLang = lang;
+  setStorage(StorageKeys.Lang, { lang: lang });
+};
+
+/** 获取当前语言 */
+export const getCurrentLang = () => {
+  return currentLang || '';
+};
+
 /**
  * 切换语言
  * @param lang
@@ -60,6 +92,7 @@ export const initLanguage = () => {
 export const onChangeLanguage = async (lang?: ToUnion<typeof LangEnum>) => {
   // 切换语言
   await changeLanguage(lang === LangEnum.LOCALE ? getSystemLanguage() : lang);
+  currentLang = lang || '';
   // 持久化当前选择
   setStorage(StorageKeys.Lang, { lang: lang });
 };

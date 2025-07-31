@@ -1,7 +1,7 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -15,6 +15,8 @@ import styles from './index.module.scss';
 
 type ComponentProps = {
   schema: API.Common.SchemaConfig[];
+  /** 原租户字典 */
+  tenantFullDict?: any;
   noBorder?: Boolean;
   schemaValue?: any;
 };
@@ -22,7 +24,7 @@ type ComponentProps = {
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
-  const { schema, noBorder = false, schemaValue = {} } = props;
+  const { schema, tenantFullDict, noBorder = false, schemaValue = {} } = props;
 
   const renderFormItem = (schemaRow: API.Common.SchemaConfig) => {
     let formComponent = null;
@@ -31,11 +33,16 @@ const Component: React.FC<ComponentProps> = (props) => {
       const isMulti = schemaRow['x-component']?.includes('Multi');
       if (isMulti) {
         formComponent =
-          mappingFilterMulti(fullDict[schemaRow['x-component-props']?.metaValue], `${schemaValue[schemaRow.name]}`) ||
-          '-';
+          mappingFilterMulti(
+            (tenantFullDict || fullDict)[schemaRow['x-component-props']?.metaValue],
+            `${schemaValue[schemaRow.name]}`
+          ) || '-';
       } else {
         formComponent =
-          getTextByDict(fullDict[schemaRow['x-component-props']?.metaValue], `${schemaValue[schemaRow.name]}`) || '-';
+          getTextByDict(
+            (tenantFullDict || fullDict)[schemaRow['x-component-props']?.metaValue],
+            `${schemaValue[schemaRow.name]}`
+          ) || '-';
       }
     }
 
@@ -92,7 +99,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           <View
             className={`text-subtitle ml-24 ${styles['component__list-item-rigth-text']} flex flex-row justify-end items-end`}
           >
-            {formComponent}
+            {formComponent || '-'}
           </View>
         </View>
       </View>

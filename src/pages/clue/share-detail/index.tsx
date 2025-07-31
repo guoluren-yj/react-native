@@ -6,7 +6,7 @@ import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/sche
 import { camelToSnake } from '@/utils/tools';
 
 import { platformShareInfo } from '@/services/clue';
-import { queryTenantFieldsByBlock } from '@/services/common';
+import { queryExtraMetaMapList, queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
 import SchemaView from '@/components/schema-view';
@@ -25,11 +25,8 @@ const Page = () => {
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
-
-  useLoad(() => {
-    getSchemaConfig();
-    loadDetail();
-  });
+  /** 原租户字典 */
+  const [originaDict, setOriginaDict] = useState<any>(null);
 
   // 需要新增的某个区块的字段
   const customSchemaFeild: any = [
@@ -60,6 +57,25 @@ const Page = () => {
       ]
     }
   ];
+
+  useLoad(() => {
+    getSchemaConfig();
+    loadDetail();
+  });
+
+  useEffect(() => {
+    if (fromTenantId) {
+      getOriginalUserDict();
+    }
+  }, [fromTenantId]);
+
+  /** 获取原租户字典 */
+  const getOriginalUserDict = async () => {
+    const res = await queryExtraMetaMapList({
+      tenantId: fromTenantId
+    });
+    setOriginaDict(res?.data ?? {});
+  };
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -141,7 +157,7 @@ const Page = () => {
         return (
           <View key={idx}>
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
+            <SchemaView schema={schemaItem?.properties} tenantFullDict={originaDict} schemaValue={baseInfo} />
           </View>
         );
       })}

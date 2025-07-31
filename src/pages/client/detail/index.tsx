@@ -46,16 +46,15 @@ const Page: React.FC<PageProps> = () => {
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
   const [refreshing, setRefreshing] = useState(false);
   const [detail, setDetail] = useState<API.Client.QueryDetailRow | null>(null);
-  const [schema, setSchema] = useState<any[]>([]); // 页面配置信息
 
   const tabs = [
     { title: '跟进记录', index: '1' },
     { title: '资料详情', index: '2' },
     { title: '任务记录', index: '3' },
-    { title: '应用信息', index: '4' },
     { title: '联系人', index: '5' },
     { title: '财务', index: '6' },
-    { title: '合同', index: '7' }
+    { title: '合同', index: '7' },
+    { title: '应用信息', index: '4' }
   ];
 
   /** 加载详情 */
@@ -122,7 +121,7 @@ const Page: React.FC<PageProps> = () => {
               客户阶段
             </Text>
             <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {detail?.status != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
+              {detail?.stage != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
             </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
