@@ -3,6 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
@@ -13,6 +14,7 @@ import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { terminateCustomerContract } from '@/services/client';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import { handleDownload } from '@/components/upload/upload-button/down';
 
 import styles from './index.module.scss';
@@ -32,9 +34,10 @@ type Props = {
 };
 
 export default (props: Props) => {
+  const insets = useSafeAreaInsets();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
-  const isDownContact = getPermission(btnList, `${APP_CODE}100031`);
+  const isDownContact = getPermission(btnList, `${APP_CODE}100048`);
   const isEditContact = getPermission(btnList, `${APP_CODE}100032`);
   const isNoContact = getPermission(btnList, `${APP_CODE}100033`);
 
@@ -52,7 +55,8 @@ export default (props: Props) => {
         Taro.showToast({
           title: '操作成功',
           icon: 'none',
-          duration: 1500
+          duration: 1500,
+          mask: true
         });
         setTimeout(() => {
           Taro.navigateBack();
@@ -71,30 +75,29 @@ export default (props: Props) => {
         bottom: 0,
         backgroundColor: '#fff',
         zIndex: 999,
-        paddingBottom: pxTransformNumber(40)
+        paddingBottom: insets.bottom < pxTransformNumber(60) ? pxTransformNumber(60) : insets.bottom
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isDownContact) {
               return;
             }
             handleDownload(detail['1207000,attachments']);
           }}
-          style={{ opacity: isDownContact ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isDownContact ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              下载附件
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            下载附件
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isEditContact) {
               return;
             }
@@ -102,32 +105,36 @@ export default (props: Props) => {
               url: `/pages/client/contract/add/index?contactsId=${contactsId}`
             });
           }}
-          style={{ opacity: isEditContact ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isEditContact ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              编辑合同
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            编辑合同
-          </Text>
-        </View>
-        <View
-          className={`flex flex-col items-center ${detail['1207000,contract_status'] == 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
-          onClick={async () => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (detail['1207000,contract_status'] != 1 || !isNoContact) {
               return;
             }
             setVisible(true);
           }}
-          style={{ opacity: isNoContact ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+          <View
+            className={`flex flex-col items-center ${detail['1207000,contract_status'] == 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            style={{ opacity: isNoContact ? 1 : 0.5 }}
+          >
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              终止合同
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            终止合同
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
       </View>
 
       <Modal

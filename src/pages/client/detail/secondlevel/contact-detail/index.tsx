@@ -11,7 +11,7 @@ import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { blockToSchema } from '@/utils/schema';
+import { blockToSchema, extJsonToObject, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryCustomerContactDetail } from '@/services/client';
@@ -26,7 +26,7 @@ import Gradual from '@/assets/images/gradual.png';
 import styles from './index.module.scss';
 
 const cardItemStyle = {
-  width: pxTransformNumber(160),
+  minWidth: pxTransformNumber(120),
   marginRight: pxTransformNumber(22)
 };
 
@@ -34,6 +34,19 @@ type PageProps = {
   id: string;
   clientDetail: any;
 };
+
+/** 联系人区块 */
+const CREATE_BLOCK = '1203000';
+
+const mergeSchemaConfig: any = [
+  {
+    blockCode: 1203000,
+    filterFeild: ['1203000,name', '1203000,role_type', '1203000,phone', '1203000,email'],
+    unshiftFeild: [],
+    editFeild: [],
+    pushFeild: []
+  }
+];
 
 const Page: React.FC<PageProps> = () => {
   const { statusBarHeight } = useWindowInfo();
@@ -45,12 +58,40 @@ const Page: React.FC<PageProps> = () => {
   const [detail, setDetail] = useState<any>(null);
   const [schema, setSchema] = useState<any[]>([]); // 页面配置信息
 
+  /** 加载页面配置 */
+  const getSchemaConfig = async () => {
+    try {
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1200000,
+        blockCode: CREATE_BLOCK,
+        isEditor: 1,
+        isEnableBlock: 1,
+        isEnable: 1
+      });
+      const newSchema: API.Common.SchemaConfig[] =
+        mergeSchema(blockToSchema(res.data.records, 'form'), mergeSchemaConfig) ?? [];
+
+      loadDetail(newSchema);
+      setSchema(newSchema);
+    } catch (error) {
+      console.info(error);
+    }
+  };
+
   /** 加载详情 */
-  const loadDetail = async () => {
+  const loadDetail = async (schemaConfig?: any) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
-      const res = await queryCustomerContactDetail({ id: id });
-      setDetail(res?.data ?? null);
+      const res: any = await queryCustomerContactDetail({ id: id });
+
+      const newValue = formatValueToSchema(
+        schemaConfig || schema,
+        {
+          '1203000': { ...res.data, ...extJsonToObject(res.data?.extJson) }
+        },
+        fullDict
+      );
+      setDetail({ ...(res.data || {}), ...newValue });
     } catch (error) {
       console.info(error);
     } finally {
@@ -60,12 +101,13 @@ const Page: React.FC<PageProps> = () => {
   };
 
   useDidShow(() => {
-    loadDetail();
+    loadDetail(schema);
+    getSchemaConfig();
   });
 
   const onRefresh = async () => {
     setRefreshing(true);
-    loadDetail();
+    loadDetail(schema);
     setTimeout(() => {
       setRefreshing(false);
     }, 1000);
@@ -73,7 +115,7 @@ const Page: React.FC<PageProps> = () => {
 
   return (
     <View
-      className={`${styles['page']} page-container`}
+      className={`${styles['page']} page-container flex flex-col`}
       style={{ paddingTop: statusBarHeight, paddingBottom: pxTransformNumber(80) }}
     >
       {/* 顶部信号区颜色 */}
@@ -126,14 +168,28 @@ const Page: React.FC<PageProps> = () => {
               {formatToMinute(detail?.createTime)}
             </Text>
           </View>
+          {schema[0]?.properties?.map((item: any) => {
+            return (
+              <View key={item.name} className={`${styles['page__info-card-row']} flex flex-row`}>
+                <Text className='text-card-title' style={cardItemStyle}>
+                  {item.title}
+                </Text>
+                <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                  {Array.isArray(detail?.[item.name])
+                    ? detail?.[item.name]?.map((val: any) => val?.dataValue)?.join(',')
+                    : detail?.[item.name]}
+                </Text>
+              </View>
+            );
+          })}
         </View>
       </View>
 
       {/* tab内容区 */}
-      <View className={`${styles['page__tab-content']}`}>
+      <View className={`${styles['page__tab-content']} mt-20 flex-1`}>
         <ScrollView
           key={activeIndex}
-          style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1200) }}
+          // style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1000) }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         >
           {detail?.id && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} isContact />}

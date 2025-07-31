@@ -101,7 +101,8 @@ const Page: React.FC = () => {
     Taro.showToast({
       title: '操作成功',
       icon: 'none',
-      duration: 1500
+      duration: 1500,
+      mask: true
     });
     setTimeout(() => {
       Taro.navigateBack();

@@ -1,3 +1,7 @@
+import Taro from '@tarojs/taro';
+
+import { messageCategory } from '@/services/information';
+
 export const getHomeFilterReq = (homeFilter: any) => {
   let params = {};
   const {
@@ -47,4 +51,26 @@ export const getHomeFilterReq = (homeFilter: any) => {
     ids
   };
   return params;
+};
+
+export const getMessageCategory = async (init = false) => {
+  try {
+    const res = await messageCategory();
+    let total = 0;
+    res.data.records.forEach((item: any) => {
+      total += item.unReadCount;
+    });
+
+    if (total > 0) {
+      Taro.setTabBarBadge({
+        index: 3,
+        text: total > 99 ? '99+' : total.toString()
+      });
+    }
+    if (total === 0) {
+      Taro.removeTabBarBadge({
+        index: 3
+      });
+    }
+  } catch (error) {}
 };

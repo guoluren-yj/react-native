@@ -152,17 +152,17 @@ const Component: React.FC<Props> = (props) => {
 
   return (
     <View className={`${styles['page']}`}>
-      {schema.map?.((schemaItem: any) => {
+      {schema.map?.((schemaItem: any, idx: number) => {
         return (
           <View
-            key={schemaItem.title}
+            key={idx}
             style={{
               paddingBottom: pxTransformNumber(40),
-              minHeight: pxTransformNumber(schemaItem?.properties.length * 91)
+              minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
             }}
           >
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo }} />
+            <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={baseInfo} />
           </View>
         );
       })}

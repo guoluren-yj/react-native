@@ -107,7 +107,7 @@ const Component = (props: ComponentProps) => {
       if (maxFiles - filesRef.current.length - result.length < 0) {
         Taro.showToast({
           icon: 'none',
-          title: `最多只能上传${maxFiles}张文件`,
+          title: `最多只能上传${maxFiles}个文件`,
           duration: 2000
         });
         return [];
@@ -127,7 +127,6 @@ const Component = (props: ComponentProps) => {
         return size <= SIZE_10M;
       });
       const isFilterSize = sizeFilterFiles.length !== tempFiles.length;
-      console.log(isFilterSize, 'isFilterSize');
 
       const IMAGE_TYPE = /\.(png|jpg|jpeg|heic|bmp|heif|raw|image|gif|webp|pdf|docx|doc|document|msword)$/i;
       const typeFilterFiles = sizeFilterFiles.filter((item) => {
@@ -135,7 +134,6 @@ const Component = (props: ComponentProps) => {
       });
 
       const isFilterType = typeFilterFiles.length !== sizeFilterFiles.length;
-      console.log(isFilterType, 'isFilterType');
 
       if (isFilterSize || isFilterType) {
         let title = '';
@@ -177,9 +175,7 @@ const Component = (props: ComponentProps) => {
         filesRef.current = [...newFiles];
         onChange?.(newFiles);
       }
-    } catch (error) {
-      console.log(error, '上传失败');
-    }
+    } catch (error) {}
   };
 
   // 文件选择处理
@@ -202,7 +198,6 @@ const Component = (props: ComponentProps) => {
           })
         );
 
-        console.log(tempFiles, 'selectFiles文件处理');
         uploadFilesList(tempFiles, 'size');
       }
     } catch (error) {}
@@ -248,7 +243,7 @@ const Component = (props: ComponentProps) => {
     const url =
       'https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202507/a89cc9e9749f4846ae0401ddf43b404f.pdf';
     const fileName = 'a89cc9e9749f4846ae0401ddf43b404f.pdf';
-    handleDownload(url, fileName);
+    // handleDownload(url, fileName);
   };
 
   return (

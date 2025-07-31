@@ -1,10 +1,11 @@
-import type { RootState } from '@/store';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -16,6 +17,15 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
   const { fillFeild, schemaValue, onClick } = props;
 
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+
+  const color: any = {
+    '0': mergeTheme?.colorGray6,
+    '1': mergeTheme?.colorGreen,
+    '2': mergeTheme?.colorBlack,
+    '3': mergeTheme?.colorGray6,
+    '4': mergeTheme?.colorRed
+  };
+
   return (
     <View
       className={`${styles['page__list-item']}`}
@@ -32,7 +42,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
           </Text>
         </View>
         <View className='flex flex-row items-center'>
-          <Text className='text-red'>
+          <Text style={{ color: color[`${schemaValue['task_status']}`] }}>
             {!fillFeild?.includes('task_status') &&
               getTextByDict(fullDict['crm.taskStatus'], `${schemaValue['task_status']}`)}
           </Text>

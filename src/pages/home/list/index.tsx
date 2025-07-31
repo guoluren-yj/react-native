@@ -4,7 +4,7 @@ import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, StyleSheet } from 'react-native';
+import { FlatList, Platform, StatusBar, StyleSheet } from 'react-native';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { setHomeFilter } from '@/store/reducer/home';
@@ -26,7 +26,7 @@ import HomeItem from './components/home-item';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
 
-import { getHomeFilterReq } from './model';
+import { getHomeFilterReq, getMessageCategory } from './model';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 
@@ -162,6 +162,7 @@ const Home = () => {
     }
     handleRefresh(false);
     calenderRef.current?.loadData();
+    getMessageCategory();
   };
 
   const showLoginAlert = () => {

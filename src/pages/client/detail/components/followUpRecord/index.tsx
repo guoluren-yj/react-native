@@ -55,11 +55,11 @@ export default (props: Props) => {
 
   useEffect(() => {
     getSchemaConfig();
-    loadDetail();
-  }, []);
+    detailId && loadDetail();
+  }, [detailId]);
 
   useDidShow(() => {
-    loadDetail();
+    detailId && loadDetail();
   });
 
   /** 加载页面配置 */
@@ -150,7 +150,9 @@ export default (props: Props) => {
                     follow_content: item.followContent,
                     follow_time: item.followTime,
                     contactsName: item.contactsName,
-                    follow_type: item.followType
+                    follow_type: item.followType,
+                    recordUrl: item?.recordUrl,
+                    duration: item?.duration
                   }}
                 />
                 <View className={`${styles['component__list-item']}`}>
@@ -165,8 +167,14 @@ export default (props: Props) => {
                         )
                       : {};
                     return (
-                      <View key={idx}>
-                        <SchemaView schema={schemaItem?.properties} schemaValue={values} />
+                      <View
+                        key={idx}
+                        style={{
+                          paddingBottom: pxTransformNumber(40),
+                          minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
+                        }}
+                      >
+                        <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={values} noBorder />
                       </View>
                     );
                   })}

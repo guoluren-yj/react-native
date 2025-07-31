@@ -114,7 +114,11 @@ const Page: React.FC = () => {
     onPageChange: cluePageChange,
     onShowSizeChange: clueShowSizeChange
   } = useSearchTable({
-    service: loadClueList
+    service: loadClueList,
+    defaultFilterParams: {
+      current: 1,
+      pageSize: 25
+    }
   });
 
   /** 是否筛选 */

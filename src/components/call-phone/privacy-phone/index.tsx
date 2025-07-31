@@ -101,7 +101,7 @@ export default (props: Tprops) => {
           const center = `${res.data.telphone?.slice(3, 7)}`;
           const end = ` ${res.data.telphone?.slice(7, 11)}`;
           const newInputPhone = `${start}${center}${end}`;
-          setInputPhone(inputPhone);
+          setInputPhone(newInputPhone);
 
           if (res.data.phoneX) {
             // 有隐私号时，显示隐私号界面
@@ -350,7 +350,7 @@ export default (props: Tprops) => {
   const renderLoadPhone = () => {
     return (
       <>
-        <Text className='text-subtitle'>生成虚拟号码</Text>
+        <Text className='text-subtitle'>工作手机号</Text>
         <View className={styles['component-input-box']}>
           <Input
             style={{ width: '100%', height: '100%' }}

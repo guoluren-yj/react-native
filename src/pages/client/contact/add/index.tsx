@@ -14,7 +14,7 @@ import SchemaForm from '@/components/schema-form';
 
 import styles from './index.module.scss';
 
-/** 发票区块 */
+/** 联系人区块 */
 const CREATE_BLOCK = '1203000';
 
 type PageProps = {
@@ -82,7 +82,9 @@ const Page: React.FC = () => {
     } catch (error) {
       console.info(error);
     } finally {
-      Taro.hideLoading();
+      setTimeout(() => {
+        Taro.hideLoading();
+      }, 500);
     }
   };
 
@@ -122,7 +124,8 @@ const Page: React.FC = () => {
     Taro.showToast({
       title: '操作成功',
       icon: 'none',
-      duration: 1500
+      duration: 1500,
+      mask: true
     });
     setTimeout(() => {
       Taro.navigateBack();

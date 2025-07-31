@@ -165,7 +165,8 @@ const Page: React.FC = () => {
       await saveOrUpdateTenantCustomerInvoice(params);
       Taro.showToast({
         title: '保存成功',
-        icon: 'none'
+        icon: 'none',
+        mask: true
       });
       setTimeout(() => {
         Taro.navigateBack();

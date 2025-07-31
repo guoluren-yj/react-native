@@ -62,6 +62,10 @@ const PlayeSlider = (props: ComponentProps) => {
       setIsPlaying(true);
     } else if (event.state === State.Paused || event.state === State.Stopped || event.state === State.Ended) {
       setIsPlaying(false);
+      if (event.state === State.Ended) {
+        trackPlayerSeekTo(0); //播放完了回到初始化状态
+        await TrackPlayer.pause();
+      }
     }
   });
 

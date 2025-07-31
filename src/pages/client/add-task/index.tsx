@@ -257,7 +257,9 @@ const Page: React.FC<PageProps> = () => {
     } catch (error) {
       console.info(error);
     } finally {
-      Taro.hideLoading();
+      setTimeout(() => {
+        Taro.hideLoading();
+      }, 500);
     }
   };
 
@@ -280,7 +282,8 @@ const Page: React.FC<PageProps> = () => {
       if (res.result === 0) {
         setTimeout(() => {
           Taro.showToast({
-            title: '修改成功'
+            title: '修改成功',
+            mask: true
           });
         }, 500);
         Taro.navigateBack();
