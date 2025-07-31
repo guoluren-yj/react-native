@@ -103,7 +103,7 @@ const Page: React.FC<PageProps> = () => {
               角色
             </Text>
             <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`)}
+              {getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`) || '-'}
             </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
