@@ -14,6 +14,7 @@ import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { deleteCustomerContact } from '@/services/client';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CallPhone from '@/components/call-phone/call-phone';
 
 import styles from './index.module.scss';
@@ -58,9 +59,8 @@ export default (props: Props) => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isEditContact) {
               return;
             }
@@ -68,18 +68,18 @@ export default (props: Props) => {
               url: `/pages/client/contact/add/index?contactId=${detail?.id}`
             });
           }}
-          style={{ opacity: isEditContact ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isEditContact ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              编辑联系人
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            编辑联系人
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!addClientFollow) {
               return;
             }
@@ -107,37 +107,40 @@ export default (props: Props) => {
                 }
               ]
             };
-            Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}` });
+            Taro.navigateTo({
+              url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}`
+            });
           }}
-          style={{ opacity: addClientFollow ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: addClientFollow ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              写新跟进
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            写新跟进
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isCallPhone) {
               return;
             }
             setCallPhoneVisible(true);
           }}
-          style={{ opacity: isCallPhone ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='phone' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isCallPhone ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='phone' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              拨打电话
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            拨打电话
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={async () => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isDeleteContact) {
               return;
             }
@@ -160,15 +163,16 @@ export default (props: Props) => {
               }
             });
           }}
-          style={{ opacity: isDeleteContact ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isDeleteContact ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              删除联系人
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            删除联系人
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
       </View>
       <CallPhone
         visible={callPhoneVisible}

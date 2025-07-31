@@ -1,4 +1,5 @@
-import { Image, ScrollView, Text, View } from '@tarojs/components';
+import { Image, Text, View } from '@tarojs/components';
+import { ScrollView } from 'react-native';
 
 import styles from './index.module.scss';
 
@@ -13,7 +14,7 @@ const Tabs = (props: Props) => {
   return (
     <View className={styles['page__top']}>
       <View className={styles['page__tab']}>
-        <ScrollView scrollX>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {tabs.map((item: any) => (
             <View className={styles['page__tab-tab-item']} key={item.index} onClick={() => setSelectedTab(item.index)}>
               <Text

@@ -511,63 +511,63 @@ const Page: React.FC<PageProps> = (props) => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!addClientFollow) {
               return;
             }
             opertions('follow');
           }}
-          style={{ opacity: addClientFollow ? 1 : 0.5 }}
         >
-          <View className='flex flex-col items-center'>
-            <View style={{ borderRadius: pxTransformNumber(16) }}>
-              <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: addClientFollow ? 1 : 0.5 }}>
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                写新跟进
+              </Text>
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
-              写新跟进
-            </Text>
           </View>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!addClientTask) {
               return;
             }
             opertions('task');
           }}
-          style={{ opacity: addClientTask ? 1 : 0.5 }}
         >
-          <View className='flex flex-col items-center'>
-            <View style={{ borderRadius: pxTransformNumber(16) }}>
-              <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: addClientTask ? 1 : 0.5 }}>
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                新建任务
+              </Text>
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
-              新建任务
-            </Text>
           </View>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isStage) {
               return;
             }
             opertions('stage');
           }}
-          style={{ opacity: isStage ? 1 : 0.5 }}
         >
-          <View className='flex flex-col items-center'>
-            <View style={{ borderRadius: pxTransformNumber(16) }}>
-              <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isStage ? 1 : 0.5 }}>
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                变更阶段
+              </Text>
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
-              变更阶段
-            </Text>
           </View>
-        </View>
+        </TouchableOpacityIcon>
         <View
           className='flex flex-col items-center'
           onClick={() => {

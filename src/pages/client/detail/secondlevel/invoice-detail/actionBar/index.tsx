@@ -14,6 +14,7 @@ import { getPermission, goPreview, pxTransformNumber } from '@/utils/tools';
 
 import { delTenantCustomerInvoice } from '@/services/client';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import { handleDownload } from '@/components/upload/upload-button/down';
 
 import styles from './index.module.scss';
@@ -95,26 +96,25 @@ export default (props: Props) => {
             查看发票
           </Text>
         </View> */}
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isDownInvoice) {
               return;
             }
             handleDownload(detail['1206000,attachment_list']);
           }}
-          style={{ opacity: isDownInvoice ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isDownInvoice ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              下载发票
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            下载发票
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isEditInvoice) {
               return;
             }
@@ -122,32 +122,34 @@ export default (props: Props) => {
               url: `/pages/client/invoice/add/index?invoiceId=${invoiceId}&tenantCustomerId=${tenantCustomerId}`
             });
           }}
-          style={{ opacity: isEditInvoice ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isEditInvoice ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              编辑发票
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            编辑发票
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={async () => {
+        </TouchableOpacityIcon>
+
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isDeleteInvoice) {
               return;
             }
             setVisible(true);
           }}
-          style={{ opacity: isDeleteInvoice ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isDeleteInvoice ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              删除发票
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            删除发票
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
       </View>
 
       <Modal

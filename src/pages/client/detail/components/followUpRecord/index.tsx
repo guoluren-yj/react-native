@@ -55,11 +55,11 @@ export default (props: Props) => {
 
   useEffect(() => {
     getSchemaConfig();
-    loadDetail();
-  }, []);
+    detailId && loadDetail();
+  }, [detailId]);
 
   useDidShow(() => {
-    loadDetail();
+    detailId && loadDetail();
   });
 
   /** 加载页面配置 */
