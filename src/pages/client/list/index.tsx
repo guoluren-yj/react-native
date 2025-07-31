@@ -121,7 +121,11 @@ const Page: React.FC = () => {
     onPageChange: clientPageChange,
     onShowSizeChange: clientShowSizeChange
   } = useSearchTable({
-    service: loadClientList
+    service: loadClientList,
+    defaultFilterParams: {
+      current: 1,
+      pageSize: 25
+    }
   });
 
   /** 是否筛选 */

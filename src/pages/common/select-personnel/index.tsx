@@ -13,6 +13,7 @@ import { get, post } from '@/utils/http';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
+import Empty from '@/components/empty';
 import FooterBtn from '@/components/footer-btn';
 
 import styles from './index.module.scss';
@@ -305,6 +306,7 @@ const Page: React.FC = () => {
           renderItem={({ item }) => cardRender(item)}
           refreshing={refreshing}
           onEndReached={onEndReached}
+          ListEmptyComponent={<Empty />}
           onRefresh={onRefresh}
         />
       </View>
