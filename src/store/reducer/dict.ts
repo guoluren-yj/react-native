@@ -35,6 +35,7 @@ export const dictSlice = createSlice({
 
 /** 获取全局字典 */
 export const getDictionary = createAsyncThunk<DictState['fullDict']>('dict/getDictionary', async () => {
+  console.log(111222);
   const res = await queryExtraMetaMapList();
   return res?.data ?? {};
 });
