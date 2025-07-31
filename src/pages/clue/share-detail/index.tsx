@@ -4,8 +4,13 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { blockToSchema, extJsonToObject, filterEmptyBlock, formatValueToSchema } from '@/utils/schema';
-import { camelToSnake } from '@/utils/tools';
+import {
+  blockToSchema,
+  extJsonToObject,
+  formatValueToSchema,
+  getApiFieldByBlockCode,
+  mergeSchema
+} from '@/utils/schema';
 
 import { platformShareInfo } from '@/services/clue';
 import { queryExtraMetaMapList, queryTenantFieldsByBlock } from '@/services/common';
@@ -36,26 +41,28 @@ const Page = () => {
   /** 原租户字典 */
   const [originaDict, setOriginaDict] = useState<any>(null);
 
-  // 需要新增的某个区块的字段
-  const customSchemaFeild: any = [
+  /** 回显区块 */
+  const VIEW_BLOCK = '1201000,1202000,1203000';
+
+  const mergeSchemaConfig: any = [
     {
-      // 对应区块的name
       blockCode: 1201000,
-      // 需要新增的字段
-      feild: [
+      pushFeild: [
         {
-          name: '1201000,identity_name',
+          name: '1201000,identity_resps',
           title: '客户身份',
           'x-decorator': 'FormItem',
-          'x-component': 'Input'
+          'x-component': 'Select.Multi',
+          'x-component-props': {
+            keyName: 'name'
+          },
+          isSystem: 1
         }
       ]
     },
     {
-      // 对应区块的name
       blockCode: 1202000,
-      // 需要新增的字段
-      feild: [
+      pushFeild: [
         {
           name: '1202000,customer_additional',
           title: '所在地区',
@@ -92,40 +99,17 @@ const Page = () => {
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
-    try {
-      const res = await queryTenantFieldsByBlock({
-        tenantId: fromTenantId,
-        moduleCode: 1200000,
-        isDetail: 1,
-        isEnableBlock: 1,
-        isEnable: 1,
-        blockCode: '1201000,1202000,1203000'
-      });
-
-      const blockToSchemaArr = filterEmptyBlock(blockToSchema(res.data.records, 'listItem'));
-
-      // 处理需要展示的区块
-      const newSchema = [
-        ...blockToSchemaArr.map((item: any, index) => {
-          // 筛选需要过滤的字段
-          const obj = customSchemaFeild.find((feild: any) => feild.blockCode === item.name);
-          if (obj) {
-            return {
-              ...item,
-              properties: [
-                ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
-                  return obj?.filterFeild ? !obj?.filterFeild?.includes(feild.name) : true;
-                }) || []),
-                // 新增区块里面的自定义字段
-                ...obj?.feild
-              ]
-            };
-          }
-          return item;
-        })
-      ];
-      setSchema(newSchema);
-    } catch (error) {}
+    const res = await queryTenantFieldsByBlock({
+      tenantId: fromTenantId,
+      moduleCode: 1200000,
+      blockCode: VIEW_BLOCK,
+      isDetail: 1,
+      isEnableBlock: 1,
+      isEnable: 1
+    });
+    const newSchema: API.Common.SchemaConfig[] =
+      mergeSchema(blockToSchema(res.data.records, 'listItem'), mergeSchemaConfig) ?? [];
+    setSchema(newSchema);
   };
 
   /** 加载详情 */
@@ -136,58 +120,51 @@ const Page = () => {
         customerId: tenantCustomerId,
         leadsId: leadsId
       });
-      const result: any = res?.data ?? {};
-      const newValue = formatValueToSchema(
-        schemaConfig,
-        {
-          '1201000': { ...(result || {}), ...extJsonToObject(result?.extJson) },
-          '1202000': {
-            ...(result?.customerAdditionalResp || {}),
-            ...extJsonToObject(result?.customerAdditionalResp?.extJson)
-          },
-          '1203000': {
-            ...(result?.primaryContactsResp || {}),
-            ...extJsonToObject(result?.primaryContactsResp?.extJson)
-          }
-        },
-        fullDict
-      );
+      const result: any = res?.data?.extra ?? {};
 
-      const values = {
-        ...newValue,
-        ...extJsonToObject(result?.extJson),
-        sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
-          return {
-            dataKey: Number(item?.identityId),
-            dataValue: item?.name
-          };
-        }),
-        '1202000,related_customer_id': [
-          {
-            dataKey: `${result?.customerAdditionalResp?.relatedCustomerId || ''}`,
-            dataValue: result?.customerAdditionalResp?.relatedCustomerName
-          }
-        ],
-        region: [
-          {
-            children: [
-              {
-                children: [
-                  {
-                    label: result?.customerAdditionalResp?.districtName,
-                    value: result?.customerAdditionalResp?.districtId
-                  }
-                ],
-                label: result?.customerAdditionalResp?.cityName,
-                value: result?.customerAdditionalResp?.cityId
-              }
-            ],
-            label: result?.customerAdditionalResp?.provinceName,
-            value: result?.customerAdditionalResp?.provinceId
-          }
-        ]
-      };
-      setBaseInfo(values);
+      const values: any = {};
+      VIEW_BLOCK.split(',').forEach((item) => {
+        values[item] = result[getApiFieldByBlockCode(item)] ?? {};
+      });
+
+      const newValue = formatValueToSchema(schemaConfig, values, fullDict);
+
+      // const values = {
+      //   ...newValue,
+      //   ...extJsonToObject(result?.extJson),
+      //   sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
+      //     return {
+      //       dataKey: Number(item?.identityId),
+      //       dataValue: item?.name
+      //     };
+      //   }),
+      //   '1202000,related_customer_id': [
+      //     {
+      //       dataKey: `${result?.customerAdditionalResp?.relatedCustomerId || ''}`,
+      //       dataValue: result?.customerAdditionalResp?.relatedCustomerName
+      //     }
+      //   ],
+      //   region: [
+      //     {
+      //       children: [
+      //         {
+      //           children: [
+      //             {
+      //               label: result?.customerAdditionalResp?.districtName,
+      //               value: result?.customerAdditionalResp?.districtId
+      //             }
+      //           ],
+      //           label: result?.customerAdditionalResp?.cityName,
+      //           value: result?.customerAdditionalResp?.cityId
+      //         }
+      //       ],
+      //       label: result?.customerAdditionalResp?.provinceName,
+      //       value: result?.customerAdditionalResp?.provinceId
+      //     }
+      //   ]
+      // };
+
+      setBaseInfo(newValue);
     } catch (error) {
       console.info(error);
     } finally {

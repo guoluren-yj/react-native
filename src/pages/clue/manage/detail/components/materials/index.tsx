@@ -118,8 +118,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     try {
       const res = await queryTenantFieldsByBlock({
         moduleCode: 1100000,
-        isDetail: 1,
         blockCode: VIEW_BLOCK,
+        isDetail: 1,
         isEnableBlock: 1,
         isEnable: 1
       });

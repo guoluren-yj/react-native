@@ -31,8 +31,6 @@ const CLUE_EDIT_BLOCK = '1101000,1102000';
 type PageProps = {
   /** 线索id 转客户时 回显部分表单值 */
   leadsId?: string;
-  /** 被转客户租户id 转客户时回显表单配置 */
-  fromTenantId?: string;
   /** 客户id 客户编辑回显 */
   clientId: string;
   // 编辑客户时不能改客户名称
@@ -51,7 +49,7 @@ const Page: React.FC = () => {
     taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
   });
   const pageRouter = useRouter<PageProps>();
-  const { leadsId, clientId, fromTenantId = '', enableUpdateName } = pageRouter.params;
+  const { leadsId, clientId, enableUpdateName } = pageRouter.params;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const detailRef = useRef<any>(null);
@@ -95,7 +93,6 @@ const Page: React.FC = () => {
         isEditor: 1,
         isEnableBlock: 1,
         isEnable: 1,
-        tenantId: fromTenantId || '',
         invertBlockCode: leadsId
           ? '1209000,1208000,1207000,1206000,1205000,1204000'
           : '1208000,1207000,1206000,1205000,1204000'
