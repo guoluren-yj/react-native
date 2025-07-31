@@ -51,32 +51,53 @@ type TProps = {
 const AddModal = (props: TProps) => {
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { visible, onClose } = props;
-  console.log(getPermission(btnList, `${APP_CODE}100042`), 'functionCodeList');
+  const addClue = getPermission(btnList, `${APP_CODE}100037`);
+  const addClient = getPermission(btnList, `${APP_CODE}10009`);
+  const addClueTask = getPermission(btnList, `${APP_CODE}100039`);
+  const addClientTask = getPermission(btnList, `${APP_CODE}100011`);
+  const addClueFollow = getPermission(btnList, `${APP_CODE}100038`);
+  const addClientFollow = getPermission(btnList, `${APP_CODE}100010`);
+
   const action = (item: any, index: number) => {
     onClose();
     switch (index) {
       case 0:
         {
+          if (!addClue) {
+            return;
+          }
           Taro.navigateTo({ url: '/pages/clue/manage/add/index' });
         }
         break;
       case 1:
         {
+          if (!addClient) {
+            return;
+          }
           Taro.navigateTo({ url: '/pages/client/add/index' });
         }
         break;
       case 2:
         {
+          if (!addClueTask) {
+            return;
+          }
           Taro.navigateTo({ url: '/pages/clue/task/index' });
         }
         break;
       case 3:
         {
+          if (!addClientTask) {
+            return;
+          }
           Taro.navigateTo({ url: '/pages/client/add-task/index' });
         }
         break;
       case 4:
         {
+          if (!addClueFollow) {
+            return;
+          }
           Taro.navigateTo({
             url: `/pages/clue/follow/index`
           });
@@ -84,6 +105,9 @@ const AddModal = (props: TProps) => {
         break;
       case 5:
         {
+          if (!addClientFollow) {
+            return;
+          }
           Taro.navigateTo({ url: `/pages/client/add-follow/index` });
         }
         break;
@@ -98,7 +122,12 @@ const AddModal = (props: TProps) => {
       <View key={index} className={styles['modal__item']} onClick={() => action(item, index)}>
         <Image className={styles['modal__item-icon']} src={item.icon} />
         <Text className={styles['modal__item-title']}>{item.title}</Text>
-        {/* <View className={styles['modal__item-disabled']} /> */}
+        {index === 0 && !addClue && <View className={styles['modal__item-disabled']} />}
+        {index === 1 && !addClient && <View className={styles['modal__item-disabled']} />}
+        {index === 2 && !addClueTask && <View className={styles['modal__item-disabled']} />}
+        {index === 3 && !addClientTask && <View className={styles['modal__item-disabled']} />}
+        {index === 4 && !addClueFollow && <View className={styles['modal__item-disabled']} />}
+        {index === 5 && !addClientFollow && <View className={styles['modal__item-disabled']} />}
       </View>
     );
   };

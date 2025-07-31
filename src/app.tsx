@@ -43,13 +43,17 @@ const App: React.FC<AppProps> = (props) => {
     initAppConfig();
     await initUserAuth();
     await initUpdateProgram();
+    loadAppData();
+    console.info('<==== app launched end ====>');
+  });
+
+  const loadAppData = () => {
     setIsInitAuth(true);
     initUserInfo();
     initDictionary();
     initSoket();
     initUserAppConfig();
-    console.info('<==== app launched end ====>');
-  });
+  };
 
   /** 初始化App配置 */
   const initAppConfig = () => {
@@ -85,7 +89,7 @@ const App: React.FC<AppProps> = (props) => {
           versionInfo={app.versionInfo}
           onCancel={() => {
             setApp({ appVisible: false, versionInfo: {} });
-            setIsInitAuth(true);
+            loadAppData();
           }}
         />
       </AntdProvider>

@@ -1,7 +1,9 @@
 import Taro from '@tarojs/taro';
-import { Alert, NativeModules, PermissionsAndroid, Platform } from 'react-native';
+import { Alert, Linking, NativeModules, PermissionsAndroid, Platform } from 'react-native';
 
 import fetchApi from '@/utils/http';
+
+import { requestFilePermission } from '../upload/select-photo/permisson';
 
 const ReactNativeManager = Platform.OS === 'android' ? NativeModules.ReactNativeManager : null;
 
@@ -31,14 +33,12 @@ export const loadVersion = async () => {
 
 export const updateAction = async (updateUrl: string) => {
   if (Platform.OS === 'android') {
-    const hasPermission = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE);
+    const hasPermission = await requestFilePermission();
     if (!hasPermission) {
-      Alert.alert('提示', '“畅派出行”想访问你的存储权限，请多次点击立即更新按钮后重试！', [
-        {
-          text: '知道了',
-          onPress: () => {}
-        }
+      Alert.alert('需要文件存储权限才能选择下载文件', '请前往设置开启文件存储权限', [
+        { text: '去设置', onPress: () => Linking.openSettings() }
       ]);
+      return [];
     }
     if (!updateUrl) {
       Taro.showToast({
