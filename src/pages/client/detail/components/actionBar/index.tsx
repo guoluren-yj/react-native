@@ -6,10 +6,11 @@ import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import {
@@ -62,6 +63,7 @@ const Page: React.FC<PageProps> = (props) => {
       user: state.user
     };
   });
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { detail = {}, loadDetail } = props;
   /** 选择弹窗 */
   const [modalVisible, setModalVisible] = useState<any>(null);
@@ -71,6 +73,23 @@ const Page: React.FC<PageProps> = (props) => {
     dict?: string;
     type?: string;
   }>({});
+
+  const addClientFollow = getPermission(btnList, `${APP_CODE}100010`);
+  const addClientTask = getPermission(btnList, `${APP_CODE}100011`);
+  const isCallPhone = getPermission(btnList, `${APP_CODE}100012`);
+  const isStage = getPermission(btnList, `${APP_CODE}100014`);
+  const isTransferCustomers = getPermission(btnList, `${APP_CODE}100015`);
+  const isGetClient = getPermission(btnList, `${APP_CODE}100016`);
+  const isMoveWaters = getPermission(btnList, `${APP_CODE}100017`);
+  const isEditCooperation = getPermission(btnList, `${APP_CODE}100018`);
+  const isFocusOnTenantCustomer = getPermission(btnList, `${APP_CODE}100019`);
+  const isEditClient = getPermission(btnList, `${APP_CODE}100013`);
+  const isEditBankCard = getPermission(btnList, `${APP_CODE}100020`);
+  const isEditInvoice = getPermission(btnList, `${APP_CODE}100021`);
+  const isAddContact = getPermission(btnList, `${APP_CODE}100024`);
+  const isStartClient = getPermission(btnList, `${APP_CODE}100022`);
+  const isAddContract = getPermission(btnList, `${APP_CODE}100023`);
+  const isAddInvoice = getPermission(btnList, `${APP_CODE}100027`);
 
   const confirmOpertions = async (type: string, data: any) => {
     if (type === 'stage') {
@@ -169,9 +188,10 @@ const Page: React.FC<PageProps> = (props) => {
     }
 
     if (type === 'getClient') {
+      const days = user?.businessParameters?.customerReceiveResp?.restrictResp?.days;
       Taro.showModal({
         title: '是否确认领取该客户？',
-        content: '领取后X天后未跟进，客户将自动进入公海',
+        content: days ? `领取 ${days} 天后未跟进，客户将自动进入公海` : '',
         success: async (res) => {
           if (res.confirm) {
             await claimTenantCustomer({
@@ -355,83 +375,92 @@ const Page: React.FC<PageProps> = (props) => {
     {
       title: '写新跟进',
       type: 'follow',
-      icon: ClientFollow
+      icon: ClientFollow,
+      disabled: !addClientFollow
     },
     {
       title: '新建任务',
       type: 'task',
-      icon: ClientTask
+      icon: ClientTask,
+      disabled: !addClientTask
     },
     {
       title: '变更阶段',
       type: 'stage',
-      icon: ClientStage
+      icon: ClientStage,
+      disabled: !isStage
     },
     {
       title: '转移客户',
       type: 'transferCustomers',
       icon: ClientTransferCustomers,
-      disabled: detail?.collaborateIds?.includes(user?.userInfo?.userId)
+      disabled: detail?.collaborateIds?.includes(user?.userInfo?.userId) || !isTransferCustomers
     },
     {
       title: '领取客户',
       type: 'getClient',
       icon: ClientGetClient,
-      disabled: detail?.pond == 2
+      disabled: detail?.pond == 2 || !isGetClient
     },
     {
       title: '移入公海',
       type: 'moveWaters',
       icon: ClientMoveWaters,
-      disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId)
+      disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId) || !isMoveWaters
     },
     {
       title: '编辑协作',
       type: 'editCooperation',
       icon: ClientEditCooperation,
-      disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId)
+      disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId) || !isEditCooperation
     },
     {
       title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
       type: 'focusOnTenantCustomer',
       icon: ClientFocusOnTenantCustomer,
-      disabled: detail?.pond != 2 || detail?.principalIdValue != user?.userInfo?.userName
+      disabled: detail?.pond != 2 || detail?.principalIdValue != user?.userInfo?.userName || !isFocusOnTenantCustomer
     },
     {
       title: '编辑客户',
       type: 'editClient',
-      icon: ClientEdit
+      icon: ClientEdit,
+      disabled: !isEditClient
     },
     {
       title: '编辑银行卡信息',
       type: 'editBankCard',
-      icon: ClientEditBankCard
+      icon: ClientEditBankCard,
+      disabled: !isEditBankCard
     },
     {
       title: '编辑开票信息',
       type: 'editInvoice',
-      icon: ClientEditInvoice
+      icon: ClientEditInvoice,
+      disabled: !isEditInvoice
     },
     {
       title: '添加联系人',
       type: 'addContact',
-      icon: ClientAddContact
+      icon: ClientAddContact,
+      disabled: !isAddContact
     },
     {
       title: '启动客户',
       type: 'startClient',
       icon: ClientStartClient,
-      disabled: detail?.status == 1
+      disabled: detail?.status == 1 || !isStartClient
     },
     {
       title: '添加合同',
       type: 'addContract',
-      icon: ClientAddInvoice
+      icon: ClientAddInvoice,
+      disabled: !isAddContract
     },
     {
       title: '添加发票',
       type: 'addInvoice',
-      icon: ClientAddContract
+      icon: ClientAddContract,
+      disabled: !isAddInvoice
     }
   ];
 
@@ -479,8 +508,12 @@ const Page: React.FC<PageProps> = (props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!addClientFollow) {
+              return;
+            }
             opertions('follow');
           }}
+          style={{ opacity: addClientFollow ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
@@ -492,8 +525,12 @@ const Page: React.FC<PageProps> = (props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!addClientTask) {
+              return;
+            }
             opertions('task');
           }}
+          style={{ opacity: addClientTask ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
@@ -505,8 +542,12 @@ const Page: React.FC<PageProps> = (props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!isStage) {
+              return;
+            }
             opertions('stage');
           }}
+          style={{ opacity: isStage ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />

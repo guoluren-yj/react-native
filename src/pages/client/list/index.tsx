@@ -3,11 +3,14 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
+import { useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
+import { RootState } from '@/store';
 import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { pxTransformNumber } from '@/utils/tools';
+import { getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { tenantLeadsList } from '@/services/client';
@@ -19,6 +22,8 @@ import styles from './index.module.scss';
 
 const Page: React.FC = () => {
   const { statusBarHeight } = useWindowInfo();
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const addClient = getPermission(btnList, `${APP_CODE}10009`);
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
@@ -178,8 +183,12 @@ const Page: React.FC = () => {
         <View
           className='flex flex-row items-center'
           onClick={() => {
+            if (!addClient) {
+              return;
+            }
             Taro.navigateTo({ url: '/pages/client/add/index' });
           }}
+          style={{ opacity: addClient ? 1 : 0.5 }}
         >
           <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
           <Text className='text-link ml-8'>客户</Text>
