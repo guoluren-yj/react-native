@@ -36,16 +36,20 @@ const Page: React.FC = () => {
       currentFilter.current = copy;
       clueFilterChange(formatParams(copy));
       resetData('clueFilter');
+      return;
     }
     if (getData('clueNeedRefresh')) {
       clueReload();
       resetData('clueNeedRefresh');
+      return;
     }
     if (getData('cleanClueFilter')) {
       currentFilter.current = null;
       clueFilterChange({}, true);
       resetData('cleanClueFilter');
+      return;
     }
+    clueReload();
   });
 
   const getFil = (item: any[]) => {
