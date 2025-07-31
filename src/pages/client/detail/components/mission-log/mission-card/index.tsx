@@ -13,8 +13,8 @@ import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
-export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () => void }) => {
-  const { fillFeild, schemaValue, onClick } = props;
+export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
+  const { fillFeild, schemaValue } = props;
 
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
@@ -27,12 +27,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
   };
 
   return (
-    <View
-      className={`${styles['page__list-item']}`}
-      onClick={() => {
-        onClick?.();
-      }}
-    >
+    <View className={`${styles['page__list-item']}`}>
       <View className='flex flex-row mb-10 justify-between'>
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>

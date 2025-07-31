@@ -11,17 +11,12 @@ import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
-export default (props: { schemaValue?: any; onClick: () => void }) => {
+export default (props: { schemaValue?: any }) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-  const { schemaValue, onClick } = props;
+  const { schemaValue } = props;
 
   return (
-    <View
-      className={`${styles['page__list-item']}`}
-      onClick={() => {
-        onClick?.();
-      }}
-    >
+    <View className={`${styles['page__list-item']}`}>
       <View className='flex flex-row justify-between mt-20 mb-28'>
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>

@@ -24,62 +24,64 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
   const isCallPhone = getPermission(btnList, `${APP_CODE}100012`);
 
   return (
-    <View
-      className={`${styles['page__list-item']}`}
-      onClick={() => {
+    <TouchableOpacityIcon
+      onPress={() => {
         Taro.navigateTo({
           url: `/pages/client/detail/secondlevel/contact-detail/index?moduleCode=${moduleCode}&id=${schemaValue?.id}&clientDetail=${detail ? JSON.stringify(detail) : ''}`
         });
       }}
     >
-      <View className='flex flex-row justify-between mb-20'>
-        <View className='flex flex-row items-center'>
-          <Text className='font-bold fs-32 text-title'>{schemaValue?.name}</Text>
-          {schemaValue.is_primary == 1 && (
-            <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
-          )}
-        </View>
-        <View
-          className='flex flex-row items-center'
-          onClick={() => {
-            if (!isCallPhone) {
-              return;
-            }
-            setCallPhoneVisible(true);
-          }}
-          style={{ opacity: isCallPhone ? 1 : 0.5 }}
-        >
+      <View className={`${styles['page__list-item']}`}>
+        <View className='flex flex-row justify-between mb-20'>
           <View className='flex flex-row items-center'>
-            <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
-            <View className='ml-10'></View>
+            <Text className='font-bold fs-32 text-title'>{schemaValue?.name}</Text>
+            {schemaValue.is_primary == 1 && (
+              <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
+            )}
+          </View>
+
+          <TouchableOpacityIcon
+            onPress={() => {
+              if (!isCallPhone) {
+                return;
+              }
+              setCallPhoneVisible(true);
+            }}
+          >
+            <View className='flex flex-row items-center' style={{ opacity: isCallPhone ? 1 : 0.5 }}>
+              <View className='flex flex-row items-center'>
+                <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
+                <View className='ml-10'></View>
+              </View>
+            </View>
+          </TouchableOpacityIcon>
+        </View>
+        <View className='flex flex-row justify-between'>
+          <View className='flex flex-row justify-between mb-10'>
+            <Text className='text-tip'>手机号码：</Text>
+            <Text className='text-tip'>{schemaValue?.phone}</Text>
+          </View>
+          <View className='flex flex-row justify-between mb-10 items-center'>
+            <Text className='text-tip'>角色：</Text>
+            <Text className='text-tip'>
+              {(!fillFeild?.includes('role_type') &&
+                getTextByDict(fullDict['crm.roleType'], `${schemaValue['role_type']}`)) ||
+                '-'}
+            </Text>
+            <Icon name='right' color={mergeTheme.colorGray8} size={iconSize} style={{ opacity: 0.5 }} />
           </View>
         </View>
-      </View>
-      <View className='flex flex-row justify-between'>
-        <View className='flex flex-row justify-between mb-10'>
-          <Text className='text-tip'>手机号码：</Text>
-          <Text className='text-tip'>{schemaValue?.phone}</Text>
-        </View>
-        <View className='flex flex-row justify-between mb-10 items-center'>
-          <Text className='text-tip'>角色：</Text>
-          <Text className='text-tip'>
-            {(!fillFeild?.includes('role_type') &&
-              getTextByDict(fullDict['crm.roleType'], `${schemaValue['role_type']}`)) ||
-              '-'}
-          </Text>
-          <Icon name='right' color={mergeTheme.colorGray8} size={iconSize} style={{ opacity: 0.5 }} />
-        </View>
-      </View>
 
-      <CallPhone
-        visible={callPhoneVisible}
-        baseInfo={{
-          phone: schemaValue.phone,
-          id: detail.id,
-          bizType: '2'
-        }}
-        onCancel={() => setCallPhoneVisible(false)}
-      />
-    </View>
+        <CallPhone
+          visible={callPhoneVisible}
+          baseInfo={{
+            phone: schemaValue.phone,
+            id: detail.id,
+            bizType: '2'
+          }}
+          onCancel={() => setCallPhoneVisible(false)}
+        />
+      </View>
+    </TouchableOpacityIcon>
   );
 };

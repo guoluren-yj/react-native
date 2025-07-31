@@ -9,6 +9,7 @@ import { camelToSnake } from '@/utils/tools';
 import { queryTenantCustomerInvoiceByTenantCustomerId } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CardTitle from '@/components/card-title';
 import Empty from '@/components/empty';
 import SchemaView from '@/components/schema-view';
@@ -88,14 +89,15 @@ const Component: React.FC<Props> = (props) => {
               });
               return (
                 <View key={item.id} className='mb-10'>
-                  <InvoiceInformationCard
-                    schemaValue={formatValue}
-                    onClick={() => {
+                  <TouchableOpacityIcon
+                    onPress={() => {
                       Taro.navigateTo({
                         url: `/pages/client/detail/secondlevel/invoice-detail/index?invoiceId=${item.id}&tenantCustomerId=${tenantCustomerId}`
                       });
                     }}
-                  />
+                  >
+                    <InvoiceInformationCard schemaValue={formatValue} />
+                  </TouchableOpacityIcon>
                 </View>
               );
             })}

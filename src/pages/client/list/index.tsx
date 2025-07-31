@@ -188,21 +188,21 @@ const Page: React.FC = () => {
       </View>
       <View className={styles['page__total']}>
         <View className='flex flex-row text-btn'>共{clientPagination.total ?? 0}条</View>
-        <View
-          className='flex flex-row items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!addClient) {
               return;
             }
             Taro.navigateTo({ url: '/pages/client/add/index' });
           }}
-          style={{ opacity: addClient ? 1 : 0.5 }}
         >
-          <View className='flex flex-row items-center'>
-            <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
-            <Text className='text-link ml-8'>客户</Text>
+          <View className='flex flex-row items-center' style={{ opacity: addClient ? 1 : 0.5 }}>
+            <View className='flex flex-row items-center'>
+              <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
+              <Text className='text-link ml-8'>客户</Text>
+            </View>
           </View>
-        </View>
+        </TouchableOpacityIcon>
       </View>
       <FlatList
         data={clientData}
