@@ -209,6 +209,7 @@ const Page: React.FC = () => {
 
   useLoad(() => {
     setDefaultValue({
+      '1103000,follow_time': getDateTiem(),
       '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
       '1104000,follow_time': getDateTiem(),
       '1101000,companyName': clientId ? [{ dataKey: clientId, dataValue: clientName }] : undefined,
