@@ -172,7 +172,7 @@ const Information = () => {
   };
 
   return (
-    <View className='page-container'>
+    <View className={styles['information-page']}>
       {/* <PlayerButton
         time={45}
         url='https://preuploadv2.viphrm.com/filemanager/preview/?path=288572/202401/115114283d424960bb85eff8b17932a3.mp3'

@@ -148,7 +148,7 @@ export default (props: Tprops) => {
           <View
             className={`flex flex-col items-center ${![2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !ischangeTask ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if ([2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isEditTask) {
+              if ([2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !ischangeTask) {
                 return;
               }
               setShowModal(true);
