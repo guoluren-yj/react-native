@@ -5,10 +5,11 @@ import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { terminateCustomerContract } from '@/services/client';
 
@@ -32,6 +33,10 @@ type Props = {
 
 export default (props: Props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const isDownContact = getPermission(btnList, `${APP_CODE}100031`);
+  const isEditContact = getPermission(btnList, `${APP_CODE}100032`);
+  const isNoContact = getPermission(btnList, `${APP_CODE}100033`);
 
   const { detail, loadDetail, contactsId } = props;
 
@@ -73,8 +78,12 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!isDownContact) {
+              return;
+            }
             handleDownload(detail['1207000,attachments']);
           }}
+          style={{ opacity: isDownContact ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
@@ -86,10 +95,14 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!isEditContact) {
+              return;
+            }
             Taro.navigateTo({
               url: `/pages/client/contract/add/index?contactsId=${contactsId}`
             });
           }}
+          style={{ opacity: isEditContact ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
@@ -101,11 +114,12 @@ export default (props: Props) => {
         <View
           className={`flex flex-col items-center ${detail['1207000,contract_status'] == 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
           onClick={async () => {
-            if (detail['1207000,contract_status'] != 1) {
+            if (detail['1207000,contract_status'] != 1 || !isNoContact) {
               return;
             }
             setVisible(true);
           }}
+          style={{ opacity: isNoContact ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />

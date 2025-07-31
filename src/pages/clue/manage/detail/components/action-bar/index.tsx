@@ -5,10 +5,11 @@ import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { pxTransformNumber } from '@/utils/tools';
+import { getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { deleteClue, receive, release, transferClue, updateStatus } from '@/services/clue';
@@ -45,6 +46,17 @@ type ComponentProps = {
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const businessParameters = useSelector((state: RootState) => state.user.businessParameters);
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const addClueFollow = getPermission(btnList, `${APP_CODE}100038`);
+  const addClueTask = getPermission(btnList, `${APP_CODE}100039`);
+  const changeClient = getPermission(btnList, `${APP_CODE}100040`);
+  const clueChangeStatus = getPermission(btnList, `${APP_CODE}100044`);
+  const clueGet = getPermission(btnList, `${APP_CODE}100045`);
+  const clueTransfer = getPermission(btnList, `${APP_CODE}100046`);
+  const clueRelease = getPermission(btnList, `${APP_CODE}100047`);
+  const callPhone = getPermission(btnList, `${APP_CODE}100012`);
+  const editClue = getPermission(btnList, `${APP_CODE}100043`);
+  const isDeleteClue = getPermission(btnList, `${APP_CODE}100042`);
 
   const { detail, onChange } = props;
 
@@ -64,61 +76,61 @@ const Component: React.FC<ComponentProps> = (props) => {
       title: '写新跟进',
       type: 'follow',
       icon: clue_add_follow,
-      disabled: detail?.isTransformCustomer === 1
+      disabled: detail?.isTransformCustomer === 1 || !addClueFollow
     },
     {
       title: '新建任务',
       type: 'task',
       icon: clue_add_task,
-      disabled: detail?.isTransformCustomer === 1
+      disabled: detail?.isTransformCustomer === 1 || !addClueTask
     },
     {
       title: '转为客户',
       type: 'change_client',
       icon: clue_change_client,
-      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1
+      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient
     },
     {
       title: '变更状态',
       type: 'clue_change_status',
       icon: clue_change_status,
-      disabled: detail?.isTransformCustomer === 1
+      disabled: detail?.isTransformCustomer === 1 || !clueChangeStatus
     },
     {
       title: '领取线索',
       type: 'clue_get',
       icon: clue_get,
-      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 2
+      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 2 || !clueGet
     },
     {
       title: '转移线索',
       type: 'clue_transfer',
       icon: clue_transfer,
-      disabled: detail?.isTransformCustomer === 1
+      disabled: detail?.isTransformCustomer === 1 || !clueTransfer
     },
     {
       title: '释放线索',
       type: 'clue_release',
       icon: clue_release,
-      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1
+      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !clueRelease
     },
     {
       title: '拨打电话',
       type: 'clue_call',
       icon: clue_call,
-      disabled: detail?.isTransformCustomer === 1
+      disabled: detail?.isTransformCustomer === 1 || !callPhone
     },
     {
       title: '编辑线索',
       type: 'clue_edit',
       icon: clue_edit,
-      disabled: detail?.isTransformCustomer === 1
+      disabled: detail?.isTransformCustomer === 1 || !editClue
     },
     {
       title: '删除线索',
       type: 'clue_del',
       icon: clue_del,
-      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1
+      disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !isDeleteClue
     }
   ];
 
@@ -299,9 +311,9 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
         <View
           className='flex flex-col items-center'
-          style={{ opacity: detail?.isTransformCustomer === 1 ? 0.5 : 1 }}
+          style={{ opacity: detail?.isTransformCustomer === 1 || !addClueFollow ? 0.5 : 1 }}
           onClick={() => {
-            if (detail?.isTransformCustomer === 1) {
+            if (detail?.isTransformCustomer === 1 || !addClueFollow) {
               return;
             }
             handleOpertions('follow');
@@ -317,9 +329,9 @@ const Component: React.FC<ComponentProps> = (props) => {
 
         <View
           className='flex flex-col items-center'
-          style={{ opacity: detail?.isTransformCustomer === 1 ? 0.5 : 1 }}
+          style={{ opacity: detail?.isTransformCustomer === 1 || !addClueTask ? 0.5 : 1 }}
           onClick={() => {
-            if (detail?.isTransformCustomer === 1) {
+            if (detail?.isTransformCustomer === 1 || !addClueTask) {
               return;
             }
             handleOpertions('task');
@@ -335,9 +347,11 @@ const Component: React.FC<ComponentProps> = (props) => {
 
         <View
           className='flex flex-col items-center'
-          style={{ opacity: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 ? 0.5 : 1 }}
+          style={{
+            opacity: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient ? 0.5 : 1
+          }}
           onClick={() => {
-            if (detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1) {
+            if (detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient) {
               return;
             }
             handleOpertions('change_client');

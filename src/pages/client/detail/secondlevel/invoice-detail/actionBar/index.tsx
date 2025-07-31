@@ -5,10 +5,11 @@ import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { goPreview, pxTransformNumber } from '@/utils/tools';
+import { getPermission, goPreview, pxTransformNumber } from '@/utils/tools';
 
 import { delTenantCustomerInvoice } from '@/services/client';
 
@@ -35,6 +36,11 @@ export default (props: Props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { detail, loadDetail, invoiceId, tenantCustomerId } = props;
   const [visible, setVisible] = useState(false);
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const isLookInvoice = getPermission(btnList, `${APP_CODE}100030`);
+  const isDownInvoice = getPermission(btnList, `${APP_CODE}100031`);
+  const isEditInvoice = getPermission(btnList, `${APP_CODE}100028`);
+  const isDeleteInvoice = getPermission(btnList, `${APP_CODE}100029`);
 
   const footerButtons = [
     { text: '取消', onPress: () => setVisible(false) },
@@ -72,11 +78,12 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
-            if (!detail['1206000,attachment_list']) {
+            if (!detail['1206000,attachment_list'] || !isLookInvoice) {
               return;
             }
             goPreview(detail['1206000,attachment_list'][0]);
           }}
+          style={{ opacity: isLookInvoice ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='file-search' color={mergeTheme.colorGray10} size={iconSize} />
@@ -88,8 +95,12 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!isDownInvoice) {
+              return;
+            }
             handleDownload(detail['1206000,attachment_list']);
           }}
+          style={{ opacity: isDownInvoice ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
@@ -101,10 +112,14 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!isEditInvoice) {
+              return;
+            }
             Taro.navigateTo({
               url: `/pages/client/invoice/add/index?invoiceId=${invoiceId}&tenantCustomerId=${tenantCustomerId}`
             });
           }}
+          style={{ opacity: isEditInvoice ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
@@ -116,8 +131,12 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={async () => {
+            if (!isDeleteInvoice) {
+              return;
+            }
             setVisible(true);
           }}
+          style={{ opacity: isDeleteInvoice ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />

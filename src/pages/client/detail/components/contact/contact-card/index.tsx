@@ -4,10 +4,11 @@ import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import CallPhone from '@/components/call-phone/call-phone';
 
@@ -15,9 +16,11 @@ import styles from './index.module.scss';
 
 export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: number; detail?: any }) => {
   const { fillFeild, schemaValue, moduleCode, detail } = props;
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
 
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
+  const isCallPhone = getPermission(btnList, `${APP_CODE}100012`);
 
   return (
     <View
@@ -38,8 +41,12 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
         <View
           className='flex flex-row items-center'
           onClick={() => {
+            if (!isCallPhone) {
+              return;
+            }
             setCallPhoneVisible(true);
           }}
+          style={{ opacity: isCallPhone ? 1 : 0.5 }}
         >
           <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
           <View className='ml-10'></View>

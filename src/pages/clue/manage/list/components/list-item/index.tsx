@@ -4,10 +4,11 @@ import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { formatToMinute } from '@/utils/date-util';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import CallPhone from '@/components/call-phone/call-phone';
 
@@ -19,9 +20,13 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { row, hasBtn } = props;
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const [callPhoneVisible, setCallPhoneVisible] = useState(false);
+  const addClueFollow = getPermission(btnList, `${APP_CODE}100038`);
+  const addClueTask = getPermission(btnList, `${APP_CODE}100039`);
+  const callPhone = getPermission(btnList, `${APP_CODE}100012`);
 
   return (
     <View className={`${styles['component']} line-bottom `}>
@@ -66,9 +71,9 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderColor: '#fff'
               }
             }}
-            style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            style={{ opacity: row.isTransformCustomer === 1 || !addClueFollow ? 0.5 : 1 }}
             onPress={() => {
-              if (row.isTransformCustomer === 1) {
+              if (row.isTransformCustomer === 1 || !addClueFollow) {
                 return;
               }
               Taro.navigateTo({
@@ -96,9 +101,9 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderColor: '#fff'
               }
             }}
-            style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            style={{ opacity: row.isTransformCustomer === 1 || !addClueTask ? 0.5 : 1 }}
             onPress={() => {
-              if (row.isTransformCustomer === 1) {
+              if (row.isTransformCustomer === 1 || !addClueTask) {
                 return;
               }
               Taro.navigateTo({
@@ -126,9 +131,9 @@ const Component: React.FC<ComponentProps> = (props) => {
                 borderColor: '#fff'
               }
             }}
-            style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            style={{ opacity: row.isTransformCustomer === 1 || !callPhone ? 0.5 : 1 }}
             onPress={() => {
-              if (row.isTransformCustomer === 1) {
+              if (row.isTransformCustomer === 1 || !callPhone) {
                 return;
               }
               setCallPhoneVisible(true);

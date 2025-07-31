@@ -5,10 +5,11 @@ import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { deleteCustomerContact } from '@/services/client';
 
@@ -34,6 +35,11 @@ export default (props: Props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { detail, clientDetail } = props;
   const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const isEditContact = getPermission(btnList, `${APP_CODE}100025`);
+  const isDeleteContact = getPermission(btnList, `${APP_CODE}100026`);
+  const isCallPhone = getPermission(btnList, `${APP_CODE}100012`);
+  const addClientFollow = getPermission(btnList, `${APP_CODE}100010`);
 
   return (
     <View
@@ -52,10 +58,14 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!isEditContact) {
+              return;
+            }
             Taro.navigateTo({
               url: `/pages/client/contact/add/index?contactId=${detail?.id}`
             });
           }}
+          style={{ opacity: isEditContact ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
@@ -67,6 +77,9 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!addClientFollow) {
+              return;
+            }
             const { id, name } = detail;
             const clientDetailObj = clientDetail ? JSON.parse(clientDetail) : '';
             const params = {
@@ -93,6 +106,7 @@ export default (props: Props) => {
             };
             Taro.navigateTo({ url: `/pages/client/add-follow/index?defaultValue=${JSON.stringify(params)}&id=${id}` });
           }}
+          style={{ opacity: addClientFollow ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
@@ -104,8 +118,12 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={() => {
+            if (!isCallPhone) {
+              return;
+            }
             setCallPhoneVisible(true);
           }}
+          style={{ opacity: isCallPhone ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='phone' color={mergeTheme.colorGray10} size={iconSize} />
@@ -117,6 +135,9 @@ export default (props: Props) => {
         <View
           className='flex flex-col items-center'
           onClick={async () => {
+            if (!isDeleteContact) {
+              return;
+            }
             Taro.showModal({
               title: '是否确认删除该联系人？',
               content: '删除后不可恢复',
@@ -135,6 +156,7 @@ export default (props: Props) => {
               }
             });
           }}
+          style={{ opacity: isDeleteContact ? 1 : 0.5 }}
         >
           <View style={{ borderRadius: pxTransformNumber(16) }}>
             <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
