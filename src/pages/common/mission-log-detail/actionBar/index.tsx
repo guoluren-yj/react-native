@@ -3,6 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
@@ -33,6 +34,7 @@ type Tprops = {
 };
 
 export default (props: Tprops) => {
+  const insets = useSafeAreaInsets();
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { taskInfo } = props;
   const taskStatus = props?.taskInfo?.taskStatus || 0;
@@ -141,7 +143,7 @@ export default (props: Tprops) => {
           bottom: 0,
           backgroundColor: '#fff',
           zIndex: 999,
-          paddingBottom: pxTransformNumber(40)
+          paddingBottom: insets.bottom < pxTransformNumber(60) ? pxTransformNumber(60) : insets.bottom
         }}
       >
         <View className='flex flex-row justify-between items-center px-32 ps-8'>

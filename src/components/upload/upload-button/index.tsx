@@ -46,8 +46,6 @@ const Component = (props: ComponentProps) => {
           <Button
             style={{ width: pxTransformNumber(240), height: pxTransformNumber(60), marginLeft: 'auto' }}
             onPress={() => {
-              console.log('max1111', max);
-              console.log('curentList2222', curentList.length);
               if (max - curentList.length <= 0) {
                 Taro.showToast({
                   title: '最多只能上传' + max + '个文件',

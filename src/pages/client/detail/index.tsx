@@ -1,4 +1,4 @@
-import { Icon, Tabs, WingBlank } from '@ant-design/react-native';
+import { Icon, WingBlank } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
@@ -10,11 +10,9 @@ import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { blockToSchema } from '@/utils/schema';
 import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantCustomerBase } from '@/services/client';
-import { queryTenantFieldsByBlock } from '@/services/common';
 
 import ActionBar from './components/actionBar';
 import ApplicationMessage from './components/applicationMessage';
@@ -24,6 +22,8 @@ import Finance from './components/finance';
 import FollowUpRecord from './components/followUpRecord';
 import Materials from './components/materials';
 import MissionLog from './components/mission-log';
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
+import Tabs from '@/components/tabs';
 
 import Gradual from '@/assets/images/gradual.png';
 
@@ -91,7 +91,7 @@ const Page: React.FC<PageProps> = () => {
 
   return (
     <View
-      className={`${styles['page']} page-container`}
+      className={`${styles['page']} page-container flex flex-col`}
       style={{ paddingTop: statusBarHeight, paddingBottom: pxTransformNumber(80) }}
     >
       {/* 顶部信号区颜色 */}
@@ -101,17 +101,18 @@ const Page: React.FC<PageProps> = () => {
       <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} />
       <View>
         <View className={styles['page__header']}>
-          <View
-            onClick={() => {
+          <TouchableOpacityIcon
+            onPress={() => {
               Taro.navigateBack({
                 delta: 1
               });
             }}
+            padding={10}
           >
             <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
-          </View>
+          </TouchableOpacityIcon>
           <View className={`${styles['page__header-title']}`}>{getSplitStr(detail?.companyName, 12)}</View>
-          <View className='flex flex-row'></View>
+          <View className='page-header-side'></View>
         </View>
 
         {/* 客户信息卡片 */}
@@ -167,55 +168,36 @@ const Page: React.FC<PageProps> = () => {
         </View>
 
         {/* tab */}
-        <WingBlank size='lg'>
-          <Tabs
-            tabs={tabs}
-            swipeable={false}
-            animated={false}
-            tabBarPosition='top'
-            distanceToChangeTab={0.1}
-            tabBarUnderlineStyle={{
-              backgroundColor: '#2660FF',
-              height: 4,
-              borderRadius: pxTransformNumber(6)
-            }}
-            tabBarActiveTextColor='#2660FF'
-            tabBarBackgroundColor={mergeTheme.colorGray2}
-            styles={{
-              topTabBarSplitLine: {
-                borderBottomWidth: 0
-              }
-            }}
-            onTabClick={(tabData, index) => {
-              setActiveIndex(tabData.index);
-            }}
-          />
-        </WingBlank>
+        <Tabs
+          tabs={tabs}
+          selectedTab={activeIndex}
+          setSelectedTab={(index: any) => {
+            setActiveIndex(index);
+          }}
+        />
       </View>
 
       {/* tab内容区 */}
-      <ScrollView
-        key={activeIndex}
-        style={{ height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(1000) }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-      >
-        <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
-          {/* 跟进记录 */}
-          {activeIndex === '1' && detail?.id && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} />}
-          {/* 资料详情 */}
-          {activeIndex === '2' && detail?.id && <Materials moduleCode={1200000} detail={detail} />}
-          {/* 任务记录 */}
-          {activeIndex === '3' && detail?.id && <MissionLog moduleCode={1200000} detailId={detail?.id} />}
-          {/* 应用信息 */}
-          {activeIndex === '4' && detail?.id && <ApplicationMessage detail={detail} />}
-          {/* 联系人 */}
-          {activeIndex === '5' && detail?.id && <Contact moduleCode={1200000} detail={detail} />}
-          {/* 财务 */}
-          {activeIndex === '6' && detail?.id && <Finance moduleCode={1200000} detail={detail} />}
-          {/* 合同 */}
-          {activeIndex === '7' && detail?.id && <Contract moduleCode={1200000} detail={detail} />}
-        </WingBlank>
-      </ScrollView>
+      <View className='flex-1'>
+        <ScrollView key={activeIndex} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+          <WingBlank size='lg' style={{ marginTop: pxTransformNumber(20), paddingBottom: pxTransformNumber(150) }}>
+            {/* 跟进记录 */}
+            {activeIndex === '1' && <FollowUpRecord moduleCode={1200000} detailId={detail?.id} />}
+            {/* 资料详情 */}
+            {activeIndex === '2' && detail?.id && <Materials moduleCode={1200000} detail={detail} />}
+            {/* 任务记录 */}
+            {activeIndex === '3' && detail?.id && <MissionLog moduleCode={1200000} detailId={detail?.id} />}
+            {/* 应用信息 */}
+            {activeIndex === '4' && detail?.id && <ApplicationMessage detail={detail} />}
+            {/* 联系人 */}
+            {activeIndex === '5' && detail?.id && <Contact moduleCode={1200000} detail={detail} />}
+            {/* 财务 */}
+            {activeIndex === '6' && detail?.id && <Finance moduleCode={1200000} detail={detail} />}
+            {/* 合同 */}
+            {activeIndex === '7' && detail?.id && <Contract moduleCode={1200000} detail={detail} />}
+          </WingBlank>
+        </ScrollView>
+      </View>
 
       {/* 操作栏 */}
       <ActionBar detail={detail} loadDetail={loadDetail} />

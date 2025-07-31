@@ -22,6 +22,7 @@ import {
   transferTenantCustomer
 } from '@/services/client';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import ModalPopupSelect from '@/components/modal-popup-select';
 
 import ClientAddInvoice from '@/assets/images/client/add-contract.png';
@@ -188,7 +189,7 @@ const Page: React.FC<PageProps> = (props) => {
     }
 
     if (type === 'getClient') {
-      const days = user?.businessParameters?.customerReceiveResp?.restrictResp?.days;
+      const days = user?.businessParameters?.customerReceiveResp?.restrictResp?.days || null;
       Taro.showModal({
         title: '是否确认领取该客户？',
         content: days ? `领取 ${days} 天后未跟进，客户将自动进入公海` : '',
@@ -478,22 +479,27 @@ const Page: React.FC<PageProps> = (props) => {
         key={index}
         className={`${styles['modal__item']} items-center`}
         style={{ opacity: item.disabled ? 0.5 : 1 }}
-        onClick={() => {
-          if (item.disabled) {
-            return;
-          }
-          opertions(item.type);
-        }}
       >
-        <Image className={styles['modal__item-icon']} src={item.icon} />
-        <Text className={`${styles['modal__item-title']} text-center`}>{item.title}</Text>
+        <TouchableOpacityIcon
+          onPress={() => {
+            if (item.disabled) {
+              return;
+            }
+            opertions(item.type);
+          }}
+        >
+          <View className='items-center'>
+            <Image className={styles['modal__item-icon']} src={item.icon} />
+            <Text className={`${styles['modal__item-title']} text-center`}>{item.title}</Text>
+          </View>
+        </TouchableOpacityIcon>
       </View>
     );
   };
 
   return (
     <View
-      className={`${styles['page__footer']} ps-pxTransformNumber(16)`}
+      className={`${styles['page__footer']}`}
       style={{
         position: 'absolute',
         left: 0,
@@ -505,57 +511,63 @@ const Page: React.FC<PageProps> = (props) => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!addClientFollow) {
               return;
             }
             opertions('follow');
           }}
-          style={{ opacity: addClientFollow ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: addClientFollow ? 1 : 0.5 }}>
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                写新跟进
+              </Text>
+            </View>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            写新跟进
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!addClientTask) {
               return;
             }
             opertions('task');
           }}
-          style={{ opacity: addClientTask ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: addClientTask ? 1 : 0.5 }}>
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                新建任务
+              </Text>
+            </View>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            新建任务
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isStage) {
               return;
             }
             opertions('stage');
           }}
-          style={{ opacity: isStage ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isStage ? 1 : 0.5 }}>
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                变更阶段
+              </Text>
+            </View>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            变更阶段
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
         <View
           className='flex flex-col items-center'
           onClick={() => {
@@ -597,7 +609,7 @@ const Page: React.FC<PageProps> = (props) => {
               }}
             >
               <View
-                className={`${styles['page__content__header']} flex flex-row justify-center items-center line-bottom`}
+                className={`${styles['page__content__header']} flex flex-row justify-center items-center line-bottom text-title`}
               >
                 更多操作
               </View>

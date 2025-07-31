@@ -55,11 +55,11 @@ export default (props: Props) => {
 
   useEffect(() => {
     getSchemaConfig();
-    loadDetail();
-  }, []);
+    detailId && loadDetail();
+  }, [detailId]);
 
   useDidShow(() => {
-    loadDetail();
+    detailId && loadDetail();
   });
 
   /** 加载页面配置 */
@@ -167,8 +167,14 @@ export default (props: Props) => {
                         )
                       : {};
                     return (
-                      <View key={idx}>
-                        <SchemaView schema={schemaItem?.properties} schemaValue={values} />
+                      <View
+                        key={idx}
+                        style={{
+                          paddingBottom: pxTransformNumber(40),
+                          minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
+                        }}
+                      >
+                        <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={values} noBorder />
                       </View>
                     );
                   })}

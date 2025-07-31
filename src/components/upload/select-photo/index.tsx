@@ -23,7 +23,6 @@ type ComponentProps = {
 
 const Component = (props: ComponentProps) => {
   const { onChange, max = 1, onCancel, isFile = false } = props;
-  console.log('maxmaxmax111', max);
   const filesRef = useRef<any[]>([]);
   const [list, setList] = useState<any[]>([
     { dataKey: '0', dataValue: '相机' },
@@ -128,7 +127,6 @@ const Component = (props: ComponentProps) => {
         return size <= SIZE_10M;
       });
       const isFilterSize = sizeFilterFiles.length !== tempFiles.length;
-      console.log(isFilterSize, 'isFilterSize');
 
       const IMAGE_TYPE = /\.(png|jpg|jpeg|heic|bmp|heif|raw|image|gif|webp|pdf|docx|doc|document|msword)$/i;
       const typeFilterFiles = sizeFilterFiles.filter((item) => {
@@ -136,7 +134,6 @@ const Component = (props: ComponentProps) => {
       });
 
       const isFilterType = typeFilterFiles.length !== sizeFilterFiles.length;
-      console.log(isFilterType, 'isFilterType');
 
       if (isFilterSize || isFilterType) {
         let title = '';
@@ -178,9 +175,7 @@ const Component = (props: ComponentProps) => {
         filesRef.current = [...newFiles];
         onChange?.(newFiles);
       }
-    } catch (error) {
-      console.log(error, '上传失败');
-    }
+    } catch (error) {}
   };
 
   // 文件选择处理
@@ -203,7 +198,6 @@ const Component = (props: ComponentProps) => {
           })
         );
 
-        console.log(tempFiles, 'selectFiles文件处理');
         uploadFilesList(tempFiles, 'size');
       }
     } catch (error) {}

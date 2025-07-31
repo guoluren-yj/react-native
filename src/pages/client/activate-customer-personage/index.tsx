@@ -1,6 +1,7 @@
 import { Button, Form, Icon, Input } from '@ant-design/react-native';
 import { ScrollView, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
+import { useDebounceFn } from 'ahooks';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -85,12 +86,17 @@ const Page = (props: PageProps) => {
     Taro.showToast({
       title: '启动客户成功',
       icon: 'none',
-      duration: 1500
+      duration: 1500,
+      mask: true
     });
     setTimeout(() => {
       Taro.navigateBack();
     }, 1500);
   };
+
+  const { run } = useDebounceFn(onSubmit, {
+    wait: 200
+  });
 
   useDidShow(() => {
     const newValues = getData('selectValue');
@@ -231,7 +237,7 @@ const Page = (props: PageProps) => {
               borderRadius: 32,
               width: '100%'
             }}
-            onPress={onSubmit}
+            onPress={run}
           >
             确定
           </Button>

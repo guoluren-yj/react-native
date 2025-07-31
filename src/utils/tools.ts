@@ -156,3 +156,28 @@ export const goPreview = (file: API.Common.FileType) => {
  */
 export const getPermission = (list: API.Common.PermissionListType[], code: string) =>
   list.find((ele: API.Common.PermissionListType) => ele.code === code);
+
+/**
+ * @param {*} fn 要执行的函数
+ * @param {*} delay 延迟时间
+ * @returns
+ */
+export const debounce = (fn: () => void, delay: number) => {
+  // 1.定义一个定时器, 保存上一次的定时器
+  let timer: any = null;
+
+  // 2.真正执行的函数
+  const _debounce = function () {
+    // 取消上一次的定时器
+    if (timer) {
+      clearTimeout(timer);
+    }
+    // 延迟执行
+    timer = setTimeout(() => {
+      // 外部传入的真正要执行的函数
+      fn();
+    }, delay);
+  };
+
+  return _debounce;
+};

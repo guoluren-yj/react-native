@@ -3,6 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
@@ -13,6 +14,7 @@ import { getPermission, goPreview, pxTransformNumber } from '@/utils/tools';
 
 import { delTenantCustomerInvoice } from '@/services/client';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import { handleDownload } from '@/components/upload/upload-button/down';
 
 import styles from './index.module.scss';
@@ -33,6 +35,7 @@ type Props = {
 };
 
 export default (props: Props) => {
+  const insets = useSafeAreaInsets();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { detail, loadDetail, invoiceId, tenantCustomerId } = props;
   const [visible, setVisible] = useState(false);
@@ -52,7 +55,8 @@ export default (props: Props) => {
         Taro.showToast({
           title: '操作成功',
           icon: 'none',
-          duration: 1500
+          duration: 1500,
+          mask: true
         });
         setTimeout(() => {
           Taro.navigateBack();
@@ -71,7 +75,7 @@ export default (props: Props) => {
         bottom: 0,
         backgroundColor: '#fff',
         zIndex: 999,
-        paddingBottom: pxTransformNumber(40)
+        paddingBottom: insets.bottom < pxTransformNumber(60) ? pxTransformNumber(60) : insets.bottom
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
@@ -92,26 +96,25 @@ export default (props: Props) => {
             查看发票
           </Text>
         </View> */}
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isDownInvoice) {
               return;
             }
             handleDownload(detail['1206000,attachment_list']);
           }}
-          style={{ opacity: isDownInvoice ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isDownInvoice ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              下载发票
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            下载发票
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isEditInvoice) {
               return;
             }
@@ -119,32 +122,34 @@ export default (props: Props) => {
               url: `/pages/client/invoice/add/index?invoiceId=${invoiceId}&tenantCustomerId=${tenantCustomerId}`
             });
           }}
-          style={{ opacity: isEditInvoice ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isEditInvoice ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              编辑发票
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            编辑发票
-          </Text>
-        </View>
-        <View
-          className='flex flex-col items-center'
-          onClick={async () => {
+        </TouchableOpacityIcon>
+
+        <TouchableOpacityIcon
+          onPress={() => {
             if (!isDeleteInvoice) {
               return;
             }
             setVisible(true);
           }}
-          style={{ opacity: isDeleteInvoice ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center' style={{ opacity: isDeleteInvoice ? 1 : 0.5 }}>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              删除发票
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            删除发票
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
       </View>
 
       <Modal

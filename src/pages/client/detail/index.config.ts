@@ -1,4 +1,5 @@
 export default definePageConfig({
   enableShareAppMessage: true,
-  navigationStyle: 'custom'
+  navigationStyle: 'custom',
+  disableScroll: true
 });

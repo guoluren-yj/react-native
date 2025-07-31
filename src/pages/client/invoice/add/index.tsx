@@ -115,7 +115,6 @@ const Page: React.FC = () => {
         },
         fullDict
       );
-      console.log(newValue, 'newValuenewValuenewValue');
       setFormValue({
         ...newValue,
         '1206000,handled_by_id': [{ dataKey: result?.handledById, dataValue: result?.handledByIdValue }],
@@ -166,7 +165,8 @@ const Page: React.FC = () => {
       await saveOrUpdateTenantCustomerInvoice(params);
       Taro.showToast({
         title: '保存成功',
-        icon: 'none'
+        icon: 'none',
+        mask: true
       });
       setTimeout(() => {
         Taro.navigateBack();

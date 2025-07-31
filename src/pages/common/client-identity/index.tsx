@@ -102,7 +102,7 @@ const Page: React.FC = () => {
   };
 
   return (
-    <View className={`${styles['page']} flex`} style={{ paddingTop: statusBarHeight }}>
+    <View className={`${styles['page']} flex`}>
       {/* 内容区 */}
       <View className={`${styles['page__container']} flex`}>
         <View className='flex flex-row mb-20'>

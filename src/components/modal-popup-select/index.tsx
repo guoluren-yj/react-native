@@ -4,6 +4,7 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { mergeTheme } from '@/theme';
 import { pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
@@ -204,7 +205,7 @@ const ModalPopup = (props: Props) => {
                     }}
                   >
                     <Text
-                      className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                      className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
                     >
                       {item.dataValue}
                     </Text>
@@ -213,7 +214,7 @@ const ModalPopup = (props: Props) => {
               })}
             </ScrollView>
 
-            {/* {!isHeaderCancel && (
+            {!isHeaderCancel && (
               <View
                 className={`${styles['page__content__container__item']} flex flex-col justify-center items-center`}
                 onClick={() => {
@@ -223,7 +224,7 @@ const ModalPopup = (props: Props) => {
                 <View className={`${styles['page__content__container__underline']}`}></View>
                 <View className={`${styles['page__content__header__cancel']} fs-28`}>取消</View>
               </View>
-            )} */}
+            )}
           </View>
         </View>
       </View>
