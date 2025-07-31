@@ -1,6 +1,7 @@
 import { Provider as AntdProvider } from '@ant-design/react-native';
 import Taro, { useLaunch } from '@tarojs/taro';
 import React, { useState } from 'react';
+import { StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
 
 import { store } from '@/store';
@@ -40,11 +41,13 @@ const App: React.FC<AppProps> = (props) => {
   /** 应用启动 */
   useLaunch(async () => {
     console.info('<==== app launched start ====>');
+    StatusBar.setBarStyle('dark-content');
+    StatusBar.setBackgroundColor('#fff');
+
     initAppConfig();
     await initUserAuth();
     await initUpdateProgram();
     loadAppData();
-    console.info('<==== app launched end ====>');
   });
 
   const loadAppData = () => {
@@ -53,6 +56,7 @@ const App: React.FC<AppProps> = (props) => {
     initDictionary();
     initSoket();
     initUserAppConfig();
+    console.info('<==== app launched end ====>');
   };
 
   /** 初始化App配置 */

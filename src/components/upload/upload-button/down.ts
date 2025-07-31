@@ -123,7 +123,7 @@ export const handleDownload = async (fileList: API.Common.FileType[]) => {
       return;
     }
     Taro.showToast({
-      title: '下载完成',
+      title: '下载完成请在手机下载文件查看',
       icon: 'none'
     });
   } catch (err: any) {
