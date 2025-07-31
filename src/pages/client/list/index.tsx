@@ -4,7 +4,6 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import { useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
 
-import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
@@ -13,6 +12,7 @@ import { getData, resetData, setData } from '@/utils/transform';
 import { tenantLeadsList } from '@/services/client';
 
 import ListItem from './components/list-item';
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Empty from '@/components/empty';
 
 import styles from './index.module.scss';
@@ -141,7 +141,8 @@ const Page: React.FC = () => {
     if (nextPage > (clientPagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',
-        title: '没有更多'
+        title: '没有更多',
+        mask: true
       });
       return;
     }
@@ -151,39 +152,43 @@ const Page: React.FC = () => {
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
       <View className={styles['page__header']}>
-        <View
-          className='page-header-side'
-          onClick={() => {
-            Taro.navigateTo({
-              url: `/pages/client/search/index?pageCount=1`
-            });
-          }}
-        >
-          <Icon name='search' />
+        <View className='page-header-side'>
+          <TouchableOpacityIcon
+            onPress={() => {
+              Taro.navigateTo({
+                url: `/pages/client/search/index?pageCount=1`
+              });
+            }}
+          >
+            <Icon name='search' />
+          </TouchableOpacityIcon>
         </View>
         <View className={styles['page__header-title']}>客户管理</View>
-        <View
-          className='h-full flex flex-row items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             setData('clientFilter', currentFilter.current);
             Taro.navigateTo({ url: '/pages/client/list-filter/index' });
           }}
         >
-          <Text className={`text-btn ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
-          <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
-        </View>
+          <View className='h-full flex flex-row items-center'>
+            <Text className={`text-btn ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
+            <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
+          </View>
+        </TouchableOpacityIcon>
       </View>
       <View className={styles['page__total']}>
         <View className='flex flex-row text-btn'>共{clientPagination.total ?? 0}条</View>
-        <View
-          className='flex flex-row items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             Taro.navigateTo({ url: '/pages/client/add/index' });
           }}
+          padding={10}
         >
-          <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
-          <Text className='text-link ml-8'>客户</Text>
-        </View>
+          <View className='flex flex-row items-center'>
+            <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
+            <Text className='text-link ml-8'>客户</Text>
+          </View>
+        </TouchableOpacityIcon>
       </View>
       {clientData?.length === 0 && !clientLoading && <Empty />}
       <FlatList

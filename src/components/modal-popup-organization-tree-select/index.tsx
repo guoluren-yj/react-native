@@ -85,7 +85,7 @@ const ModalPopup = (props: Props) => {
       const res: any = await queryGroupTree();
       // 递归修改
 
-      setGroupTree(renameKeys(res.data?.children) || []);
+      setGroupTree(renameKeys([res.data]) || []);
     } catch (error) {}
   };
 

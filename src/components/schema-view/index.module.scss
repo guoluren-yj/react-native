@@ -2,8 +2,12 @@
   background-color: $color-white;
   flex: 1;
 
+  &__list-item-content {
+    height: 88px;
+  }
+
   &__list-item {
-    padding: 12px 24px 24px 24px;
+    padding: 0 32px 0 32px;
 
     &-rigth-text {
       flex: 1;

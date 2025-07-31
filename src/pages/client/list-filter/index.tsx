@@ -166,7 +166,8 @@ const Page: React.FC = () => {
       if (isStartTimeLimitEndTime(lastFollow[0], lastFollow[1])) {
         Taro.showToast({
           title: '开始时间不能大于结束时间',
-          icon: 'none'
+          icon: 'none',
+          mask: true
         });
         return false;
       }

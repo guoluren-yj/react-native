@@ -140,7 +140,9 @@ const Page: React.FC = () => {
     } catch (error) {
       console.info(error);
     } finally {
-      Taro.hideLoading();
+      setTimeout(() => {
+        Taro.hideLoading();
+      }, 1000);
     }
   };
 
@@ -200,7 +202,8 @@ const Page: React.FC = () => {
       if (isValidContractTime === 'invalid' || isValidContractTime) {
         Taro.showToast({
           title: '开始日期不能超过结束日期',
-          icon: 'none'
+          icon: 'none',
+          mask: true
         });
         return;
       }
@@ -221,7 +224,8 @@ const Page: React.FC = () => {
       Taro.showToast({
         title: '保存成功',
         icon: 'none',
-        duration: 1500
+        duration: 1500,
+        mask: true
       });
       setTimeout(() => {
         Taro.navigateBack();

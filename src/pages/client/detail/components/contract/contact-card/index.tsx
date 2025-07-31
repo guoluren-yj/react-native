@@ -59,7 +59,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; onClick: () =>
           </Text>
         </View>
       </View>
-      <View className='flex flex-row justify-between mb-10'>
+      <View className='flex flex-row justify-between mb-10 align-center'>
         <View className='flex flex-row items-center'>
           <Text className='text-content'>合同日期：</Text>
           <Text className='text-content'>

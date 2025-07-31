@@ -165,8 +165,14 @@ export default (props: Props) => {
                         )
                       : {};
                     return (
-                      <View key={idx}>
-                        <SchemaView schema={schemaItem?.properties} schemaValue={values} />
+                      <View
+                        key={idx}
+                        style={{
+                          paddingBottom: pxTransformNumber(40),
+                          minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
+                        }}
+                      >
+                        <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={values} noBorder />
                       </View>
                     );
                   })}

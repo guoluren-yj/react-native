@@ -9,6 +9,7 @@ import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CallPhone from '@/components/call-phone/call-phone';
 
 import styles from './index.module.scss';
@@ -35,15 +36,16 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
             <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
           )}
         </View>
-        <View
-          className='flex flex-row items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             setCallPhoneVisible(true);
           }}
         >
-          <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
-          <View className='ml-10'></View>
-        </View>
+          <View className='flex flex-row items-center'>
+            <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
+            <View className='ml-10'></View>
+          </View>
+        </TouchableOpacityIcon>
       </View>
       <View className='flex flex-row justify-between'>
         <View className='flex flex-row justify-between mb-10'>
@@ -53,8 +55,9 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
         <View className='flex flex-row justify-between mb-10 items-center'>
           <Text className='text-tip'>角色：</Text>
           <Text className='text-tip'>
-            {!fillFeild?.includes('role_type') &&
-              getTextByDict(fullDict['crm.roleType'], `${schemaValue['role_type']}`)}
+            {(!fillFeild?.includes('role_type') &&
+              getTextByDict(fullDict['crm.roleType'], `${schemaValue['role_type']}`)) ||
+              '-'}
           </Text>
           <Icon name='right' color={mergeTheme.colorGray8} size={iconSize} style={{ opacity: 0.5 }} />
         </View>

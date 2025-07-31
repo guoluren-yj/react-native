@@ -26,7 +26,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   const { schema, tenantFullDict, noBorder = false, schemaValue = {} } = props;
 
-  const renderFormItem = (schemaRow: API.Common.SchemaConfig) => {
+  const renderFormItem = (schemaRow: API.Common.SchemaConfig, isLast: boolean) => {
     let formComponent = null;
 
     if (schemaRow['x-component']?.includes('Dict') && !formComponent) {
@@ -94,7 +94,9 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     return (
       <View className={`${styles['component__list-item']} bg-white`} key={schemaRow.name}>
-        <View className={`flex flex-row justify-between ${noBorder ? '' : 'line-bottom'} items-center `}>
+        <View
+          className={`flex flex-row justify-between ${noBorder || isLast ? '' : 'line-bottom'} items-center ${styles['component__list-item-content']}`}
+        >
           <Text className='text-tip'>{schemaRow.title || ''}</Text>
           <View
             className={`text-subtitle ml-24 ${styles['component__list-item-rigth-text']} flex flex-row justify-end items-end`}
@@ -106,7 +108,11 @@ const Component: React.FC<ComponentProps> = (props) => {
     );
   };
 
-  return <View className={`${styles['component']}`}>{schema?.map((item) => renderFormItem(item))}</View>;
+  return (
+    <View className={`${styles['component']}`}>
+      {schema?.map((item, idx: number) => renderFormItem(item, idx === schema?.length - 1 && schema?.length != 1))}
+    </View>
+  );
 };
 
 export default Component;

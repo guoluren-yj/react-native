@@ -29,15 +29,18 @@ const Component: React.FC<Props> = (props) => {
   const customSchemaFeild: any = [
     {
       // 对应区块的name
-      blockCode: 1201000,
+      blockCode: 1202000,
       // 需要新增的字段
       feild: [
-        // {
-        //   name: 'searchUserIds1',
-        //   title: '自定义字段',
-        //   'x-decorator': 'FormItem',
-        //   'x-component': 'Input'
-        // }
+        {
+          name: 'region',
+          title: '所在地区',
+          type: 'Array<string | number>',
+          isSystem: 1,
+          'x-decorator': 'FormItem',
+          'x-component': 'Select.Single',
+          'x-index': 2
+        }
       ]
     }
   ];
@@ -106,11 +109,17 @@ const Component: React.FC<Props> = (props) => {
       Object.keys(result.baseInfo).forEach((key) => {
         formatBaseInfo[camelToSnake(key)] = result.baseInfo[key];
       });
+      Object.keys(result.addInfo).forEach((key) => {
+        formatBaseInfo[camelToSnake(key)] = result.addInfo[key];
+      });
       const obj: any = {};
       JSON.parse(formatBaseInfo?.ext_json)?.forEach((item: any) => {
         obj[item.fieldCode] = item.fieldValue;
       });
-      setBaseInfo({ ...formatBaseInfo, ...obj });
+      const values = { ...formatBaseInfo, ...obj };
+      values.region = values.city_name ? `${values.city_name} - ${values.district_name}` : '-';
+      values.related_customer_id = values.related_customer_name;
+      setBaseInfo(values);
       setSysInfo(result.sysInfo);
     } catch (error) {
       console.info(error);
@@ -131,7 +140,7 @@ const Component: React.FC<Props> = (props) => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1201000 });
+      const res = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: '1201000,1202000' });
       const blockToSchemaArr = blockToSchema(res.data.records, 'listItem', true) || [];
 
       // 处理需要展示的区块
@@ -143,11 +152,11 @@ const Component: React.FC<Props> = (props) => {
             return {
               ...item,
               properties: [
+                // 新增区块里面的自定义字段
+                ...obj?.feild,
                 ...(blockToSchemaArr[index].properties?.filter((feild: any) => {
                   return obj?.filterFeild ? !obj?.filterFeild?.includes(feild.name) : true;
-                }) || []),
-                // 新增区块里面的自定义字段
-                ...obj?.feild
+                }) || [])
               ]
             };
           }
@@ -167,12 +176,11 @@ const Component: React.FC<Props> = (props) => {
           <View
             key={idx}
             style={{
-              paddingBottom: pxTransformNumber(40),
-              minHeight: pxTransformNumber(schemaItem?.properties.length * 83.5)
+              paddingBottom: pxTransformNumber(40)
             }}
           >
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={schemaItem?.properties} schemaValue={{ ...baseInfo, ...sysInfo }} />
+            <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={{ ...baseInfo, ...sysInfo }} />
           </View>
         );
       })}

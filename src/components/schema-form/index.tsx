@@ -1,6 +1,7 @@
 import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
+import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -112,6 +113,10 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
       console.info(error);
     }
   };
+
+  const { run } = useDebounceFn(handleSubmit, {
+    wait: 200
+  });
 
   /** 处理组件间显示隐藏依赖 */
   const middlewareReactionsVisible = (schemaRow: API.Common.SchemaConfig) => {
@@ -414,7 +419,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
           取消
         </Button>
         <View style={{ width: pxTransformNumber(24) }}></View>
-        <Button className='flex-1' style={{ borderRadius: 999 }} type='primary' onPress={handleSubmit}>
+        <Button className='flex-1' style={{ borderRadius: 999 }} type='primary' onPress={run}>
           确定
         </Button>
       </View>

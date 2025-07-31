@@ -1,8 +1,9 @@
-import { Button, Icon, Input, Tabs } from '@ant-design/react-native';
+import { Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidHide, useLoad, useRouter } from '@tarojs/taro';
+import Taro, { useDidHide, useRouter } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
-import { FlatList, RefreshControl, ScrollView } from 'react-native';
+import { FlatList } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
@@ -14,6 +15,7 @@ import { tenantLeadsList as tenantLeadsListClient } from '@/services/client';
 import { tenantLeadsList as tenantLeadsListClue } from '@/services/clue';
 
 import ListItemClient from '../list/components/list-item';
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Empty from '@/components/empty';
 import ListItemClue from '@/pages/clue/manage/list/components/list-item';
 
@@ -24,6 +26,7 @@ type PageProps = {
 };
 const Page: React.FC<PageProps> = () => {
   const { statusBarHeight } = useWindowInfo();
+  const insets = useSafeAreaInsets();
   const pageRouter = useRouter<PageProps>();
   const { pageCount } = pageRouter.params;
   const [refreshing, setRefreshing] = useState(false);
@@ -61,6 +64,9 @@ const Page: React.FC<PageProps> = () => {
   // 筛选已有历史数据
   const filterHistory = (searchKey: string) => {
     const newHistoryData = historyData.filter((item) => item !== searchKey);
+    if (!searchKey) {
+      return;
+    }
     newHistoryData.unshift(searchKey);
     return newHistoryData.slice(0, 6);
   };
@@ -78,7 +84,8 @@ const Page: React.FC<PageProps> = () => {
           Taro.showToast({
             title: '没有更多',
             icon: 'none',
-            duration: 1500
+            duration: 1500,
+            mask: true
           });
           return;
         }
@@ -95,7 +102,8 @@ const Page: React.FC<PageProps> = () => {
           Taro.showToast({
             title: '没有更多',
             icon: 'none',
-            duration: 1500
+            duration: 1500,
+            mask: true
           });
           return;
         }
@@ -192,15 +200,16 @@ const Page: React.FC<PageProps> = () => {
     <View className={`${styles['page']} flex items-center`} style={{ paddingTop: statusBarHeight }}>
       <View className={`${styles['page__header']} flex flex-row justify-between`}>
         {/* 返回箭头 */}
-        <View
-          className='mr-10'
-          onClick={() => {
-            Taro.navigateBack({
-              delta: 1
-            });
-          }}
-        >
-          <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
+        <View className='mr-10'>
+          <TouchableOpacityIcon
+            onPress={() => {
+              Taro.navigateBack({
+                delta: 1
+              });
+            }}
+          >
+            <Icon name='left' color={mergeTheme.color_icon_base} size={iconSize} />
+          </TouchableOpacityIcon>
         </View>
         {/* 输入框 */}
         <Input
@@ -222,21 +231,23 @@ const Page: React.FC<PageProps> = () => {
                 style={{
                   backgroundColor: mergeTheme.color_text_caption,
                   borderRadius: 50,
-                  padding: pxTransformNumber(4),
                   marginRight: pxTransformNumber(16)
                 }}
-                onClick={() => {
-                  setValue('');
-                  setBorder({
-                    borderWidth: 1,
-                    borderColor: mergeTheme.border_color_thin,
-                    color: mergeTheme.color_text_caption
-                  });
-                  pageIndex.current = 1;
-                  loadList('', true);
-                }}
               >
-                <Icon name='close' color='#fff' size={pxTransformNumber(28)} />
+                <TouchableOpacityIcon
+                  onPress={() => {
+                    setValue('');
+                    setBorder({
+                      borderWidth: 1,
+                      borderColor: mergeTheme.border_color_thin,
+                      color: mergeTheme.color_text_caption
+                    });
+                    pageIndex.current = 1;
+                    loadList('', true);
+                  }}
+                >
+                  <Icon name='close' color={mergeTheme.colorWhite} size={pxTransformNumber(28)} />
+                </TouchableOpacityIcon>
               </View>
             ) : null
           }
@@ -288,6 +299,9 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-content'>历史搜索</Text>
             <View
               className='flex flex-row items-center'
+              style={{
+                padding: pxTransformNumber(6)
+              }}
               onClick={() => {
                 Taro.showModal({
                   title: '提示',
@@ -348,7 +362,12 @@ const Page: React.FC<PageProps> = () => {
         </View>
       ) : (
         <View
-          style={{ width: '100%', paddingBottom: pxTransformNumber(280), backgroundColor: mergeTheme.colorWhite }}
+          style={{
+            width: '100%',
+            height: '100%',
+            paddingBottom: Math.max(insets.bottom, pxTransformNumber(100)),
+            backgroundColor: mergeTheme.colorGray3
+          }}
           className='flex flex-start'
         >
           <View style={{ width: '30%', height: 40 }} className='ml-24'>

@@ -397,10 +397,15 @@ const Page: React.FC = () => {
   const handleCheckDuplicate = async (companyName: string) => {
     try {
       Taro.showLoading({
-        title: '查重中...'
+        title: '查重中...',
+        mask: true
       });
-      const res: any = await checkDuplicate({ companyName: companyName, customerId: clientId, leadsId: leadsId });
-      Taro.hideLoading();
+      const res: any = await checkDuplicate({
+        companyName: companyName,
+        customerId: clientId,
+        leadsId: leadsId,
+        isFuzzy: false
+      });
       if (res?.data?.records?.length) {
         setDuplicateVisible(res?.data?.records);
         return true;
@@ -509,21 +514,24 @@ const Page: React.FC = () => {
         Taro.showToast({
           title: leadsId != null ? '转客户成功' : '客户添加成功',
           icon: 'none',
-          duration: 2000
+          duration: 2000,
+          mask: true
         });
       }
       if (!res.data?.createCustomer && res?.data?.shareLeads) {
         Taro.showToast({
           title: '客户不在本公司服务范围内，已分享给指定公司服务',
           icon: 'none',
-          duration: 2000
+          duration: 2000,
+          mask: true
         });
       }
       if (res.data?.createCustomer && res?.data?.shareLeads) {
         Taro.showToast({
           title: leadsId != null ? '转客户成功，已同步分享给指定公司服务' : '客户添加成功，已同步分享给指定公司服务',
           icon: 'none',
-          duration: 2000
+          duration: 2000,
+          mask: true
         });
       }
 
@@ -531,17 +539,20 @@ const Page: React.FC = () => {
         Taro.showToast({
           title: '操作成功',
           icon: 'none',
-          duration: 1500
+          duration: 1500,
+          mask: true
         });
       }
 
       setTimeout(() => {
+        Taro.hideLoading();
         Taro.navigateBack({
           delta: 1
         });
       }, 1500);
     } catch (error) {
       console.info(error);
+      Taro.hideLoading();
     }
   };
 
@@ -582,12 +593,14 @@ const Page: React.FC = () => {
             dataValue: result?.principalResp?.principalIdValue
           }
         ],
-        '1202000,related_customer_id': [
-          {
-            dataKey: `${result?.customerAdditionalResp?.relatedCustomerId || ''}`,
-            dataValue: result?.customerAdditionalResp?.relatedCustomerName
-          }
-        ],
+        '1202000,related_customer_id': result?.customerAdditionalResp?.relatedCustomerId
+          ? [
+              {
+                dataKey: `${result?.customerAdditionalResp?.relatedCustomerId || ''}`,
+                dataValue: result?.customerAdditionalResp?.relatedCustomerName
+              }
+            ]
+          : [],
         region: [
           {
             children: [
@@ -613,7 +626,9 @@ const Page: React.FC = () => {
     } catch (error) {
       console.info(error);
     } finally {
-      Taro.hideLoading();
+      setTimeout(() => {
+        Taro.hideLoading();
+      }, 1000);
     }
   };
 

@@ -3,6 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -31,6 +32,7 @@ type Props = {
 };
 
 export default (props: Props) => {
+  const insets = useSafeAreaInsets();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { detail, loadDetail, contactsId } = props;
@@ -47,7 +49,8 @@ export default (props: Props) => {
         Taro.showToast({
           title: '操作成功',
           icon: 'none',
-          duration: 1500
+          duration: 1500,
+          mask: true
         });
         setTimeout(() => {
           Taro.navigateBack();
@@ -66,7 +69,7 @@ export default (props: Props) => {
         bottom: 0,
         backgroundColor: '#fff',
         zIndex: 999,
-        paddingBottom: pxTransformNumber(40)
+        paddingBottom: insets.bottom < pxTransformNumber(60) ? pxTransformNumber(60) : insets.bottom
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>

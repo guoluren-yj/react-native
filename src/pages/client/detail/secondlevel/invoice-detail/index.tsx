@@ -114,7 +114,7 @@ const Component = () => {
     <View className={`${styles['page']} page-container`}>
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
-          <View key={new Date().getTime()}>
+          <View key={idx}>
             <View
               style={{
                 minHeight: pxTransformNumber(schemaItem?.properties.length * 83.5)
