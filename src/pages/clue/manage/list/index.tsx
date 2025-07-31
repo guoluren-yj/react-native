@@ -59,11 +59,11 @@ const Page: React.FC = () => {
     const { values, schema } = result;
 
     const extJson: any = [];
-    let lastFollowTimeStart;
-    let lastFollowTimeEnd;
+    let lastFollowTimeStartStr;
+    let lastFollowTimeEndStr;
     if (values.lastFollow) {
-      lastFollowTimeStart = values.lastFollow[0];
-      lastFollowTimeEnd = values.lastFollow[1];
+      lastFollowTimeStartStr = values.lastFollow[0];
+      lastFollowTimeEndStr = values.lastFollow[1];
     }
     const params: any = {
       classify: getFil(values.classify),
@@ -71,8 +71,8 @@ const Page: React.FC = () => {
       status: getFil(values['1101000,status']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       orgIds: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
-      lastFollowTimeStart,
-      lastFollowTimeEnd
+      lastFollowTimeStartStr,
+      lastFollowTimeEndStr
       // extJson: JSON.stringify(extJson)
     };
 

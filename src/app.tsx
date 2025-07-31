@@ -7,7 +7,7 @@ import { store } from '@/store';
 import { mergeTheme } from '@/theme';
 import { initDateUtil } from '@/utils/date-util';
 import useLogin from '@/utils/hooks/use-login';
-import { initI18N, initLanguage } from '@/utils/i18n';
+import { initI18N } from '@/utils/i18n';
 
 import UpdateApp from './components/update-app';
 import { compareVersions, loadVersion } from './components/update-app/update';
@@ -41,7 +41,6 @@ const App: React.FC<AppProps> = (props) => {
   useLaunch(async () => {
     console.info('<==== app launched start ====>');
     initAppConfig();
-    initLanguage();
     await initUserAuth();
     await initUpdateProgram();
     loadAppData();

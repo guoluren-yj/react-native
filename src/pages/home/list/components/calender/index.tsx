@@ -10,7 +10,6 @@ import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { getTenantId } from '@/utils/auth';
 import { currentDateToUTC, formatToDate, getUtcTime } from '@/utils/date-util';
-import { StorageKeys, getStorage } from '@/utils/storage';
 
 import { queryTaskCalendarByHomePage } from '@/services/home';
 

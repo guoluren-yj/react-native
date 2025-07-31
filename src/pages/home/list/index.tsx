@@ -150,22 +150,18 @@ const Home = () => {
   };
 
   const checkLogin = async () => {
-    try {
-      await getStorage(StorageKeys.AppFirst);
-      try {
-        const res = await getStorage(StorageKeys.TenantId);
-        if (!res) {
-          showLoginAlert();
-          return;
-        }
-        handleRefresh(false);
-        calenderRef.current?.loadData();
-      } catch {
-        showLoginAlert();
-      }
-    } catch {
+    const appFirstRes = await getStorage(StorageKeys.AppFirst);
+    if (!appFirstRes) {
       setVisibleAgreement(true);
+      return;
     }
+    const tenantIdRes = await getStorage(StorageKeys.TenantId);
+    if (!tenantIdRes) {
+      showLoginAlert();
+      return;
+    }
+    handleRefresh(false);
+    calenderRef.current?.loadData();
   };
 
   const showLoginAlert = () => {

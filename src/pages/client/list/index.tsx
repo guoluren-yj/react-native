@@ -55,11 +55,11 @@ const Page: React.FC = () => {
   const formatParams = (result: any) => {
     const { values, schema } = result;
     const extJson: any = [];
-    let lastFollowTimeStart;
-    let lastFollowTimeEnd;
+    let lastFollowTimeStartStr;
+    let lastFollowTimeEndStr;
     if (values.lastFollow) {
-      lastFollowTimeStart = values.lastFollow[0];
-      lastFollowTimeEnd = values.lastFollow[1];
+      lastFollowTimeStartStr = values.lastFollow[0];
+      lastFollowTimeEndStr = values.lastFollow[1];
     }
     const params: any = {
       customerClass: getFil(values.customerClass),
@@ -69,8 +69,8 @@ const Page: React.FC = () => {
       starRating: getFil(values['1201000,star_rating']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
-      lastFollowTimeStart,
-      lastFollowTimeEnd
+      lastFollowTimeStartStr,
+      lastFollowTimeEndStr
       // extJson: JSON.stringify(extJson)
     };
 

@@ -1,8 +1,10 @@
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
-import { blockToSchema, filterEmptyBlock, getFieldSchemaMap } from '@/utils/schema';
+import type { RootState } from '@/store';
+import { blockToSchema, extJsonToObject, filterEmptyBlock, formatValueToSchema } from '@/utils/schema';
 import { camelToSnake } from '@/utils/tools';
 
 import { platformShareInfo } from '@/services/clue';
@@ -20,6 +22,12 @@ type PageProps = {
 };
 
 const Page = () => {
+  const { fullDict } = useSelector((state: RootState) => {
+    return {
+      fullDict: state.dict.fullDict
+    };
+  });
+
   const pageRouter = useRouter<PageProps>();
   const { tenantCustomerId = '', fromTenantId = '', leadsId = '' } = pageRouter.params;
 
@@ -60,8 +68,13 @@ const Page = () => {
 
   useLoad(() => {
     getSchemaConfig();
-    loadDetail();
   });
+
+  useEffect(() => {
+    if (leadsId && schema?.length && fullDict) {
+      loadDetail(schema);
+    }
+  }, [schema, leadsId, fullDict]);
 
   useEffect(() => {
     if (fromTenantId) {
@@ -116,7 +129,7 @@ const Page = () => {
   };
 
   /** 加载详情 */
-  const loadDetail = async () => {
+  const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await platformShareInfo({
@@ -124,26 +137,57 @@ const Page = () => {
         leadsId: leadsId
       });
       const result: any = res?.data ?? {};
-      const formatBaseInfo: any = {};
-      Object.keys(result.extra).forEach((key) => {
-        formatBaseInfo[`1201000,${camelToSnake(key)}`] = result.extra[key];
-      });
-      Object.keys(result.extra.customerAdditionalResp).forEach((key) => {
-        formatBaseInfo[`1202000,${camelToSnake(key)}`] = result.extra.customerAdditionalResp[key];
-      });
-      Object.keys(result.extra.primaryContactsResp).forEach((key) => {
-        formatBaseInfo[`1203000,${camelToSnake(key)}`] = result.extra.primaryContactsResp[key];
-      });
+      const newValue = formatValueToSchema(
+        schemaConfig,
+        {
+          '1201000': { ...(result || {}), ...extJsonToObject(result?.extJson) },
+          '1202000': {
+            ...(result?.customerAdditionalResp || {}),
+            ...extJsonToObject(result?.customerAdditionalResp?.extJson)
+          },
+          '1203000': {
+            ...(result?.primaryContactsResp || {}),
+            ...extJsonToObject(result?.primaryContactsResp?.extJson)
+          }
+        },
+        fullDict
+      );
 
-      // 客户身份
-      formatBaseInfo[`1201000,identity_name`] = result.extra.principalResp.principalIdValue;
-      // 所在地区
-      const { provinceName, cityName, districtName, relatedCustomerName } = result.extra.customerAdditionalResp;
-      formatBaseInfo[`1202000,customer_additional`] = `${provinceName}${cityName}${districtName || ''}`;
-      // 关联客户
-      formatBaseInfo[`1202000,related_customer_id`] = relatedCustomerName;
-
-      setBaseInfo(formatBaseInfo);
+      const values = {
+        ...newValue,
+        ...extJsonToObject(result?.extJson),
+        sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
+          return {
+            dataKey: Number(item?.identityId),
+            dataValue: item?.name
+          };
+        }),
+        '1202000,related_customer_id': [
+          {
+            dataKey: `${result?.customerAdditionalResp?.relatedCustomerId || ''}`,
+            dataValue: result?.customerAdditionalResp?.relatedCustomerName
+          }
+        ],
+        region: [
+          {
+            children: [
+              {
+                children: [
+                  {
+                    label: result?.customerAdditionalResp?.districtName,
+                    value: result?.customerAdditionalResp?.districtId
+                  }
+                ],
+                label: result?.customerAdditionalResp?.cityName,
+                value: result?.customerAdditionalResp?.cityId
+              }
+            ],
+            label: result?.customerAdditionalResp?.provinceName,
+            value: result?.customerAdditionalResp?.provinceId
+          }
+        ]
+      };
+      setBaseInfo(values);
     } catch (error) {
       console.info(error);
     } finally {
