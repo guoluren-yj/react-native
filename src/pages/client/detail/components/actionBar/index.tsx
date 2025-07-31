@@ -188,9 +188,10 @@ const Page: React.FC<PageProps> = (props) => {
     }
 
     if (type === 'getClient') {
+      const days = user?.businessParameters?.customerReceiveResp?.restrictResp?.days;
       Taro.showModal({
         title: '是否确认领取该客户？',
-        content: '领取后X天后未跟进，客户将自动进入公海',
+        content: days ? `领取 ${days} 天后未跟进，客户将自动进入公海` : '',
         success: async (res) => {
           if (res.confirm) {
             await claimTenantCustomer({

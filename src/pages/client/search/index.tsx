@@ -307,7 +307,7 @@ const Page: React.FC<PageProps> = () => {
                 });
               }}
             >
-              <Icon name='delete' size={iconSize} />
+              <Icon name='clear' size={iconSize} />
               <Text>清空</Text>
             </View>
           </View>
