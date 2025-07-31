@@ -35,18 +35,44 @@ const InformationDetail = () => {
     }
   };
 
+  const goDetail = () => {
+    const extraData = JSON.parse(detail?.extraData);
+    let url = '';
+    if (extraData.tenantLeadsId) {
+      url = `/pages/clue/manage/detail/index?detailId=${extraData.tenantLeadsId}`;
+    }
+    if (extraData.tenantCustomerId) {
+      url = `/pages/client/detail/index?detailId=${extraData.tenantCustomerId}`;
+    }
+    if (extraData.leadsTaskId) {
+      url = `/pages/common/mission-log-detail/index?bizType=1&id=${extraData.leadsTaskId}`;
+    }
+    if (extraData.customerTaskId) {
+      url = `/pages/common/mission-log-detail/index?bizType=2&id=${extraData.customerTaskId}`;
+    }
+    Taro.navigateTo({
+      url
+    });
+  };
+
   return (
     <View className={`page-container ${styles['information-detail']}`}>
       <Text className='text-title'>{detail?.title}</Text>
       <Text className=' text-subtitle mt-20 leading-36'>{detail?.messageContent}</Text>
       <View className='flex flex-row items-center justify-between mt-20'>
         <Text className=' text-placeholder'>{detail?.createTime}</Text>
-        <View className={styles['information-detail__bottom-bt']} style={{ borderColor: mergeTheme.colorBrand6 }}>
-          <Text
-            className={styles['information-detail__bottom-bt-title']}
-            style={{ color: mergeTheme.colorBrand6 }}
-          >{`去查看 >`}</Text>
-        </View>
+        {detail?.extraData && (
+          <View
+            className={styles['information-detail__bottom-bt']}
+            style={{ borderColor: mergeTheme.colorBrand6 }}
+            onClick={goDetail}
+          >
+            <Text
+              className={styles['information-detail__bottom-bt-title']}
+              style={{ color: mergeTheme.colorBrand6 }}
+            >{`去查看 >`}</Text>
+          </View>
+        )}
       </View>
     </View>
   );

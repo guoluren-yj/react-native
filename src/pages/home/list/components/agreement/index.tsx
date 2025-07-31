@@ -1,20 +1,21 @@
-import { mergeTheme } from '@/theme';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { BackHandler, Modal, Platform } from 'react-native';
 
+import { SERVICE_H5_DOMAIN } from '@/constants/application';
+import { mergeTheme } from '@/theme';
 import { StorageKeys, setStorage } from '@/utils/storage';
 
 import styles from './index.module.scss';
 
 const WebViewUrl = {
   Service: {
-    url: 'https://www.baidu.com',
+    url: `${SERVICE_H5_DOMAIN}/#/pages/app-privacy/index`,
     title: '服务协议'
   },
   Privacy: {
-    url: 'https://www.pgyer.com',
+    url: `${SERVICE_H5_DOMAIN}/#/pages/app-service/index`,
     title: '隐私政策'
   }
 };
@@ -38,7 +39,7 @@ const Agreement = (props: TProps) => {
 
   const goWeb = (site: 'Service' | 'Privacy') => {
     Taro.navigateTo({
-      url: `/pages/common/webview/index?title=${WebViewUrl[site].title}url=${WebViewUrl[site].url}`
+      url: `/pages/common/webview/index?title=${WebViewUrl[site].title}&url=${encodeURIComponent(WebViewUrl[site].url)}`
     });
   };
 
@@ -56,7 +57,7 @@ const Agreement = (props: TProps) => {
                 goWeb('Service');
               }}
             >
-              “服务协议”
+              “用户协议”
             </Text>
             和
             <Text

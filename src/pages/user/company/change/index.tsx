@@ -1,6 +1,6 @@
 import { Button, Icon } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -74,7 +74,8 @@ const ChangCompanyList = () => {
         <Text
           className='text-title'
           style={{
-            color: selectedCompany === index ? mergeTheme.colorBrand6 : '#333333'
+            color: selectedCompany === index ? mergeTheme.colorBrand6 : '#333333',
+            marginRight: pxTransform(60)
           }}
         >
           {item.companyVo.name}

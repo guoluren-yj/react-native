@@ -27,7 +27,8 @@ const Page: React.FC = () => {
         moduleCode: 1100000,
         isSearch: 1,
         isEnableBlock: 1,
-        isEnable: 1
+        isEnable: 1,
+        blockCode: '1101000'
       });
       const newSchema: API.Common.SchemaConfig[] = [
         {
