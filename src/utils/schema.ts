@@ -347,64 +347,119 @@ export const mergeSchema = (schema: API.Common.SchemaConfig[], merge: MergeSchem
   return newSchema;
 };
 
+/** 格式化接口值为Schema格式化值（单个处理逻辑） */
+const getSchemaValueByApiValue = (
+  configMap: any,
+  fullDict: any,
+  fieldValue: any,
+  newFieldName: any,
+  values: any,
+  blockCodeItem: any
+) => {
+  let newFieldValue = fieldValue;
+
+  // 选择组件
+  if (configMap[newFieldName]?.['x-component']?.includes('Select')) {
+    // 枚举选择
+    if (configMap[newFieldName]?.['x-component-props']?.metaType === 'enum') {
+      const val = getTextByDict(fullDict[configMap[newFieldName]?.['x-component-props']?.metaValue], `${fieldValue}`);
+      newFieldValue = val
+        ? [
+            {
+              dataKey: `${fieldValue}`,
+              dataValue: val
+            }
+          ]
+        : [];
+
+      // 处理多选字段
+      if (configMap[newFieldName]?.['x-component'] === 'Select.Multi') {
+        newFieldValue = `${fieldValue}`
+          ?.split(',')
+          ?.map((subKey) => {
+            const valMulti = getTextByDict(fullDict[configMap[newFieldName]?.['x-component-props']?.metaValue], subKey);
+            return valMulti
+              ? {
+                  dataKey: subKey,
+                  dataValue: valMulti
+                }
+              : null;
+          })
+          .filter((v: any) => v);
+      }
+    } else if (configMap[newFieldName]?.['x-component-props']?.metaType === 'star') {
+      // 等级 星星
+      newFieldValue = fieldValue;
+    } else {
+      // 其他选择
+
+      const labelKey = configMap[newFieldName]?.['x-component-props']?.labelKey ?? 'personName';
+      const valueKey = configMap[newFieldName]?.['x-component-props']?.valueKey ?? 'personId';
+
+      // 多选
+      if (configMap[newFieldName]?.['x-component'] === 'Select.Multi') {
+        // 其他多选
+        newFieldValue =
+          fieldValue?.map((item: any) => {
+            return {
+              dataValue: item?.[labelKey] ?? '',
+              dataKey: item?.[valueKey] ?? ''
+            };
+          }) ?? [];
+      }
+
+      // 单选
+      if (configMap[newFieldName]?.['x-component'] === 'Select.Single') {
+        newFieldValue = fieldValue
+          ? [
+              {
+                dataValue: values?.[blockCodeItem]?.[labelKey] ?? '',
+                dataKey: values?.[blockCodeItem]?.[valueKey] ?? ''
+              }
+            ]
+          : [];
+      }
+    }
+  }
+
+  return newFieldValue;
+};
+
 /** 格式化接口值为Schema格式化值 */
 export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: any, fullDict: any) => {
   const configMap = getFieldSchemaMap(schema);
-  const newValue: any = {};
-  Object.keys(values)?.forEach((item) => {
-    Object.keys(values[item])?.forEach((sub) => {
-      const name = camelToSnake(sub);
-      const fieldName = `${item},${name}`;
-      let fieldValue: any = values[item][sub];
-
-      // 选择组件
-      if (configMap[fieldName]?.['x-component']?.includes('Select')) {
-        // 枚举选择
-        if (configMap[fieldName]?.['x-component-props']?.metaType === 'enum') {
-          const val = getTextByDict(
-            fullDict[configMap[fieldName]?.['x-component-props']?.metaValue],
-            `${values[item][sub]}`
+  let newValue: any = {};
+  Object.keys(values)?.forEach((blockCodeItem) => {
+    Object.keys(values[blockCodeItem])?.forEach((fieldNameItem) => {
+      // 处理extJson字段
+      if (fieldNameItem === 'extJson') {
+        const formatExtJson = JSON.parse(values[blockCodeItem][fieldNameItem]);
+        formatExtJson?.forEach((extJsonItem: { fieldCode: string; fieldValue: any }) => {
+          const newFieldName = `${blockCodeItem},${extJsonItem.fieldCode}`;
+          newValue[newFieldName] = getSchemaValueByApiValue(
+            configMap,
+            fullDict,
+            extJsonItem.fieldValue,
+            newFieldName,
+            values,
+            blockCodeItem
           );
-          fieldValue = val
-            ? [
-                {
-                  dataKey: `${values[item][sub]}`,
-                  dataValue: val
-                }
-              ]
-            : [];
-
-          // 处理多选字段
-          if (configMap[fieldName]?.['x-component'] === 'Select.Multi') {
-            fieldValue = `${values[item][sub]}`
-              ?.split(',')
-              ?.map((subKey) => {
-                const valMulti = getTextByDict(
-                  fullDict[configMap[fieldName]?.['x-component-props']?.metaValue],
-                  subKey
-                );
-                return valMulti
-                  ? {
-                      dataKey: subKey,
-                      dataValue: valMulti
-                    }
-                  : null;
-              })
-              .filter((v: any) => v);
-          }
-        } else {
-          // 其他选择
-          if (configMap[fieldName]?.['x-component'] === 'Select.Multi') {
-            // 其他多选
-            fieldValue = values[item][sub];
-          } else {
-            // 其他单选
-            fieldValue = [values[item][sub]];
-          }
-        }
+        });
+        return;
       }
 
-      newValue[fieldName] = fieldValue;
+      // 处理基本字段
+      const snakeFieldName = camelToSnake(fieldNameItem);
+      const newFieldName = `${blockCodeItem},${snakeFieldName}`;
+      let fieldValue: any = values[blockCodeItem][fieldNameItem];
+      newValue[newFieldName] = getSchemaValueByApiValue(
+        configMap,
+        fullDict,
+        fieldValue,
+        newFieldName,
+        values,
+        blockCodeItem
+      );
     });
   });
   return newValue;
