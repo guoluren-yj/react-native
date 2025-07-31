@@ -15,7 +15,7 @@ export const queryGroupTree = (data?: any) => {
 
 /** 公共-字典 */
 export const queryExtraMetaMapList = (data?: any) => {
-  return post('/tenantDataDicType/queryExtraMetaMapList', data);
+  return post(`/tenantDataDicType/queryExtraMetaMapList?appointTenantId=${data.tenantId || ''}`, data);
 };
 
 /** 公共-地区字典 */

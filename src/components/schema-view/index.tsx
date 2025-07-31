@@ -1,7 +1,7 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -26,40 +26,53 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   const { schema, tenantFullDict, noBorder = false, schemaValue = {} } = props;
 
+  /** 字典 */
+  const mergeFullDict = useMemo(() => {
+    return tenantFullDict || fullDict || [];
+  }, [tenantFullDict, fullDict]);
+
   const renderFormItem = (schemaRow: API.Common.SchemaConfig) => {
     let formComponent = null;
 
+    // 枚举
     if (schemaRow['x-component']?.includes('Dict') && !formComponent) {
       const isMulti = schemaRow['x-component']?.includes('Multi');
+      const labelName = schemaRow['x-component-props']?.keyName ?? 'dataValue';
       if (isMulti) {
         formComponent =
           mappingFilterMulti(
-            (tenantFullDict || fullDict)[schemaRow['x-component-props']?.metaValue],
+            mergeFullDict[schemaRow['x-component-props']?.metaValue],
             `${schemaValue[schemaRow.name]}`
           ) || '-';
       } else {
+        const value = Array.isArray(schemaValue[schemaRow.name])
+          ? schemaValue[schemaRow.name]?.[0]?.[labelName]
+          : schemaValue[schemaRow.name];
         formComponent =
-          getTextByDict(
-            (tenantFullDict || fullDict)[schemaRow['x-component-props']?.metaValue],
-            `${schemaValue[schemaRow.name]}`
-          ) || '-';
+          getTextByDict(mergeFullDict[schemaRow['x-component-props']?.metaValue], `${value || ''}`) || '-';
       }
     }
 
+    // 选择
     if (schemaRow['x-component']?.includes('Select') && !formComponent) {
       const isMulti = schemaRow['x-component']?.includes('Multi');
+      const labelName = schemaRow['x-component-props']?.keyName ?? 'dataValue';
       if (isMulti) {
         formComponent =
           schemaValue[schemaRow.name]
             ?.map((item: any) => {
-              return item[schemaRow['x-component-props']?.keyName ?? 'dataKey'];
+              return item[labelName];
             })
             ?.join(',') ?? '-';
       } else {
-        formComponent = schemaValue[schemaRow.name] ?? '-';
+        const value = Array.isArray(schemaValue[schemaRow.name])
+          ? schemaValue[schemaRow.name]?.[0]?.[labelName]
+          : schemaValue[schemaRow.name];
+        formComponent = value ?? '-';
       }
     }
 
+    // 输入框
     if (schemaRow['x-component']?.includes('Input') && !formComponent) {
       formComponent =
         typeof schemaValue[schemaRow.name] === 'string'
@@ -67,6 +80,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           : (schemaValue[schemaRow.name] ?? '-');
     }
 
+    // 时间
     if (schemaRow['x-component']?.includes('DatePicker') && !formComponent) {
       const COMPONENT_TO_PRECISION: any = {
         'DatePicker.Time': 'minute'
@@ -86,10 +100,12 @@ const Component: React.FC<ComponentProps> = (props) => {
         : '-';
     }
 
+    // 等级 星星
     if (schemaRow['x-component-props']?.metaType === 'star') {
       formComponent = <StarRating disabled value={schemaValue[schemaRow.name]} />;
     }
 
+    // 文件
     if (schemaRow['x-component']?.includes('attachments') && !formComponent) {
       formComponent = <Attachments data={schemaValue[schemaRow.name]} />;
     }

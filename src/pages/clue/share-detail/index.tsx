@@ -54,7 +54,8 @@ const Page = () => {
           'x-decorator': 'FormItem',
           'x-component': 'Select.Multi',
           'x-component-props': {
-            keyName: 'name'
+            labelKey: 'name',
+            valueKey: 'identityId'
           },
           isSystem: 1
         }
@@ -62,9 +63,18 @@ const Page = () => {
     },
     {
       blockCode: 1202000,
+      editFeild: [
+        {
+          name: '1202000,related_customer_id',
+          'x-component-props': {
+            labelKey: 'relatedCustomerName',
+            valueKey: 'relatedCustomerId'
+          }
+        }
+      ],
       pushFeild: [
         {
-          name: '1202000,customer_additional',
+          name: '1202000,region',
           title: '所在地区',
           'x-decorator': 'FormItem',
           'x-component': 'Input'
@@ -129,42 +139,11 @@ const Page = () => {
 
       const newValue = formatValueToSchema(schemaConfig, values, fullDict);
 
-      // const values = {
-      //   ...newValue,
-      //   ...extJsonToObject(result?.extJson),
-      //   sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
-      //     return {
-      //       dataKey: Number(item?.identityId),
-      //       dataValue: item?.name
-      //     };
-      //   }),
-      //   '1202000,related_customer_id': [
-      //     {
-      //       dataKey: `${result?.customerAdditionalResp?.relatedCustomerId || ''}`,
-      //       dataValue: result?.customerAdditionalResp?.relatedCustomerName
-      //     }
-      //   ],
-      //   region: [
-      //     {
-      //       children: [
-      //         {
-      //           children: [
-      //             {
-      //               label: result?.customerAdditionalResp?.districtName,
-      //               value: result?.customerAdditionalResp?.districtId
-      //             }
-      //           ],
-      //           label: result?.customerAdditionalResp?.cityName,
-      //           value: result?.customerAdditionalResp?.cityId
-      //         }
-      //       ],
-      //       label: result?.customerAdditionalResp?.provinceName,
-      //       value: result?.customerAdditionalResp?.provinceId
-      //     }
-      //   ]
-      // };
-
-      setBaseInfo(newValue);
+      const addValue = {
+        ...newValue,
+        '1202000,region': `${newValue['1202000,province_name']}-${newValue['1202000,city_name']}-${newValue['1202000,district_name']}`
+      };
+      setBaseInfo(addValue);
     } catch (error) {
       console.info(error);
     } finally {
