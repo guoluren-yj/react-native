@@ -241,6 +241,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             paddingRight: pxTransformNumber(20)
           }}
           placeholder='请输入'
+          required={schemaRow['x-validator']?.some((item) => item.required)}
           rows={5}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />

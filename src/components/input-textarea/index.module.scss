@@ -1,2 +1,11 @@
 .component {
+  &-label {
+    position: relative;
+
+    &-required {
+      position: absolute;
+      top: 12;
+      left: 10;
+    }
+  }
 }

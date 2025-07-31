@@ -14,6 +14,7 @@ import styles from './index.module.scss';
 type ValueType = string;
 
 type ComponentProps = {
+  required?: boolean;
   className?: string;
   value?: ValueType;
   defaultValue?: ValueType;
@@ -21,7 +22,7 @@ type ComponentProps = {
 } & TextAreaProps;
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { title, onChange } = props;
+  const { title, required, onChange } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,
@@ -30,7 +31,17 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <View className={`${styles['component']}`}>
-      {!!title && <View className='text-form-label px-32 pt-24'>{title}</View>}
+      {!!title && (
+        <View className={`${styles['component-label']} flex flex-row items-center px-32 pt-24`}>
+          <Text
+            className={`${styles['component-label-required']} text-red`}
+            style={{ fontSize: pxTransformNumber(30) }}
+          >
+            {required ? '*' : ''}
+          </Text>
+          <Text className='text-content'>{title}</Text>
+        </View>
+      )}
       <Input.TextArea value={value} onChange={onChange} {...props}></Input.TextArea>
     </View>
   );
