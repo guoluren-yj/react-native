@@ -1,5 +1,5 @@
 import { camelToSnake, getExtFromPathParam, getTextByDict, snakeToCamel } from '@/utils/tools';
-import { validatorEmail, validatorPhone, validatorStringMinMax } from '@/utils/validate';
+import { validatorEmail, validatorMoney, validatorPhone, validatorStringMinMax } from '@/utils/validate';
 
 type ComponentType = API.Common.SchemaConfig['x-component'];
 
@@ -153,6 +153,13 @@ const formatValidator = (
   if ([91].includes(item.fieldType)) {
     data['x-validator']?.push({
       validator: validatorEmail()
+    });
+  }
+
+  // 金额
+  if ([35].includes(item.fieldType)) {
+    data['x-validator']?.push({
+      validator: validatorMoney()
     });
   }
 
