@@ -159,7 +159,16 @@ const Page: React.FC<PageProps> = () => {
           const obj = customSchemaFeild.find((feild: any) => feild.blockCode === schemaItem.name);
           return {
             ...schemaItem,
-            properties: [...(obj?.feild || []), ...(schemaItem?.properties || [])]
+            properties: [...(obj?.feild || []), ...(schemaItem?.properties || [])]?.map((item) => {
+              if (item.name === '1208000,follow_time') {
+                item['x-component-props'] = {
+                  ...item['x-component-props'],
+                  maxDateQuick: 'Today',
+                  precision: 'minute'
+                };
+              }
+              return item;
+            })
           };
         }),
 
@@ -167,7 +176,16 @@ const Page: React.FC<PageProps> = () => {
           const obj = customSchemaFeild.find((feild: any) => feild.blockCode === schemaItem.name);
           return {
             ...schemaItem,
-            properties: [...(schemaItem?.properties || []), ...(obj?.feild || [])]
+            properties: [...(schemaItem?.properties || []), ...(obj?.feild || [])]?.map((item) => {
+              if (item.name === '1209000,follow_time') {
+                item['x-component-props'] = {
+                  ...item['x-component-props'],
+                  minDateQuick: 'Today',
+                  precision: 'minute'
+                };
+              }
+              return item;
+            })
           };
         })
       ];

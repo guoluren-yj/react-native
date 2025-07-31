@@ -76,6 +76,13 @@ const Page: React.FC<PageProps> = () => {
               schemaItem.title = '';
               schemaItem['x-component-props']!.placeholder = '跟进任务内容';
             }
+            if (item.name === '1209000,follow_time') {
+              schemaItem['x-component-props'] = {
+                ...schemaItem['x-component-props'],
+                minDateQuick: 'Today',
+                precision: 'minute'
+              };
+            }
             return schemaItem;
           }) ?? [];
 
@@ -141,6 +148,7 @@ const Page: React.FC<PageProps> = () => {
             disabled: detailId ? true : false,
             selectConfig: {
               title: '选择客户',
+              searchKey: 'searchKey',
               url: '/tenantCustomer/queryTenantCustomerPage',
               pageUrl: '/pages/common/select-personnel/index',
               name: 'sysIdentityConfigIds',

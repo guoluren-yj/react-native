@@ -204,7 +204,6 @@ const Page: React.FC = () => {
           </View>
         </View>
       </View>
-      {clientData?.length === 0 && !clientLoading && <Empty />}
       <FlatList
         data={clientData}
         keyExtractor={(item) => item.id}
@@ -212,6 +211,13 @@ const Page: React.FC = () => {
         refreshing={refreshing}
         onEndReached={handleLoad}
         onRefresh={handleRefresh}
+        ListEmptyComponent={() => {
+          return (
+            <View className='flex items-center'>
+              <Empty />
+            </View>
+          );
+        }}
       />
     </View>
   );

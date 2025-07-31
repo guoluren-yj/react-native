@@ -298,7 +298,6 @@ const Page: React.FC = () => {
       </View>
 
       {/* 内容区 */}
-
       <View className={`${styles['page__content__container']}`}>
         <FlatList
           data={list}
@@ -306,8 +305,14 @@ const Page: React.FC = () => {
           renderItem={({ item }) => cardRender(item)}
           refreshing={refreshing}
           onEndReached={onEndReached}
-          ListEmptyComponent={<Empty />}
           onRefresh={onRefresh}
+          ListEmptyComponent={() => {
+            return (
+              <View className='flex items-center'>
+                <Empty />
+              </View>
+            );
+          }}
         />
       </View>
 
