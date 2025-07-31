@@ -1,10 +1,10 @@
-import { mergeTheme } from '@/theme';
 import { DatePicker, Icon } from '@ant-design/react-native';
 import type { DatePickerProps } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React from 'react';
 
+import { mergeTheme } from '@/theme';
 import { formatToDate } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
@@ -41,7 +41,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             format='YYYY-MM-DD'
             {...uiProps?.min}
             onChange={(date) => {
-              onChange?.([date, value[1]]);
+              onChange?.([formatToDate(date), value[1]]);
             }}
           >
             {value[0] != null ? (
@@ -59,7 +59,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             format='YYYY-MM-DD'
             {...uiProps?.max}
             onChange={(date) => {
-              onChange?.([value[0], date]);
+              onChange?.([value[0], formatToDate(date)]);
             }}
           >
             {value[1] != null ? (

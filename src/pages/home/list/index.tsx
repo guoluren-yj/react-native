@@ -10,7 +10,7 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { setHomeFilter } from '@/store/reducer/home';
 import { mergeTheme } from '@/theme';
 import { getCid } from '@/utils/auth';
-import { currentDateToUTC } from '@/utils/date-util';
+import { currentDateToUTC, formatToDate } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
@@ -26,7 +26,7 @@ import HomeItem from './components/home-item';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
 
-import { getHomeFilterReq } from './model';
+import { getHomeFilterReq, getMessageCategory } from './model';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 
@@ -145,27 +145,24 @@ const Home = () => {
   };
 
   const currentSelectDayAction = (day: string) => {
-    selectDayRef.current = currentDateToUTC(`${day} 00:00:00`);
+    selectDayRef.current = formatToDate(`${day}`);
     handleRefresh(false);
   };
 
   const checkLogin = async () => {
-    try {
-      await getStorage(StorageKeys.AppFirst);
-      try {
-        const res = await getStorage(StorageKeys.TenantId);
-        if (!res) {
-          showLoginAlert();
-          return;
-        }
-        handleRefresh(false);
-        calenderRef.current?.loadData();
-      } catch {
-        showLoginAlert();
-      }
-    } catch {
+    const appFirstRes = await getStorage(StorageKeys.AppFirst);
+    if (!appFirstRes) {
       setVisibleAgreement(true);
+      return;
     }
+    const tenantIdRes = await getStorage(StorageKeys.TenantId);
+    if (!tenantIdRes) {
+      showLoginAlert();
+      return;
+    }
+    handleRefresh(false);
+    calenderRef.current?.loadData();
+    getMessageCategory();
   };
 
   const showLoginAlert = () => {

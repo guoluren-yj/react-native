@@ -22,10 +22,13 @@ export const initAuth = async () => {
       getStorage<string>(StorageKeys.Cid),
       getStorage<string>(StorageKeys.TenantId)
     ]);
-    APP_FIRST = appFirst;
-    TOKEN_CODE = token;
-    CID_CODE = cid;
-    TENANT_ID_CODE = tenantId;
+    APP_FIRST = appFirst ?? '';
+    TOKEN_CODE = token ?? '';
+    CID_CODE = cid ?? '';
+    TENANT_ID_CODE = tenantId ?? '';
+    if (!(APP_FIRST && TOKEN_CODE && CID_CODE && TENANT_ID_CODE)) {
+      return Promise.reject();
+    }
     return {
       appFirst,
       token,

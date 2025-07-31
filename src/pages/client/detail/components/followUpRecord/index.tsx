@@ -150,7 +150,9 @@ export default (props: Props) => {
                     follow_content: item.followContent,
                     follow_time: item.followTime,
                     contactsName: item.contactsName,
-                    follow_type: item.followType
+                    follow_type: item.followType,
+                    recordUrl: item?.recordUrl,
+                    duration: item?.duration
                   }}
                 />
                 <View className={`${styles['component__list-item']}`}>

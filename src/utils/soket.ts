@@ -1,3 +1,4 @@
+import { getMessageCategory } from '@/pages/home/list/model';
 import Taro from '@tarojs/taro';
 
 import { SERVICE_WSS_DOMAIN } from '@/constants/application';
@@ -47,20 +48,24 @@ function checkWs() {
 }
 
 const stop = (openWsFn?: any) => {
-  isSocketClose = true;
-  clearInterval(heartbeatInterval);
-  clearInterval(againTimer); //断线重连定时器
-  socketTask?.close && socketTask?.close(); // 确保已经关闭后再重新打开
-  socketTask = null;
-  openWsFn?.();
-  console.info('关闭Socket');
+  try {
+    isSocketClose = true;
+    clearInterval(heartbeatInterval);
+    clearInterval(againTimer); //断线重连定时器
+    socketTask?.close && socketTask?.close(); // 确保已经关闭后再重新打开
+    socketTask = null;
+    openWsFn?.();
+    console.info('关闭Socket');
+  } catch (error) {
+    console.log(error, '关闭Socket报错');
+  }
 };
 
 //socket建立和监听
 const openWs = (fn: Function) => {
   //建立socketSocket和监听ws代码
   getUrl = fn;
-  socketTask = Taro.connectSocket({
+  Taro.connectSocket({
     url: getUrl(),
     success(data: any) {
       console.info('websocket连接成功');
@@ -69,10 +74,9 @@ const openWs = (fn: Function) => {
     fail: (err) => {
       console.info('连接报错', err);
     }
-  });
-
-  // 连接打开
-  socketTask?.onOpen &&
+  }).then((task: any) => {
+    socketTask = task;
+    // 连接打开
     socketTask?.onOpen((res: any) => {
       clearInterval(againTimer); //断线重连定时器
       heartbeatInterval && clearInterval(heartbeatInterval);
@@ -82,8 +86,7 @@ const openWs = (fn: Function) => {
       }, 1000 * 29);
     });
 
-  // 监听连接失败
-  socketTask?.onError &&
+    // 监听连接失败
     socketTask?.onError((err: any) => {
       console.info('WebSocket连接打开失败，请检查', err);
       //停止发送心跳
@@ -94,8 +97,7 @@ const openWs = (fn: Function) => {
       }
     });
 
-  // 监听连接关闭
-  socketTask?.onClose &&
+    // 监听连接关闭
     socketTask?.onClose((e: any) => {
       console.info('WebSocket连接关闭 ====>', e);
       // clearInterval(heartbeatInterval)
@@ -108,16 +110,17 @@ const openWs = (fn: Function) => {
       }
     });
 
-  // 监听收到信息
-  socketTask?.onMessage &&
+    // 监听收到信息
     socketTask?.onMessage((res: any) => {
       let serverData = res.data ? JSON.parse(res.data) : {};
       //与后端规定好返回值分别代表什么，写业务逻辑
       // type=8 场景触发推送 type=9 场景消息已读未读状态发生改变
       if (serverData.type === 8 || serverData.type === 9) {
         Taro.eventCenter.trigger('MessageEvent', { data: serverData.type });
+        getMessageCategory();
       }
     });
+  });
 };
 
 /** 获取ws连接 */

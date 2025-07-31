@@ -4,10 +4,13 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
+import { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { pxTransformNumber } from '@/utils/tools';
+import { getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { deleteTask, editTask } from '@/services/home';
@@ -32,12 +35,16 @@ type Tprops = {
 
 export default (props: Tprops) => {
   const insets = useSafeAreaInsets();
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { taskInfo } = props;
   const taskStatus = props?.taskInfo?.taskStatus || 0;
 
   const [showModal, setShowModal] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   const taskList = useRef<any>([]);
+  const ischangeTask = getPermission(btnList, `${APP_CODE}100034`);
+  const isEditTask = getPermission(btnList, `${APP_CODE}100035`);
+  const isDeleteClue = getPermission(btnList, `${APP_CODE}100036`);
 
   useDidShow(() => {
     const newValue: any = getData('taskDetailStatusToComplete');
@@ -141,9 +148,9 @@ export default (props: Tprops) => {
       >
         <View className='flex flex-row justify-between items-center px-32 ps-8'>
           <View
-            className={`flex flex-col items-center ${![2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            className={`flex flex-col items-center ${![2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !ischangeTask ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if ([2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1) {
+              if ([2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !ischangeTask) {
                 return;
               }
               setShowModal(true);
@@ -157,9 +164,9 @@ export default (props: Tprops) => {
             </Text>
           </View>
           <View
-            className={`flex flex-col items-center ${[0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            className={`flex flex-col items-center ${[0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isEditTask ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if (![0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1) {
+              if (![0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isEditTask) {
                 return;
               }
               props.actionType(1);
@@ -173,9 +180,9 @@ export default (props: Tprops) => {
             </Text>
           </View>
           <View
-            className={`flex flex-col items-center ${[0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            className={`flex flex-col items-center ${[0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isDeleteClue ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
             onClick={() => {
-              if (![0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1) {
+              if (![0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isDeleteClue) {
                 return;
               }
               setDeleteModal(true);

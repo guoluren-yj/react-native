@@ -3,11 +3,14 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
+import { useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
+import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { pxTransformNumber } from '@/utils/tools';
+import { getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { tenantLeadsList } from '@/services/clue';
@@ -19,10 +22,12 @@ import styles from './index.module.scss';
 
 const Page: React.FC = () => {
   const { statusBarHeight } = useWindowInfo();
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
   const currentFilter = useRef<any>();
+  const addClue = getPermission(btnList, `${APP_CODE}100037`);
 
   useDidShow(() => {
     const newValue: any = getData('clueFilter');
@@ -59,11 +64,11 @@ const Page: React.FC = () => {
     const { values, schema } = result;
 
     const extJson: any = [];
-    let lastFollowTimeStart;
-    let lastFollowTimeEnd;
+    let lastFollowTimeStartStr;
+    let lastFollowTimeEndStr;
     if (values.lastFollow) {
-      lastFollowTimeStart = values.lastFollow[0];
-      lastFollowTimeEnd = values.lastFollow[1];
+      lastFollowTimeStartStr = values.lastFollow[0];
+      lastFollowTimeEndStr = values.lastFollow[1];
     }
     const params: any = {
       classify: getFil(values.classify),
@@ -71,8 +76,8 @@ const Page: React.FC = () => {
       status: getFil(values['1101000,status']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       orgIds: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
-      lastFollowTimeStart,
-      lastFollowTimeEnd
+      lastFollowTimeStartStr,
+      lastFollowTimeEndStr
       // extJson: JSON.stringify(extJson)
     };
 
@@ -109,7 +114,11 @@ const Page: React.FC = () => {
     onPageChange: cluePageChange,
     onShowSizeChange: clueShowSizeChange
   } = useSearchTable({
-    service: loadClueList
+    service: loadClueList,
+    defaultFilterParams: {
+      current: 1,
+      pageSize: 25
+    }
   });
 
   /** 是否筛选 */
@@ -170,10 +179,14 @@ const Page: React.FC = () => {
       <View className={styles['page__total']}>
         <View className='flex flex-row text-btn'>共{cluePagination.total ?? 0}条</View>
         <View
-          className='flex flex-row items-center'
+          className='flex flex-row items-center disabled'
           onClick={() => {
+            if (!addClue) {
+              return;
+            }
             Taro.navigateTo({ url: '/pages/clue/manage/add/index' });
           }}
+          style={{ opacity: addClue ? 1 : 0.5 }}
         >
           <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
           <Text className='text-link ml-8'>线索</Text>

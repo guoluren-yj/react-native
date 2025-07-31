@@ -47,6 +47,7 @@ const Login = () => {
       originWhitelist={['*']}
       javaScriptEnabled
       onMessage={onMessage}
+      incognito // 清缓存
     />
   );
 };

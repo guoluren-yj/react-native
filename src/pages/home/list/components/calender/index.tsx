@@ -10,7 +10,6 @@ import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { getTenantId } from '@/utils/auth';
 import { currentDateToUTC, formatToDate, getUtcTime } from '@/utils/date-util';
-import { StorageKeys, getStorage } from '@/utils/storage';
 
 import { queryTaskCalendarByHomePage } from '@/services/home';
 
@@ -208,7 +207,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
   };
 
   const getTaskCalenda = async (newCurrent: any) => {
-    const taskTime = currentDateToUTC(`${newCurrent} 00:00:00`);
+    const taskTime = formatToDate(`${newCurrent}`);
     try {
       const res = await queryTaskCalendarByHomePage({
         pageIndex: 1,

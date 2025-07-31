@@ -4,10 +4,11 @@ import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
 import { formatToMinute } from '@/utils/date-util';
-import { getSplitStr, getTextByDict } from '@/utils/tools';
+import { getPermission, getSplitStr, getTextByDict } from '@/utils/tools';
 
 import CallPhone from '@/components/call-phone/call-phone';
 import StarRating from '@/components/star-rating';
@@ -17,6 +18,10 @@ import styles from './index.module.scss';
 export default (props: { search?: Boolean; row?: any }) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const addClientFollow = getPermission(btnList, `${APP_CODE}100010`);
+  const addClientTask = getPermission(btnList, `${APP_CODE}100011`);
+  const callPhone = getPermission(btnList, `${APP_CODE}100012`);
 
   const { row } = props;
 
@@ -77,7 +82,11 @@ export default (props: { search?: Boolean; row?: any }) => {
               }}
               size='small'
               type='ghost'
+              style={{ opacity: addClientFollow ? 1 : 0.5 }}
               onPress={() => {
+                if (!addClientFollow) {
+                  return;
+                }
                 const { id, companyName } = row;
                 const params = {
                   sysIdentityConfigIds: [
@@ -117,7 +126,11 @@ export default (props: { search?: Boolean; row?: any }) => {
               }}
               size='small'
               type='ghost'
+              style={{ opacity: addClientTask ? 1 : 0.5 }}
               onPress={() => {
+                if (!addClientTask) {
+                  return;
+                }
                 const { id } = row;
                 Taro.navigateTo({ url: `/pages/client/add-task/index?id=${id}` });
               }}
@@ -138,7 +151,11 @@ export default (props: { search?: Boolean; row?: any }) => {
               }}
               size='small'
               type='ghost'
+              style={{ opacity: callPhone ? 1 : 0.5 }}
               onPress={() => {
+                if (!callPhone) {
+                  return;
+                }
                 setCallPhoneVisible(true);
               }}
             >

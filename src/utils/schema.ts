@@ -356,7 +356,10 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
       const name = camelToSnake(sub);
       const fieldName = `${item},${name}`;
       let fieldValue: any = values[item][sub];
+
+      // 选择组件
       if (configMap[fieldName]?.['x-component']?.includes('Select')) {
+        // 枚举选择
         if (configMap[fieldName]?.['x-component-props']?.metaType === 'enum') {
           const val = getTextByDict(
             fullDict[configMap[fieldName]?.['x-component-props']?.metaValue],
@@ -390,9 +393,17 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
               .filter((v: any) => v);
           }
         } else {
-          fieldValue = [values[item][sub]];
+          // 其他选择
+          if (configMap[fieldName]?.['x-component'] === 'Select.Multi') {
+            // 其他多选
+            fieldValue = values[item][sub];
+          } else {
+            // 其他单选
+            fieldValue = [values[item][sub]];
+          }
         }
       }
+
       newValue[fieldName] = fieldValue;
     });
   });

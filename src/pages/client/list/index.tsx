@@ -3,10 +3,14 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
+import { useSelector } from 'react-redux';
 
+import { APP_CODE } from '@/constants/application';
+import { RootState } from '@/store';
+import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { pxTransformNumber } from '@/utils/tools';
+import { getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { tenantLeadsList } from '@/services/client';
@@ -19,6 +23,8 @@ import styles from './index.module.scss';
 
 const Page: React.FC = () => {
   const { statusBarHeight } = useWindowInfo();
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const addClient = getPermission(btnList, `${APP_CODE}10009`);
 
   /** 是否下拉loading */
   const [refreshing, setRefreshing] = useState(false);
@@ -55,11 +61,11 @@ const Page: React.FC = () => {
   const formatParams = (result: any) => {
     const { values, schema } = result;
     const extJson: any = [];
-    let lastFollowTimeStart;
-    let lastFollowTimeEnd;
+    let lastFollowTimeStartStr;
+    let lastFollowTimeEndStr;
     if (values.lastFollow) {
-      lastFollowTimeStart = values.lastFollow[0];
-      lastFollowTimeEnd = values.lastFollow[1];
+      lastFollowTimeStartStr = values.lastFollow[0];
+      lastFollowTimeEndStr = values.lastFollow[1];
     }
     const params: any = {
       customerClass: getFil(values.customerClass),
@@ -69,8 +75,8 @@ const Page: React.FC = () => {
       starRating: getFil(values['1201000,star_rating']),
       searchUserIds: values['searchUserIds']?.map((item: any) => item.dataKey)?.join(','),
       groupCodes: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
-      lastFollowTimeStart,
-      lastFollowTimeEnd
+      lastFollowTimeStartStr,
+      lastFollowTimeEndStr
       // extJson: JSON.stringify(extJson)
     };
 
@@ -116,7 +122,11 @@ const Page: React.FC = () => {
     onPageChange: clientPageChange,
     onShowSizeChange: clientShowSizeChange
   } = useSearchTable({
-    service: loadClientList
+    service: loadClientList,
+    defaultFilterParams: {
+      current: 1,
+      pageSize: 25
+    }
   });
 
   /** 是否筛选 */
@@ -178,17 +188,21 @@ const Page: React.FC = () => {
       </View>
       <View className={styles['page__total']}>
         <View className='flex flex-row text-btn'>共{clientPagination.total ?? 0}条</View>
-        <TouchableOpacityIcon
-          onPress={() => {
+        <View
+          className='flex flex-row items-center'
+          onClick={() => {
+            if (!addClient) {
+              return;
+            }
             Taro.navigateTo({ url: '/pages/client/add/index' });
           }}
-          padding={10}
+          style={{ opacity: addClient ? 1 : 0.5 }}
         >
           <View className='flex flex-row items-center'>
             <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
             <Text className='text-link ml-8'>客户</Text>
           </View>
-        </TouchableOpacityIcon>
+        </View>
       </View>
       {clientData?.length === 0 && !clientLoading && <Empty />}
       <FlatList

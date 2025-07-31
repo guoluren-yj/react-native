@@ -37,6 +37,11 @@ const TabView = forwardRef((props: TProps, ref: any) => {
           text: total > 99 ? '99+' : total.toString()
         });
       }
+      if (total === 0) {
+        Taro.removeTabBarBadge({
+          index: 3
+        });
+      }
     } catch (error) {}
   };
 
