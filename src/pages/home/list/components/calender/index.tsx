@@ -207,7 +207,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
   };
 
   const getTaskCalenda = async (newCurrent: any) => {
-    const taskTime = currentDateToUTC(`${newCurrent} 00:00:00`);
+    const taskTime = formatToDate(`${newCurrent}`);
     try {
       const res = await queryTaskCalendarByHomePage({
         pageIndex: 1,

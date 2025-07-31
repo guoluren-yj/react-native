@@ -174,6 +174,7 @@ const useLogin = (props?: LoginProps) => {
 
         initUserInfo();
         initDictionary();
+        initUserAppConfig();
         Taro.reLaunch({
           url: `pages/home/list/index`
         });

@@ -31,6 +31,7 @@ const Information = () => {
   });
 
   const refushPage = () => {
+    selectedCategoryId != 0 && handleRefresh(false);
     tabRef.current?.getMessageCategory();
   };
 

@@ -10,7 +10,7 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { setHomeFilter } from '@/store/reducer/home';
 import { mergeTheme } from '@/theme';
 import { getCid } from '@/utils/auth';
-import { currentDateToUTC } from '@/utils/date-util';
+import { currentDateToUTC, formatToDate } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
@@ -145,7 +145,7 @@ const Home = () => {
   };
 
   const currentSelectDayAction = (day: string) => {
-    selectDayRef.current = currentDateToUTC(`${day} 00:00:00`);
+    selectDayRef.current = formatToDate(`${day}`);
     handleRefresh(false);
   };
 

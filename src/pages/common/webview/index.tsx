@@ -1,6 +1,6 @@
-import { WebView } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import { useState } from 'react';
+import { WebView } from 'react-native-webview';
 
 type PageProps = {
   url: string;
@@ -27,7 +27,17 @@ const Page = () => {
 
   const onMessage = () => {};
 
-  return <WebView src={webUrl} onMessage={onMessage} />;
+  return (
+    <WebView
+      source={{
+        uri: webUrl
+      }}
+      onMessage={onMessage}
+      originWhitelist={['*']}
+      javaScriptEnabled
+      incognito // 清缓存
+    />
+  );
 };
 
 export default Page;
