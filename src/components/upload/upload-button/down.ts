@@ -1,4 +1,4 @@
-import DocumentPicker, { pick, types } from '@react-native-documents/picker';
+import DocumentPicker, { pick, saveDocuments, types } from '@react-native-documents/picker';
 import Taro from '@tarojs/taro';
 import { Alert, Linking, Platform } from 'react-native';
 import RNFS from 'react-native-fs';
@@ -117,13 +117,15 @@ export const handleDownload = async (fileList: API.Common.FileType[]) => {
   try {
     const res = await Promise.all([...fileList?.map((item) => downloadFile(item.fileUrl, item.fileName))]);
     console.log(res, 'resresres');
+
+    if (Platform.OS === 'ios') {
+      exportDocumentPicker(res);
+      return;
+    }
     Taro.showToast({
       title: '下载完成',
       icon: 'none'
     });
-    if (Platform.OS === 'ios') {
-      exportDocumentPicker(res);
-    }
   } catch (err: any) {
     console.info('下载失败', err);
   }
@@ -135,21 +137,19 @@ const exportDocumentPicker = async (filesToExport: any[]) => {
     // await checkFilesExist();
 
     // 转换为 DocumentPicker 需要的格式：{ uri: 'file://path' }
-    const fileUris = filesToExport.map((path) => ({
-      uri: `file://${path}`, // 注意：必须添加 file:// 前缀！
-      name: path.split('/').pop(), // 提取文件名（可选）
-      type: '*/*' // 文件类型（可选）
-    }));
+    const fileUris = filesToExport.map((path) => `file://${path}`);
 
     // 调用 DocumentPicker 导出
-    const results = await pick({
-      mode: 'import', // 关键：导出模式
-      allowMultiSelection: true, // 允许用户选择多个目标位置
-      files: fileUris // 要导出的文件列表
+    const results = await saveDocuments({
+      sourceUris: fileUris,
+      fileName: ''
     });
-
-    console.log('导出结果:', results);
+    Taro.showToast({
+      title: '导入成功',
+      icon: 'none'
+    });
+    console.log('导入结果:', results);
   } catch (err) {
-    console.error('导出错误:', err);
+    console.error('导入错误:', err);
   }
 };

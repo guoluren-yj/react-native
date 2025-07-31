@@ -26,7 +26,7 @@ import HomeItem from './components/home-item';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
 
-import { getHomeFilterReq } from './model';
+import { getHomeFilterReq, getMessageCategory } from './model';
 
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 
@@ -162,6 +162,7 @@ const Home = () => {
     }
     handleRefresh(false);
     calenderRef.current?.loadData();
+    getMessageCategory();
   };
 
   const showLoginAlert = () => {
