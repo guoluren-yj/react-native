@@ -125,7 +125,7 @@ const Page: React.FC<PageProps> = (props) => {
       });
       setModalOpertionVisible(false);
       setTimeout(() => {
-        loadDetail();
+        Taro.switchTab({ url: 'pages/client/list/index' });
       }, 1000);
       metaValueRef.current = {};
     }
@@ -224,8 +224,8 @@ const Page: React.FC<PageProps> = (props) => {
         });
         setModalOpertionVisible(false);
         setTimeout(() => {
-          loadDetail();
-        }, 1500);
+          Taro.switchTab({ url: 'pages/client/list/index' });
+        }, 1000);
       };
       const fn = () => {
         Taro.showModal({

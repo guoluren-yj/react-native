@@ -116,7 +116,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
   };
 
   const { run } = useDebounceFn(handleSubmit, {
-    wait: 200
+    wait: 300
   });
 
   /** 处理组件间显示隐藏依赖 */
@@ -383,7 +383,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
 
   return (
     <View className={`${styles['component']}`}>
-      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(200)}>
+      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(300)}>
         <ScrollView>
           <Form
             style={{ height: '100%' }}
