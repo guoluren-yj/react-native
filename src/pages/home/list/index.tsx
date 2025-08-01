@@ -39,9 +39,9 @@ const mapStateToProps = ({ user, home }: any) => ({
 
 const tabs = [{ title: '任务日历' }];
 
-const ThemeColor = mergeTheme.brand_primary;
-
 const Home = () => {
+  const ThemeColor = mergeTheme.brand_primary;
+
   const { statusBarHeight } = useWindowInfo();
   const { user, homeFilter } = useSelector(mapStateToProps, shallowEqual);
   const [visible, setVisible] = useState<boolean>(false);
@@ -76,8 +76,10 @@ const Home = () => {
     const newArr = Object.values(newParams).filter((item) => item != undefined);
     const newFilter = Object.keys(newArr).length > 0;
     setIsFilter(newFilter);
+    setTimeout(() => {
+      !newFilter && calenderRef.current?.loadData();
+    }, 500);
     !newFilter && handleRefresh(false);
-    !newFilter && calenderRef.current?.loadData();
     getMessageCategory();
   }, [homeFilter]);
 
