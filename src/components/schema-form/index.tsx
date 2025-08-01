@@ -1,9 +1,9 @@
 import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
-import { ScrollView, Text, View } from '@tarojs/components';
+import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
-import { KeyboardAvoidingView } from 'react-native';
+import { KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { mergeTheme } from '@/theme';
@@ -385,7 +385,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
   return (
     <View className={`${styles['component']}`}>
       <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(300)}>
-        <ScrollView>
+        <ScrollView showsVerticalScrollIndicator={false}>
           <Form
             style={{ height: '100%' }}
             className={`${styles['component__form']}`}
