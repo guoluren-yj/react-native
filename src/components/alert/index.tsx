@@ -1,5 +1,6 @@
 import { Modal } from '@ant-design/react-native';
 import { Text } from '@tarojs/components';
+import { pxTransform } from '@tarojs/taro';
 
 type FooterButton = {
   text: string;
@@ -33,6 +34,9 @@ const Alert = (props: TProps) => {
         header: {
           color: '#000',
           fontWeight: 'bold'
+        },
+        footer: {
+          padding: Number(pxTransform(5))
         }
       }}
       title={title}
