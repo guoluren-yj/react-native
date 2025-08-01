@@ -38,39 +38,40 @@ const Component: React.FC<ComponentProps> = (props) => {
       }}
     >
       <View className={`${styles['component']} line-bottom`}>
-        <View className='mb-10'>
-          <View className='flex flex-row justify-between mb-10'>
-            <Text
-              className='text-title'
-              style={{ maxWidth: '70%', fontWeight: 500, opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
-              numberOfLines={1}
-            >
-              {row.companyName ?? '-'}
-            </Text>
-            <View className='text-content' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
-              {row.status ? getTextByDict(fullDict['crm.leads.status'], `${row.status}`) : '-'}
-            </View>
+        <View className='flex flex-row justify-between mb-10'>
+          <Text
+            className='text-title'
+            style={{ maxWidth: '70%', fontWeight: 500, opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            numberOfLines={1}
+          >
+            {row.companyName ?? '-'}
+          </Text>
+          <View className='text-content' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
+            {row.status ? getTextByDict(fullDict['crm.leads.status'], `${row.status}`) : '-'}
           </View>
-          {!hasBtn && (
-            <View className='flex flex-row items-center text-content mb-10'>
-              最后跟进时间：{formatToMinute(row.lastFollowTime) || '-'}
-            </View>
-          )}
-          {hasBtn && (
-            <View
-              className='flex flex-row items-center text-content mb-10'
-              style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
-            >
-              联系人姓名：{row.name ?? '-'}
-            </View>
-          )}
+        </View>
+
+        {!hasBtn && (
+          <View className='flex flex-row items-center text-content mb-10'>
+            最后跟进时间：{formatToMinute(row.lastFollowTime) || '-'}
+          </View>
+        )}
+
+        {hasBtn && (
           <View
-            className='flex flex-row justify-between mb-10'
+            className='flex flex-row items-center text-content mb-10'
             style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
           >
-            {hasBtn && <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>}
-            <View className='flex flex-row items-center text-content'>归属：{row.followUpName ?? '-'}</View>
+            联系人姓名：{row.name ?? '-'}
           </View>
+        )}
+
+        <View
+          className='flex flex-row justify-between mb-10'
+          style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+        >
+          {hasBtn && <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>}
+          <View className='flex flex-row items-center text-content'>归属：{row.followUpName ?? '-'}</View>
         </View>
 
         {hasBtn && (
@@ -78,16 +79,12 @@ const Component: React.FC<ComponentProps> = (props) => {
             <Button
               disabled={row.isTransformCustomer === 1}
               type='ghost'
-              size='small'
               styles={{
-                ghostRawText: {
-                  color: '#333'
-                },
                 ghostDisabledRaw: {
-                  borderColor: '#fff'
+                  borderColor: mergeTheme.colorWhite
                 },
                 ghostRaw: {
-                  borderColor: '#fff'
+                  borderColor: mergeTheme.colorWhite
                 }
               }}
               style={{ opacity: row.isTransformCustomer === 1 || !addClueFollow ? 0.5 : 1 }}
@@ -110,16 +107,12 @@ const Component: React.FC<ComponentProps> = (props) => {
             <Button
               disabled={row.isTransformCustomer === 1}
               type='ghost'
-              size='small'
               styles={{
-                ghostRawText: {
-                  color: '#333'
-                },
                 ghostDisabledRaw: {
-                  borderColor: '#fff'
+                  borderColor: mergeTheme.colorWhite
                 },
                 ghostRaw: {
-                  borderColor: '#fff'
+                  borderColor: mergeTheme.colorWhite
                 }
               }}
               style={{ opacity: row.isTransformCustomer === 1 || !addClueTask ? 0.5 : 1 }}
@@ -142,16 +135,12 @@ const Component: React.FC<ComponentProps> = (props) => {
             <Button
               disabled={row.isTransformCustomer === 1}
               type='ghost'
-              size='small'
               styles={{
-                ghostRawText: {
-                  color: '#333'
-                },
                 ghostDisabledRaw: {
-                  borderColor: '#fff'
+                  borderColor: mergeTheme.colorWhite
                 },
                 ghostRaw: {
-                  borderColor: '#fff'
+                  borderColor: mergeTheme.colorWhite
                 }
               }}
               style={{ opacity: row.isTransformCustomer === 1 || !callPhone ? 0.5 : 1 }}

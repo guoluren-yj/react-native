@@ -17,6 +17,7 @@ import styles from './index.module.scss';
 const ChangCompanyList = () => {
   const { checkOpenApp } = useLogin();
   const insets = useSafeAreaInsets();
+  const ThemeColor = mergeTheme.brand_primary;
 
   const { userInfo: storeUserInfo } = useSelector((state: RootState) => state.user);
 
@@ -76,15 +77,13 @@ const ChangCompanyList = () => {
         <Text
           className='text-subtitle'
           style={{
-            color: selectedCompany === index ? mergeTheme.colorBrand6 : '#333333',
+            color: selectedCompany === index ? ThemeColor : '#333333',
             marginRight: pxTransform(60)
           }}
         >
           {item.companyVo.name}
         </Text>
-        {selectedCompany === index ? (
-          <Icon style={{ marginLeft: 'auto' }} name='check' color={mergeTheme.colorBrand6} />
-        ) : null}
+        {selectedCompany === index ? <Icon style={{ marginLeft: 'auto' }} name='check' color={ThemeColor} /> : null}
       </View>
     );
   };
@@ -102,7 +101,9 @@ const ChangCompanyList = () => {
           <Button
             type='primary'
             style={{
-              borderRadius: 32
+              borderRadius: 32,
+              backgroundColor: ThemeColor,
+              borderWidth: 0
             }}
             onPress={sure}
           >
