@@ -3,6 +3,7 @@ import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
@@ -14,6 +15,7 @@ import { getData, resetData, setData } from '@/utils/transform';
 
 import { deleteClue, receive, release, transferClue, updateStatus } from '@/services/clue';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CallPhone from '@/components/call-phone/call-phone';
 import ModalPopupSelect from '@/components/modal-popup-select';
 
@@ -44,6 +46,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const insets = useSafeAreaInsets();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const businessParameters = useSelector((state: RootState) => state.user.businessParameters);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
@@ -293,91 +296,116 @@ const Component: React.FC<ComponentProps> = (props) => {
         key={index}
         className={`${styles['modal__item']} items-center`}
         style={{ opacity: item.disabled ? 0.5 : 1 }}
-        onClick={() => {
-          if (item.disabled) {
-            return;
-          }
-          handleOpertions(item.type);
-        }}
       >
-        <Image className={styles['modal__item-icon']} src={item.icon} />
-        <Text className={`${styles['modal__item-title']} text-center`}>{item.title}</Text>
+        <TouchableOpacityIcon
+          onPress={() => {
+            if (item.disabled) {
+              return;
+            }
+            handleOpertions(item.type);
+          }}
+        >
+          <View className='items-center'>
+            <Image className={styles['modal__item-icon']} src={item.icon} />
+            <Text className={`${styles['modal__item-title']} text-center`}>{item.title}</Text>
+          </View>
+        </TouchableOpacityIcon>
       </View>
     );
   };
 
   return (
-    <View className={`${styles['component']}`}>
+    <View
+      className={`${styles['component']}`}
+      style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: '#fff',
+        zIndex: 999,
+        paddingBottom: insets.bottom < pxTransformNumber(40) ? pxTransformNumber(40) : insets.bottom
+      }}
+    >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        <View
-          className='flex flex-col items-center'
-          style={{ opacity: detail?.isTransformCustomer === 1 || !addClueFollow ? 0.5 : 1 }}
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (detail?.isTransformCustomer === 1 || !addClueFollow) {
               return;
             }
             handleOpertions('follow');
           }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+          <View
+            className='flex flex-col items-center'
+            style={{ opacity: detail?.isTransformCustomer === 1 || !addClueFollow ? 0.5 : 1 }}
+          >
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              写新跟进
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            写新跟进
-          </Text>
-        </View>
-
-        <View
-          className='flex flex-col items-center'
-          style={{ opacity: detail?.isTransformCustomer === 1 || !addClueTask ? 0.5 : 1 }}
-          onClick={() => {
+        </TouchableOpacityIcon>
+        <TouchableOpacityIcon
+          onPress={() => {
             if (detail?.isTransformCustomer === 1 || !addClueTask) {
               return;
             }
             handleOpertions('task');
           }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+          <View
+            className='flex flex-col items-center'
+            style={{ opacity: detail?.isTransformCustomer === 1 || !addClueTask ? 0.5 : 1 }}
+          >
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              新建任务
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            新建任务
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
 
-        <View
-          className='flex flex-col items-center'
-          style={{
-            opacity: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient ? 0.5 : 1
-          }}
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             if (detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient) {
               return;
             }
             handleOpertions('change_client');
           }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='user-switch' color={mergeTheme.colorGray10} size={iconSize} />
+          <View
+            className='flex flex-col items-center'
+            style={{
+              opacity: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient ? 0.5 : 1
+            }}
+          >
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='user-switch' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              转为客户
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            转为客户
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
 
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             setMoreVisible(true);
           }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center'>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              更多操作
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            更多操作
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
       </View>
 
       {moreVisible && (
@@ -391,7 +419,12 @@ const Component: React.FC<ComponentProps> = (props) => {
             backgroundColor: 'transparent'
           }}
         >
-          <View className={`${styles.page}`} onClick={() => {}}>
+          <View
+            className={`${styles.page}`}
+            onClick={() => {
+              setMoreVisible(false);
+            }}
+          >
             <View
               className={`${styles['page__content']}`}
               onClick={(e) => {

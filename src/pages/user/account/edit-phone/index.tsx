@@ -129,7 +129,15 @@ const EditPhone = () => {
             name='verifCode'
             rules={[{ required: true, message: '短信验证码不能为空' }]}
             extra={
-              <Button onPress={senValidMessage} disabled={!!countdown}>
+              <Button
+                onPress={senValidMessage}
+                disabled={!!countdown}
+                styles={{
+                  ghostRawText: {
+                    color: 'red'
+                  }
+                }}
+              >
                 {!countdown ? '获取验证码' : `${countdown}秒后重试`}
               </Button>
             }

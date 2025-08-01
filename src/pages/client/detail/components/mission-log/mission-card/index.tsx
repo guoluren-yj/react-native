@@ -27,7 +27,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
   };
 
   return (
-    <View className={`${styles['page__list-item']}`}>
+    <View className={`${styles['page__list-item']} rounded-12`}>
       <View className='flex flex-row mb-10 justify-between'>
         <View className='flex flex-row items-center'>
           <Text className='font-bold fs-32 text-title'>

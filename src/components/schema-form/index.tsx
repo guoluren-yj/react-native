@@ -3,6 +3,7 @@ import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
+import { KeyboardAvoidingView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { mergeTheme } from '@/theme';
@@ -115,7 +116,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
   };
 
   const { run } = useDebounceFn(handleSubmit, {
-    wait: 200
+    wait: 300
   });
 
   /** 处理组件间显示隐藏依赖 */
@@ -212,7 +213,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                 borderBottomWidth: 0
               }
             }}
-            arrow='horizontal'
+            // arrow='horizontal'
           />
         </DatePicker>
       );
@@ -346,20 +347,21 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   }}
                   label={schemaRow.title}
                   labelStyle={{
-                    marginRight: pxTransformNumber(20)
+                    marginRight: pxTransformNumber(20),
+                    color: !schemaRow['x-component-props']?.disabled ? '#000' : mergeTheme.colorGray6
                   }}
                   // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
                   name={schemaRow.name}
                   key={schemaRow.name}
                   validateFirst
-                  arrow={
-                    (schemaRow['x-component']?.includes('Select') ||
-                      schemaRow['x-component']?.includes('Picker.Area')) &&
-                    schemaRow['x-component'] !== 'Select.Star' &&
-                    !schemaRow['x-component-props']?.disabled
-                      ? 'horizontal'
-                      : ''
-                  }
+                  // arrow={
+                  //   (schemaRow['x-component']?.includes('Select') ||
+                  //     schemaRow['x-component']?.includes('Picker.Area')) &&
+                  //   schemaRow['x-component'] !== 'Select.Star' &&
+                  //   !schemaRow['x-component-props']?.disabled
+                  //     ? 'horizontal'
+                  //     : ''
+                  // }
                   rules={schemaRow['x-validator'] ?? []}
                   align='top'
                   noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
@@ -382,20 +384,23 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
 
   return (
     <View className={`${styles['component']}`}>
-      <ScrollView>
-        <Form
-          className={`${styles['component__form']}`}
-          layout='horizontal'
-          form={form}
-          onValuesChange={(changedValues, allValues) => {
-            onValuesChange?.(changedValues, allValues);
-          }}
-        >
-          {schema?.map((item) => {
-            return renderFormItem(item);
-          })}
-        </Form>
-      </ScrollView>
+      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(300)}>
+        <ScrollView>
+          <Form
+            style={{ height: '100%' }}
+            className={`${styles['component__form']}`}
+            layout='horizontal'
+            form={form}
+            onValuesChange={(changedValues, allValues) => {
+              onValuesChange?.(changedValues, allValues);
+            }}
+          >
+            {schema?.map((item) => {
+              return renderFormItem(item);
+            })}
+          </Form>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <View
         className={`${styles['component__action']} line-top`}

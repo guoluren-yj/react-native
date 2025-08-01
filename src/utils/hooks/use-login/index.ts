@@ -7,7 +7,7 @@ import { store } from '@/store';
 import { getAreaDictionary, getDictionary } from '@/store/reducer/dict';
 import { getQueryConfig, getQueryFunctionCodeList, getUserInfo as getStoreUserInfo } from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
-import { getToken, initAuth, setCid, setTenantId } from '@/utils/auth';
+import { getCid, getTenantId, getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
 import { getWSStr, openWs, stop } from '@/utils/soket';
 import { setData } from '@/utils/transform';
 
@@ -149,9 +149,12 @@ const useLogin = (props?: LoginProps) => {
         return;
       }
 
+      const newCompanyId = getCid();
+      const newTenantId = getTenantId();
+
+      // 此处用于 给 getUserAppAuth使用
       await setCid(item.companyVo.companyId);
       await setTenantId(id);
-
       Taro.showLoading({
         title: '加载中'
       });
@@ -159,14 +162,23 @@ const useLogin = (props?: LoginProps) => {
       Taro.hideLoading();
       if (res.result === 0) {
         const isHas = res.data.records.find((i: any) => i.appCode === APP_ID);
-        console.log(isHas, 'isHas');
         if (!isHas) {
           Taro.showToast({
             title: '登录失败，您暂无当前应用权限，请联系贵司管理员！',
             icon: 'none'
           });
+          if (newCompanyId && newTenantId) {
+            // 需要还原之前的
+            await setCid(newCompanyId);
+            await setTenantId(newTenantId);
+          } else {
+            // 登录过来的
+            clearLoginCache();
+          }
+
           return;
         }
+
         // 清空tabPage筛选
         setData('cleanHomeFilter', true);
         setData('cleanClueFilter', true);

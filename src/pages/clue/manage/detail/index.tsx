@@ -1,9 +1,9 @@
-import { Button, Icon, Tabs, WingBlank } from '@ant-design/react-native';
+import { Icon, WingBlank } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
@@ -18,6 +18,7 @@ import ActionBar from './components/action-bar';
 import FollowUpRecord from './components/follow-up-record';
 import Materials from './components/materials';
 import MissionLog from './components/mission-log';
+import Tabs from '@/components/tabs';
 
 import Gradual from '@/assets/images/gradual.png';
 
@@ -104,7 +105,7 @@ const Page: React.FC = () => {
       </View>
 
       {/* 客户信息卡片 */}
-      <View className={`${styles['page__info-card']}`}>
+      <View className={`${styles['page__info-card']} mb-20`}>
         <View className={`${styles['page__info-card-row']}`}>
           <Text className='text-card-title' style={cardItemStyle}>
             线索状态
@@ -162,27 +163,14 @@ const Page: React.FC = () => {
 
       {/* tab */}
       <WingBlank size='lg'>
+        {/* tab */}
         <Tabs
           tabs={tabs}
-          swipeable={false}
-          animated={false}
-          tabBarPosition='top'
-          distanceToChangeTab={0.1}
-          tabBarUnderlineStyle={{
-            backgroundColor: mergeTheme.colorBrand6,
-            height: 4,
-            borderRadius: pxTransformNumber(6)
+          selectedTab={activeIndex}
+          setSelectedTab={(index: any) => {
+            setActiveIndex(index);
           }}
-          tabBarActiveTextColor={mergeTheme.colorBrand6}
-          tabBarBackgroundColor={mergeTheme.colorGray2}
-          styles={{
-            topTabBarSplitLine: {
-              borderBottomWidth: 0
-            }
-          }}
-          onTabClick={(tabData) => {
-            setActiveIndex(tabData.index);
-          }}
+          scrollEnabled={false}
         />
       </WingBlank>
 

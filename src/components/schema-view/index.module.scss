@@ -1,9 +1,9 @@
 .component {
   background-color: $color-white;
   flex: 1;
-
+  overflow: hidden;
   &__list-item-content {
-    height: 88px;
+    min-height: 88px;
   }
 
   &__list-item {

@@ -2,6 +2,7 @@ import { Button, Icon } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -15,6 +16,7 @@ import styles from './index.module.scss';
 
 const ChangCompanyList = () => {
   const { checkOpenApp } = useLogin();
+  const insets = useSafeAreaInsets();
 
   const { userInfo: storeUserInfo } = useSelector((state: RootState) => state.user);
 
@@ -72,7 +74,7 @@ const ChangCompanyList = () => {
         }}
       >
         <Text
-          className='text-title'
+          className='text-subtitle'
           style={{
             color: selectedCompany === index ? mergeTheme.colorBrand6 : '#333333',
             marginRight: pxTransform(60)
@@ -88,12 +90,15 @@ const ChangCompanyList = () => {
   };
   return (
     !loading && (
-      <View className={`'page-container' ${styles['page']}`}>
+      <View
+        className={`'page-container' ${styles['page']}`}
+        style={{ paddingBottom: insets.bottom + pxTransform(150) }}
+      >
         <Text className={`${styles['page-top']} text-title`}>请选择公司</Text>
         <ScrollView className={styles['page-list']}>
           {!!companyList.length && companyList.map((item, index) => renderItem(item, index))}
         </ScrollView>
-        <View className={styles['page-bottom']}>
+        <View className={styles['page-bottom']} style={{ bottom: insets.bottom + pxTransform(50) }}>
           <Button
             type='primary'
             style={{

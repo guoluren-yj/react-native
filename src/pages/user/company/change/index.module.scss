@@ -1,5 +1,6 @@
 .page {
-  padding-bottom: 320px;
+  padding-bottom: 60px;
+  flex: 1;
   &-top {
     margin-left: 32px;
     margin-top: 28px;
@@ -9,6 +10,7 @@
   &-list {
     background-color: white;
     padding: 0 32px;
+    flex: 1;
   }
 
   &-item {
@@ -22,6 +24,6 @@
     position: absolute;
     left: 32px;
     right: 32px;
-    bottom: 220px;
+    // bottom: 220px;
   }
 }

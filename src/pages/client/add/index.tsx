@@ -403,6 +403,7 @@ const Page: React.FC = () => {
         leadsId: leadsId,
         isFuzzy: false
       });
+      Taro.hideLoading();
       if (res?.data?.records?.length) {
         setDuplicateVisible(res?.data?.records);
         return true;
@@ -507,6 +508,7 @@ const Page: React.FC = () => {
       };
 
       const req = leadsId != null ? convertCustomer : clientId != null ? editTenantCustomer : saveOrUpdate;
+      Taro.showLoading({ title: '保存中...', mask: true });
       const res = await req(params);
       if (res.data?.createCustomer && !res?.data?.shareLeads) {
         Taro.showToast({
@@ -541,7 +543,6 @@ const Page: React.FC = () => {
           mask: true
         });
       }
-
       setTimeout(() => {
         Taro.hideLoading();
         Taro.navigateBack({
@@ -550,7 +551,6 @@ const Page: React.FC = () => {
       }, 1500);
     } catch (error) {
       console.info(error);
-      Taro.hideLoading();
     }
   };
 

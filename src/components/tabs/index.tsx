@@ -7,14 +7,15 @@ type Props = {
   tabs: { title: string }[];
   selectedTab: any;
   setSelectedTab: (index: number) => void;
+  scrollEnabled?: boolean;
 };
 const Tabs = (props: Props) => {
-  const { tabs, selectedTab, setSelectedTab } = props;
+  const { tabs, selectedTab, setSelectedTab, scrollEnabled } = props;
 
   return (
     <View className={styles['page__top']}>
       <View className={styles['page__tab']}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} scrollEnabled={scrollEnabled}>
           {tabs.map((item: any) => (
             <View className={styles['page__tab-tab-item']} key={item.index} onClick={() => setSelectedTab(item.index)}>
               <Text

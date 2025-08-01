@@ -109,7 +109,6 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (schemaRow['x-component']?.includes('attachments') && !formComponent) {
       formComponent = <Attachments data={schemaValue[schemaRow.name]} />;
     }
-
     return (
       <View className={`${styles['component__list-item']} bg-white`} key={schemaRow.name}>
         <View
@@ -119,7 +118,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           <View
             className={`text-subtitle ml-24 ${styles['component__list-item-rigth-text']} flex flex-row justify-end items-end`}
           >
-            {formComponent ?? '-'}
+            {formComponent || formComponent === 0 ? formComponent : '-'}
           </View>
         </View>
       </View>
@@ -127,7 +126,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   };
 
   return (
-    <View className={`${styles['component']}`}>
+    <View className={`${styles['component']} rounded-12`}>
       {schema?.map((item, idx: number) => renderFormItem(item, idx === schema?.length - 1 && schema?.length != 1))}
     </View>
   );

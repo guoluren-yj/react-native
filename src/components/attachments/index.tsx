@@ -24,7 +24,7 @@ export default (props: { data: any }) => {
       {props.data?.map((item: any) => {
         return (
           <View
-            className={`${styles['component__file-item']} mb-20 flex flex-row items-center border-outline rounded`}
+            className={`${styles['component__file-item']} flex flex-row items-center border-outline rounded ${props.data?.length > 1 ? 'mt-10' : ''}`}
             style={{ borderColor: mergeTheme.colorBrand6 }}
             key={item.fileName}
             onClick={() => {

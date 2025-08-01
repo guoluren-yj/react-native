@@ -182,7 +182,7 @@ const Page: React.FC = () => {
             Taro.navigateTo({ url: '/pages/client/list-filter/index' });
           }}
         >
-          <View className='h-full flex flex-row items-center'>
+          <View className='page-header-side'>
             <Text className={`text-btn ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
             <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
           </View>

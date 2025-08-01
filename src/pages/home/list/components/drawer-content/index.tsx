@@ -10,6 +10,8 @@ import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import useLogin from '@/utils/hooks/use-login';
 
+import Alert from '@/components/alert';
+
 import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 import AccountIcon from '@/assets/images/info_account.png';
 import ChangeIcon from '@/assets/images/info_change.png';
@@ -60,6 +62,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
   const [selectedItem, setSelectedItem] = useState(itemArr[0]);
   const { loginOut } = useLogin();
   const { t } = useTranslation();
+  const [loginOunt, setLoginOut] = useState<boolean>(false);
 
   const renderItem = (item: any) => {
     return (
@@ -75,17 +78,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
             return;
           }
           if (item.id === 3) {
-            Taro.showModal({
-              title: '确定要退出登录？',
-              content: '',
-              confirmColor: mergeTheme.colorBrand6,
-              success: function (res) {
-                if (res.confirm) {
-                  loginOut();
-                } else if (res.cancel) {
-                }
-              }
-            });
+            setLoginOut(true);
             return;
           }
         }}
@@ -118,18 +111,29 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
       </View>
     );
   };
-
   return (
-    <Modal transparent visible={visible}>
-      <View className={styles['modal__content']} onClick={onClose}>
-        <View className={styles['modal__content-left-box']} onClick={onClose}>
-          <ScrollView>
-            {renderTopView()}
-            {itemArr.map((item, index) => renderItem(item))}
-          </ScrollView>
+    <>
+      <Modal transparent visible={visible}>
+        <View className={styles['modal__content']} onClick={onClose}>
+          <View className={styles['modal__content-left-box']} onClick={onClose}>
+            <ScrollView>
+              {renderTopView()}
+              {itemArr.map((item, index) => renderItem(item))}
+            </ScrollView>
+          </View>
         </View>
-      </View>
-    </Modal>
+      </Modal>
+      {loginOunt && (
+        <Alert
+          content='确定要退出登录？'
+          onCancel={() => setLoginOut(false)}
+          onConfirm={() => {
+            setLoginOut(false);
+            loginOut();
+          }}
+        />
+      )}
+    </>
   );
 };
 

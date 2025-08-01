@@ -106,14 +106,19 @@ const Component: React.FC<Props> = (props) => {
       const res = await queryTenantCustomerInfoDetail({ id: detail?.id });
       const result: any = res?.data ?? {};
       const formatBaseInfo: any = {};
+      const obj: any = {};
+      // 基础信息
       Object.keys(result.baseInfo).forEach((key) => {
         formatBaseInfo[camelToSnake(key)] = result.baseInfo[key];
       });
+      JSON.parse(result?.baseInfo?.extJson)?.forEach((item: any) => {
+        obj[item.fieldCode] = item.fieldValue;
+      });
+      // 附加信息
       Object.keys(result.addInfo).forEach((key) => {
         formatBaseInfo[camelToSnake(key)] = result.addInfo[key];
       });
-      const obj: any = {};
-      JSON.parse(formatBaseInfo?.ext_json)?.forEach((item: any) => {
+      JSON.parse(result?.addInfo?.extJson)?.forEach((item: any) => {
         obj[item.fieldCode] = item.fieldValue;
       });
       const values = { ...formatBaseInfo, ...obj };
