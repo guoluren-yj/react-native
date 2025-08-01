@@ -66,7 +66,7 @@ export default (props: { search?: Boolean; row?: any }) => {
             </View>
             <View className='flex flex-row justify-between mb-10'>
               <Text>归属：</Text>
-              <Text>{row?.principalIdValue}</Text>
+              <Text>{row?.principalIdValue || '-'}</Text>
             </View>
           </View>
 

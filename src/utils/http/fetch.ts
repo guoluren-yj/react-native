@@ -107,7 +107,8 @@ export const fetchApi = <T = any>(
                 setTimeout(() => {
                   Taro.showToast({
                     icon: 'none',
-                    title
+                    title,
+                    mask: true
                   });
                 }, 500);
               }
