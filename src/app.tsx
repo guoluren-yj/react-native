@@ -41,27 +41,18 @@ const App: React.FC<AppProps> = (props) => {
   /** 应用启动 */
   useLaunch(async () => {
     console.info('<==== app launched start ====>');
-    StatusBar.setBarStyle('dark-content');
-    StatusBar.setBackgroundColor('#fff');
-
     initAppConfig();
+    initUpdateProgram();
     await initUserAuth();
-    await initUpdateProgram();
-    loadAppData();
-  });
-
-  const loadAppData = () => {
-    setIsInitAuth(true);
-    initUserInfo();
-    initDictionary();
-    initSoket();
-    initUserAppConfig();
+    await initUserInfo();
+    initAppData();
     console.info('<==== app launched end ====>');
-  };
+  });
 
   /** 初始化App配置 */
   const initAppConfig = () => {
-    // todo
+    StatusBar.setBarStyle(mergeTheme.rnStatusBarBarStyle);
+    StatusBar.setBackgroundColor(mergeTheme.rnStatusBarBackgroundColor);
   };
 
   /** 初始化更新程序 */
@@ -83,20 +74,30 @@ const App: React.FC<AppProps> = (props) => {
     });
   };
 
+  /** 初始化用户数据 */
+  const initAppData = () => {
+    setIsInitAuth(true);
+    initDictionary();
+    initSoket();
+    initUserAppConfig();
+  };
+
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
-      <AntdProvider locale={lang} theme={mergeTheme}>
-        {isInitAuth ? children : null}
-        <UpdateApp
-          visible={app.appVisible}
-          versionInfo={app.versionInfo}
-          onCancel={() => {
-            setApp({ appVisible: false, versionInfo: {} });
-            loadAppData();
-          }}
-        />
-      </AntdProvider>
+      {isInitAuth && (
+        <AntdProvider locale={lang} theme={mergeTheme}>
+          {children}
+          <UpdateApp
+            visible={app.appVisible}
+            versionInfo={app.versionInfo}
+            onCancel={() => {
+              setApp({ appVisible: false, versionInfo: {} });
+              initAppData();
+            }}
+          />
+        </AntdProvider>
+      )}
     </Provider>
   );
 };

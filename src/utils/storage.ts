@@ -39,8 +39,11 @@ export const setStorage = <T = any>(
 };
 
 /** 获取全局本地长缓存 */
-export const getStorage = (key: ToUnion<typeof StorageKeys>, callback?: (value: any) => void) => {
-  return new Promise<any>((resolve) => {
+export const getStorage = <T = any>(
+  key: ToUnion<typeof StorageKeys>,
+  callback?: (value: any) => void
+): Promise<T | null> => {
+  return new Promise((resolve) => {
     Taro.getStorage({
       key: `${EVN_PREFIX}-${key}`,
       success: (res) => {

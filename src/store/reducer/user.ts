@@ -1,5 +1,7 @@
 import { PayloadAction, createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
+import { mergeTheme, setMergeTheme } from '@/theme';
+
 import { getClientUserInfo, getUserFunctionList, queryConfig } from '@/services/user';
 
 type UserState = {
@@ -78,7 +80,11 @@ export const userSlice = createSlice({
 /** 获取用户信息 */
 export const getUserInfo = createAsyncThunk<UserState['userInfo']>('user/getUserInfo', async () => {
   const res = await getClientUserInfo();
-  return res?.data ?? {};
+  const result = res?.data ?? {};
+  setMergeTheme({
+    brand_primary: result.themeColor ?? mergeTheme.colorBrand6
+  });
+  return result;
 });
 
 /** 获取用户业务配置 */

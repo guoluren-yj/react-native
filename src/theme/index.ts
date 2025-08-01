@@ -3,8 +3,16 @@ import { antdDefaultTheme } from './antd';
 import { taroAppTheme } from './taro';
 
 /** 合并主题 */
-export const mergeTheme = {
+const mergeTheme: any = {
   ...antdDefaultTheme,
   ...taroAppTheme,
   ...colorVariable
 };
+
+export const setMergeTheme = (theme: any) => {
+  Object.keys(theme).forEach((item) => {
+    mergeTheme[item] = theme[item];
+  });
+};
+
+export { mergeTheme };

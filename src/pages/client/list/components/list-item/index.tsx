@@ -45,7 +45,9 @@ export default (props: { search?: Boolean; row?: any }) => {
           }}
         >
           <View className='flex flex-row justify-between mb-10'>
-            <View className='text-title'>{getSplitStr(row?.companyName, 15)}</View>
+            <View className='text-title' style={{ fontWeight: 500 }}>
+              {getSplitStr(row?.companyName, 15)}
+            </View>
             {!props.search && (
               <View className='text-content'>
                 {getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}

@@ -108,16 +108,16 @@ const EditPhone = () => {
             name='password'
             rules={[{ required: true, message: '登录密码不能为空' }]}
             extra={
-              <Button style={{ marginTop: -Number(pxTransform(20)) }}>
-                <Text
+              <Form.Item>
+                <View
                   className={`${styles['page-eye-box']}`}
                   onClick={() => {
                     setIsShow(!isShow);
                   }}
                 >
                   <Image src={isShow ? EyeYesIcon : EyeNoIcon} className={`${styles['page-eye-box-bt']}`} />
-                </Text>
-              </Button>
+                </View>
+              </Form.Item>
             }
           >
             <Input type={isShow ? 'text' : 'password'} placeholder='请输入登录密码' />
@@ -129,17 +129,20 @@ const EditPhone = () => {
             name='verifCode'
             rules={[{ required: true, message: '短信验证码不能为空' }]}
             extra={
-              <Button
-                onPress={senValidMessage}
-                disabled={!!countdown}
-                styles={{
-                  ghostRawText: {
-                    color: 'red'
-                  }
-                }}
-              >
-                {!countdown ? '获取验证码' : `${countdown}秒后重试`}
-              </Button>
+              <Form.Item>
+                <Button
+                  onPress={senValidMessage}
+                  disabled={!!countdown}
+                  type='ghost'
+                  styles={{ rawText: { color: mergeTheme.colorBrand6 } }}
+                  style={{
+                    borderWidth: 0,
+                    marginRight: -Number(pxTransform(20))
+                  }}
+                >
+                  {!countdown ? '获取验证码' : `${countdown}秒后重试`}
+                </Button>
+              </Form.Item>
             }
           >
             <Input type='number' placeholder='请输入短信验证码' />

@@ -1,4 +1,4 @@
-import { ActionSheet, List, ListView, SwipeAction } from '@ant-design/react-native';
+import { ActionSheet, Icon, List, ListView, SwipeAction } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
@@ -108,13 +108,20 @@ const Information = () => {
 
   const getRightActions = (item: any) => [
     {
-      text: '删除',
+      text: (
+        <View className='flex flex-col items-center' style={{ width: pxTransform(144) }}>
+          <Icon name='delete' color='#fff' />
+          <Text className='fs-28 text-white '>删除</Text>
+        </View>
+      ),
       onPress: () => {
         currentItem.current = item;
         setDeleteAlertVisible(true);
       },
-      backgroundColor: 'red',
-      color: 'white'
+      backgroundColor: '#F33F3F',
+      style: {
+        width: pxTransform(144)
+      }
     }
   ];
 

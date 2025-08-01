@@ -1,5 +1,5 @@
 declare namespace API {
   namespace User {
-    type UserInfo = {};
+    type UserInfo = any;
   }
 }

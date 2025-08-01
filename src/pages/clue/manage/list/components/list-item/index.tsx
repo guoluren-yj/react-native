@@ -40,7 +40,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View className={`${styles['component']} line-bottom`}>
         <View className='mb-10'>
           <View className='flex flex-row justify-between mb-10'>
-            <Text className='text-title' style={{ maxWidth: '70%' }} numberOfLines={1}>
+            <Text className='text-title' style={{ maxWidth: '70%', fontWeight: 500 }} numberOfLines={1}>
               {row.companyName ?? '-'}
             </Text>
             <View className='text-content'>
