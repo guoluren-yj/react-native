@@ -18,7 +18,7 @@
   &-title {
     flex: 1;
     text-align: center;
-    font-weight: 700;
+    font-weight: $font-bold;
     font-size: 34px;
     line-height: 40px;
     color: $color-black;
@@ -323,8 +323,9 @@
 }
 
 .text-title {
+  font-family: 'SourceHanSansSC-VF';
   font-size: $text-32;
-  font-weight: $font-bold;
+  font-weight: $font-medium;
   color: $color-gray-12;
 }
 
@@ -410,7 +411,8 @@
 }
 
 .font-bold {
-  font-weight: $font-bold;
+  font-family: 'SourceHanSansSC-VF';
+  font-weight: $font-medium;
 }
 
 // ================================= Text Color =========================================
