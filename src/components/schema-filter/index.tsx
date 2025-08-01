@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getDateTiem } from '@/utils/date-util';
-import usePropsValue from '@/utils/hooks/use-props-value';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
@@ -24,8 +24,9 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const { safeBottom } = useWindowInfo();
+
   const { defaultValue, schema, onChange, getRef, onFieldsChange } = props;
-  const insets = useSafeAreaInsets();
 
   const [form] = Form.useForm();
 
@@ -228,7 +229,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View
         className={`${styles['component__action']} line-top`}
         style={{
-          paddingBottom: insets.bottom
+          paddingBottom: safeBottom
         }}
       >
         <Button

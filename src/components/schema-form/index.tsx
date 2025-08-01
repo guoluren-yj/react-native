@@ -4,17 +4,10 @@ import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 import { KeyboardAvoidingView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { mergeTheme } from '@/theme';
-import {
-  DATE_FORMAT,
-  DATE_TIME_FORMAT,
-  DATE_TIME_MINUTE_FORMAT,
-  formatToDateTime,
-  getDateTiem
-} from '@/utils/date-util';
-import usePropsValue from '@/utils/hooks/use-props-value';
+import { DATE_FORMAT, DATE_TIME_FORMAT, DATE_TIME_MINUTE_FORMAT, getDateTiem } from '@/utils/date-util';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
@@ -36,7 +29,7 @@ type ComponentProps = {
 };
 
 const Component = forwardRef((props: ComponentProps, refs: any) => {
-  const insets = useSafeAreaInsets();
+  const { safeBottom } = useWindowInfo();
 
   const { defaultValue, hideBlock = false, schema, onChange, onValuesChange } = props;
 
@@ -348,9 +341,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   label={schemaRow.title}
                   labelStyle={{
                     marginRight: pxTransformNumber(20),
-                    color: !schemaRow['x-component-props']?.disabled ? '#000' : mergeTheme.colorGray6
+                    color: schemaRow['x-component-props']?.disabled ? mergeTheme.colorGray6 : mergeTheme.colorGray10
                   }}
-                  // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
                   name={schemaRow.name}
                   key={schemaRow.name}
                   validateFirst
@@ -374,7 +366,9 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
               )}
             </Form.Item>
             {!!schemaRow?.['x-decorator-props']?.help && !middlewareReactionsVisible(schemaRow) && (
-              <View className='text-hint pl-32 mb-20'>{schemaRow['x-decorator-props'].help}</View>
+              <View className='text-hint mb-20' style={{ paddingLeft: pxTransformNumber(64) }}>
+                {schemaRow['x-decorator-props'].help}
+              </View>
             )}
           </View>
         )}
@@ -405,7 +399,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
       <View
         className={`${styles['component__action']} line-top`}
         style={{
-          paddingBottom: insets.bottom
+          paddingBottom: safeBottom
         }}
       >
         <Button
@@ -415,6 +409,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             Taro.showModal({
               title: '退出确认',
               content: '资料尚未保存，是否取消编辑?',
+              confirmColor: mergeTheme.brand_primary,
               success: async (res) => {
                 if (res.confirm) {
                   Taro.navigateBack();

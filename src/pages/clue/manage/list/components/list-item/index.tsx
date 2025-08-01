@@ -40,10 +40,14 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View className={`${styles['component']} line-bottom`}>
         <View className='mb-10'>
           <View className='flex flex-row justify-between mb-10'>
-            <Text className='text-title' style={{ maxWidth: '70%', fontWeight: 500 }} numberOfLines={1}>
+            <Text
+              className='text-title'
+              style={{ maxWidth: '70%', fontWeight: 500, opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+              numberOfLines={1}
+            >
               {row.companyName ?? '-'}
             </Text>
-            <View className='text-content'>
+            <View className='text-content' style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}>
               {row.status ? getTextByDict(fullDict['crm.leads.status'], `${row.status}`) : '-'}
             </View>
           </View>
@@ -53,9 +57,17 @@ const Component: React.FC<ComponentProps> = (props) => {
             </View>
           )}
           {hasBtn && (
-            <View className='flex flex-row items-center text-content mb-10'>联系人姓名：{row.name ?? '-'}</View>
+            <View
+              className='flex flex-row items-center text-content mb-10'
+              style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+            >
+              联系人姓名：{row.name ?? '-'}
+            </View>
           )}
-          <View className='flex flex-row justify-between mb-10'>
+          <View
+            className='flex flex-row justify-between mb-10'
+            style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
+          >
             {hasBtn && <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>}
             <View className='flex flex-row items-center text-content'>归属：{row.followUpName ?? '-'}</View>
           </View>
