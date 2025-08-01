@@ -297,7 +297,11 @@ const Page: React.FC = () => {
                   <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
                   <View className='flex flex-row justify-between items-center mb-10'>
                     <Text className='text-btn'>{item.companyName || ''}</Text>
-                    <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
+                    <Text className='text-hint'>
+                      {item?.type == '1'
+                        ? getTextByDict(fullDict['crm.leads.status'], `${item.status}`) || '-'
+                        : getTextByDict(fullDict['crm.customer.stage'], `${item.stage}`) || '-'}
+                    </Text>
                   </View>
                   <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
                     <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>

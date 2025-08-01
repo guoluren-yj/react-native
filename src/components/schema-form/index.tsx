@@ -366,7 +366,17 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
               )}
             </Form.Item>
             {!!schemaRow?.['x-decorator-props']?.help && !middlewareReactionsVisible(schemaRow) && (
-              <View className='text-hint mb-20' style={{ paddingLeft: pxTransformNumber(64) }}>
+              <View
+                className='text-hint mb-20 line-bottom'
+                style={{
+                  marginLeft: pxTransformNumber(30),
+                  marginRight: pxTransformNumber(30),
+                  paddingRight: pxTransformNumber(34),
+                  paddingLeft: pxTransformNumber(34),
+                  paddingBottom: pxTransformNumber(20),
+                  textAlign: schemaRow?.['x-decorator-props']?.helpAlign === 'right' ? 'right' : 'left'
+                }}
+              >
                 {schemaRow['x-decorator-props'].help}
               </View>
             )}
