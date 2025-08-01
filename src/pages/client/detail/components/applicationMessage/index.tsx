@@ -1,10 +1,8 @@
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
+import { View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 
-import { blockToSchema } from '@/utils/schema';
-import { camelToSnake, pxTransformNumber } from '@/utils/tools';
+import { pxTransformNumber } from '@/utils/tools';
 
 import { queryCustomerAppInfo } from '@/services/client';
 

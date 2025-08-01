@@ -152,6 +152,7 @@ export default (props: Props) => {
                     contactsName: item.contactsName,
                     follow_type: item.followType,
                     recordUrl: item?.recordUrl,
+                    attachments: item?.attachments,
                     duration: item?.duration
                   }}
                 />
@@ -174,7 +175,12 @@ export default (props: Props) => {
                           minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
                         }}
                       >
-                        <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={values} noBorder />
+                        <SchemaView
+                          schema={[...(schemaItem?.properties || [])]}
+                          schemaValue={values}
+                          noBorder
+                          noShadow
+                        />
                       </View>
                     );
                   })}

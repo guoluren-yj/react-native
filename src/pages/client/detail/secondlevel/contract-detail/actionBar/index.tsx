@@ -122,10 +122,10 @@ export default (props: Props) => {
             }
             setVisible(true);
           }}
+          styles={{ opacity: isNoContact ? 1 : 0.5 }}
         >
           <View
             className={`flex flex-col items-center ${detail['1207000,contract_status'] == 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
-            style={{ opacity: isNoContact ? 1 : 0.5 }}
           >
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />

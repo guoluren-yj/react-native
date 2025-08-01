@@ -34,8 +34,6 @@ LocaleConfig.defaultLocale = 'zh';
 
 const INITIAL_DATE = dayjs(new Date()).format('YYYY-MM-DD');
 
-const ThemeColor = mergeTheme.brand_primary;
-
 /**
  * 获取当前周的7天日期（必须全部属于当前月）
  * @returns {Array|null} 返回包含7天日期的数组（格式：YYYY-MM-DD），如果跨月则返回null
@@ -66,6 +64,7 @@ type TProps = {
 };
 
 const Calender = forwardRef((props: TProps, ref: any) => {
+  const ThemeColor = mergeTheme.brand_primary;
   const homeFilter = useSelector((state: RootState) => state.home.homeFilter);
   const { currentSelectAction, isFilter } = props;
   const [isWeek, setIsWeek] = useState<boolean>(true);
@@ -108,7 +107,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
         selectedColor: ThemeColor // 选择颜色
       }
     };
-  }, [selected]);
+  }, [selected, ThemeColor]);
 
   const renderTimeView = (data: any[], isDate: boolean = false) => {
     return (

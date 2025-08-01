@@ -429,7 +429,7 @@ const getSchemaValueByApiValue = (
     }
   }
 
-  return newFieldValue;
+  return typeof newFieldValue === 'number' ? `${newFieldValue}` : newFieldValue;
 };
 
 /** 格式化接口值为Schema格式化值 */

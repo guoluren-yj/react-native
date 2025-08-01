@@ -1,17 +1,17 @@
-import { Button, Icon, Steps, Tabs, WingBlank } from '@ant-design/react-native';
-import { Image, Picker, Text, View } from '@tarojs/components';
-import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
-import { Audio } from 'expo-av';
-import { useEffect, useState } from 'react';
+import { Icon } from '@ant-design/react-native';
+import { Text, View } from '@tarojs/components';
+import Taro, { useDidShow, useRouter } from '@tarojs/taro';
+import { useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import LinearGradientStyle from 'react-native-linear-gradient';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
-import { iconSize } from '@/utils/const';
+import { iconSize, linearGradientProps } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { blockToSchema, extJsonToObject, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
+import { blockToSchema, extJsonToObject, formatValueToSchema, mergeSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryCustomerContactDetail } from '@/services/client';
@@ -120,69 +120,70 @@ const Page: React.FC<PageProps> = () => {
     >
       {/* 顶部信号区颜色 */}
       <StatusBar
-        backgroundColor={mergeTheme.colorBrand6} // 背景色
+        backgroundColor={mergeTheme.brand_primary} // 背景色
       />
       <View>
-        <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} />
-        <View className={styles['page__header']}>
-          <View
-            onClick={() => {
-              Taro.navigateBack({
-                delta: 1
-              });
-            }}
-          >
-            <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
+        <LinearGradientStyle {...linearGradientProps}>
+          <View className={styles['page__header']}>
+            <View
+              onClick={() => {
+                Taro.navigateBack({
+                  delta: 1
+                });
+              }}
+            >
+              <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
+            </View>
+            <View className={`${styles['page__header-title']}`}>{detail?.name}</View>
+            <View className='flex flex-row'></View>
           </View>
-          <View className={`${styles['page__header-title']}`}>{detail?.name}</View>
-          <View className='flex flex-row'></View>
-        </View>
 
-        {/* 信息卡片 */}
-        <View className={`${styles['page__info-card']}`}>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              角色
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`) || '-'}
-            </Text>
+          {/* 信息卡片 */}
+          <View className={`${styles['page__info-card']}`}>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                角色
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                {getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`) || '-'}
+              </Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                手机号码
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.phone}</Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                邮箱
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.email || '-'}</Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                创建时间
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                {formatToMinute(detail?.createTime)}
+              </Text>
+            </View>
+            {schema[0]?.properties?.map((item: any) => {
+              return (
+                <View key={item.name} className={`${styles['page__info-card-row']} flex flex-row`}>
+                  <Text className='text-card-title' style={cardItemStyle}>
+                    {item.title}
+                  </Text>
+                  <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                    {Array.isArray(detail?.[item.name])
+                      ? detail?.[item.name]?.map((val: any) => val?.dataValue)?.join(',')
+                      : detail?.[item.name]}
+                  </Text>
+                </View>
+              );
+            })}
           </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              手机号码
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.phone}</Text>
-          </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              邮箱
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.email || '-'}</Text>
-          </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              创建时间
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {formatToMinute(detail?.createTime)}
-            </Text>
-          </View>
-          {schema[0]?.properties?.map((item: any) => {
-            return (
-              <View key={item.name} className={`${styles['page__info-card-row']} flex flex-row`}>
-                <Text className='text-card-title' style={cardItemStyle}>
-                  {item.title}
-                </Text>
-                <Text className={`${styles['page__info-card-content']} text-card-content`}>
-                  {Array.isArray(detail?.[item.name])
-                    ? detail?.[item.name]?.map((val: any) => val?.dataValue)?.join(',')
-                    : detail?.[item.name]}
-                </Text>
-              </View>
-            );
-          })}
-        </View>
+        </LinearGradientStyle>
       </View>
 
       {/* tab内容区 */}

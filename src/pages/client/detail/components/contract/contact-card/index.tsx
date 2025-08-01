@@ -1,21 +1,19 @@
-import { Button, Icon } from '@ant-design/react-native';
+import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
-import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React from 'react';
+import LinearGradientStyle from 'react-native-linear-gradient';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
-import { iconSize } from '@/utils/const';
+import { iconSize, linearGradientShadowProps } from '@/utils/const';
 import { formatToDate } from '@/utils/date-util';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
-
-import SchemaView from '@/components/schema-view';
+import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
 export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
-  const { fillFeild, schemaValue } = props;
+  const { schemaValue } = props;
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const mapColor: any = {
@@ -24,45 +22,51 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
     2: 'text-red'
   };
   return (
-    <View className={`${styles['page__list-item']} rounded-12`}>
-      <View className='flex flex-row justify-between mt-20 mb-28'>
-        <View className='flex flex-row items-center'>
-          <Text className='font-bold fs-32 text-title'>
-            <Text className='text-content'>客户名称：</Text>
-            <Text className='text-content'>{schemaValue['company_name'] || '-'}</Text>
-          </Text>
+    <LinearGradientStyle
+      {...linearGradientShadowProps}
+      style={{ padding: pxTransformNumber(linearGradientShadowProps.padding) }}
+      className='rounded-12'
+    >
+      <View className={`${styles['page__list-item']} rounded-12`}>
+        <View className='flex flex-row justify-between mt-20 mb-28'>
+          <View className='flex flex-row items-center'>
+            <Text className='font-bold fs-32 text-title'>
+              <Text className='text-content'>签约主体：</Text>
+              <Text className='text-content'>{getSplitStr(schemaValue['contracting_party_id_value'], 12) || '-'}</Text>
+            </Text>
+          </View>
+          <View className='flex flex-row items-center'>
+            <Text className={`${mapColor[schemaValue['contract_status']]}`}>
+              {getTextByDict(fullDict['crm.contract.status'], `${schemaValue['contract_status']}`) || '-'}
+            </Text>
+          </View>
         </View>
-        <View className='flex flex-row items-center'>
-          <Text className={`${mapColor[schemaValue['contract_status']]}`}>
-            {getTextByDict(fullDict['crm.contract.status'], `${schemaValue['contract_status']}`) || '-'}
-          </Text>
+        {/* <View className='flex flex-row justify-between mb-28'>
+          <View className='flex flex-row items-center'>
+            <Text className='font-bold fs-32 text-title'>
+              <Text className='text-content'>签约主体：</Text>
+              <Text className='text-content'>{schemaValue['contracting_party_id_value'] || '-'}</Text>
+            </Text>
+          </View>
+        </View> */}
+        <View className='flex flex-row justify-between mb-28'>
+          <View className='flex flex-row items-center'>
+            <Text className='font-bold fs-32 text-title'>
+              <Text className='text-content'>签约日期：</Text>
+              <Text className='text-content'>{formatToDate(schemaValue['sign_date']) || '-'}</Text>
+            </Text>
+          </View>
+        </View>
+        <View className='flex flex-row justify-between mb-10 align-center'>
+          <View className='flex flex-row items-center'>
+            <Text className='text-content'>合同日期：</Text>
+            <Text className='text-content'>
+              {formatToDate(schemaValue['start_date']) || '-'} - {formatToDate(schemaValue['end_date']) || '-'}
+            </Text>
+          </View>
+          <Icon name='right' color={mergeTheme.colorGray10} size={iconSize} style={{ opacity: 0.5 }} />
         </View>
       </View>
-      <View className='flex flex-row justify-between mb-28'>
-        <View className='flex flex-row items-center'>
-          <Text className='font-bold fs-32 text-title'>
-            <Text className='text-content'>签约主体：</Text>
-            <Text className='text-content'>{schemaValue['contracting_party_id_value'] || '-'}</Text>
-          </Text>
-        </View>
-      </View>
-      <View className='flex flex-row justify-between mb-28'>
-        <View className='flex flex-row items-center'>
-          <Text className='font-bold fs-32 text-title'>
-            <Text className='text-content'>签约日期：</Text>
-            <Text className='text-content'>{formatToDate(schemaValue['sign_date']) || '-'}</Text>
-          </Text>
-        </View>
-      </View>
-      <View className='flex flex-row justify-between mb-10 align-center'>
-        <View className='flex flex-row items-center'>
-          <Text className='text-content'>合同日期：</Text>
-          <Text className='text-content'>
-            {formatToDate(schemaValue['start_date']) || '-'} - {formatToDate(schemaValue['end_date']) || '-'}
-          </Text>
-        </View>
-        <Icon name='right' color={mergeTheme.colorGray10} size={iconSize} style={{ opacity: 0.5 }} />
-      </View>
-    </View>
+    </LinearGradientStyle>
   );
 };

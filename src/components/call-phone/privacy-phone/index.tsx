@@ -24,7 +24,7 @@ type Tprops = {
 };
 export default (props: Tprops) => {
   const { baseInfo, onCancel, calllAction } = props;
-  const ThemeColor = mergeTheme.colorBrand6;
+  const ThemeColor = mergeTheme.brand_primary;
   const { companyInfo, userInfo } = useSelector((state: RootState) => state.user);
   const [inputPhone, setInputPhone] = useState('');
   /** 是否已虚拟 */
@@ -326,14 +326,14 @@ export default (props: Tprops) => {
               <Text className={`${styles['component__phone-box-left-box-text']}`}>虚拟号</Text>
             </View>
             <Text className={`${styles['component__phone-box-phone-text']}`}>{virtualPhone}</Text>
-            <View className={`${styles['component__phone-box-right-box']}`}>
+            <View className={`${styles['component__phone-box-right-box']}`} style={{ backgroundColor: ThemeColor }}>
               <Text className={`${styles['component__phone-box-right-box-title']}`}>{bindedRevertCity}</Text>
             </View>
           </View>
         </View>
         <Button
           type='primary'
-          style={{ borderRadius: 36, width: '100%' }}
+          style={{ borderRadius: 36, width: '100%', backgroundColor: ThemeColor, borderWidth: 0 }}
           onPress={() => {
             calllAction(virtualPhone);
           }}
@@ -355,7 +355,8 @@ export default (props: Tprops) => {
           <Input
             style={{ width: '100%', height: '100%' }}
             styles={{
-              prefix: { color: '#000' }
+              prefix: { color: '#000' },
+              input: { fontSize: Number(pxTransform(48)), fontWeight: 'bold' }
             }}
             placeholder='请输入号码'
             textAlign='center'
@@ -368,7 +369,7 @@ export default (props: Tprops) => {
         <Button
           type='primary'
           disabled={inputPhone.length !== 11 && !isPhone}
-          style={{ borderRadius: 36, width: '100%' }}
+          style={{ borderRadius: 36, width: '100%', backgroundColor: ThemeColor, borderWidth: 0 }}
           onPress={checkEncryptPhoneAmount}
         >
           生成虚拟号码
@@ -388,6 +389,7 @@ export default (props: Tprops) => {
     },
     {
       text: '再想想',
+      style: { color: ThemeColor },
       onPress: () => {
         setEncryptedPhoneAmount({
           showEncryptedPhoneAmountModal: false,
@@ -400,7 +402,7 @@ export default (props: Tprops) => {
   const onChange = () => {
     setEncryptedPhoneAmount({
       ...encryptedPhoneAmount,
-      rememberChoice: true
+      rememberChoice: !encryptedPhoneAmount.rememberChoice
     });
   };
 
@@ -410,8 +412,10 @@ export default (props: Tprops) => {
         <View className='flex flex-col items-center'>
           <Text className=' text-title'>将消耗一次虚拟号权益，确定吗？</Text>
           <Text className=' text-tip mt-16 mb-32'>虚拟号权益1小时恢复默认</Text>
-          <View className=' flex flex-row items-center'>
-            <Checkbox onChange={onChange}></Checkbox>
+          <View className=' flex flex-row items-center' onClick={onChange}>
+            <View className={styles['component__checkbox']}>
+              <Checkbox checked={encryptedPhoneAmount.rememberChoice} onChange={onChange} />
+            </View>
             <Text className=' text-content'>30天内不再提示</Text>
           </View>
         </View>
@@ -470,13 +474,13 @@ export default (props: Tprops) => {
                 }}
               />
             </View>
-            <FooterBtn
-              onCancel={() => {
-                setShowEncryptPool({ ...showEncryptPool, showEncryptPoolModal: false });
-              }}
-              onConfirm={confirmCostPrivacyNumber}
-            />
           </View>
+          <FooterBtn
+            onCancel={() => {
+              setShowEncryptPool({ ...showEncryptPool, showEncryptPoolModal: false });
+            }}
+            onConfirm={confirmCostPrivacyNumber}
+          />
         </View>
       </Modal>
     );

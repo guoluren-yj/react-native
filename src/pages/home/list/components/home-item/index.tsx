@@ -33,7 +33,10 @@ const Component: React.FC<ComponentProps> = (props) => {
       }}
     >
       <View className={styles['home-item__top']}>
-        <Text className='text-btn '>{formatToDateTime(row?.followTime, DATE_TIME_MINUTE_FORMAT)}</Text>
+        {/* <Text className='text-btn '>{formatToDateTime(row?.followTime, DATE_TIME_MINUTE_FORMAT)}</Text> */}
+        <Text className='text-content ' style={{ width: '74%' }} numberOfLines={1}>
+          {row?.companyName || '-'}
+        </Text>
         <View className={styles['home-item__top-right']}>
           <View
             className={`${styles['home-item__top-right-doc']}`}
@@ -51,8 +54,8 @@ const Component: React.FC<ComponentProps> = (props) => {
         </View>
       </View>
       <View className='flex flex-row items-center  justify-between ps-8'>
-        <Text className='text-content ' style={{ width: '74%' }} numberOfLines={1}>
-          {row?.companyName || '-'}
+        <Text className='text-subtitle' numberOfLines={1}>
+          {row?.taskContent || '-'}
         </Text>
         <Text
           className='text-content '
@@ -65,9 +68,6 @@ const Component: React.FC<ComponentProps> = (props) => {
           {row?.followUpName || '-'}
         </Text>
       </View>
-      <Text className='text-subtitle' numberOfLines={1}>
-        {row?.taskContent || '-'}
-      </Text>
     </View>
   );
 };

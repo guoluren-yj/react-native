@@ -1,11 +1,14 @@
 .component {
   &-right {
+    margin-top: -20px;
     padding: 10px;
+    margin-right: -20px;
   }
 
   &-icon {
     width: 192px;
     height: 192px;
+    margin-top: -20px;
   }
 
   &-input-box {
@@ -18,7 +21,7 @@
   }
 
   &__phone-box {
-    height: 100px;
+    height: 110px;
     width: 100%;
     position: relative;
 
@@ -27,8 +30,11 @@
       height: 100px;
       background: #e8e8e8;
       border-radius: 12px 0px 0px 12px;
+      align-items: center;
+      justify-content: center;
 
       &-text {
+        width: 48px;
         font-size: 24px;
         color: #333333;
         text-align: center;
@@ -53,11 +59,19 @@
       border-radius: 0px 12px 0px 8px;
       padding: 0 12px;
 
+      align-items: center;
+      justify-content: center;
+
       &-title {
         font-size: 24px;
         color: #ffffff;
       }
     }
+  }
+
+  &__checkbox {
+    // padding: 10px;
+    margin-right: -20px;
   }
 }
 
@@ -86,6 +100,7 @@
     &-title {
       font-size: 28px;
       color: #666666;
+      line-height: 40px;
     }
   }
 }

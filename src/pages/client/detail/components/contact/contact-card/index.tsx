@@ -2,12 +2,13 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
+import LinearGradientStyle from 'react-native-linear-gradient';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
-import { iconSize } from '@/utils/const';
+import { iconSize, linearGradientShadowProps } from '@/utils/const';
 import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
@@ -31,57 +32,63 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
         });
       }}
     >
-      <View className={`${styles['page__list-item']} rounded-12`}>
-        <View className='flex flex-row justify-between mb-20'>
-          <View className='flex flex-row items-center'>
-            <Text className='font-bold fs-32 text-title'>{schemaValue?.name}</Text>
-            {schemaValue.is_primary == 1 && (
-              <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
-            )}
-          </View>
-
-          <TouchableOpacityIcon
-            onPress={() => {
-              if (!isCallPhone) {
-                return;
-              }
-              setCallPhoneVisible(true);
-            }}
-          >
-            <View className='flex flex-row items-center' style={{ opacity: isCallPhone ? 1 : 0.5 }}>
-              <View className='flex flex-row items-center'>
-                <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
-                <View className='ml-10'></View>
-              </View>
+      <LinearGradientStyle
+        {...linearGradientShadowProps}
+        style={{ padding: pxTransformNumber(linearGradientShadowProps.padding) }}
+        className='rounded-12'
+      >
+        <View className={`${styles['page__list-item']} rounded-12`}>
+          <View className='flex flex-row justify-between mb-20'>
+            <View className='flex flex-row items-center'>
+              <Text className='font-bold fs-32 text-title'>{schemaValue?.name}</Text>
+              {schemaValue.is_primary == 1 && (
+                <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
+              )}
             </View>
-          </TouchableOpacityIcon>
-        </View>
-        <View className='flex flex-row justify-between'>
-          <View className='flex flex-row justify-between mb-10'>
-            <Text className='text-tip'>手机号码：</Text>
-            <Text className='text-tip'>{schemaValue?.phone}</Text>
-          </View>
-          <View className='flex flex-row justify-between mb-10 items-center'>
-            <Text className='text-tip'>角色：</Text>
-            <Text className='text-tip'>
-              {(!fillFeild?.includes('role_type') &&
-                getTextByDict(fullDict['crm.roleType'], `${schemaValue['role_type']}`)) ||
-                '-'}
-            </Text>
-            <Icon name='right' color={mergeTheme.colorGray8} size={iconSize} style={{ opacity: 0.5 }} />
-          </View>
-        </View>
 
-        <CallPhone
-          visible={callPhoneVisible}
-          baseInfo={{
-            phone: schemaValue.phone,
-            id: detail.id,
-            bizType: '2'
-          }}
-          onCancel={() => setCallPhoneVisible(false)}
-        />
-      </View>
+            <TouchableOpacityIcon
+              onPress={() => {
+                if (!isCallPhone) {
+                  return;
+                }
+                setCallPhoneVisible(true);
+              }}
+            >
+              <View className='flex flex-row items-center' style={{ opacity: isCallPhone ? 1 : 0.5 }}>
+                <View className='flex flex-row items-center'>
+                  <Icon name='phone' color={mergeTheme.color_icon_base} size={iconSize} />
+                  <View className='ml-10'></View>
+                </View>
+              </View>
+            </TouchableOpacityIcon>
+          </View>
+          <View className='flex flex-row justify-between'>
+            <View className='flex flex-row justify-between mb-10'>
+              <Text className='text-tip'>手机号码：</Text>
+              <Text className='text-tip'>{schemaValue?.phone}</Text>
+            </View>
+            <View className='flex flex-row justify-between mb-10 items-center'>
+              <Text className='text-tip'>角色：</Text>
+              <Text className='text-tip'>
+                {(!fillFeild?.includes('role_type') &&
+                  getTextByDict(fullDict['crm.roleType'], `${schemaValue['role_type']}`)) ||
+                  '-'}
+              </Text>
+              <Icon name='right' color={mergeTheme.colorGray8} size={iconSize} style={{ opacity: 0.5 }} />
+            </View>
+          </View>
+
+          <CallPhone
+            visible={callPhoneVisible}
+            baseInfo={{
+              phone: schemaValue.phone,
+              id: detail.id,
+              bizType: '2'
+            }}
+            onCancel={() => setCallPhoneVisible(false)}
+          />
+        </View>
+      </LinearGradientStyle>
     </TouchableOpacityIcon>
   );
 };

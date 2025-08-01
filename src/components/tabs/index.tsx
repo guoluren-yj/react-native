@@ -22,7 +22,7 @@ const Tabs = (props: Props) => {
             <View className={styles['page__tab-tab-item']} key={item.index} onClick={() => setSelectedTab(item.index)}>
               <Text
                 style={{
-                  color: selectedTab == item.index ? mergeTheme.brand_primary : ''
+                  color: selectedTab == item.index ? mergeTheme.brand_primary : mergeTheme.colorBlack
                 }}
                 className={
                   selectedTab == item.index
@@ -34,7 +34,7 @@ const Tabs = (props: Props) => {
               </Text>
               <View
                 style={{
-                  backgroundColor: selectedTab == item.index ? mergeTheme.brand_primary : ''
+                  backgroundColor: selectedTab == item.index ? mergeTheme.brand_primary : 'transparent'
                 }}
                 className={`${styles['page__tab-tab-item-line']} ${
                   selectedTab == item.index

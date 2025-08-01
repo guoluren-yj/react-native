@@ -8,10 +8,11 @@ type Props = {
   onPress?: () => void;
   padding?: number; // 扩大点击范围
   children: React.ReactNode;
+  styles?: any;
 };
 
 const TouchableOpacityIcon = (props: Props) => {
-  const { onPress, padding, children } = props;
+  const { onPress, padding, children, styles } = props;
 
   const { run } = useDebounceFn(
     () => {
@@ -26,7 +27,8 @@ const TouchableOpacityIcon = (props: Props) => {
     <TouchableOpacity
       onPress={run}
       style={{
-        padding: padding || padding === 0 ? pxTransformNumber(padding) : pxTransformNumber(6)
+        padding: padding || padding === 0 ? pxTransformNumber(padding) : pxTransformNumber(6),
+        ...styles
       }}
     >
       {children}

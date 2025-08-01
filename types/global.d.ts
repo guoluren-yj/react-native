@@ -35,3 +35,10 @@ declare namespace NodeJS {
     TARO_APP_H5_API: string;
   }
 }
+
+declare module 'react-native-linear-gradient' {
+  interface LinearGradientProps {
+    className?: string;
+  }
+
+}

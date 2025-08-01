@@ -1,11 +1,10 @@
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
-import Taro, { useDidHide, useDidShow, useLoad } from '@tarojs/taro';
+import { View } from '@tarojs/components';
+import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { blockToSchema, formatSchemaToValue, formatValueToSchema, getApiFieldByBlockCode } from '@/utils/schema';
+import { blockToSchema, formatValueToSchema } from '@/utils/schema';
 import { camelToSnake, pxTransformNumber } from '@/utils/tools';
 
 import { queryInvoiceConfigByTenantCustomerId, queryTenantBankByTenantCustomerId } from '@/services/client';

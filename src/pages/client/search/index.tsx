@@ -81,12 +81,6 @@ const Page: React.FC<PageProps> = () => {
 
         const res1 = await tenantLeadsListClient({ searchKey: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
         if (!isRefresh && !res1.data?.records?.length) {
-          Taro.showToast({
-            title: '没有更多',
-            icon: 'none',
-            duration: 1500,
-            mask: true
-          });
           return;
         }
         Taro.hideLoading();
@@ -99,12 +93,6 @@ const Page: React.FC<PageProps> = () => {
         setStorage(StorageKeys.SearchClue, filterHistory(searchKey));
         const res2 = await tenantLeadsListClue({ companyName: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
         if (!isRefresh && !res2.data?.records?.length) {
-          Taro.showToast({
-            title: '没有更多',
-            icon: 'none',
-            duration: 1500,
-            mask: true
-          });
           return;
         }
         Taro.hideLoading();

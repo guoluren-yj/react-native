@@ -1,12 +1,12 @@
-import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useEffect, useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useMemo } from 'react';
+import LinearGradientStyle from 'react-native-linear-gradient';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
+import { linearGradientShadowProps } from '@/utils/const';
 import { DATE_FORMAT, DATE_TIME_FORMAT, DATE_TIME_MINUTE_FORMAT, formatToMinute } from '@/utils/date-util';
-import { getTextByDict, mappingFilterMulti } from '@/utils/tools';
+import { getTextByDict, mappingFilterMulti, pxTransformNumber } from '@/utils/tools';
 
 import Attachments from '@/components/attachments';
 import StarRating from '@/components/star-rating';
@@ -19,12 +19,13 @@ type ComponentProps = {
   tenantFullDict?: any;
   noBorder?: Boolean;
   schemaValue?: any;
+  noShadow?: Boolean;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
-  const { schema, tenantFullDict, noBorder = false, schemaValue = {} } = props;
+  const { noShadow, schema, tenantFullDict, noBorder = false, schemaValue = {} } = props;
 
   /** 字典 */
   const mergeFullDict = useMemo(() => {
@@ -126,9 +127,15 @@ const Component: React.FC<ComponentProps> = (props) => {
   };
 
   return (
-    <View className={`${styles['component']} rounded-12`}>
-      {schema?.map((item, idx: number) => renderFormItem(item, idx === schema?.length - 1 && schema?.length != 1))}
-    </View>
+    <LinearGradientStyle
+      {...linearGradientShadowProps}
+      style={{ padding: noShadow ? 0 : pxTransformNumber(linearGradientShadowProps.padding) }}
+      className='rounded-12'
+    >
+      <View className={`${styles['component']} rounded-12`}>
+        {schema?.map((item, idx: number) => renderFormItem(item, idx === schema?.length - 1 && schema?.length != 1))}
+      </View>
+    </LinearGradientStyle>
   );
 };
 
