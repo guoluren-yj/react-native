@@ -1,5 +1,3 @@
-import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { Icon, Tag } from '@ant-design/react-native';
 import type { TagProps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
@@ -7,6 +5,8 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -113,11 +113,12 @@ const Component: React.FC<ComponentProps> = (props) => {
                   borderRadius: pxTransformNumber(8)
                 },
                 activeText: {
+                  color: mergeTheme.brand_primary,
                   fontSize: pxTransformNumber(28)
                 },
                 activeWrap: {
-                  borderColor: mergeTheme.colorBrand1,
-                  backgroundColor: mergeTheme.colorBrand1
+                  borderColor: `${mergeTheme.brand_primary}22`,
+                  backgroundColor: `${mergeTheme.brand_primary}22`
                 }
               }}
               selected={value.includes(item[fieldName.valueName])}
@@ -130,7 +131,12 @@ const Component: React.FC<ComponentProps> = (props) => {
             </Tag>
             {value.includes(item[fieldName.valueName]) && (
               <View className={styles['component__corner-mark']}>
-                <View className={styles['component__corner-mark--bg']}></View>
+                <View
+                  className={styles['component__corner-mark--bg']}
+                  style={{
+                    borderBottomColor: mergeTheme.brand_primary
+                  }}
+                ></View>
                 <Icon
                   className={styles['component__corner-mark--icon']}
                   style={{ fontSize: pxTransformNumber(14) }}

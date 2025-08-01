@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { APP_CODE } from '@/constants/application';
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
 import { getPermission, getSplitStr, getTextByDict } from '@/utils/tools';
@@ -54,6 +55,7 @@ export default (props: { search?: Boolean; row?: any }) => {
               </View>
             )}
           </View>
+
           <View className='flex flex-row justify-between mb-10'>
             <View className='flex flex-row justify-between'>
               <Text className='text-content'>最后跟进：</Text>
@@ -61,12 +63,13 @@ export default (props: { search?: Boolean; row?: any }) => {
             </View>
             <View className='text-content'>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</View>
           </View>
+
           <View className='flex flex-row justify-between mb-10'>
-            <View className='flex flex-row justify-between mb-10'>
+            <View className='flex flex-row justify-between'>
               <Text className='text-content'>客户星级：</Text>
               <StarRating value={row?.starRating} />
             </View>
-            <View className='flex flex-row justify-between mb-10'>
+            <View className='flex flex-row justify-between'>
               <Text className='text-content'>归属：</Text>
               <Text className='text-content'>{row?.principalIdValue || '-'}</Text>
             </View>
@@ -76,14 +79,13 @@ export default (props: { search?: Boolean; row?: any }) => {
             <View className='flex flex-row justify-between align-center'>
               <Button
                 styles={{
-                  ghostRawText: {
-                    color: '#333'
+                  ghostDisabledRaw: {
+                    borderColor: mergeTheme.colorWhite
                   },
                   ghostRaw: {
-                    borderColor: '#fff'
+                    borderColor: mergeTheme.colorWhite
                   }
                 }}
-                size='small'
                 type='ghost'
                 style={{ opacity: addClientFollow ? 1 : 0.5 }}
                 onPress={() => {
@@ -120,14 +122,13 @@ export default (props: { search?: Boolean; row?: any }) => {
               </Button>
               <Button
                 styles={{
-                  ghostRawText: {
-                    color: '#333'
+                  ghostDisabledRaw: {
+                    borderColor: mergeTheme.colorWhite
                   },
                   ghostRaw: {
-                    borderColor: '#fff'
+                    borderColor: mergeTheme.colorWhite
                   }
                 }}
-                size='small'
                 type='ghost'
                 style={{ opacity: addClientTask ? 1 : 0.5 }}
                 onPress={() => {
@@ -145,14 +146,13 @@ export default (props: { search?: Boolean; row?: any }) => {
               </Button>
               <Button
                 styles={{
-                  ghostRawText: {
-                    color: '#333'
+                  ghostDisabledRaw: {
+                    borderColor: mergeTheme.colorWhite
                   },
                   ghostRaw: {
-                    borderColor: '#fff'
+                    borderColor: mergeTheme.colorWhite
                   }
                 }}
-                size='small'
                 type='ghost'
                 style={{ opacity: callPhone ? 1 : 0.5 }}
                 onPress={() => {

@@ -605,12 +605,16 @@ const Page: React.FC<PageProps> = (props) => {
           >
             <View
               className={`${styles['page__content']}`}
+              style={{
+                paddingBottom: insets.bottom < pxTransformNumber(40) ? pxTransformNumber(40) : insets.bottom
+              }}
               onClick={(e) => {
                 e.stopPropagation?.();
               }}
             >
               <View
                 className={`${styles['page__content__header']} flex flex-row justify-center items-center line-bottom text-title`}
+                style={{ fontWeight: 500 }}
               >
                 更多操作
               </View>
@@ -630,6 +634,9 @@ const Page: React.FC<PageProps> = (props) => {
                   <View className={`${styles['page__content__container__underline']}`}></View>
                   <View
                     className={`${styles['page__content__header__cancel']} fs-28`}
+                    style={{
+                      color: mergeTheme.brand_primary
+                    }}
                     onClick={() => {
                       setModalOpertionVisible(false);
                     }}

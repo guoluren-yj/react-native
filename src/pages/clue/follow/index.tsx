@@ -102,7 +102,19 @@ const Page: React.FC = () => {
       blockCode: 1103000,
       title: '',
       filterFeild: ['1103000,contacts_id'],
-      pushFeild: [],
+      pushFeild: [
+        {
+          name: '1103000,attachmentVOList',
+          title: '拜访照片',
+          'x-decorator': 'FormItem',
+          'x-component': 'Upload',
+          'x-component-props': {
+            max: 5,
+            fileTypeKey: 'fileTypeDesc',
+            help: '支持：png、jpg、jpeg，单张大小10m内'
+          }
+        }
+      ],
       editFeild: [
         {
           name: '1103000,follow_time',

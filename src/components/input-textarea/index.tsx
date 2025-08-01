@@ -39,7 +39,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           >
             {required ? '*' : ''}
           </Text>
-          <Text className='text-content'>{title}</Text>
+          <Text className='text-form-label'>{title}</Text>
         </View>
       )}
       <Input.TextArea value={value} onChange={onChange} {...props}></Input.TextArea>
