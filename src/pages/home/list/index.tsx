@@ -39,7 +39,7 @@ const mapStateToProps = ({ user, home }: any) => ({
 
 const tabs = [{ title: '任务日历' }];
 
-const ThemeColor = mergeTheme.colorBrand6;
+const ThemeColor = mergeTheme.brand_primary;
 
 const Home = () => {
   const { statusBarHeight } = useWindowInfo();
@@ -190,7 +190,8 @@ const Home = () => {
             src={user?.companyInfo?.companyLogo || HomeCompanyIcon}
           />
         </View>
-        <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View>
+        {/* <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View> */}
+        <View className={styles['page-box__header-title']}>首页</View>
         <View className={styles['page-box__header-image']} />
       </View>
     );
@@ -203,20 +204,14 @@ const Home = () => {
           {tabs.map((item, index) => (
             <View className={styles['page__tab-tab-item']} key={index} onClick={() => setSelectedTab(index)}>
               <Text
-                className={
-                  selectedTab === index
-                    ? styles['page__tab-tab-item-title-selected']
-                    : styles['page__tab-tab-item-title-unselected']
-                }
+                className={styles['page__tab-tab-item-title']}
+                style={{ color: selectedTab === index ? ThemeColor : '#000' }}
               >
                 {item.title}
               </Text>
               <View
-                className={`${styles['page__tab-tab-item-line']} ${
-                  selectedTab === index
-                    ? styles['page__tab-tab-item-line-selected']
-                    : styles['page__tab-tab-item-line-unselected']
-                }`}
+                className={`${styles['page__tab-tab-item-line']}`}
+                style={{ backgroundColor: selectedTab === index ? ThemeColor : 'unset' }}
               />
             </View>
           ))}
@@ -249,6 +244,7 @@ const Home = () => {
               currentSelectAction={currentSelectDayAction}
               ref={(ref) => (calenderRef.current = ref)}
             />
+            <View className={styles['page__line']} />
             <View className={`${styles['page__list']}`}>
               <FlatList
                 data={homeData}

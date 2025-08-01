@@ -56,23 +56,25 @@ const InformationDetail = () => {
   };
 
   return (
-    <View className={`page-container ${styles['information-detail']}`}>
-      <Text className='text-title'>{detail?.title}</Text>
-      <Text className=' text-subtitle mt-20 leading-36'>{detail?.messageContent}</Text>
-      <View className='flex flex-row items-center justify-between mt-20'>
-        <Text className=' text-placeholder'>{detail?.createTime}</Text>
-        {detail?.extraData && (
-          <View
-            className={styles['information-detail__bottom-bt']}
-            style={{ borderColor: mergeTheme.colorBrand6 }}
-            onClick={goDetail}
-          >
-            <Text
-              className={styles['information-detail__bottom-bt-title']}
-              style={{ color: mergeTheme.colorBrand6 }}
-            >{`去查看 >`}</Text>
-          </View>
-        )}
+    <View className={`page-container line-top ${styles['information-detail']}`}>
+      <View className='bg-white p-32 '>
+        <Text className='text-title'>{detail?.title}</Text>
+        <Text className=' text-subtitle mt-20 leading-36'>{detail?.messageContent}</Text>
+        <View className='flex flex-row items-center justify-between mt-20'>
+          <Text className=' text-placeholder'>{detail?.createTime}</Text>
+          {detail?.extraData && (
+            <View
+              className={styles['information-detail__bottom-bt']}
+              style={{ borderColor: mergeTheme.colorBrand6 }}
+              onClick={goDetail}
+            >
+              <Text
+                className={styles['information-detail__bottom-bt-title']}
+                style={{ color: mergeTheme.colorBrand6 }}
+              >{`去查看 >`}</Text>
+            </View>
+          )}
+        </View>
       </View>
     </View>
   );
