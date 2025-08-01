@@ -90,7 +90,10 @@ const ChangCompanyList = () => {
   };
   return (
     !loading && (
-      <View className={`'page-container' ${styles['page']}`}>
+      <View
+        className={`'page-container' ${styles['page']}`}
+        style={{ paddingBottom: insets.bottom + pxTransform(150) }}
+      >
         <Text className={`${styles['page-top']} text-title`}>请选择公司</Text>
         <ScrollView className={styles['page-list']}>
           {!!companyList.length && companyList.map((item, index) => renderItem(item, index))}
