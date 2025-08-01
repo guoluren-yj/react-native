@@ -35,7 +35,7 @@ const UploadAvatarCard = (props: Props) => {
           {/* 正面 */}
           {!values.idCard?.url ? (
             <View
-              className={`${styles['page-card__id-card']} flex flex-row items-center justify-between mt-20`}
+              className={`${styles['page-card__id-card']} flex flex-row items-center justify-between mt-20 rounded-16`}
               onClick={() => {
                 chooseImage('idCard');
               }}
@@ -44,16 +44,21 @@ const UploadAvatarCard = (props: Props) => {
                 <Text className={`${styles['page-card__text']} text-title`}>上传人像面</Text>
                 <Text className='mt-10'>上传您的身份证人像面</Text>
               </View>
-              <Image src={CardPortrait} style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }} />
+              <Image
+                className='rounded-16'
+                src={CardPortrait}
+                style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }}
+              />
             </View>
           ) : (
             <View
-              className='mt-20'
+              className='mt-20 rounded-16'
               onClick={() => {
                 chooseImage('idCard');
               }}
             >
               <Image
+                className='rounded-16'
                 src={values.idCard?.url}
                 style={{ width: pxTransformNumber(686), height: pxTransformNumber(376) }}
               />
@@ -63,7 +68,7 @@ const UploadAvatarCard = (props: Props) => {
           {/* 反面 */}
           {!values.idNational?.url ? (
             <View
-              className={`${styles['page-card__id-card']} flex flex-row items-center justify-between mt-10`}
+              className={`${styles['page-card__id-card']} flex flex-row items-center justify-between mt-10 rounded-16`}
               onClick={() => {
                 chooseImage('idNational');
               }}
@@ -72,16 +77,21 @@ const UploadAvatarCard = (props: Props) => {
                 <Text className={`${styles['page-card__text']} text-title`}>上传国徽面</Text>
                 <Text className='mt-10'>上传您的身份证国徽面</Text>
               </View>
-              <Image src={CardNational} style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }} />
+              <Image
+                className='rounded-16'
+                src={CardNational}
+                style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }}
+              />
             </View>
           ) : (
             <View
-              className='mt-20'
+              className='mt-20 rounded-16'
               onClick={() => {
                 chooseImage('idNational');
               }}
             >
               <Image
+                className='rounded-16'
                 src={values.idNational?.url}
                 style={{ width: pxTransformNumber(686), height: pxTransformNumber(376) }}
               />
@@ -89,9 +99,11 @@ const UploadAvatarCard = (props: Props) => {
             </View>
           )}
         </View>
-        <View>
+        <View className='mt-20'>
           <Text>温馨提示：</Text>
-          <Text>请确保证件边框完整，字体清晰，亮度均匀；支持jpg、jpeg、bmp、png图片格式，大小5M内</Text>
+          <Text className='text-hint'>
+            请确保证件边框完整，字体清晰，亮度均匀；支持jpg、jpeg、bmp、png图片格式，大小5M内
+          </Text>
           <Image
             src={CardGive}
             style={{ width: pxTransformNumber(670), height: pxTransformNumber(174) }}

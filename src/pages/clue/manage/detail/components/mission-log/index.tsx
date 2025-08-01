@@ -13,6 +13,7 @@ import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { queryTaskRecord } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CardTitle from '@/components/card-title';
 import Empty from '@/components/empty';
 import MissionCard from '@/pages/client/detail/components/mission-log/mission-card';
@@ -106,19 +107,22 @@ const Component: React.FC<ComponentProps> = (props) => {
               {recordData?.map((item) => {
                 return (
                   <View className='mb-10' key={item.id}>
-                    <MissionCard
-                      schemaValue={{
-                        task_status: item.taskStatus ?? '',
-                        task_content: item.taskContent ?? '',
-                        follow_time: item.followTime ? formatToMinute(item.followTime) : '',
-                        create_name: item.followUpName ?? ''
-                      }}
-                      onClick={() => {
+                    <TouchableOpacityIcon
+                      onPress={() => {
                         Taro.navigateTo({
                           url: `/pages/common/mission-log-detail/index?bizType=1&id=${item.id}`
                         });
                       }}
-                    />
+                    >
+                      <MissionCard
+                        schemaValue={{
+                          task_status: item.taskStatus ?? '',
+                          task_content: item.taskContent ?? '',
+                          follow_time: item.followTime ? formatToMinute(item.followTime) : '',
+                          create_name: item.followUpName ?? ''
+                        }}
+                      />
+                    </TouchableOpacityIcon>
                   </View>
                 );
               })}

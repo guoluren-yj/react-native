@@ -568,19 +568,20 @@ const Page: React.FC<PageProps> = (props) => {
             </View>
           </View>
         </TouchableOpacityIcon>
-        <View
-          className='flex flex-col items-center'
-          onClick={() => {
+        <TouchableOpacityIcon
+          onPress={() => {
             setModalOpertionVisible(true);
           }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center'>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              更多操作
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            更多操作
-          </Text>
-        </View>
+        </TouchableOpacityIcon>
       </View>
 
       {/* 弹框操作 */}

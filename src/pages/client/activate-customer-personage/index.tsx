@@ -179,7 +179,6 @@ const Page = (props: PageProps) => {
                   <Form.Item
                     label='请上传客户身份证'
                     name='uploadAvatarCard'
-                    wrapperStyle={{ alignItems: 'flex-end' }}
                     rules={[{ required: true, message: '请上传客户身份证' }]}
                     layout='vertical'
                   >

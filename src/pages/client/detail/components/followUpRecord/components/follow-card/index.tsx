@@ -1,15 +1,12 @@
-import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
-import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React from 'react';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { formatToMinute } from '@/utils/date-util';
-import { getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getTextByDict } from '@/utils/tools';
 
 import PlayerButton from '@/components/player/player-button';
-import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
@@ -19,7 +16,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
 
   return (
     <View className='flex flex-col'>
-      <View className={`${styles['page__list-item']}`}>
+      <View className={`${styles['page__list-item']} rounded-12`}>
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row items-center mr-24'>
             <Text className='font-bold fs-32 text-title'>{schemaValue['follow_name']}</Text>

@@ -58,7 +58,9 @@ const UploadAvatarCard = (props: Props) => {
         </View>
         <View>
           <Text>温馨提示：</Text>
-          <Text>请确保证件边框完整，字体清晰，亮度均匀；支持jpg、jpeg、bmp、png图片格式，大小5M内</Text>
+          <Text className='text-hint'>
+            请确保证件边框完整，字体清晰，亮度均匀；支持jpg、jpeg、bmp、png图片格式，大小5M内
+          </Text>
           <Image
             src={CardGive}
             style={{ width: pxTransformNumber(670), height: pxTransformNumber(174) }}
