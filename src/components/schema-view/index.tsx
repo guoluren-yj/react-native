@@ -49,7 +49,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           ? schemaValue[schemaRow.name]?.[0]?.[labelName]
           : schemaValue[schemaRow.name];
         formComponent =
-          getTextByDict(mergeFullDict[schemaRow['x-component-props']?.metaValue], `${value || ''}`) || '-';
+          getTextByDict(mergeFullDict[schemaRow['x-component-props']?.metaValue], `${value ?? ''}`) ?? '-';
       }
     }
 

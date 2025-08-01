@@ -1,5 +1,5 @@
 import { Text, View } from '@tarojs/components';
-import { useRouter } from '@tarojs/taro';
+import { pxTransform, useRouter } from '@tarojs/taro';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 
@@ -59,7 +59,9 @@ const InformationDetail = () => {
     <View className={`page-container line-top ${styles['information-detail']}`}>
       <View className='bg-white p-32 '>
         <Text className='text-title'>{detail?.title}</Text>
-        <Text className=' text-subtitle mt-20 leading-36'>{detail?.messageContent}</Text>
+        <Text className=' text-subtitle mt-20' style={{ lineHeight: pxTransform(50) }}>
+          {detail?.messageContent}
+        </Text>
         <View className='flex flex-row items-center justify-between mt-20'>
           <Text className=' text-placeholder'>{detail?.createTime}</Text>
           {detail?.extraData && (
