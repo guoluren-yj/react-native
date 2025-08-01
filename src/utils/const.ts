@@ -6,7 +6,7 @@ import { mergeTheme } from '@/theme/index';
 export const iconSize = Number(Taro.pxTransform(40));
 
 export const linearGradientProps = {
-  colors: [mergeTheme?.colorBrand6, 'transparent'],
+  colors: [mergeTheme.brand_primary, 'transparent'],
   locations: [0, 1]
 };
 

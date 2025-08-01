@@ -1,5 +1,5 @@
 import { Icon, WingBlank } from '@ant-design/react-native';
-import { Image, Text, View } from '@tarojs/components';
+import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
@@ -9,7 +9,7 @@ import { useSelector } from 'react-redux';
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
-import { iconSize, linearGradientProps, shadowOptProps } from '@/utils/const';
+import { iconSize, linearGradientProps } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -97,9 +97,8 @@ const Page: React.FC<PageProps> = () => {
     >
       {/* 顶部信号区颜色 */}
       <StatusBar
-        backgroundColor={mergeTheme.colorBrand6} // 背景色
+        backgroundColor={mergeTheme.brand_primary} // 背景色
       />
-      {/* <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} /> */}
       <View className='pb-10'>
         <LinearGradientStyle {...linearGradientProps}>
           <View className={styles['page__header']}>

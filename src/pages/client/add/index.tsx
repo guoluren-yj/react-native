@@ -581,7 +581,6 @@ const Page: React.FC = () => {
       );
       const values = {
         ...newValue,
-        ...extJsonToObject(result?.extJson),
         isCreateLastFollow: false,
         sysIdentityConfigIds: result?.identityResps?.map((item: any) => {
           return {
