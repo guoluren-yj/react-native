@@ -3,6 +3,7 @@ import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
+import { KeyboardAvoidingView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { mergeTheme } from '@/theme';
@@ -380,20 +381,23 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
 
   return (
     <View className={`${styles['component']}`}>
-      <ScrollView>
-        <Form
-          className={`${styles['component__form']}`}
-          layout='horizontal'
-          form={form}
-          onValuesChange={(changedValues, allValues) => {
-            onValuesChange?.(changedValues, allValues);
-          }}
-        >
-          {schema?.map((item) => {
-            return renderFormItem(item);
-          })}
-        </Form>
-      </ScrollView>
+      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(200)}>
+        <ScrollView>
+          <Form
+            style={{ height: '100%' }}
+            className={`${styles['component__form']}`}
+            layout='horizontal'
+            form={form}
+            onValuesChange={(changedValues, allValues) => {
+              onValuesChange?.(changedValues, allValues);
+            }}
+          >
+            {schema?.map((item) => {
+              return renderFormItem(item);
+            })}
+          </Form>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <View
         className={`${styles['component__action']} line-top`}

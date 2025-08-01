@@ -143,6 +143,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       )}
       {value?.length === 0 ? (
         <View
+          onClick={handleSelect}
           className={`${styles['component__placeholder']} text-placeholder ${textAlign === 'right' ? styles['component__placeholder--right'] : ''}`}
         >
           {placeholder || '请选择'}
@@ -150,6 +151,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       ) : (
         <ScrollView className={styles['component__value']} scrollLeft={scrollLeft} scrollX scrollWithAnimation>
           <View
+            onClick={handleSelect}
             className={`${styles['component__value-wrapper']} ${textAlign === 'right' ? styles['component__value-wrapper--right'] : ''}`}
           >
             {Array.isArray(value) &&
