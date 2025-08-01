@@ -29,7 +29,7 @@ type AppProps = {
 const App: React.FC<AppProps> = (props) => {
   const { children } = props;
 
-  const { initUserInfo, initDictionary, initSoket, initUserAuth, initUserAppConfig } = useLogin();
+  const { initUserInfo, initDictionary, initSoket, initToken } = useLogin();
 
   /** 权限是否初始化完成 */
   const [isInitAuth, setIsInitAuth] = useState(false);
@@ -42,10 +42,8 @@ const App: React.FC<AppProps> = (props) => {
   useLaunch(async () => {
     console.info('<==== app launched start ====>');
     initAppConfig();
-    initUpdateProgram();
-    await initUserAuth();
-    await initUserInfo();
-    initAppData();
+    await initUpdateProgram();
+    initUserConfig();
     console.info('<==== app launched end ====>');
   });
 
@@ -57,7 +55,6 @@ const App: React.FC<AppProps> = (props) => {
 
   /** 初始化更新程序 */
   const initUpdateProgram = () => {
-    // todo
     return new Promise(async (resolve, reject) => {
       try {
         const res = await loadVersion();
@@ -74,12 +71,13 @@ const App: React.FC<AppProps> = (props) => {
     });
   };
 
-  /** 初始化用户数据 */
-  const initAppData = () => {
+  /** 初始化用户配置 */
+  const initUserConfig = async () => {
+    await initToken();
+    await initUserInfo();
     setIsInitAuth(true);
     initDictionary();
     initSoket();
-    initUserAppConfig();
   };
 
   return (
@@ -88,16 +86,16 @@ const App: React.FC<AppProps> = (props) => {
       {isInitAuth && (
         <AntdProvider locale={lang} theme={mergeTheme}>
           {children}
-          <UpdateApp
-            visible={app.appVisible}
-            versionInfo={app.versionInfo}
-            onCancel={() => {
-              setApp({ appVisible: false, versionInfo: {} });
-              initAppData();
-            }}
-          />
         </AntdProvider>
       )}
+      <UpdateApp
+        visible={app.appVisible}
+        versionInfo={app.versionInfo}
+        onCancel={() => {
+          setApp({ appVisible: false, versionInfo: {} });
+          initUserConfig();
+        }}
+      />
     </Provider>
   );
 };
