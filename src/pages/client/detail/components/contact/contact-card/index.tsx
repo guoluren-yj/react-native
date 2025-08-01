@@ -31,7 +31,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
         });
       }}
     >
-      <View className={`${styles['page__list-item']}`}>
+      <View className={`${styles['page__list-item']} rounded-12`}>
         <View className='flex flex-row justify-between mb-20'>
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>{schemaValue?.name}</Text>

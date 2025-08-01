@@ -1,5 +1,20 @@
 .page {
   height: 100%;
+  &__header {
+    padding: 0 32px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    background-color: $color-white;
+
+    &-title {
+      color: $color-black;
+      font-weight: 700;
+      font-size: 34px;
+    }
+  }
 
   &__total {
     display: flex;

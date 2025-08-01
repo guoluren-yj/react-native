@@ -116,7 +116,7 @@ const Page: React.FC<PageProps> = () => {
         </View>
 
         {/* 客户信息卡片 */}
-        <View className={`${styles['page__info-card']}`}>
+        <View className={`${styles['page__info-card']} mb-20`}>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>
               客户阶段
@@ -174,6 +174,7 @@ const Page: React.FC<PageProps> = () => {
           setSelectedTab={(index: any) => {
             setActiveIndex(index);
           }}
+          scrollEnabled
         />
       </View>
 

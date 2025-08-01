@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { APP_CODE } from '@/constants/application';
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
+import { iconSize } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
 import { getPermission, getSplitStr, getTextByDict } from '@/utils/tools';
 
@@ -28,6 +29,7 @@ export default (props: { search?: Boolean; row?: any }) => {
 
   return (
     <TouchableOpacityIcon
+      padding={0}
       onPress={() => {
         Taro.navigateTo({
           url: `/pages/client/detail/index?detailId=${row?.id}`
@@ -45,28 +47,26 @@ export default (props: { search?: Boolean; row?: any }) => {
           <View className='flex flex-row justify-between mb-10'>
             <View className='text-title'>{getSplitStr(row?.companyName, 15)}</View>
             {!props.search && (
-              <View>
-                <Text>{getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}</Text>
+              <View className='text-content'>
+                {getTextByDict(fullDict['crm.customer.stage'], `${row?.stage || ''}`)}
               </View>
             )}
           </View>
           <View className='flex flex-row justify-between mb-10'>
             <View className='flex flex-row justify-between'>
-              <Text>最后跟进：</Text>
-              <Text>{formatToMinute(row?.lastFollowTime) || '-'}</Text>
+              <Text className='text-content'>最后跟进：</Text>
+              <Text className='text-content'>{formatToMinute(row?.lastFollowTime) || '-'}</Text>
             </View>
-            <View>
-              <Text>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</Text>
-            </View>
+            <View className='text-content'>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</View>
           </View>
           <View className='flex flex-row justify-between mb-10'>
             <View className='flex flex-row justify-between mb-10'>
-              <Text>客户星级：</Text>
+              <Text className='text-content'>客户星级：</Text>
               <StarRating value={row?.starRating} />
             </View>
             <View className='flex flex-row justify-between mb-10'>
-              <Text>归属：</Text>
-              <Text>{row?.principalIdValue || '-'}</Text>
+              <Text className='text-content'>归属：</Text>
+              <Text className='text-content'>{row?.principalIdValue || '-'}</Text>
             </View>
           </View>
 
@@ -111,9 +111,9 @@ export default (props: { search?: Boolean; row?: any }) => {
                   });
                 }}
               >
-                <View className='flex flex-row'>
-                  <Icon name='edit' size={18} />
-                  <Text className='ml-10'>跟进</Text>
+                <View className='flex flex-row items-center'>
+                  <Icon className='mr-10' name='edit' size={iconSize} />
+                  <Text className='text-btn'>跟进</Text>
                 </View>
               </Button>
               <Button
@@ -136,9 +136,9 @@ export default (props: { search?: Boolean; row?: any }) => {
                   Taro.navigateTo({ url: `/pages/client/add-task/index?id=${id}` });
                 }}
               >
-                <View className='flex flex-row'>
-                  <Icon name='folder-add' size={18} />
-                  <Text className='ml-10'>任务</Text>
+                <View className='flex flex-row items-center'>
+                  <Icon className='mr-10' name='folder-add' size={iconSize} />
+                  <Text className='text-btn'>任务</Text>
                 </View>
               </Button>
               <Button
@@ -160,9 +160,9 @@ export default (props: { search?: Boolean; row?: any }) => {
                   setCallPhoneVisible(true);
                 }}
               >
-                <View className='flex flex-row'>
-                  <Icon name='phone' size={18} />
-                  <Text className='ml-10'>电话</Text>
+                <View className='flex flex-row items-center'>
+                  <Icon className='mr-10' name='phone' size={iconSize} />
+                  <Text className='text-btn'>电话</Text>
                 </View>
               </Button>
             </View>

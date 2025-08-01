@@ -26,7 +26,7 @@ const TouchableOpacityIcon = (props: Props) => {
     <TouchableOpacity
       onPress={run}
       style={{
-        padding: padding ? pxTransformNumber(padding) : pxTransformNumber(6)
+        padding: padding || padding === 0 ? pxTransformNumber(padding) : pxTransformNumber(6)
       }}
     >
       {children}
