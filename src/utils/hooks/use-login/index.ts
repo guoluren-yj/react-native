@@ -7,7 +7,7 @@ import { store } from '@/store';
 import { getAreaDictionary, getDictionary } from '@/store/reducer/dict';
 import { getQueryConfig, getQueryFunctionCodeList, getUserInfo as getStoreUserInfo } from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
-import { getCid, getTenantId, getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
+import { getCid, getTenantId, getToken, initAuth, setCid, setTenantId } from '@/utils/auth';
 import { getWSStr, openWs, stop } from '@/utils/soket';
 import { setData } from '@/utils/transform';
 
@@ -51,23 +51,13 @@ const useLogin = (props?: LoginProps) => {
     return store.dispatch(getStoreUserInfo()).unwrap();
   };
 
-  /** 获取用户业务配置 */
-  const getUserConfig = () => {
-    return store.dispatch(getQueryConfig()).unwrap();
-  };
-
-  /** 获取功能权限配置 */
-  const getFunctionCodeConfig = () => {
-    return store.dispatch(getQueryFunctionCodeList()).unwrap();
-  };
-
   /** 清除登录信息 */
   const clearLogin = () => {
     clearLoginCache();
   };
 
-  /** 初始化用户权限 */
-  const initUserAuth = async () => {
+  /** 初始化用户token */
+  const initToken = async () => {
     try {
       console.info('<==== 初始化用户权限开始 ====>');
       await initAuth();
@@ -82,12 +72,15 @@ const useLogin = (props?: LoginProps) => {
   const initUserInfo = async () => {
     try {
       console.info('<==== 初始化用户信息开始 ====>');
-      getUserInfo();
-      getUserConfig();
+      await Promise.all([
+        getUserInfo(),
+        store.dispatch(getQueryConfig()).unwrap(),
+        store.dispatch(getQueryFunctionCodeList()).unwrap()
+      ]);
     } catch (error) {
       console.info('init user info error ====>', error);
     } finally {
-      console.info('<==== 初始化用户权限结束 ====>');
+      console.info('<==== 初始化用户信息结束 ====>');
     }
   };
 
@@ -114,19 +107,6 @@ const useLogin = (props?: LoginProps) => {
     console.info('<==== 初始化Soket开始 ====>');
     getToken() && openWs(getWSStr);
     console.info('<==== 初始化Soket结束 ====>');
-  };
-
-  /** 初始化用户App配置 */
-  const initUserAppConfig = () => {
-    // todo
-    try {
-      console.info('初始化用户App配置开始 ====>');
-      getFunctionCodeConfig();
-    } catch (error) {
-      console.info('初始化用户App配置错误 ====>', error);
-    } finally {
-      console.info('<==== 初始化用户App配置结束 ====>');
-    }
   };
 
   /** 校验app权限 */
@@ -175,7 +155,6 @@ const useLogin = (props?: LoginProps) => {
             // 登录过来的
             clearLoginCache();
           }
-
           return;
         }
 
@@ -186,7 +165,6 @@ const useLogin = (props?: LoginProps) => {
 
         initUserInfo();
         initDictionary();
-        initUserAppConfig();
         Taro.reLaunch({
           url: `pages/home/list/index`
         });
@@ -205,14 +183,12 @@ const useLogin = (props?: LoginProps) => {
     checkLogin,
     getUserInfo,
     clearLogin,
-    getUserConfig,
     loginOut,
     initUserInfo,
     initDictionary,
     initSoket,
     checkOpenApp,
-    initUserAuth,
-    initUserAppConfig
+    initToken
   };
 };
 
