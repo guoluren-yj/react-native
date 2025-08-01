@@ -173,7 +173,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           notifyPersonId: data?.[0]?.dataKey,
           notifyPersonName: data?.[0]?.dataValue
         });
-        opertionSuccess();
+        opertionSuccess('back');
       }
 
       if (type === 'clue_release') {

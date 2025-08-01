@@ -17,6 +17,23 @@ export const EMAIL =
 /** 小数 */
 export const DECIMALS = /^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)?)$/;
 
+/** 金额 */
+export const MONEY = /^-?\d{1,3}(,\d{3})*(\.\d{1,2})?$/;
+
+/** 校验器-金额 */
+export const validatorMoney = (tip = '请输入的数字，最多小数点后两位') => {
+  return (rule: any, value: any) => {
+    if (!value) {
+      return Promise.resolve();
+    }
+    if (!MONEY.test(value)) {
+      return Promise.reject(tip);
+    } else {
+      return Promise.resolve();
+    }
+  };
+};
+
 /** 校验器-手机号 */
 export const validatorPhone = (tip = '请输入正确的手机号') => {
   return (rule: any, value: any) => {

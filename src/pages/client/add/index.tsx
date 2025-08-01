@@ -466,7 +466,8 @@ const Page: React.FC = () => {
         addCustomerAdditionalVo: {
           detailedAddress: result['1202000,detailed_address'],
           remark: result['1202000,remark'],
-          relatedCustomerId: result['1202000,related_customer_id'] && result['1202000,related_customer_id'][0]?.dataKey,
+          relatedCustomerId: result['1202000,related_customer_id']?.[0]?.dataKey,
+          relatedCustomerName: result['1202000,related_customer_id']?.[0]?.dataValue,
           provinceId: result['region'] && result['region'][0]?.value,
           provinceName: result['region'] && result['region'][0]?.label,
           cityId: result['region'] && result['region'][0]?.children[0]?.value,
