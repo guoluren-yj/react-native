@@ -15,6 +15,7 @@ import {
   getDateTiem
 } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
@@ -36,6 +37,7 @@ type ComponentProps = {
 };
 
 const Component = forwardRef((props: ComponentProps, refs: any) => {
+  const { safeBottom } = useWindowInfo();
   const insets = useSafeAreaInsets();
 
   const { defaultValue, hideBlock = false, schema, onChange, onValuesChange } = props;
@@ -414,7 +416,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
       <View
         className={`${styles['component__action']} line-top`}
         style={{
-          paddingBottom: insets.bottom
+          paddingBottom: safeBottom
         }}
       >
         <Button
