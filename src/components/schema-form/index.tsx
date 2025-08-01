@@ -213,7 +213,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                 borderBottomWidth: 0
               }
             }}
-            arrow='horizontal'
+            // arrow='horizontal'
           />
         </DatePicker>
       );
@@ -347,20 +347,21 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   }}
                   label={schemaRow.title}
                   labelStyle={{
-                    marginRight: pxTransformNumber(20)
+                    marginRight: pxTransformNumber(20),
+                    color: !schemaRow['x-component-props']?.disabled ? '#000' : mergeTheme.colorGray6
                   }}
                   // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
                   name={schemaRow.name}
                   key={schemaRow.name}
                   validateFirst
-                  arrow={
-                    (schemaRow['x-component']?.includes('Select') ||
-                      schemaRow['x-component']?.includes('Picker.Area')) &&
-                    schemaRow['x-component'] !== 'Select.Star' &&
-                    !schemaRow['x-component-props']?.disabled
-                      ? 'horizontal'
-                      : ''
-                  }
+                  // arrow={
+                  //   (schemaRow['x-component']?.includes('Select') ||
+                  //     schemaRow['x-component']?.includes('Picker.Area')) &&
+                  //   schemaRow['x-component'] !== 'Select.Star' &&
+                  //   !schemaRow['x-component-props']?.disabled
+                  //     ? 'horizontal'
+                  //     : ''
+                  // }
                   rules={schemaRow['x-validator'] ?? []}
                   align='top'
                   noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
