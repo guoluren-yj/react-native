@@ -34,7 +34,7 @@ LocaleConfig.defaultLocale = 'zh';
 
 const INITIAL_DATE = dayjs(new Date()).format('YYYY-MM-DD');
 
-const ThemeColor = mergeTheme.colorBrand6;
+const ThemeColor = mergeTheme.brand_primary;
 
 /**
  * 获取当前周的7天日期（必须全部属于当前月）
@@ -178,7 +178,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
               getTaskCalenda(newCurrent);
             }}
           >
-            <Icon name='left' />
+            <Icon name='left' size='xs' color='#c3c3c3' />
           </View>
           <Text className={styles['calender__change-title']}>{dayjs(selected).format('YY年MM月')}</Text>
           <View
@@ -190,7 +190,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
               getTaskCalenda(newCurrent);
             }}
           >
-            <Icon name='right' />
+            <Icon name='right' size='xs' color='#c3c3c3' />
           </View>
         </View>
         <View
@@ -200,7 +200,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
           }}
         >
           <Text className={`${styles['calender__change-right-title']} ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
-          <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
+          <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' size='xs' />
         </View>
       </View>
     );

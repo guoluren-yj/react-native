@@ -9,7 +9,11 @@
 
     &-tab-item {
       align-items: center;
-      width: 150px;
+      width: 140px;
+
+      &-page-max {
+        width: 150px;
+      }
       &-title {
         &-selected {
           font-weight: bold;
