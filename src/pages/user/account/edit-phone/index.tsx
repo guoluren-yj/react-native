@@ -134,7 +134,7 @@ const EditPhone = () => {
                 disabled={!!countdown}
                 styles={{
                   ghostRawText: {
-                    color: mergeTheme.colorBrand6
+                    color: 'red'
                   }
                 }}
               >

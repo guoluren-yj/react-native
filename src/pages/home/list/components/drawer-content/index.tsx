@@ -124,7 +124,14 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
         </View>
       </Modal>
       {loginOunt && (
-        <Alert content='确定要退出登录？' onCancel={() => setLoginOut(false)} onConfirm={() => loginOut()} />
+        <Alert
+          content='确定要退出登录？'
+          onCancel={() => setLoginOut(false)}
+          onConfirm={() => {
+            setLoginOut(false);
+            loginOut();
+          }}
+        />
       )}
     </>
   );

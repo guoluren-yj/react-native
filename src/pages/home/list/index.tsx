@@ -78,6 +78,7 @@ const Home = () => {
     setIsFilter(newFilter);
     !newFilter && handleRefresh(false);
     !newFilter && calenderRef.current?.loadData();
+    getMessageCategory();
   }, [homeFilter]);
 
   /** 是否下拉loading */
