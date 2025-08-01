@@ -3,12 +3,13 @@ import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
+import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
-import { iconSize } from '@/utils/const';
+import { iconSize, linearGradientProps, shadowOptProps } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -98,75 +99,76 @@ const Page: React.FC<PageProps> = () => {
       <StatusBar
         backgroundColor={mergeTheme.colorBrand6} // 背景色
       />
-      <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} />
-      <View>
-        <View className={styles['page__header']}>
-          <TouchableOpacityIcon
-            onPress={() => {
-              Taro.navigateBack({
-                delta: 1
-              });
-            }}
-            padding={10}
-          >
-            <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
-          </TouchableOpacityIcon>
-          <View className={`${styles['page__header-title']}`}>{getSplitStr(detail?.companyName, 12)}</View>
-          <View className='page-header-side'></View>
-        </View>
+      {/* <Image src={Gradual} style={{ width: '100%', position: 'absolute', top: 0 }} /> */}
+      <View className='pb-10'>
+        <LinearGradientStyle {...linearGradientProps}>
+          <View className={styles['page__header']}>
+            <TouchableOpacityIcon
+              onPress={() => {
+                Taro.navigateBack({
+                  delta: 1
+                });
+              }}
+              padding={10}
+            >
+              <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
+            </TouchableOpacityIcon>
+            <View className={`${styles['page__header-title']}`}>{getSplitStr(detail?.companyName, 12)}</View>
+            <View className='page-header-side'></View>
+          </View>
 
-        {/* 客户信息卡片 */}
-        <View className={`${styles['page__info-card']} mb-20`}>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              客户阶段
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {detail?.stage != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
-            </Text>
+          {/* 客户信息卡片 */}
+          <View className={`${styles['page__info-card']} mb-20`}>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                客户阶段
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                {detail?.stage != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
+              </Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                客户类型
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                {detail?.companyType != null
+                  ? getTextByDict(fullDict['crm.customer.type'], `${detail?.companyType}`) || '-'
+                  : '-'}
+              </Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                客户身份
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.identityNames}</Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                客户状态
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                {getTextByDict(PKS_CLIENT_STATUS, `${detail?.status}`)}
+              </Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                客户归属
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                {detail?.principalIdValue || '-'}
+              </Text>
+            </View>
+            <View className={`${styles['page__info-card-row']} flex flex-row`}>
+              <Text className='text-card-title' style={cardItemStyle}>
+                客户协作人
+              </Text>
+              <Text className={`${styles['page__info-card-content']} text-card-content`}>
+                {detail?.collaboratePersons || '-'}
+              </Text>
+            </View>
           </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              客户类型
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {detail?.companyType != null
-                ? getTextByDict(fullDict['crm.customer.type'], `${detail?.companyType}`) || '-'
-                : '-'}
-            </Text>
-          </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              客户身份
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.identityNames}</Text>
-          </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              客户状态
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {getTextByDict(PKS_CLIENT_STATUS, `${detail?.status}`)}
-            </Text>
-          </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              客户归属
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {detail?.principalIdValue || '-'}
-            </Text>
-          </View>
-          <View className={`${styles['page__info-card-row']} flex flex-row`}>
-            <Text className='text-card-title' style={cardItemStyle}>
-              客户协作人
-            </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
-              {detail?.collaboratePersons || '-'}
-            </Text>
-          </View>
-        </View>
-
+        </LinearGradientStyle>
         {/* tab */}
         <Tabs
           tabs={tabs}

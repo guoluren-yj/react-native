@@ -15,6 +15,7 @@ import { getData, resetData, setData } from '@/utils/transform';
 
 import { deleteTask, editTask } from '@/services/home';
 
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Alert from '@/components/alert';
 import ModalPopup from '@/components/modal-popup-select';
 
@@ -147,54 +148,70 @@ export default (props: Tprops) => {
         }}
       >
         <View className='flex flex-row justify-between items-center px-32 ps-8'>
-          <View
-            className={`flex flex-col items-center ${![2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !ischangeTask ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
-            onClick={() => {
+          <TouchableOpacityIcon
+            onPress={() => {
               if ([2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !ischangeTask) {
                 return;
               }
               setShowModal(true);
             }}
+            styles={{
+              opacity:
+                [2, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !ischangeTask ? 0.5 : 1
+            }}
           >
-            <View style={{ borderRadius: pxTransformNumber(16) }}>
-              <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                变更状态
+              </Text>
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
-              变更状态
-            </Text>
-          </View>
-          <View
-            className={`flex flex-col items-center ${[0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isEditTask ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
-            onClick={() => {
+          </TouchableOpacityIcon>
+          <TouchableOpacityIcon
+            onPress={() => {
               if (![0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isEditTask) {
                 return;
               }
               props.actionType(1);
             }}
+            styles={{
+              opacity: ![0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isEditTask ? 0.5 : 1
+            }}
           >
-            <View style={{ borderRadius: pxTransformNumber(16) }}>
-              <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+            <View
+              className={`flex flex-col items-center ${[0].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isEditTask ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
+            >
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                编辑任务
+              </Text>
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
-              编辑任务
-            </Text>
-          </View>
-          <View
-            className={`flex flex-col items-center ${[0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isDeleteClue ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
-            onClick={() => {
+          </TouchableOpacityIcon>
+          <TouchableOpacityIcon
+            onPress={() => {
               if (![0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isDeleteClue) {
                 return;
               }
               setDeleteModal(true);
             }}
+            styles={{
+              opacity:
+                ![0, 3].includes(taskStatus) || props?.taskInfo?.isTransformCustomer === 1 || !isDeleteClue ? 0.5 : 1
+            }}
           >
-            <View style={{ borderRadius: pxTransformNumber(16) }}>
-              <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+            <View className='flex flex-col items-center'>
+              <View style={{ borderRadius: pxTransformNumber(16) }}>
+                <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
+              </View>
+              <Text className='text-content' style={stylesSt.textDefault}>
+                删除任务
+              </Text>
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
-              删除任务
-            </Text>
-          </View>
+          </TouchableOpacityIcon>
         </View>
       </View>
 

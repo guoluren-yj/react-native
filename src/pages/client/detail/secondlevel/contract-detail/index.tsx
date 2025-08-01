@@ -138,24 +138,24 @@ const Component = () => {
       );
 
       const schemaConfig: any = [
-        {
-          name: 1201000,
-          title: '基本信息',
-          'x-decorator': 'FormItem',
-          'x-component': 'FormGrid',
-          properties: [
-            {
-              name: '1201000,company_name',
-              title: '客户名称',
-              'x-decorator': 'FormItem',
-              'x-component': 'Input',
-              'x-component-props': {
-                disabled: true
-              },
-              'x-validator': [{ required: true, message: '请选择客户' }]
-            }
-          ]
-        },
+        // {
+        //   name: 1201000,
+        //   title: '基本信息',
+        //   'x-decorator': 'FormItem',
+        //   'x-component': 'FormGrid',
+        //   properties: [
+        //     {
+        //       name: '1201000,company_name',
+        //       title: '客户名称',
+        //       'x-decorator': 'FormItem',
+        //       'x-component': 'Input',
+        //       'x-component-props': {
+        //         disabled: true
+        //       },
+        //       'x-validator': [{ required: true, message: '请选择客户' }]
+        //     }
+        //   ]
+        // },
         ...newSchema
       ];
 

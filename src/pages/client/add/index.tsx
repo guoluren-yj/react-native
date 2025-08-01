@@ -54,6 +54,8 @@ const Page: React.FC = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const detailRef = useRef<any>(null);
   const [duplicateVisible, setDuplicateVisible] = useState<any>(null);
+  // 联系人Id
+  const primaryContactsRespRef = useRef<any>(null);
 
   useLoad(() => {
     getSchemaConfig();
@@ -503,6 +505,7 @@ const Page: React.FC = () => {
               result['1203000,role_type'][0] &&
               result['1203000,role_type'][0]?.dataKey) ||
             '',
+          id: primaryContactsRespRef.current || null,
           extJson: extJson.addCustomerContactVo?.extJson
         }
       };
@@ -560,6 +563,7 @@ const Page: React.FC = () => {
       Taro.showLoading({ title: '加载中...', mask: true });
       const res = await queryTenantCustomerDetail({ tenantCustomerId: clientId });
       const result = res?.data ?? {};
+      primaryContactsRespRef.current = result?.primaryContactsResp?.id;
       const newValue = formatValueToSchema(
         schemaConfig,
         {

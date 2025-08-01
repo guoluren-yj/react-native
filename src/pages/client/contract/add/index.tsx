@@ -163,29 +163,29 @@ const Page: React.FC = () => {
       );
 
       setSchema([
-        {
-          name: 1201000,
-          title: '基本信息',
-          'x-decorator': 'FormItem',
-          'x-component': 'FormGrid',
-          properties: [
-            {
-              name: '1201000,company_name',
-              title: '客户名称',
-              'x-validator': [
-                {
-                  required: true,
-                  message: `请输入客户名称`
-                }
-              ],
-              'x-decorator': 'FormItem',
-              'x-component': 'Input',
-              'x-component-props': {
-                disabled: true
-              }
-            }
-          ]
-        },
+        // {
+        //   name: 1201000,
+        //   title: '基本信息',
+        //   'x-decorator': 'FormItem',
+        //   'x-component': 'FormGrid',
+        //   properties: [
+        //     {
+        //       name: '1201000,company_name',
+        //       title: '客户名称',
+        //       'x-validator': [
+        //         {
+        //           required: true,
+        //           message: `请输入客户名称`
+        //         }
+        //       ],
+        //       'x-decorator': 'FormItem',
+        //       'x-component': 'Input',
+        //       'x-component-props': {
+        //         disabled: true
+        //       }
+        //     }
+        //   ]
+        // },
         ...newSchema
       ]);
     } catch (error) {

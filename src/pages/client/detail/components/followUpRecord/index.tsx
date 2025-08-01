@@ -175,7 +175,12 @@ export default (props: Props) => {
                           minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
                         }}
                       >
-                        <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={values} noBorder />
+                        <SchemaView
+                          schema={[...(schemaItem?.properties || [])]}
+                          schemaValue={values}
+                          noBorder
+                          noShadow
+                        />
                       </View>
                     );
                   })}
