@@ -7,7 +7,7 @@ import { store } from '@/store';
 import { getAreaDictionary, getDictionary } from '@/store/reducer/dict';
 import { getQueryConfig, getQueryFunctionCodeList, getUserInfo as getStoreUserInfo } from '@/store/reducer/user';
 import { mergeTheme } from '@/theme';
-import { getCid, getTenantId, getToken, initAuth, setCid, setTenantId } from '@/utils/auth';
+import { getCid, getTenantId, getToken, initAuth, setCid, setTenantId, setToken } from '@/utils/auth';
 import { getWSStr, openWs, stop } from '@/utils/soket';
 import { setData } from '@/utils/transform';
 
@@ -167,9 +167,15 @@ const useLogin = (props?: LoginProps) => {
             title: '登录失败，您暂无当前应用权限，请联系贵司管理员！',
             icon: 'none'
           });
-          // 需要还原之前的
-          await setCid(newCompanyId);
-          await setTenantId(newTenantId);
+          if (newCompanyId && newTenantId) {
+            // 需要还原之前的
+            await setCid(newCompanyId);
+            await setTenantId(newTenantId);
+          } else {
+            // 登录过来的
+            clearLoginCache();
+          }
+
           return;
         }
 
