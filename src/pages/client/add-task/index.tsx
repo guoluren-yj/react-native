@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
+import { getDateTiem } from '@/utils/date-util';
 import {
   blockToSchema,
   extJsonToObject,
@@ -41,7 +42,8 @@ const Page: React.FC<PageProps> = () => {
     if (!detailId) {
       setDefaultValue({
         isCreateLastFollow: false,
-        taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
+        taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
+        '1209000,follow_time': getDateTiem()
       });
     }
     getSchemaConfig();

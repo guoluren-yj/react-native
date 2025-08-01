@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
+import { getDateTiem } from '@/utils/date-util';
 import { blockToSchema, filterEmptyBlock, formatSchemaToValue } from '@/utils/schema';
 import { setData } from '@/utils/transform';
 
@@ -53,7 +54,9 @@ const Page: React.FC<PageProps> = () => {
               dataKey: person.id,
               dataValue: person.name
             }
-          ]
+          ],
+          '1209000,follow_time': getDateTiem(),
+          '1208000,follow_time': getDateTiem()
         });
       }
     } catch (error) {}
