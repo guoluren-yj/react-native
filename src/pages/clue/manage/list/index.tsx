@@ -177,8 +177,14 @@ const Page: React.FC = () => {
           }}
         >
           <View className='page-header-side'>
-            <Text className={`text-btn ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
-            <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
+            <Text className='text-btn' style={{ color: isFilter ? mergeTheme.brand_primary : '' }}>
+              筛选
+            </Text>
+            <Icon
+              className={`${isFilter ? 'text-brand' : ''}`}
+              style={{ color: isFilter ? mergeTheme.brand_primary : '' }}
+              name='filter'
+            />
           </View>
         </TouchableOpacityIcon>
       </View>
@@ -194,8 +200,14 @@ const Page: React.FC = () => {
           }}
         >
           <View className='flex flex-row items-center disabled' style={{ opacity: addClue ? 1 : 0.5 }}>
-            <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
-            <Text className='text-link ml-8'>线索</Text>
+            <Icon
+              className='text-link'
+              style={{ fontSize: pxTransformNumber(32), color: mergeTheme.brand_primary }}
+              name='plus-circle'
+            />
+            <Text className='text-link ml-8' style={{ color: mergeTheme.brand_primary }}>
+              线索
+            </Text>
           </View>
         </TouchableOpacityIcon>
       </View>

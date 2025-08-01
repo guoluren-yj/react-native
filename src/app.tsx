@@ -42,8 +42,9 @@ const App: React.FC<AppProps> = (props) => {
   useLaunch(async () => {
     console.info('<==== app launched start ====>');
     initAppConfig();
+    initUpdateProgram();
     await initUserAuth();
-    await initUpdateProgram();
+    await initUserInfo();
     initAppData();
     console.info('<==== app launched end ====>');
   });
@@ -76,7 +77,6 @@ const App: React.FC<AppProps> = (props) => {
   /** 初始化用户数据 */
   const initAppData = () => {
     setIsInitAuth(true);
-    initUserInfo();
     initDictionary();
     initSoket();
     initUserAppConfig();
@@ -85,17 +85,19 @@ const App: React.FC<AppProps> = (props) => {
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
-      <AntdProvider locale={lang} theme={mergeTheme}>
-        {isInitAuth ? children : null}
-        <UpdateApp
-          visible={app.appVisible}
-          versionInfo={app.versionInfo}
-          onCancel={() => {
-            setApp({ appVisible: false, versionInfo: {} });
-            initAppData();
-          }}
-        />
-      </AntdProvider>
+      {isInitAuth && (
+        <AntdProvider locale={lang} theme={mergeTheme}>
+          {children}
+          <UpdateApp
+            visible={app.appVisible}
+            versionInfo={app.versionInfo}
+            onCancel={() => {
+              setApp({ appVisible: false, versionInfo: {} });
+              initAppData();
+            }}
+          />
+        </AntdProvider>
+      )}
     </Provider>
   );
 };
