@@ -3,11 +3,12 @@ import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import { useState } from 'react';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
+import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
-import { iconSize } from '@/utils/const';
+import { iconSize, linearGradientProps } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
@@ -19,8 +20,6 @@ import FollowUpRecord from './components/follow-up-record';
 import Materials from './components/materials';
 import MissionLog from './components/mission-log';
 import Tabs from '@/components/tabs';
-
-import Gradual from '@/assets/images/gradual.png';
 
 import styles from './index.module.scss';
 
@@ -83,96 +82,92 @@ const Page: React.FC = () => {
   return (
     <View className={`${styles['page']} page-container`} style={{ paddingTop: statusBarHeight }}>
       {/* 顶部信号区颜色 */}
-      <StatusBar backgroundColor={mergeTheme.colorBrand6} />
+      <StatusBar backgroundColor={mergeTheme.brand_primary} />
 
-      {/* 顶部背景图 */}
-      <Image src={Gradual} style={{ position: 'absolute', top: 0, width: '100%' }} />
-
-      {/* 导航栏 */}
-      <View className='page-header bg-transparent mb-24'>
-        <View
-          className='page-header-side'
-          onClick={() => {
-            Taro.navigateBack();
-          }}
-        >
-          <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
-        </View>
-        <Text className='page-header-title text-white' numberOfLines={1}>
-          {detail?.companyName ?? ''}
-        </Text>
-        <View className='page-header-side'></View>
-      </View>
-
-      {/* 客户信息卡片 */}
-      <View className={`${styles['page__info-card']} mb-20`}>
-        <View className={`${styles['page__info-card-row']}`}>
-          <Text className='text-card-title' style={cardItemStyle}>
-            线索状态
-          </Text>
-          <Text className='text-card-content'>
-            {detail?.status != null ? getTextByDict(fullDict['crm.leads.status'], `${detail?.status}`) : '-'}
-          </Text>
-        </View>
-
-        <View className={`${styles['page__info-card-row']}`}>
-          <Text className='text-card-title' style={cardItemStyle}>
-            联系人姓名
-          </Text>
-          <Text className='text-card-content'>{detail?.name ?? '-'}</Text>
-        </View>
-
-        <View className={`${styles['page__info-card-row']}`}>
-          <Text className='text-card-title' style={cardItemStyle}>
-            手机号码
-          </Text>
-          <Text className='text-card-content'>{detail?.phone ?? '-'}</Text>
-        </View>
-
-        <View className={`${styles['page__info-card-row']}`}>
-          <Text className='text-card-title' style={cardItemStyle}>
-            联系人角色
-          </Text>
-          <Text className='text-card-content'>
-            {detail?.roleType != null ? getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`) : '-'}
-          </Text>
-        </View>
-
-        <View className={`${styles['page__info-card-row']}`}>
-          <Text className='text-card-title' style={cardItemStyle}>
-            线索归属
-          </Text>
-          <Text className='text-card-content'>{detail?.followUpName ?? '-'}</Text>
-        </View>
-
-        {detail?.isTransformCustomer === 1 && <View className={`${styles['page__info-card-status']}`}>已转客户</View>}
-
-        {detail?.isTransform === 1 && (
+      <LinearGradientStyle {...linearGradientProps}>
+        {/* 导航栏 */}
+        <View className='page-header bg-transparent mb-24'>
           <View
-            className={`${styles['page__info-card-btn']} text-card-content`}
+            className='page-header-side'
             onClick={() => {
-              Taro.navigateTo({
-                url: `/pages/clue/share-detail/index?leadsId=${detailId}&tenantCustomerId=${detail.tenantCustomerId ?? ''}&fromTenantId=${detail.fromTenantId ?? ''}`
-              });
+              Taro.navigateBack();
             }}
           >
-            平台共享信息 {'>'}
+            <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
           </View>
-        )}
-      </View>
+          <Text className='page-header-title text-white' numberOfLines={1}>
+            {detail?.companyName ?? ''}
+          </Text>
+          <View className='page-header-side'></View>
+        </View>
+
+        {/* 客户信息卡片 */}
+        <View className={`${styles['page__info-card']} mb-20`}>
+          <View className={`${styles['page__info-card-row']}`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              线索状态
+            </Text>
+            <Text className='text-card-content'>
+              {detail?.status != null ? getTextByDict(fullDict['crm.leads.status'], `${detail?.status}`) : '-'}
+            </Text>
+          </View>
+
+          <View className={`${styles['page__info-card-row']}`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              联系人姓名
+            </Text>
+            <Text className='text-card-content'>{detail?.name ?? '-'}</Text>
+          </View>
+
+          <View className={`${styles['page__info-card-row']}`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              手机号码
+            </Text>
+            <Text className='text-card-content'>{detail?.phone ?? '-'}</Text>
+          </View>
+
+          <View className={`${styles['page__info-card-row']}`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              联系人角色
+            </Text>
+            <Text className='text-card-content'>
+              {detail?.roleType != null ? getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`) : '-'}
+            </Text>
+          </View>
+
+          <View className={`${styles['page__info-card-row']}`}>
+            <Text className='text-card-title' style={cardItemStyle}>
+              线索归属
+            </Text>
+            <Text className='text-card-content'>{detail?.followUpName ?? '-'}</Text>
+          </View>
+
+          {detail?.isTransformCustomer === 1 && <View className={`${styles['page__info-card-status']}`}>已转客户</View>}
+
+          {detail?.isTransform === 1 && (
+            <View
+              className={`${styles['page__info-card-btn']} text-card-content`}
+              onClick={() => {
+                Taro.navigateTo({
+                  url: `/pages/clue/share-detail/index?leadsId=${detailId}&tenantCustomerId=${detail.tenantCustomerId ?? ''}&fromTenantId=${detail.fromTenantId ?? ''}`
+                });
+              }}
+            >
+              平台共享信息 {'>'}
+            </View>
+          )}
+        </View>
+      </LinearGradientStyle>
 
       {/* tab */}
-      <WingBlank size='lg'>
-        {/* tab */}
-        <Tabs
-          tabs={tabs}
-          selectedTab={activeIndex}
-          setSelectedTab={(index: any) => {
-            setActiveIndex(index);
-          }}
-          scrollEnabled={false}
-        />
-      </WingBlank>
+      <Tabs
+        tabs={tabs}
+        selectedTab={activeIndex}
+        setSelectedTab={(index: any) => {
+          setActiveIndex(index);
+        }}
+        scrollEnabled={false}
+      />
 
       {/* tab内容区 */}
       <ScrollView

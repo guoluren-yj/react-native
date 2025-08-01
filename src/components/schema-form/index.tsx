@@ -215,7 +215,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                 borderBottomWidth: 0
               }
             }}
-            arrow='horizontal'
+            // arrow='horizontal'
           />
         </DatePicker>
       );
@@ -354,13 +354,13 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   name={schemaRow.name}
                   key={schemaRow.name}
                   validateFirst
-                  arrow={
-                    (schemaRow['x-component']?.includes('Select') ||
-                      schemaRow['x-component']?.includes('Picker.Area')) &&
-                    schemaRow['x-component'] !== 'Select.Star'
-                      ? 'horizontal'
-                      : ''
-                  }
+                  // arrow={
+                  //   (schemaRow['x-component']?.includes('Select') ||
+                  //     schemaRow['x-component']?.includes('Picker.Area')) &&
+                  //   schemaRow['x-component'] !== 'Select.Star'
+                  //     ? 'horizontal'
+                  //     : ''
+                  // }
                   rules={schemaRow['x-validator'] ?? []}
                   align='top'
                   noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
@@ -426,6 +426,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             Taro.showModal({
               title: '退出确认',
               content: '资料尚未保存，是否取消编辑?',
+              confirmColor: mergeTheme.brand_primary,
               success: async (res) => {
                 if (res.confirm) {
                   Taro.navigateBack();

@@ -25,7 +25,8 @@ const FIXED_FIELD = [
   '1101000,status',
   '1104000,isCreateLastFollow',
   '1104000,notifyPersons',
-  '1104000,followUp'
+  '1104000,followUp',
+  '1103000,attachmentVOList'
 ];
 
 type PageProps = {

@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { blockToSchema, formatValueToSchema, getApiFieldByBlockCode, mergeSchema } from '@/utils/schema';
+import { camelToSnake, pxTransformNumber } from '@/utils/tools';
 
 import { queryDetail } from '@/services/clue';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -135,7 +136,12 @@ const Component: React.FC<ComponentProps> = (props) => {
     <View className={`${styles['page']}`}>
       {schema.map?.((schemaItem) => {
         return (
-          <View key={schemaItem.name}>
+          <View
+            key={schemaItem.name}
+            style={{
+              paddingBottom: pxTransformNumber(40)
+            }}
+          >
             <CardTitle text={schemaItem.title} noPt />
             <SchemaView schema={schemaItem?.properties || []} schemaValue={formValue} />
           </View>
