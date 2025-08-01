@@ -45,7 +45,7 @@ const Page: React.FC = () => {
       resetData('cleanClientFilter');
       return;
     }
-    clientReload();
+    clientReload(1);
   });
 
   const getFil = (item: any[]) => {

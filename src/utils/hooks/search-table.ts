@@ -179,6 +179,7 @@ const useSearchTable = (props: SearchTableProps) => {
       if (isCover) {
         return {
           ...params,
+          current: 1,
           pageIndex: 1,
           pageSize: initPagination.pageSize
         };

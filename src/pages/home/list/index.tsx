@@ -185,10 +185,7 @@ const Home = () => {
     return (
       <View className={`${styles['page-box__header']} line-bottom`}>
         <View className={`${styles['page-box__header-image']}`} onClick={() => setVisible(true)}>
-          <Image
-            className={`${styles['page-box__header-image']}`}
-            src={user?.companyInfo?.companyLogo || HomeCompanyIcon}
-          />
+          <Image className={`${styles['page-box__header-image']}`} src={user?.tenantInfo?.logoUrl || HomeCompanyIcon} />
         </View>
         {/* <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View> */}
         <View className={styles['page-box__header-title']}>首页</View>
