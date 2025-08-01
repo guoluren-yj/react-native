@@ -151,6 +151,25 @@ const Page: React.FC<PageProps> = () => {
               'x-validator': [],
               'x-index': 2
             }
+          ],
+          pushFeild: [
+            {
+              name: '1208000,attachments',
+              isSystem: 1,
+              title: '合同附件',
+              'x-decorator': 'FormItem',
+              'x-component': 'Upload',
+              'x-component-props': {
+                max: 5,
+                fileTypeKey: 'fileTypeDesc'
+              },
+              'x-validator': [
+                {
+                  required: true,
+                  message: `请上传合同附件`
+                }
+              ]
+            }
           ]
         }
       ];
@@ -159,16 +178,18 @@ const Page: React.FC<PageProps> = () => {
           const obj = customSchemaFeild.find((feild: any) => feild.blockCode === schemaItem.name);
           return {
             ...schemaItem,
-            properties: [...(obj?.feild || []), ...(schemaItem?.properties || [])]?.map((item) => {
-              if (item.name === '1208000,follow_time') {
-                item['x-component-props'] = {
-                  ...item['x-component-props'],
-                  maxDateQuick: 'Today',
-                  precision: 'minute'
-                };
+            properties: [...(obj?.feild || []), ...(schemaItem?.properties || []), ...(obj?.pushFeild || [])]?.map(
+              (item) => {
+                if (item.name === '1208000,follow_time') {
+                  item['x-component-props'] = {
+                    ...item['x-component-props'],
+                    maxDateQuick: 'Today',
+                    precision: 'minute'
+                  };
+                }
+                return item;
               }
-              return item;
-            })
+            )
           };
         }),
 
@@ -334,6 +355,7 @@ const Page: React.FC<PageProps> = () => {
         contactsName: result['1208000,contacts_id'] && result['1208000,contacts_id'][0]?.dataKey,
         customerStarRating: result['star_rating'],
         customerStage: result['stage'] && result['stage'][0]?.dataKey,
+        attachmentVOList: extJson?.follow?.attachments,
         extJson: extJson.follow?.extJson,
         addTenantCustomerTaskVO: result['isCreateLastFollow']
           ? {

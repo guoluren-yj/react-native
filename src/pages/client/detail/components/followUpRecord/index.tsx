@@ -152,6 +152,7 @@ export default (props: Props) => {
                     contactsName: item.contactsName,
                     follow_type: item.followType,
                     recordUrl: item?.recordUrl,
+                    attachments: item?.attachments,
                     duration: item?.duration
                   }}
                 />
