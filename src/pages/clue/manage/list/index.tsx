@@ -40,7 +40,7 @@ const Page: React.FC = () => {
       return;
     }
     if (getData('clueNeedRefresh')) {
-      clueReload();
+      clueReload(1);
       resetData('clueNeedRefresh');
       return;
     }
@@ -50,7 +50,7 @@ const Page: React.FC = () => {
       resetData('cleanClueFilter');
       return;
     }
-    clueReload();
+    clueReload(1);
   });
 
   const getFil = (item: any[]) => {
@@ -136,7 +136,7 @@ const Page: React.FC = () => {
   /** 下拉刷新 */
   const handleRefresh = async () => {
     setRefreshing(true);
-    clueReload();
+    clueReload(1);
   };
 
   /** 上拉加载 */
