@@ -107,11 +107,11 @@ const Page: React.FC = () => {
           name: '1103000,attachmentVOList',
           title: '拜访照片',
           'x-decorator': 'FormItem',
+          'x-decorator-props': { help: '支持png、jpg、jpeg，每张最大10M', helpAlign: 'right' },
           'x-component': 'Upload',
           'x-component-props': {
             max: 5,
-            fileTypeKey: 'fileTypeDesc',
-            help: '支持：png、jpg、jpeg，单张大小10m内'
+            fileTypeKey: 'fileTypeDesc'
           }
         }
       ],

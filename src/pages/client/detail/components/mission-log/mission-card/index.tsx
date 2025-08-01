@@ -48,7 +48,9 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
         </View>
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row justify-between mb-10'>
-            <Text className='text-subtitle'>{!fillFeild?.includes('task_content') && schemaValue['task_content']}</Text>
+            <Text className='text-subtitle' numberOfLines={1}>
+              {!fillFeild?.includes('task_content') && schemaValue['task_content']}
+            </Text>
           </View>
         </View>
         <View className='flex flex-row justify-between mb-10'>

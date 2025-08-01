@@ -15,6 +15,7 @@ import {
   getDateTiem
 } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
@@ -36,6 +37,7 @@ type ComponentProps = {
 };
 
 const Component = forwardRef((props: ComponentProps, refs: any) => {
+  const { safeBottom } = useWindowInfo();
   const insets = useSafeAreaInsets();
 
   const { defaultValue, hideBlock = false, schema, onChange, onValuesChange } = props;
@@ -371,7 +373,19 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
               )}
             </Form.Item>
             {!!schemaRow?.['x-decorator-props']?.help && !middlewareReactionsVisible(schemaRow) && (
-              <View className='text-hint pl-32 mb-20'>{schemaRow['x-decorator-props'].help}</View>
+              <View
+                className='text-hint mb-20 line-bottom'
+                style={{
+                  marginLeft: pxTransformNumber(30),
+                  marginRight: pxTransformNumber(30),
+                  paddingRight: pxTransformNumber(34),
+                  paddingLeft: pxTransformNumber(34),
+                  paddingBottom: pxTransformNumber(20),
+                  textAlign: schemaRow?.['x-decorator-props']?.helpAlign === 'right' ? 'right' : 'left'
+                }}
+              >
+                {schemaRow['x-decorator-props'].help}
+              </View>
             )}
           </View>
         )}
@@ -402,7 +416,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
       <View
         className={`${styles['component__action']} line-top`}
         style={{
-          paddingBottom: insets.bottom
+          paddingBottom: safeBottom
         }}
       >
         <Button
