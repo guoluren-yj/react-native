@@ -148,6 +148,8 @@ const Page: React.FC<PageProps> = () => {
             placeholder: '请选择',
             selectMode: 'jump',
             disabled: detailId ? true : false,
+            hidePhone: true,
+            hideRole: true,
             selectConfig: {
               title: '选择客户',
               searchKey: 'searchKey',

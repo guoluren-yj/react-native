@@ -159,7 +159,7 @@ const ModalPopup = (props: Props) => {
             <View className='text-content fs-32'>{headerText}</View>
             <View
               className={`${styles['page__content__header__confirm']} fs-28`}
-              style={{ opacity: mode === 'multiple' ? 1 : 0 }}
+              style={{ opacity: mode === 'multiple' ? 1 : 0, color: mergeTheme.brand_primary }}
               onClick={() => {
                 if (mode !== 'multiple') {
                   return;
@@ -191,7 +191,10 @@ const ModalPopup = (props: Props) => {
                 return (
                   <View
                     key={item.dataKey}
-                    className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-row justify-center items-center ${idx != list.length - 1 ? 'line-bottom' : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''}`}
+                    className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-row justify-center items-center ${idx != list.length - 1 ? 'line-bottom' : ''}`}
+                    style={{
+                      backgroundColor: getCheck(item) ? `${mergeTheme.brand_primary}22` : 'transparent'
+                    }}
                     onClick={() => {
                       if (item.disabled) {
                         return;
@@ -200,7 +203,10 @@ const ModalPopup = (props: Props) => {
                     }}
                   >
                     <Text
-                      className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                      className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
+                      style={{
+                        color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                      }}
                     >
                       {item.dataValue}
                     </Text>

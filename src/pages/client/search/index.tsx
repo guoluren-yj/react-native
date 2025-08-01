@@ -40,8 +40,9 @@ const Page: React.FC<PageProps> = () => {
   const activeRef = useRef<number>(0);
   const [historyData, setHistoryData] = useState<string[]>([]);
   const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
-    borderWidth: 1,
-    borderColor: '#e8e8e8'
+    borderWidth: pxTransformNumber(2),
+    borderColor: mergeTheme?.border_color_thin,
+    color: mergeTheme?.color_text_placeholder
   });
 
   const timeRef = useRef(false);
@@ -226,9 +227,9 @@ const Page: React.FC<PageProps> = () => {
                   onPress={() => {
                     setValue('');
                     setBorder({
-                      borderWidth: 1,
+                      borderWidth: pxTransformNumber(2),
                       borderColor: mergeTheme.border_color_thin,
-                      color: mergeTheme.color_text_caption
+                      color: mergeTheme.color_text_placeholder
                     });
                     pageIndex.current = 1;
                     loadList('', true);
@@ -261,12 +262,17 @@ const Page: React.FC<PageProps> = () => {
           }}
           onChangeText={(val) => {
             setValue(val?.slice(0, 20));
+            setBorder({
+              borderWidth: pxTransformNumber(2),
+              borderColor: mergeTheme.brand_primary,
+              color: mergeTheme.brand_primary
+            });
           }}
           onFocus={() => {
             setBorder({
               borderWidth: pxTransformNumber(2),
-              borderColor: mergeTheme.color_link,
-              color: mergeTheme.color_link
+              borderColor: mergeTheme.brand_primary,
+              color: mergeTheme.brand_primary
             });
           }}
           onBlur={() => {
@@ -274,7 +280,7 @@ const Page: React.FC<PageProps> = () => {
               setBorder({
                 borderWidth: pxTransformNumber(2),
                 borderColor: mergeTheme.border_color_thin,
-                color: mergeTheme.color_text_placeholder
+                color: mergeTheme.border_color_thin
               });
             }
           }}
@@ -328,15 +334,12 @@ const Page: React.FC<PageProps> = () => {
                   setBorder({
                     borderWidth: 1,
                     borderColor: mergeTheme.brand_primary,
-                    color: '#1679FF'
+                    color: mergeTheme.brand_primary
                   });
                   Taro.showLoading({
                     title: '加载中',
                     mask: true
                   });
-                  setTimeout(() => {
-                    Taro.hideLoading();
-                  }, 3000);
                 }}
               >
                 <Text className='ps-16'>{item}</Text>
