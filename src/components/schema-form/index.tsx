@@ -355,7 +355,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   arrow={
                     (schemaRow['x-component']?.includes('Select') ||
                       schemaRow['x-component']?.includes('Picker.Area')) &&
-                    schemaRow['x-component'] !== 'Select.Star'
+                    schemaRow['x-component'] !== 'Select.Star' &&
+                    !schemaRow['x-component-props']?.disabled
                       ? 'horizontal'
                       : ''
                   }
