@@ -237,6 +237,8 @@ const Page: React.FC = () => {
                   pageUrl: '/pages/common/select-personnel/index',
                   name: '1202000,related_customer_id',
                   searchKey: 'searchKey',
+                  hidePhone: true,
+                  hideRole: true,
                   params: {
                     permissionLimitFlag: 0
                   }

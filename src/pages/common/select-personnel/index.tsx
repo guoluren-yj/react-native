@@ -1,6 +1,6 @@
 import { Button, Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
+import Taro, { useDidHide, useLoad } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -36,8 +36,9 @@ const Page: React.FC = () => {
   const pageIndexRef = useRef<number>(1);
 
   const [border, setBorder] = useState<{ borderWidth: number; borderColor: string; color?: string }>({
-    borderWidth: 1,
-    borderColor: '#e8e8e8'
+    borderWidth: pxTransformNumber(2),
+    borderColor: mergeTheme?.border_color_thin,
+    color: mergeTheme?.color_text_placeholder
   });
   const [refreshing, setRefreshing] = useState(false);
 
@@ -50,6 +51,10 @@ const Page: React.FC = () => {
 
     // 清空
     resetData('selectPageData');
+  });
+
+  useDidHide(() => {
+    Taro?.hideLoading();
   });
 
   useEffect(() => {
@@ -153,7 +158,10 @@ const Page: React.FC = () => {
     return (
       <View
         key={item.dataKey}
-        className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-col justify-between items-center line-bottom ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''}`}
+        className={` ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${styles['page__content__container__item']} flex flex-col justify-between items-center line-bottom`}
+        style={{
+          backgroundColor: getCheck(item) ? `${mergeTheme.brand_primary}22` : 'transparent'
+        }}
         onClick={() => {
           if (item.disabled) {
             return;
@@ -164,7 +172,10 @@ const Page: React.FC = () => {
         <View className='flex flex-row justify-between items-center' style={{ width: '100%' }}>
           <View className='flex flex-row'>
             <Text
-              className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+              className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
+              style={{
+                color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+              }}
             >
               {item.dataValue}
             </Text>
@@ -172,19 +183,25 @@ const Page: React.FC = () => {
               <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
             )}
           </View>
-          {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.colorBrand6} />}
+          {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.brand_primary} />}
         </View>
 
         <View className='flex flex-row justify-between items-center mt-10' style={{ width: '100%' }}>
           {selectPageData?.hidePhone !== true && !!phone && (
             <View className='flex flex-row items-center'>
               <Text
-                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
+                style={{
+                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                }}
               >
                 手机号码：
               </Text>
               <Text
-                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
+                style={{
+                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                }}
               >
                 {phone}
               </Text>
@@ -194,12 +211,18 @@ const Page: React.FC = () => {
           {selectPageData?.hideRole !== true && (realName || item.roleType || '') && (
             <View className='flex flex-row items-center'>
               <Text
-                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
+                style={{
+                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                }}
               >
                 角色：
               </Text>
               <Text
-                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''} ${getCheck(item) ? styles['page__content__container__item__active-item'] : ''} `}
+                className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
+                style={{
+                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                }}
               >
                 {realName ? realName : getTextByDict(fullDict['crm.roleType'], `${item.roleType}`) || '-'}
               </Text>
@@ -250,9 +273,9 @@ const Page: React.FC = () => {
                 onClick={() => {
                   setValue('');
                   setBorder({
-                    borderWidth: 1,
-                    borderColor: '#e8e8e8',
-                    color: '#999999'
+                    borderWidth: pxTransformNumber(2),
+                    borderColor: mergeTheme.border_color_thin,
+                    color: mergeTheme.color_text_placeholder
                   });
                   pageIndexRef.current = 1;
                   getList('', true);
@@ -277,20 +300,25 @@ const Page: React.FC = () => {
           }}
           onChangeText={(val) => {
             setValue(val);
+            setBorder({
+              borderWidth: pxTransformNumber(2),
+              borderColor: mergeTheme.brand_primary,
+              color: mergeTheme.brand_primary
+            });
           }}
           onFocus={() => {
             setBorder({
-              borderWidth: 1,
-              borderColor: '#2660FF',
-              color: '#1679FF'
+              borderWidth: pxTransformNumber(2),
+              borderColor: mergeTheme.brand_primary,
+              color: mergeTheme.brand_primary
             });
           }}
           onBlur={() => {
             if (!value) {
               setBorder({
-                borderWidth: 1,
-                borderColor: '#e8e8e8',
-                color: '#ccc'
+                borderWidth: pxTransformNumber(2),
+                borderColor: mergeTheme.border_color_thin,
+                color: mergeTheme.border_color_thin
               });
             }
           }}
