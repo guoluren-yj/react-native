@@ -82,6 +82,7 @@ export const getUserInfo = createAsyncThunk<UserState['userInfo']>('user/getUser
   const res = await getClientUserInfo();
   const result = res?.data ?? {};
   setMergeTheme({
+    primary_button_fill: result.themeColor ?? mergeTheme.colorBrand6,
     brand_primary: result.themeColor ?? mergeTheme.colorBrand6
   });
   return result;

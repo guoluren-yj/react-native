@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import { RootState } from '@/store';
+import { mergeTheme } from '@/theme';
 import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
@@ -45,7 +46,7 @@ const Page: React.FC = () => {
       resetData('cleanClientFilter');
       return;
     }
-    clientReload();
+    clientReload(1);
   });
 
   const getFil = (item: any[]) => {
@@ -183,8 +184,17 @@ const Page: React.FC = () => {
           }}
         >
           <View className='page-header-side'>
-            <Text className={`text-btn ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
-            <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' />
+            <Text
+              className={`text-btn ${isFilter ? 'text-brand' : ''}`}
+              style={{ color: isFilter ? mergeTheme.brand_primary : '' }}
+            >
+              筛选
+            </Text>
+            <Icon
+              className={`${isFilter ? 'text-brand' : ''}`}
+              style={{ color: isFilter ? mergeTheme.brand_primary : '' }}
+              name='filter'
+            />
           </View>
         </TouchableOpacityIcon>
       </View>
@@ -200,8 +210,19 @@ const Page: React.FC = () => {
         >
           <View className='flex flex-row items-center' style={{ opacity: addClient ? 1 : 0.5 }}>
             <View className='flex flex-row items-center'>
-              <Icon className='text-link' style={{ fontSize: pxTransformNumber(32) }} name='plus-circle' />
-              <Text className='text-link ml-8'>客户</Text>
+              <Icon
+                className='text-link'
+                style={{ fontSize: pxTransformNumber(32), color: mergeTheme.brand_primary }}
+                name='plus-circle'
+              />
+              <Text
+                className='text-link ml-8'
+                style={{
+                  color: mergeTheme.brand_primary
+                }}
+              >
+                客户
+              </Text>
             </View>
           </View>
         </TouchableOpacityIcon>

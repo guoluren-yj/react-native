@@ -44,6 +44,7 @@ export default (props: Props) => {
   const isDeleteContact = getPermission(btnList, `${APP_CODE}100026`);
   const isCallPhone = getPermission(btnList, `${APP_CODE}100012`);
   const addClientFollow = getPermission(btnList, `${APP_CODE}100010`);
+  const clientDetailObj = clientDetail ? JSON.parse(clientDetail) : '';
 
   return (
     <View
@@ -84,7 +85,6 @@ export default (props: Props) => {
               return;
             }
             const { id, name } = detail;
-            const clientDetailObj = clientDetail ? JSON.parse(clientDetail) : '';
             const params = {
               '1208000,contacts_id': [
                 {
@@ -178,7 +178,7 @@ export default (props: Props) => {
         visible={callPhoneVisible}
         baseInfo={{
           phone: detail?.phone,
-          id: clientDetail?.id,
+          id: clientDetailObj?.id,
           bizType: '2'
         }}
         onCancel={() => setCallPhoneVisible(false)}

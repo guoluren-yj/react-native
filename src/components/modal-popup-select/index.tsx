@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { mergeTheme } from '@/theme';
+import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
@@ -58,8 +59,9 @@ type Props = {
 };
 
 const ModalPopup = (props: Props) => {
+  const { safeBottom } = useWindowInfo();
+
   const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '选择' } = props;
-  const insets = useSafeAreaInsets();
 
   const [selectData, setSelectData] = useState<listType[]>([]);
 
@@ -149,18 +151,9 @@ const ModalPopup = (props: Props) => {
             e.stopPropagation?.();
           }}
         >
+          {/* 顶部操作栏 */}
           <View className={`${styles['page__content__header']} flex flex-row justify-between items-center line-bottom`}>
-            <View
-              className={`${styles['page__content__header__cancel']} fs-28`}
-              // style={{ opacity: isHeaderCancel ? 1 : 0 }}
-              style={{ opacity: 0 }}
-              // onClick={() => {
-              //   if (!isHeaderCancel) {
-              //     return;
-              //   }
-              //   onCancel();
-              // }}
-            >
+            <View className={`${styles['page__content__header__cancel']} fs-28`} style={{ opacity: 0 }}>
               取消
             </View>
             <View className='text-content fs-32'>{headerText}</View>
@@ -185,10 +178,12 @@ const ModalPopup = (props: Props) => {
               确认
             </View>
           </View>
+
+          {/* 内容选择区 */}
           <View
             className={`${styles['page__content__container']}`}
             style={{
-              paddingBottom: insets.bottom
+              paddingBottom: safeBottom
             }}
           >
             <ScrollView className='page__content__container__scroll'>
@@ -222,7 +217,14 @@ const ModalPopup = (props: Props) => {
                 }}
               >
                 <View className={`${styles['page__content__container__underline']}`}></View>
-                <View className={`${styles['page__content__header__cancel']} fs-28`}>取消</View>
+                <View
+                  className={`${styles['page__content__header__cancel']} fs-28`}
+                  style={{
+                    color: mergeTheme.brand_primary
+                  }}
+                >
+                  取消
+                </View>
               </View>
             )}
           </View>

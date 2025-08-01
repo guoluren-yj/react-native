@@ -306,7 +306,7 @@ const Page: React.FC<PageProps> = () => {
                 Taro.showModal({
                   title: '提示',
                   content: '确认清空历史记录？',
-                  confirmColor: '#2660FF',
+                  confirmColor: mergeTheme.brand_primary,
                   success: function (res) {
                     if (res.confirm) {
                       if (activeRef.current == 1) {
@@ -339,7 +339,7 @@ const Page: React.FC<PageProps> = () => {
                   setIsHistory(false);
                   setBorder({
                     borderWidth: 1,
-                    borderColor: '#2660FF',
+                    borderColor: mergeTheme.brand_primary,
                     color: '#1679FF'
                   });
                   Taro.showLoading({
@@ -379,13 +379,13 @@ const Page: React.FC<PageProps> = () => {
               animated={false}
               tabBarPosition='top'
               tabBarUnderlineStyle={{
-                backgroundColor: '#2660FF',
+                backgroundColor: mergeTheme.brand_primary,
                 height: pxTransformNumber(8),
                 borderRadius: pxTransformNumber(6),
                 width: pxTransformNumber(40),
                 marginLeft: pxTransformNumber(35)
               }}
-              tabBarActiveTextColor='#2660FF'
+              tabBarActiveTextColor={mergeTheme.brand_primary}
               tabBarBackgroundColor='transparent'
               styles={{
                 topTabBarSplitLine: {

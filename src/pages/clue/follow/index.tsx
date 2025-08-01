@@ -89,7 +89,7 @@ const Page: React.FC = () => {
             placeholder: '请选择',
             selectMode: 'modal',
             metaType: 'enum',
-            metaValue: 'crm.customer.stage'
+            metaValue: 'crm.leads.status'
           },
           'x-validator': [{ required: true, message: '请选择线索状态' }]
         }

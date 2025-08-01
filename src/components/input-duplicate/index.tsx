@@ -83,7 +83,11 @@ const Component: React.FC<ComponentProps> = (props) => {
           {...uiProps}
         />
       </View>
-      <Text className={`${styles['component__btn']} text-link`} onClick={handleCheckDuplicate}>
+      <Text
+        className={`${styles['component__btn']} text-link`}
+        style={{ color: mergeTheme.brand_primary }}
+        onClick={handleCheckDuplicate}
+      >
         查重
       </Text>
 
