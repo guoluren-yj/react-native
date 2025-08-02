@@ -60,6 +60,9 @@ const App: React.FC<AppProps> = (props) => {
     async () => {
       console.log('执行登录');
       setIsLogin(true);
+      setTimeout(() => {
+        Taro.hideLoading(); // 防止有接口loading 没有关闭
+      }, 500);
       return new Promise((resolve, reject) => {});
     },
     {
