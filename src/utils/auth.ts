@@ -44,6 +44,11 @@ export const getFirst = () => {
   return APP_FIRST;
 };
 
+export const setFirst = async (code: any) => {
+  APP_FIRST = code;
+  await setStorage(StorageKeys.AppFirst, code);
+};
+
 export const setToken = async (code: any) => {
   TOKEN_CODE = code;
   await setStorage(StorageKeys.Token, code);
