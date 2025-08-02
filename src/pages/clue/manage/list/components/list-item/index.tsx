@@ -2,6 +2,7 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
@@ -22,6 +23,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const { t } = useTranslation(['clue', 'common']);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { row, hasBtn } = props;
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
@@ -53,7 +55,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
         {!hasBtn && (
           <View className='flex flex-row items-center text-content mb-10'>
-            最后跟进时间：{formatToMinute(row.lastFollowTime) || '-'}
+            {t('manage.list.listItem.lastFollowTime')}：{formatToMinute(row.lastFollowTime) || '-'}
           </View>
         )}
 
@@ -62,7 +64,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             className='flex flex-row items-center text-content mb-10'
             style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
           >
-            联系人姓名：{row.name ?? '-'}
+            {t('manage.list.listItem.name')}：{row.name ?? '-'}
           </View>
         )}
 
@@ -70,8 +72,14 @@ const Component: React.FC<ComponentProps> = (props) => {
           className='flex flex-row justify-between mb-10'
           style={{ opacity: row.isTransformCustomer === 1 ? 0.5 : 1 }}
         >
-          {hasBtn && <View className='flex flex-row items-center text-content'>手机号码：{row.phone ?? '-'}</View>}
-          <View className='flex flex-row items-center text-content'>归属：{row.followUpName ?? '-'}</View>
+          {hasBtn && (
+            <View className='flex flex-row items-center text-content'>
+              {t('manage.list.listItem.phone')}：{row.phone ?? '-'}
+            </View>
+          )}
+          <View className='flex flex-row items-center text-content'>
+            {t('manage.list.listItem.followUpName')}：{row.followUpName ?? '-'}
+          </View>
         </View>
 
         {hasBtn && (
@@ -100,7 +108,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             >
               <View className='flex flex-row items-center'>
                 <Icon className='mr-10' name='edit' size={iconSize} />
-                <Text className='text-btn'>跟进</Text>
+                <Text className='text-btn'>{t('manage.list.listItem.action.follow')}</Text>
               </View>
             </Button>
 
@@ -128,7 +136,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             >
               <View className='flex flex-row items-center'>
                 <Icon className='mr-10' name='folder-add' size={iconSize} />
-                <Text className='text-btn'>任务</Text>
+                <Text className='text-btn'>{t('manage.list.listItem.action.task')}</Text>
               </View>
             </Button>
 
@@ -154,7 +162,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             >
               <View className='flex flex-row items-center'>
                 <Icon className='mr-10' name='phone' size={iconSize} />
-                <Text className='text-btn'>电话</Text>
+                <Text className='text-btn'>{t('manage.list.listItem.action.call')}</Text>
               </View>
             </Button>
           </View>

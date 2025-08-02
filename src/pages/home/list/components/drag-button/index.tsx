@@ -38,7 +38,6 @@ const DragButton = () => {
   //       <TouchableOpacity
   //         style={{ width: 100, height: 100, backgroundColor: 'red' }}
   //         onPress={() => {
-  //           console.log('11111');
   //         }}
   //       >
   //         <View

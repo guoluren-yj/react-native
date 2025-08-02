@@ -1,4 +1,6 @@
+import i18n from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '新建任务',
+  navigationBarTitleText: i18n.t('clue:task.title'),
   disableScroll: true
 });

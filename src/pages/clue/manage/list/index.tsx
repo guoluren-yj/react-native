@@ -97,7 +97,7 @@ const Page: React.FC = () => {
   /** 加载线索列表 */
   const loadClueList = async (params: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await tenantLeadsList({ ...params });
       return {
         total: res?.data?.totalCount ?? 0,
@@ -153,7 +153,7 @@ const Page: React.FC = () => {
     if (nextPage > (cluePagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',
-        title: '没有更多'
+        title: t('common:pagination.more')
       });
       return;
     }
@@ -197,7 +197,9 @@ const Page: React.FC = () => {
       </View>
 
       <View className={styles['page__total']}>
-        <View className='flex flex-row text-btn'>共{cluePagination.total ?? 0}条</View>
+        <View className='flex flex-row text-btn'>
+          {t('common:pagination.total', { total: cluePagination.total ?? 0 })}
+        </View>
         <TouchableOpacityIcon
           onPress={() => {
             if (!addClue) {
@@ -213,7 +215,7 @@ const Page: React.FC = () => {
               name='plus-circle'
             />
             <Text className='text-link ml-8' style={{ color: mergeTheme.brand_primary }}>
-              线索
+              {t('manage.list.add')}
             </Text>
           </View>
         </TouchableOpacityIcon>

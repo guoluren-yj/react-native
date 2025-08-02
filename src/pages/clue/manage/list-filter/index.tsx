@@ -2,6 +2,7 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { blockToSchema, flatSchema, getFieldSchemaMap } from '@/utils/schema';
 import { getData, resetData, setData } from '@/utils/transform';
@@ -13,6 +14,7 @@ import SchemaFilter from '@/components/schema-filter';
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['clue', 'common']);
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const formRef = useRef<any>(null);
 
@@ -33,7 +35,7 @@ const Page: React.FC = () => {
       const newSchema: API.Common.SchemaConfig[] = [
         {
           name: 'classify',
-          title: '线索分类',
+          title: t('manage.filter.classify.title'),
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Single',
           'x-component-props': {
@@ -44,23 +46,23 @@ const Page: React.FC = () => {
         ...flatSchema(blockToSchema(res.data.records, 'filter')),
         {
           name: 'belonger',
-          title: '归属人员',
+          title: t('manage.filter.belonger.title'),
           'x-decorator': 'FormItem',
           'x-component': 'FormGrid',
           properties: [
             {
               name: 'searchUserIds',
-              title: '指定人员',
+              title: t('manage.filter.searchUserIds.title'),
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
               'x-component-props': {
                 metaType: 'url',
                 metaValue: '/tenant/getTenantEmployee',
-                title: '指定人员',
-                placeholder: '请选择',
+                title: t('manage.filter.searchUserIds.title'),
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '指定人员',
+                  title: t('manage.filter.searchUserIds.title'),
                   pageUrl: '/pages/common/select-personnel/index',
                   url: '/tenant/getTenantEmployee',
                   name: 'searchUserIds'
@@ -69,15 +71,15 @@ const Page: React.FC = () => {
             },
             {
               name: 'groupCodes',
-              title: '指定部门',
+              title: t('manage.filter.groupCodes.title'),
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
               'x-component-props': {
-                title: '指定部门',
-                placeholder: '请选择',
+                title: t('manage.filter.groupCodes.title'),
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'treeModal',
                 selectConfig: {
-                  title: '选择指定部门',
+                  title: t('manage.filter.groupCodes.title'),
                   name: 'groupCodes'
                 }
               }
@@ -86,7 +88,7 @@ const Page: React.FC = () => {
         },
         {
           name: 'lastFollow',
-          title: '最后跟进时间',
+          title: t('manage.filter.lastFollow.title'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.RangePicker'
         }

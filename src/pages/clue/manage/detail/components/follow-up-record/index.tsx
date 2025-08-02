@@ -2,6 +2,7 @@ import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -26,6 +27,7 @@ type ComponentProps = {
 };
 
 const Component = (props: ComponentProps) => {
+  const { t } = useTranslation(['clue', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { detailId } = props;
@@ -69,7 +71,7 @@ const Component = (props: ComponentProps) => {
   /** 加载跟进记录列表 */
   const loadRecordList = async (params: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1, pageSize: 300 });
       const formatRecords = res?.data?.records?.map((item) => {
         const parseExtJson = item.extJson ? JSON.parse(item.extJson) : [];

@@ -1,4 +1,6 @@
+import i18n from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '数据筛选',
+  navigationBarTitleText: i18n.t('clue:manage.filter.title'),
   disableScroll: true
 });

@@ -1,12 +1,14 @@
 export default {
   pagination: {
-    more: '没有更多'
+    more: '没有更多',
+    total: '共{{total}}条'
   },
   message: {
     loading: '加载中...',
     checkDuplicate: '查重中...',
     saveSuccess: '保存成功',
-    actionSuccess: '操作成功'
+    actionSuccess: '操作成功',
+    actionLoading: '操作中...'
   },
   schema: {
     select: {

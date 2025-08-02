@@ -2,6 +2,7 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -39,6 +40,7 @@ type PageProps = {
 const Page: React.FC = () => {
   const user = useSelector((state: RootState) => state.user);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
+  const { t } = useTranslation(['clue', 'common']);
 
   const pageRouter = useRouter<PageProps>();
   const { clientId = '', clientName = '', clientStatus = '', from } = pageRouter.params;
@@ -57,19 +59,19 @@ const Page: React.FC = () => {
       properties: [
         {
           name: '1101000,companyName',
-          title: '客户名称',
+          title: t('follow.add.companyName.title'),
           'x-decorator': 'FormItem',
           'x-component': 'Select.Single',
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenantLeads/pageList',
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             selectConfig: {
               hideRole: true,
               hidePhone: true,
               searchKey: 'companyName',
-              title: '选择客户',
+              title: t('follow.add.companyName.componentProps.selectConfig.title'),
               url: '/tenantLeads/pageList',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1101000,companyName',
@@ -78,21 +80,21 @@ const Page: React.FC = () => {
               }
             }
           },
-          'x-validator': [{ required: true, message: '请选择客户' }]
+          'x-validator': [{ required: true, message: t('follow.add.companyName.validator.requiredMessage') }]
         },
         {
           name: '1101000,status',
-          title: '线索状态',
+          title: t('follow.add.status.title'),
           type: 'Array<string | number>',
           'x-decorator': 'FormItem',
           'x-component': 'Select.Single',
           'x-component-props': {
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'modal',
             metaType: 'enum',
             metaValue: 'crm.leads.status'
           },
-          'x-validator': [{ required: true, message: '请选择线索状态' }]
+          'x-validator': [{ required: true, message: t('follow.add.status.validator.requiredMessage') }]
         }
       ]
     }
@@ -106,9 +108,9 @@ const Page: React.FC = () => {
       pushFeild: [
         {
           name: '1103000,attachmentVOList',
-          title: '拜访照片',
+          title: t('follow.add.attachmentVOList.title'),
           'x-decorator': 'FormItem',
-          'x-decorator-props': { help: '支持png、jpg、jpeg，每张最大10M', helpAlign: 'right' },
+          'x-decorator-props': { help: t('follow.add.attachmentVOList.decoratorProps.help'), helpAlign: 'right' },
           'x-component': 'Upload',
           'x-component-props': {
             max: 5,
@@ -132,7 +134,7 @@ const Page: React.FC = () => {
       unshiftFeild: [
         {
           name: '1104000,isCreateLastFollow',
-          title: '创建下次跟进任务',
+          title: t('follow.add.attachmentVOList.title'),
           type: 'string',
           'x-decorator': 'FormItem',
           'x-component': 'Switch'
@@ -150,22 +152,22 @@ const Page: React.FC = () => {
       pushFeild: [
         {
           name: '1104000,followUp',
-          title: '跟进人员',
+          title: t('follow.add.followUp.title'),
           'x-decorator': 'FormItem',
           'x-component': 'Select.Single',
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenant/getTenantEmployee',
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             selectConfig: {
-              title: '选择跟进人员',
+              title: t('follow.add.followUp.componentProps.selectConfig.title'),
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1104000,followUp'
             }
           },
-          'x-validator': [{ required: true, message: '请选择跟进人员' }],
+          'x-validator': [{ required: true, message: t('follow.add.followUp.validator.requiredMessage') }],
           'x-reactions': {
             dependencies: {
               property: 'value',
@@ -183,19 +185,19 @@ const Page: React.FC = () => {
         },
         {
           name: '1104000,notifyPersons',
-          title: '通知人员',
+          title: t('follow.add.notifyPersons.title'),
           'x-decorator': 'FormItem',
-          'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
+          'x-decorator-props': { help: t('follow.add.notifyPersons.decoratorProps.help') },
           'x-component': 'Select.Multi',
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenant/getTenantEmployee',
             labelKey: 'notifyPersonName',
             valueKey: 'notifyPersonId',
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             selectConfig: {
-              title: '选择通知人员',
+              title: t('follow.add.notifyPersons.componentProps.selectConfig.title'),
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1104000,notifyPersons'
@@ -309,7 +311,7 @@ const Page: React.FC = () => {
         setData('taskDetailStatusToComplete', true);
       }
       Taro.showToast({
-        title: '保存成功',
+        title: t('common:message.saveSuccess'),
         icon: 'none',
         duration: 1500
       });
