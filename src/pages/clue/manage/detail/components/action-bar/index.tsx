@@ -284,16 +284,16 @@ const Component: React.FC<ComponentProps> = (props) => {
       });
     }
 
-    Taro.showModal({
-      title: '删除确认',
-      content: '确定要删除该条线索吗？',
-      success: async (res) => {
-        if (res.confirm) {
-          confirmOpertions('clue_del');
-        }
-      }
-    });
     if (type === 'clue_del') {
+      Taro.showModal({
+        title: '删除确认',
+        content: '确定要删除该条线索吗？',
+        success: async (res) => {
+          if (res.confirm) {
+            confirmOpertions('clue_del');
+          }
+        }
+      });
     }
   };
 
