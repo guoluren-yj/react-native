@@ -3,6 +3,7 @@ import type { DatePickerProps } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { mergeTheme } from '@/theme';
 import { formatToDate } from '@/utils/date-util';
@@ -24,7 +25,12 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
-  const { uiProps = { min: {}, max: {} }, placeholder = ['开始时间', '结束时间'], onChange } = props;
+  const { t } = useTranslation(['components', 'common']);
+  const {
+    uiProps = { min: {}, max: {} },
+    placeholder = [t('components:datePickerRange.startTime'), t('components:datePickerRange.endTime')],
+    onChange
+  } = props;
 
   const [value, setValue] = usePropsValue({
     value: props.value,

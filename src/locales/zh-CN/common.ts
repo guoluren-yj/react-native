@@ -1,3 +1,5 @@
+import { Input } from 'postcss';
+
 export default {
   pagination: {
     more: '没有更多',
@@ -8,11 +10,18 @@ export default {
     checkDuplicate: '查重中...',
     saveSuccess: '保存成功',
     actionSuccess: '操作成功',
-    actionLoading: '操作中...'
+    actionLoading: '操作中...',
+    exitConfirmation: '退出确认'
+  },
+  modalContent: {
+    exitEdit: '资料尚未保存，是否取消编辑?'
   },
   schema: {
     select: {
       placeholder: '请选择'
+    },
+    input: {
+      placeholder: '请输入'
     }
   },
   navigatorTopText: {
@@ -21,6 +30,7 @@ export default {
   button: {
     iSee: '我知道了',
     confirm: '确定',
-    cancel: '取消'
+    cancel: '取消',
+    reset: '重置'
   }
 };
