@@ -225,7 +225,6 @@ const Page: React.FC<PageProps> = () => {
           ?.map((item) => {
             const schemaItem = { ...item };
             if (item.name === '1209000,task_content') {
-              schemaItem.title = '';
               schemaItem['x-component-props']!.placeholder = '跟进任务内容';
             }
             schemaItem['x-reactions'] = {
