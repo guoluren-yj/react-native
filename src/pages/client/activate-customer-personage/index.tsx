@@ -3,18 +3,17 @@ import { ScrollView, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
-import { camelToSnake, getExtFromPathParam, getTextByDict, pxTransformNumber, snakeToCamel } from '@/utils/tools';
+import { getExtFromPathParam, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { activeTenantCustome, queryCustomerContacts } from '@/services/client';
-
-import ModalPopupSelect from '@/components/modal-popup-select';
 
 import UploadAvatarCard from './card-upload';
 import UploadAvatarCardCompany from './card-upload-company';
@@ -27,6 +26,7 @@ type PageProps = {
 };
 
 const Page = (props: PageProps) => {
+  const { t } = useTranslation(['client', 'common']);
   const pageRouter = useRouter<PageProps>();
   const { id, type } = pageRouter.params;
 
@@ -42,7 +42,7 @@ const Page = (props: PageProps) => {
     if (isCompany) {
       if (!values.uploadAvatarCard.idCard) {
         Taro.showToast({
-          title: '请上传营业执照',
+          title: t('client.activateCustomerPersonage.uploadBusinessLicense'),
           icon: 'none',
           mask: true,
           duration: 1500
@@ -52,7 +52,7 @@ const Page = (props: PageProps) => {
     } else {
       if (!values.uploadAvatarCard.idNational || !values.uploadAvatarCard.idCard) {
         Taro.showToast({
-          title: '请上传身份证正反面',
+          title: t('client.activateCustomerPersonage.uploadIdCard'),
           icon: 'none',
           mask: true,
           duration: 1500
@@ -84,7 +84,7 @@ const Page = (props: PageProps) => {
     await activeTenantCustome(params);
 
     Taro.showToast({
-      title: '启动客户成功',
+      title: t('client.activateCustomerPersonage.success'),
       icon: 'none',
       duration: 1500,
       mask: true
@@ -145,15 +145,15 @@ const Page = (props: PageProps) => {
               }}
             >
               <Form.Item
-                label='客户管理员信息'
+                label={t('client.activateCustomerPersonage.person')}
                 name='person'
                 wrapperStyle={{ alignItems: 'flex-end' }}
-                rules={[{ required: true, message: '客户管理员信息不能为空' }]}
+                rules={[{ required: true, message: t('client.activateCustomerPersonage.personPlaceholder') }]}
                 onPress={() => {
                   setData('selectPageData', {
                     defaultValue: [],
                     mode: 'single',
-                    title: '选择人员',
+                    title: t('common:navigatorTopText.seletePerson'),
                     url: '/tenantContacts/queryCustomerContacts',
                     params: {
                       id
@@ -169,7 +169,7 @@ const Page = (props: PageProps) => {
                 <Input
                   type='number'
                   disabled
-                  placeholder='请选择客户管理员信息'
+                  placeholder={t('client.activateCustomerPersonage.personSelect')}
                   textAlign='right'
                   suffix={<Icon name='right' color={mergeTheme.border_color_base} size={iconSize} />}
                 />
@@ -177,50 +177,62 @@ const Page = (props: PageProps) => {
               {!isCompany ? (
                 <>
                   <Form.Item
-                    label='请上传客户身份证'
+                    label={t('client.activateCustomerPersonage.uploadAvatarCard')}
                     name='uploadAvatarCard'
-                    rules={[{ required: true, message: '请上传客户身份证' }]}
+                    rules={[{ required: true, message: t('client.activateCustomerPersonage.cardNoRequired') }]}
                     layout='vertical'
                   >
                     <UploadAvatarCard />
                   </Form.Item>
                   <Form.Item
-                    label='身份证号码'
+                    label={t('client.activateCustomerPersonage.cardNo')}
                     name='cardNo'
                     rules={[
-                      { required: true, message: '身份证号码不能为空' },
+                      { required: true, message: t('client.activateCustomerPersonage.cardNoPlaceholder') },
                       {
                         pattern: /^[1-9]\d{5}(18|19|20)\d{2}((0[1-9])|(1[0-2]))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/,
-                        message: '身份证号码格式错误'
+                        message: t('client.activateCustomerPersonage.cardNoFormatError')
                       }
                     ]}
                   >
-                    <Input type='number' placeholder='请输入身份证号码' textAlign='right' />
+                    <Input
+                      type='number'
+                      placeholder={t('client.activateCustomerPersonage.cardNoInputPlaceholder')}
+                      textAlign='right'
+                    />
                   </Form.Item>
                 </>
               ) : (
                 <>
                   <Form.Item
-                    label='请上传企业营业执照'
+                    label={t('client.activateCustomerPersonage.uploadAvatarCardCompany')}
                     name='uploadAvatarCard'
-                    rules={[{ required: true, message: '请上传企业营业执照' }]}
+                    rules={[
+                      {
+                        required: true,
+                        message: t('client.activateCustomerPersonage.uploadAvatarCardCompanyPlaceholder')
+                      }
+                    ]}
                     layout='vertical'
                   >
                     <UploadAvatarCardCompany />
                   </Form.Item>
                   <Form.Item
-                    label='统一社会信用代码'
+                    label={t('client.activateCustomerPersonage.businessLicenseCode')}
                     name='businessLicenseCode'
                     wrapperStyle={{ alignItems: 'flex-end' }}
                     rules={[
-                      { required: true, message: '统一社会信用代码不能为空' },
+                      { required: true, message: t('client.activateCustomerPersonage.businessLicenseCodeFormatError') },
                       {
                         pattern: /^[0-9A-HJ-NP-Za-hj-np-z]{18}$/,
-                        message: '请输入18位社会信用代码'
+                        message: t('client.activateCustomerPersonage.businessLicenseCodeInputPlaceholder')
                       }
                     ]}
                   >
-                    <Input placeholder='请输入统一社会信用代码' textAlign='right' />
+                    <Input
+                      placeholder={t('client.activateCustomerPersonage.businessLicenseCodePlaceholder')}
+                      textAlign='right'
+                    />
                   </Form.Item>
                 </>
               )}
@@ -236,7 +248,7 @@ const Page = (props: PageProps) => {
             }}
             onPress={run}
           >
-            确定
+            {t('common:button.confirm')}
           </Button>
         </View>
       </KeyboardAvoidingView>

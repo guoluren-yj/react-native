@@ -1,5 +1,6 @@
 import { Image, Text, View } from '@tarojs/components';
 import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -21,6 +22,7 @@ type Props = {
   onChange?: (params: any) => void;
 };
 const UploadAvatarCard = (props: Props) => {
+  const { t } = useTranslation(['client', 'common']);
   const { onChange } = props;
   const [showModal, setShowModal] = useState(false);
   const [values, setValues] = useState<any>({
@@ -47,8 +49,10 @@ const UploadAvatarCard = (props: Props) => {
               }}
             >
               <View className={`${styles['page-card__header']}`}>
-                <Text className={`${styles['page-card__text']} text-title`}>上传人像面</Text>
-                <Text className='mt-10'>上传您的身份证人像面</Text>
+                <Text className={`${styles['page-card__text']} text-title`}>
+                  {t('client.activateCustomerPersonage.uploadPortrait')}
+                </Text>
+                <Text className='mt-10'>{t('client.activateCustomerPersonage.uploadPortraitPlaceholder')}</Text>
               </View>
               <View className='flex flex-row items-center justify-center'>
                 <View
@@ -80,7 +84,9 @@ const UploadAvatarCard = (props: Props) => {
                 src={values.idCard?.url}
                 style={{ width: pxTransformNumber(686), height: pxTransformNumber(376) }}
               />
-              <View className={`${styles['page-card__portrait']}`}>点击重新上传</View>
+              <View className={`${styles['page-card__portrait']}`}>
+                {t('client.activateCustomerPersonage.clickReUpload')}
+              </View>
             </View>
           )}
           {/* 反面 */}
@@ -92,8 +98,10 @@ const UploadAvatarCard = (props: Props) => {
               }}
             >
               <View className={`${styles['page-card__header']}`}>
-                <Text className={`${styles['page-card__text']} text-title`}>上传国徽面</Text>
-                <Text className='mt-10'>上传您的身份证国徽面</Text>
+                <Text className={`${styles['page-card__text']} text-title`}>
+                  {t('client.activateCustomerPersonage.uploadNational')}
+                </Text>
+                <Text className='mt-10'>{t('client.activateCustomerPersonage.uploadNationalPlaceholder')}</Text>
               </View>
 
               <View className='flex flex-row items-center justify-center'>
@@ -126,31 +134,31 @@ const UploadAvatarCard = (props: Props) => {
                 src={values.idNational?.url}
                 style={{ width: pxTransformNumber(686), height: pxTransformNumber(376) }}
               />
-              <View className={`${styles['page-card__portrait']}`}>点击重新上传</View>
+              <View className={`${styles['page-card__portrait']}`}>
+                {t('client.activateCustomerPersonage.clickReUpload')}
+              </View>
             </View>
           )}
         </View>
         <View className='mt-20'>
-          <Text>温馨提示：</Text>
-          <Text className='text-hint'>
-            请确保证件边框完整，字体清晰，亮度均匀；支持jpg、jpeg、bmp、png图片格式，大小5M内
-          </Text>
+          <Text>{t('client.activateCustomerPersonage.warmPrompt')}</Text>
+          <Text className='text-hint'>{t('client.activateCustomerPersonage.uploadIdCardPlaceholder')}</Text>
           <View className='flex flex-row items-center justify-between'>
             {[
               {
-                text: '标准',
+                text: t('client.activateCustomerPersonage.standard'),
                 src: CardIdCard5
               },
               {
-                text: '边框缺失',
+                text: t('client.activateCustomerPersonage.borderMissing'),
                 src: CardIdCard6
               },
               {
-                text: '照片模糊',
+                text: t('client.activateCustomerPersonage.photoBlur'),
                 src: CardIdCard7
               },
               {
-                text: '闪光强烈',
+                text: t('client.activateCustomerPersonage.other'),
                 src: CardIdCard8
               }
             ].map((item) => (

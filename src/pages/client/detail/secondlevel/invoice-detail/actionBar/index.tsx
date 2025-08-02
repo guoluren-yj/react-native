@@ -40,7 +40,7 @@ export default (props: Props) => {
   const { detail, loadDetail, invoiceId, tenantCustomerId } = props;
   const [visible, setVisible] = useState(false);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
-  // const isLookInvoice = getPermission(btnList, `${APP_CODE}100030`);
+  const isLookInvoice = getPermission(btnList, `${APP_CODE}100030`);
   const isDownInvoice = getPermission(btnList, `${APP_CODE}100031`);
   const isEditInvoice = getPermission(btnList, `${APP_CODE}100028`);
   const isDeleteInvoice = getPermission(btnList, `${APP_CODE}100029`);
@@ -79,23 +79,23 @@ export default (props: Props) => {
       }}
     >
       <View className='flex flex-row justify-between items-center px-32 ps-8'>
-        {/* <View
-          className='flex flex-col items-center'
-          onClick={() => {
-            if (!detail['1206000,attachment_list'] || !isLookInvoice) {
-              return;
-            }
+        <TouchableOpacityIcon
+          onPress={() => {
+            // if (!detail['1206000,attachment_list'] || !isLookInvoice) {
+            //   return;
+            // }
             goPreview(detail['1206000,attachment_list'][0]);
           }}
-          style={{ opacity: isLookInvoice ? 1 : 0.5 }}
         >
-          <View style={{ borderRadius: pxTransformNumber(16) }}>
-            <Icon name='file-search' color={mergeTheme.colorGray10} size={iconSize} />
+          <View className='flex flex-col items-center'>
+            <View style={{ borderRadius: pxTransformNumber(16) }}>
+              <Icon name='file-search' color={mergeTheme.colorGray10} size={iconSize} />
+            </View>
+            <Text className='text-content' style={stylesSt.textDefault}>
+              查看发票
+            </Text>
           </View>
-          <Text className='text-content' style={stylesSt.textDefault}>
-            查看发票
-          </Text>
-        </View> */}
+        </TouchableOpacityIcon>
         <TouchableOpacityIcon
           onPress={() => {
             if (!isDownInvoice) {

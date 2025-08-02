@@ -2,6 +2,7 @@ import { Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
@@ -38,6 +39,7 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['client', 'common']);
   const { fullDict, user } = useSelector((state: RootState) => {
     return {
       fullDict: state.dict.fullDict,
@@ -61,12 +63,12 @@ const Page: React.FC = () => {
     getSchemaConfig();
     if (leadsId) {
       Taro.setNavigationBarTitle({
-        title: '转为客户'
+        title: t('client.clientDetail.convertCustomer')
       });
     }
     if (clientId) {
       Taro.setNavigationBarTitle({
-        title: '编辑客户'
+        title: t('client.clientDetail.editCustomer')
       });
     }
   });
@@ -87,7 +89,7 @@ const Page: React.FC = () => {
   const getSchemaConfig = async () => {
     try {
       Taro.showLoading({
-        title: '加载中',
+        title: t('common:message.loading'),
         mask: true
       });
       const res = await queryTenantFieldsByBlock({
@@ -108,16 +110,16 @@ const Page: React.FC = () => {
           feild: [
             {
               name: 'sysIdentityConfigIds',
-              title: '客户身份',
+              title: t('client.clientDetail.customerIdentity'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               'x-component': 'Select.Single',
               isSystem: 1,
               'x-component-props': {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择人员',
+                  title: t('common:navigatorTopText.seletePerson'),
                   pageUrl: '/pages/common/client-identity/index',
                   name: 'sysIdentityConfigIds'
                 }
@@ -125,23 +127,23 @@ const Page: React.FC = () => {
               'x-validator': [
                 {
                   required: true,
-                  message: `请选择客户身份`
+                  message: t('client.clientDetail.selectCustomerIdentity')
                 }
               ],
               'x-index': 2
             },
             !clientId && {
               name: 'principalUserId',
-              title: '归属人员',
+              title: t('client.clientDetail.porincipalUserId'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               isSystem: 1,
               'x-component': 'Select.Single',
               'x-component-props': {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择人员',
+                  title: t('common:navigatorTopText.seletePerson'),
                   url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'principalUserId'
@@ -150,7 +152,7 @@ const Page: React.FC = () => {
               'x-validator': [
                 {
                   required: true,
-                  message: `请选择归属人员`
+                  message: t('client.clientDetail.porincipalUserIdPlaceholder')
                 }
               ],
               'x-index': 3
@@ -195,7 +197,7 @@ const Page: React.FC = () => {
           ?.map((item) => {
             const schemaItem = { ...item };
             if (item.name === '1209000,task_content') {
-              schemaItem['x-component-props']!.placeholder = '跟进任务内容';
+              schemaItem['x-component-props']!.placeholder = t('client.clientDetail.followTaskContent');
             }
             if (item.name === '1209000,follow_time') {
               schemaItem['x-component-props'] = {
@@ -228,10 +230,10 @@ const Page: React.FC = () => {
           ?.map((item) => {
             if (item.name === '1202000,related_customer_id') {
               item['x-component-props'] = {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择客户',
+                  title: t('client.clientDetail.selectCustomer'),
                   url: '/tenantCustomer/queryTenantCustomerPage',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: '1202000,related_customer_id',
@@ -249,7 +251,7 @@ const Page: React.FC = () => {
 
       newSchema.push({
         name: '1202000',
-        title: '附加信息',
+        title: t('client.clientDetail.additionalInformation'),
         blockCode: 1202000,
         type: 'void',
         'x-decorator': 'FormItem',
@@ -257,13 +259,13 @@ const Page: React.FC = () => {
         properties: [
           {
             name: 'region',
-            title: '所在地区',
+            title: t('client.clientDetail.location'),
             type: 'Array<string | number>',
             isSystem: 1,
             'x-decorator': 'FormItem',
             'x-component': 'Select.Single',
             'x-component-props': {
-              placeholder: '请选择',
+              placeholder: t('common:schema.select.placeholder'),
               selectMode: 'areaPicker',
               name: 'region',
               fieldName: {
@@ -274,7 +276,7 @@ const Page: React.FC = () => {
             'x-validator': [
               {
                 required: true,
-                message: `请选择所在地区`
+                message: t('client.clientDetail.locationPlaceholder')
               }
             ],
             'x-index': 2
@@ -286,7 +288,7 @@ const Page: React.FC = () => {
       if (!leadsId && !clientId) {
         newSchema.push({
           name: '1209000',
-          title: '跟进任务',
+          title: t('client.clientDetail.followTask'),
           blockCode: 1209000,
           isSystem: 1,
           type: 'void',
@@ -295,7 +297,7 @@ const Page: React.FC = () => {
           properties: [
             {
               name: 'isCreateLastFollow',
-              title: '创建下次跟进任务',
+              title: t('client.clientDetail.createNextFollowTask'),
               type: 'string',
               'x-decorator': 'FormItem',
               'x-component': 'Switch',
@@ -306,16 +308,16 @@ const Page: React.FC = () => {
             ...taskSchema,
             {
               name: 'taskFollowUserId',
-              title: '跟进人员',
+              title: t('client.clientDetail.followTaskPerson'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               isSystem: 1,
               'x-component': 'Select.Single',
               'x-component-props': {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择',
+                  title: t('common:schema.select.placeholder'),
                   url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'taskFollowUserId'
@@ -324,7 +326,7 @@ const Page: React.FC = () => {
               'x-validator': [
                 {
                   required: true,
-                  message: `请选择跟进人员`
+                  message: t('client.clientDetail.followTaskPersonPlaceholder')
                 }
               ],
               'x-index': 2,
@@ -345,16 +347,16 @@ const Page: React.FC = () => {
             },
             {
               name: 'notifyUserList',
-              title: '通知人员',
+              title: t('client.clientDetail.notifyPerson'),
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: false, help: '任务创建成功后将以系统消息通知用户' },
+              'x-decorator-props': { required: false, help: t('client.clientDetail.notifyPersonDetail') },
               'x-component': 'Select.Multi',
               isSystem: 1,
               'x-component-props': {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择',
+                  title: t('common:schema.select.placeholder'),
                   url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'notifyUserList'
@@ -363,7 +365,7 @@ const Page: React.FC = () => {
               'x-validator': [
                 {
                   required: false,
-                  message: `请选择通知人员`
+                  message: t('client.clientDetail.notifyPersonPlaceholder')
                 }
               ],
               'x-index': 2,
@@ -397,7 +399,7 @@ const Page: React.FC = () => {
   const handleCheckDuplicate = async (companyName: string) => {
     try {
       Taro.showLoading({
-        title: '查重中...',
+        title: t('common:message.checkDuplicate'),
         mask: true
       });
       const res: any = await checkDuplicate({
@@ -512,11 +514,14 @@ const Page: React.FC = () => {
       };
 
       const req = leadsId != null ? convertCustomer : clientId != null ? editTenantCustomer : saveOrUpdate;
-      Taro.showLoading({ title: '保存中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await req(params);
       if (res.data?.createCustomer && !res?.data?.shareLeads) {
         Taro.showToast({
-          title: leadsId != null ? '转客户成功' : '客户添加成功',
+          title:
+            leadsId != null
+              ? t('client.clientDetail.convertCustomerSuccess')
+              : t('client.clientDetail.customerAddSuccess'),
           icon: 'none',
           duration: 2000,
           mask: true
@@ -524,7 +529,7 @@ const Page: React.FC = () => {
       }
       if (!res.data?.createCustomer && res?.data?.shareLeads) {
         Taro.showToast({
-          title: '客户不在本公司服务范围内，已分享给指定公司服务',
+          title: t('client.clientDetail.customerNotInServiceRange'),
           icon: 'none',
           duration: 2000,
           mask: true
@@ -532,7 +537,10 @@ const Page: React.FC = () => {
       }
       if (res.data?.createCustomer && res?.data?.shareLeads) {
         Taro.showToast({
-          title: leadsId != null ? '转客户成功，已同步分享给指定公司服务' : '客户添加成功，已同步分享给指定公司服务',
+          title:
+            leadsId != null
+              ? t('client.clientDetail.convertCustomerSuccessAndShare')
+              : t('client.clientDetail.customerAddSuccessAndShare'),
           icon: 'none',
           duration: 2000,
           mask: true
@@ -541,7 +549,7 @@ const Page: React.FC = () => {
 
       if (clientId) {
         Taro.showToast({
-          title: '操作成功',
+          title: t('common:message.actionSuccess'),
           icon: 'none',
           duration: 1500,
           mask: true
@@ -561,7 +569,7 @@ const Page: React.FC = () => {
   /** 加载客户详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryTenantCustomerDetail({ tenantCustomerId: clientId });
       const result = res?.data ?? {};
       primaryContactsRespRef.current = result?.primaryContactsResp?.id;
@@ -637,7 +645,7 @@ const Page: React.FC = () => {
   /** 加载线索详情 */
   const loadClueDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryDetail({ id: leadsId });
       const result: any = res?.data?.extra ?? {};
       const values: any = {};
@@ -683,13 +691,13 @@ const Page: React.FC = () => {
 
       {!!duplicateVisible && (
         <Modal
-          title='查重结果'
+          title={t('client.clientDetail.duplicateResult')}
           transparent
           maskClosable
           visible={duplicateVisible}
           footer={[
             {
-              text: '我知道了',
+              text: t('common:button.iSee'),
               onPress: () => {
                 setDuplicateVisible(false);
               }
@@ -700,19 +708,27 @@ const Page: React.FC = () => {
             {[...duplicateVisible].map((item: any) => {
               return (
                 <View className='mt-10 line-bottom ps-16' key={item.companyName}>
-                  <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
+                  <Text className='text-hint mb-10'>
+                    {t('client.clientDetail.duplicateType')}: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}
+                  </Text>
                   <View className='flex flex-row justify-between items-center mb-10'>
                     <Text className='text-btn'>{item.companyName || ''}</Text>
                     <Text className='text-hint'>{getTextByDict(fullDict['crm.leads.status'], `${item.status}`)}</Text>
                   </View>
                   <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                    <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
+                    <Text className='text-hint'>
+                      {t('client.clientDetail.lastFollow')}: {formatToMinute(item.lastFollowTime)}
+                    </Text>
                   </View>
                   <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                    <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
+                    <Text className='text-hint mt-10'>
+                      {t('client.clientDetail.followUp')}: {item.followUpName || ''}
+                    </Text>
                   </View>
                   <View style={{ width: pxTransformNumber(430) }}>
-                    <Text>最后跟进内容：{item.lastFollowContent || ''}</Text>
+                    <Text>
+                      {t('client.clientDetail.lastFollowContent')}: {item.lastFollowContent || ''}
+                    </Text>
                   </View>
                 </View>
               );

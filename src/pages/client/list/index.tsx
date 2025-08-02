@@ -2,13 +2,13 @@ import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
-import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getPermission, pxTransformNumber } from '@/utils/tools';
@@ -23,6 +23,7 @@ import Empty from '@/components/empty';
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['client', 'common']);
   const { statusBarHeight } = useWindowInfo();
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const addClient = getPermission(btnList, `${APP_CODE}10009`);
@@ -62,8 +63,7 @@ const Page: React.FC = () => {
 
   /** 格式化参数 */
   const formatParams = (result: any) => {
-    const { values, schema } = result;
-    const extJson: any = [];
+    const { values } = result;
     let lastFollowTimeStartStr;
     let lastFollowTimeEndStr;
     if (values.lastFollow) {
@@ -89,7 +89,7 @@ const Page: React.FC = () => {
   /** 加载客户列表 */
   const loadClientList = async (params: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await tenantLeadsList({ ...params });
       // return {
       //   total: res?.data?.totalCount ?? 0,
@@ -154,7 +154,7 @@ const Page: React.FC = () => {
     if (nextPage > (clientPagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',
-        title: '没有更多',
+        title: t('common:pagination.more'),
         mask: true
       });
       return;
@@ -176,7 +176,7 @@ const Page: React.FC = () => {
             <Icon size='sm' name='search' />
           </TouchableOpacityIcon>
         </View>
-        <View className={styles['page__header-title']}>客户</View>
+        <View className={styles['page__header-title']}>{t('client.list.title')}</View>
         <TouchableOpacityIcon
           onPress={() => {
             setData('clientFilter', currentFilter.current);
@@ -184,7 +184,9 @@ const Page: React.FC = () => {
           }}
         >
           <View className='page-header-side'>
-            <Text style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}>筛选</Text>
+            <Text style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}>
+              {t('client.list.filter')}
+            </Text>
             <Icon
               size='xs'
               style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
@@ -194,7 +196,9 @@ const Page: React.FC = () => {
         </TouchableOpacityIcon>
       </View>
       <View className={styles['page__total']}>
-        <View className='flex flex-row text-btn'>共{clientPagination.total ?? 0}条</View>
+        <View className='flex flex-row text-btn'>
+          {t('client.list.totalAll', { total: clientPagination.total ?? 0 })}
+        </View>
         <TouchableOpacityIcon
           onPress={() => {
             if (!addClient) {
@@ -216,7 +220,7 @@ const Page: React.FC = () => {
                   color: mergeTheme.brand_primary
                 }}
               >
-                客户
+                {t('client.list.add')}
               </Text>
             </View>
           </View>
