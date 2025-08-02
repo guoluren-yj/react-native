@@ -109,7 +109,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
         selectedColor: ThemeColor // 选择颜色
       }
     };
-  }, [selected, ThemeColor]);
+  }, [selected, tipDays, ThemeColor]);
 
   const renderTimeView = (data: any[], isDate: boolean = false) => {
     return (

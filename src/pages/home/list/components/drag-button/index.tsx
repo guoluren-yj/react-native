@@ -1,8 +1,10 @@
 import { Image, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { pxTransform } from '@tarojs/taro';
 import { Fragment, useState } from 'react';
 import { PanResponder, TouchableOpacity } from 'react-native';
 import { View as Interactable } from 'react-native-interactable';
+
+import CardIcon from '@/components/card-icon';
 
 import AddModal from '../add-modal';
 
@@ -60,8 +62,19 @@ const DragButton = () => {
         onClick={() => {
           setVisible(true);
         }}
+        style={{ alignItems: 'center', justifyContent: 'center', borderRadius: pxTransform(120) }}
       >
-        <Image className={styles['drag-button1-image']} src={HomeAddIcon} />
+        <CardIcon
+          style={{
+            width: pxTransform(120),
+            height: pxTransform(120),
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: pxTransform(120)
+          }}
+        >
+          <Image className={styles['drag-button1-image']} src={HomeAddIcon} />
+        </CardIcon>
       </View>
       <AddModal visible={visible} onClose={() => setVisible(false)} />
     </>

@@ -1,9 +1,14 @@
 import { Image, Text, View } from '@tarojs/components';
+import { pxTransform } from '@tarojs/taro';
 import { useState } from 'react';
+
+import { mergeTheme } from '@/theme';
+
+import CardIcon from '@/components/card-icon';
 
 import PlayeSlider, { formatTime } from '../playe-slider';
 
-import PlayStartSamllIcon from '@/assets/images/play_start_samll.png';
+import PlayStartIcon from '@/assets/images/play_start.png';
 
 import styles from './index.module.scss';
 
@@ -25,9 +30,24 @@ const PlayerButton = (props: ComponentProps) => {
         setVisible(true);
       }}
     >
-      <View className={`flex flex-row items-center ${styles.component}`}>
-        <Image className={styles['component-icon']} src={PlayStartSamllIcon} />
-        <Text className={styles['component-text']}>{formatTime(props.time)}</Text>
+      <View
+        className={`flex flex-row items-center ${styles.component}`}
+        style={{ borderColor: mergeTheme.brand_primary }}
+      >
+        <CardIcon
+          style={{
+            width: pxTransform(22),
+            height: pxTransform(22),
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: pxTransform(22)
+          }}
+        >
+          <Image className={styles['component-icon']} src={PlayStartIcon} />
+        </CardIcon>
+        <Text className={styles['component-text']} style={{ color: mergeTheme.brand_primary }}>
+          {formatTime(props.time)}
+        </Text>
       </View>
       <PlayeSlider visible={visible} onClose={() => setVisible(false)} url={props.url} time={props.time} />
     </View>
