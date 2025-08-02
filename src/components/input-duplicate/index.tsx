@@ -126,9 +126,11 @@ const Component: React.FC<ComponentProps> = (props) => {
                     <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
                       <Text className='text-hint mt-10'>归属: {item.followUpName || '-'}</Text>
                     </View>
-                    {/* <View style={{ width: pxTransformNumber(430) }}>
-                      <Text>最后跟进内容：{item.lastFollowContent || '-'}</Text>
-                    </View> */}
+                    <View>
+                      <Text style={{ width: pxTransformNumber(430) }} numberOfLines={1}>
+                        最后跟进内容：{item.lastFollowContent || '-'}
+                      </Text>
+                    </View>
                   </View>
                 );
               })}
