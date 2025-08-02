@@ -30,14 +30,5 @@ export const clearLoginCache = () => {
 /** 登录失效 */
 export const loginAuthInvalid = () => {
   clearLoginCache();
-  Taro.showModal({
-    title: '提示',
-    content: '登录已失效请重新登录',
-    showCancel: false,
-    confirmText: '去登录',
-    confirmColor: mergeTheme.colorBrand6,
-    success() {
-      goLogin();
-    }
-  });
+  Taro.eventCenter.trigger('UserLoginAgain', { data: {} });
 };

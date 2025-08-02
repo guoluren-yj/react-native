@@ -134,7 +134,7 @@ const EditPhone = () => {
                   onPress={senValidMessage}
                   disabled={!!countdown}
                   type='ghost'
-                  styles={{ rawText: { color: mergeTheme.colorBrand6 } }}
+                  styles={{ rawText: { color: mergeTheme.brand_primary } }}
                   style={{
                     borderWidth: 0,
                     marginRight: -Number(pxTransform(20))
