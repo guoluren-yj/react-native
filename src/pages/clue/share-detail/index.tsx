@@ -1,6 +1,7 @@
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -27,6 +28,7 @@ type PageProps = {
 };
 
 const Page = () => {
+  const { t } = useTranslation(['clue', 'common']);
   const { fullDict } = useSelector((state: RootState) => {
     return {
       fullDict: state.dict.fullDict
@@ -50,7 +52,7 @@ const Page = () => {
       pushFeild: [
         {
           name: '1201000,identity_resps',
-          title: '客户身份',
+          title: t('shareDetail.identityResps.title'),
           'x-decorator': 'FormItem',
           'x-component': 'Select.Multi',
           'x-component-props': {
@@ -75,7 +77,7 @@ const Page = () => {
       pushFeild: [
         {
           name: '1202000,region',
-          title: '所在地区',
+          title: t('shareDetail.region.title'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         }
@@ -125,7 +127,7 @@ const Page = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await platformShareInfo({
         customerId: tenantCustomerId,
         leadsId: leadsId

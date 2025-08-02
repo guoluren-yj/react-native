@@ -5,7 +5,7 @@ import { initReactI18next } from 'react-i18next';
 
 import enUS from '@/locales/en-US.ts';
 import zhCN from '@/locales/zh-CN.ts';
-import { StorageKeys, getStorage, removeStorage, setStorage } from '@/utils/storage';
+import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 import { getSystemLanguage } from '@/utils/system';
 
 export enum LangEnum {

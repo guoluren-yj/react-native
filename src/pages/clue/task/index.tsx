@@ -2,6 +2,7 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -36,6 +37,7 @@ type PageRouter = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['clue', 'common']);
   const user = useSelector((state: RootState) => state.user);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageRouter>();
@@ -45,19 +47,19 @@ const Page: React.FC = () => {
 
   const bizIdSchema = {
     name: 'bizId',
-    title: '关联业务',
-    'x-validator': [{ required: true, message: '请选择关联业务' }],
+    title: t('task.bizId.title'),
+    'x-validator': [{ required: true, message: t('task.bizId.validator.requiredMessage') }],
     'x-decorator': 'FormItem',
     'x-component': 'Select.Single',
     'x-component-props': {
-      placeholder: '请选择',
+      placeholder: t('common:schema.select.placeholder'),
       selectMode: 'jump',
       disabled: detailId ? true : false,
       selectConfig: {
         searchKey: 'companyName',
         hideRole: true,
         hidePhone: true,
-        title: '关联业务',
+        title: t('task.bizId.title'),
         url: '/tenantLeads/pageList',
         pageUrl: '/pages/common/select-personnel/index',
         name: 'bizId',
@@ -70,20 +72,20 @@ const Page: React.FC = () => {
 
   const notifyPersonsSchema = {
     name: '1104000,notifyPersons',
-    title: '通知人员',
+    title: t('task.notifyPersons.title'),
     'x-decorator': 'FormItem',
-    'x-decorator-props': { help: detailId ? '' : '任务创建成功后将以系统消息通知用户' },
+    'x-decorator-props': { help: detailId ? '' : t('task.notifyPersons.decoratorProps.help') },
     'x-component': 'Select.Multi',
     'x-component-props': {
       metaType: 'url',
       metaValue: '/tenant/getTenantEmployee',
       labelKey: 'notifyPersonName',
       valueKey: 'notifyPersonId',
-      placeholder: '请选择',
+      placeholder: t('common:schema.select.placeholder'),
       selectMode: 'jump',
       disabled: detailId ? true : false,
       selectConfig: {
-        title: '选择通知人员',
+        title: t('task.notifyPersons.componentProps.selectConfig.title'),
         url: '/tenant/getTenantEmployee',
         pageUrl: '/pages/common/select-personnel/index',
         name: '1104000,notifyPersons'
@@ -93,18 +95,18 @@ const Page: React.FC = () => {
 
   const followUpSchema = {
     name: '1104000,followUp',
-    title: '跟进人员',
-    'x-validator': [{ required: true, message: '请选择跟进人员' }],
+    title: t('task.followUp.title'),
+    'x-validator': [{ required: true, message: t('task.followUp.validator.requiredMessage') }],
     'x-decorator': 'FormItem',
     'x-component': 'Select.Single',
     'x-component-props': {
       metaType: 'url',
       metaValue: '/tenant/getTenantEmployee',
-      placeholder: '请选择',
+      placeholder: t('common:schema.select.placeholder'),
       selectMode: 'jump',
       disabled: detailId ? true : false,
       selectConfig: {
-        title: '选择跟进人员',
+        title: t('task.followUp.componentProps.selectConfig.title'),
         url: '/tenant/getTenantEmployee',
         pageUrl: '/pages/common/select-personnel/index',
         name: '1104000,followUp'
@@ -177,7 +179,7 @@ const Page: React.FC = () => {
       delete params.followTaskInfo.bizId;
       await addTask(params);
       Taro.showToast({
-        title: '保存成功',
+        title: t('common:message.saveSuccess'),
         icon: 'none',
         duration: 1500
       });
@@ -192,7 +194,7 @@ const Page: React.FC = () => {
   useEffect(() => {
     if (detailId && schema.length > 0) {
       Taro.setNavigationBarTitle({
-        title: '编辑线索任务'
+        title: t('task.editTask')
       });
       loadDetail(schema);
     }
@@ -201,7 +203,7 @@ const Page: React.FC = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryTaskDetail(detailId, '1');
       const result: any = res?.data?.extra ?? {};
       const values: any = {};
@@ -231,7 +233,7 @@ const Page: React.FC = () => {
   const handleEditSubmit = async (result: any) => {
     try {
       Taro.showLoading({
-        title: '操作中..'
+        title: t('common:message.actionLoading')
       });
       const res: any = await editTask({
         taskId: defaultValue['1104000,id'],
@@ -242,7 +244,7 @@ const Page: React.FC = () => {
       if (res.result === 0) {
         setTimeout(() => {
           Taro.showToast({
-            title: '修改成功'
+            title: t('common:message.saveSuccess')
           });
         }, 500);
         Taro.navigateBack();

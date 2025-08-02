@@ -2,12 +2,15 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import SchemaView from '@/components/schema-view';
 
 import styles from './index.module.scss';
 
 export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
+  const { t } = useTranslation(['clue', 'common']);
+
   const { fillFeild, schemaValue } = props;
 
   return (
@@ -19,7 +22,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
             <View className='ml-10'>{!fillFeild?.includes('follow_type') && schemaValue['follow_type']}</View>
           </View>
           <View className='flex flex-row items-center '>
-            <Text>联系人：</Text>
+            <Text>{t('follow.list.contacts')}：</Text>
             <Text>{!fillFeild?.includes('contacts_id') && schemaValue['contacts_id']}</Text>
           </View>
         </View>

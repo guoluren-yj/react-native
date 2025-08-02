@@ -1,5 +1,7 @@
+import i18n from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '线索',
+  navigationBarTitleText: i18n.t('clue:manage.list.title'),
   navigationStyle: 'custom',
   disableScroll: true
 });
