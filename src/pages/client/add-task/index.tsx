@@ -172,7 +172,7 @@ const Page: React.FC<PageProps> = () => {
 
       newSchema.push({
         name: '1209000',
-        title: '跟进任务',
+        title: '',
         type: 'void',
         'x-decorator': 'FormItem',
         'x-component': 'FormGrid',
