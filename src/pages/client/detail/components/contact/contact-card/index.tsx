@@ -1,3 +1,4 @@
+import baseStyles from '@/styles/base-rn';
 import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
@@ -8,7 +9,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
-import { iconSize, linearGradientShadowProps } from '@/utils/const';
+import { iconSize } from '@/utils/const';
 import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
@@ -33,8 +34,8 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
       }}
     >
       <LinearGradientStyle
-        {...linearGradientShadowProps}
-        style={{ padding: pxTransformNumber(linearGradientShadowProps.padding) }}
+        {...baseStyles.linearGradientShadowProps}
+        style={{ padding: pxTransformNumber(baseStyles.linearGradientShadowProps.padding) }}
         className='rounded-12'
       >
         <View className={`${styles['page__list-item']} rounded-12`}>

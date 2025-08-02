@@ -6,6 +6,7 @@ import utc from 'dayjs/plugin/utc';
 export const DATE_TIME_MINUTE_FORMAT = 'YYYY-MM-DD HH:mm';
 export const DATE_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
 export const DATE_FORMAT = 'YYYY-MM-DD';
+export const TIME_FORMAT = 'HH:mm';
 
 /** 用户当前时区 */
 let currentTimezone = '';
