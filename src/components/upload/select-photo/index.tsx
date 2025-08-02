@@ -66,6 +66,7 @@ const Component = (props: ComponentProps) => {
         sizeType: ['compressed'],
         sourceType: [sourceType]
       });
+
       if (!res?.tempFiles?.length) {
         return;
       }
@@ -159,7 +160,7 @@ const Component = (props: ComponentProps) => {
           title: '处理中，请稍后...'
         });
         const uploadPromise: any = typeFilterFiles.map((item: any) => {
-          return uploadFile(item.uri, item.fileName);
+          return uploadFile(item.uri, item.fileName || `IMG_${new Date().getTime()}.jpg`);
         });
         const uploadRes = await Promise.all(uploadPromise);
 

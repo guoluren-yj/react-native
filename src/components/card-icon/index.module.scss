@@ -1,0 +1,10 @@
+.page {
+  margin-left: 8px;
+  &__card-title {
+    height: 30px;
+    width: 6px;
+    background-color: $color-brand-6;
+    border-radius: 10px;
+    margin-right: 16px;
+  }
+}
