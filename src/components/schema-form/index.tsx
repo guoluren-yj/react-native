@@ -1,20 +1,12 @@
-import { Button, DatePicker, Form, Icon, Input, List, Switch } from '@ant-design/react-native';
-import { ScrollView, Text, View } from '@tarojs/components';
+import { Button, DatePicker, Form, Input, List, Switch } from '@ant-design/react-native';
+import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
-import { KeyboardAvoidingView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KeyboardAvoidingView, ScrollView } from 'react-native';
 
 import { mergeTheme } from '@/theme';
-import {
-  DATE_FORMAT,
-  DATE_TIME_FORMAT,
-  DATE_TIME_MINUTE_FORMAT,
-  formatToDateTime,
-  getDateTiem
-} from '@/utils/date-util';
-import usePropsValue from '@/utils/hooks/use-props-value';
+import { DATE_FORMAT, DATE_TIME_FORMAT, DATE_TIME_MINUTE_FORMAT, getDateTiem } from '@/utils/date-util';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
@@ -38,7 +30,6 @@ type ComponentProps = {
 
 const Component = forwardRef((props: ComponentProps, refs: any) => {
   const { safeBottom } = useWindowInfo();
-  const insets = useSafeAreaInsets();
 
   const { defaultValue, hideBlock = false, schema, onChange, onValuesChange } = props;
 
@@ -118,7 +109,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
   };
 
   const { run } = useDebounceFn(handleSubmit, {
-    wait: 200
+    wait: 300
   });
 
   /** 处理组件间显示隐藏依赖 */
@@ -244,6 +235,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             paddingRight: pxTransformNumber(20)
           }}
           placeholder='请输入'
+          required={schemaRow['x-validator']?.some((item) => item.required)}
           rows={5}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />
@@ -348,7 +340,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   }}
                   label={schemaRow.title}
                   labelStyle={{
-                    marginRight: pxTransformNumber(20)
+                    marginRight: pxTransformNumber(20),
+                    color: schemaRow['x-component-props']?.disabled ? mergeTheme.colorGray6 : mergeTheme.colorGray10
                   }}
                   // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
                   name={schemaRow.name}
@@ -395,8 +388,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
 
   return (
     <View className={`${styles['component']}`}>
-      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(200)}>
-        <ScrollView>
+      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(300)}>
+        <ScrollView showsVerticalScrollIndicator={false}>
           <Form
             style={{ height: '100%' }}
             className={`${styles['component__form']}`}
