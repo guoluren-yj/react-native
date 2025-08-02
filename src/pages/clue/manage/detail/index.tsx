@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
-import { iconSize, linearGradientProps } from '@/utils/const';
+import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
@@ -84,7 +84,7 @@ const Page: React.FC = () => {
       {/* 顶部信号区颜色 */}
       <StatusBar backgroundColor={mergeTheme.brand_primary} />
 
-      <LinearGradientStyle {...linearGradientProps}>
+      <LinearGradientStyle colors={[mergeTheme.brand_primary, 'transparent']} locations={[0, 1]}>
         {/* 导航栏 */}
         <View className='page-header bg-transparent mb-24'>
           <View

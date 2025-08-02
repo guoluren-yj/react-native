@@ -1,10 +1,10 @@
+import baseStyles from '@/styles/base-rn';
 import { Text, View } from '@tarojs/components';
 import React, { useMemo } from 'react';
 import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { linearGradientShadowProps } from '@/utils/const';
 import { DATE_FORMAT, DATE_TIME_FORMAT, DATE_TIME_MINUTE_FORMAT, formatToMinute } from '@/utils/date-util';
 import { getTextByDict, mappingFilterMulti, pxTransformNumber } from '@/utils/tools';
 
@@ -128,8 +128,8 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   return (
     <LinearGradientStyle
-      {...linearGradientShadowProps}
-      style={{ padding: noShadow ? 0 : pxTransformNumber(linearGradientShadowProps.padding) }}
+      {...baseStyles.linearGradientShadowProps}
+      style={{ padding: noShadow ? 0 : pxTransformNumber(baseStyles.linearGradientShadowProps.padding) }}
       className='rounded-12'
     >
       <View className={`${styles['component']} rounded-12`}>
