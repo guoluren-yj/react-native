@@ -78,7 +78,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
   }));
 
   const loadData = () => {
-    getTaskCalenda(INITIAL_DATE);
+    getTaskCalenda(selected);
   };
 
   useEffect(() => {
@@ -231,7 +231,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
         if (data.length > 0) {
           data.forEach((item: any) => {
             const itemDate = formatToDate(item);
-            if (dayjs(item).isBefore(dayjs(taskTime))) {
+            if (dayjs(item).isBefore(dayjs(INITIAL_DATE))) {
               tipDay[itemDate] = {
                 marked: true, //  显示dot
                 dotColor: 'gray' // dot显示的颜色
