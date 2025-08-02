@@ -3,7 +3,7 @@ import Taro, { pxTransform } from '@tarojs/taro';
 import { useSelector } from 'react-redux';
 
 import { RootState } from '@/store';
-import { DATE_TIME_MINUTE_FORMAT, formatToDateTime } from '@/utils/date-util';
+import { DATE_TIME_MINUTE_FORMAT, TIME_FORMAT, formatToDateTime } from '@/utils/date-util';
 import { getTextByDict } from '@/utils/tools';
 
 import styles from './index.module.scss';
@@ -33,10 +33,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       }}
     >
       <View className={styles['home-item__top']}>
-        {/* <Text className='text-btn '>{formatToDateTime(row?.followTime, DATE_TIME_MINUTE_FORMAT)}</Text> */}
-        <Text className='text-content ' style={{ width: '74%' }} numberOfLines={1}>
-          {row?.companyName || '-'}
-        </Text>
+        <Text className='text-btn '>{formatToDateTime(row?.followTime, TIME_FORMAT)}</Text>
         <View className={styles['home-item__top-right']}>
           <View
             className={`${styles['home-item__top-right-doc']}`}
@@ -54,8 +51,8 @@ const Component: React.FC<ComponentProps> = (props) => {
         </View>
       </View>
       <View className='flex flex-row items-center  justify-between ps-8'>
-        <Text className='text-subtitle' numberOfLines={1}>
-          {row?.taskContent || '-'}
+        <Text className='text-content ' style={{ width: '74%' }} numberOfLines={1}>
+          {row?.companyName || '-'}
         </Text>
         <Text
           className='text-content '
@@ -68,6 +65,9 @@ const Component: React.FC<ComponentProps> = (props) => {
           {row?.followUpName || '-'}
         </Text>
       </View>
+      <Text className='text-subtitle' numberOfLines={1}>
+        {row?.taskContent || '-'}
+      </Text>
     </View>
   );
 };
