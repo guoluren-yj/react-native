@@ -6,7 +6,10 @@ import { pxTransformNumber } from '@/utils/tools';
 import CardIcon from '@/components/card-icon';
 import SelectPhotoModal from '@/components/upload/select-photo';
 
-import CardGive from '@/assets/images/client/card-license2.png';
+import CardIdCard1 from '@/assets/images/client/card-id-card-1.png';
+import CardIdCard2 from '@/assets/images/client/card-id-card-2.png';
+import CardIdCard3 from '@/assets/images/client/card-id-card-3.png';
+import CardIdCard4 from '@/assets/images/client/card-id-card-4.png';
 import CardPortrait from '@/assets/images/client/card-license.png';
 import photo from '@/assets/images/client/photo.png';
 
@@ -33,7 +36,6 @@ const UploadAvatarCard = (props: Props) => {
     <View>
       <View className={`${styles['page-card']}`}>
         <View className={`${styles['page-card__container']}`}>
-          {/* 正面 */}
           {!values.idCard?.url ? (
             <View
               className={`${styles['page-card__id-card']} flex flex-row items-center justify-center mt-20`}
@@ -68,16 +70,41 @@ const UploadAvatarCard = (props: Props) => {
             </View>
           )}
         </View>
+
         <View>
           <Text>温馨提示：</Text>
           <Text className='text-hint'>
             请确保证件边框完整，字体清晰，亮度均匀；支持jpg、jpeg、bmp、png图片格式，大小5M内
           </Text>
-          <Image
-            src={CardGive}
-            style={{ width: pxTransformNumber(670), height: pxTransformNumber(174) }}
-            className='mt-20'
-          />
+          <View className='flex flex-row items-center justify-between'>
+            {[
+              {
+                text: '标准',
+                src: CardIdCard1
+              },
+              {
+                text: '边框缺失',
+                src: CardIdCard2
+              },
+              {
+                text: '照片模糊',
+                src: CardIdCard3
+              },
+              {
+                text: '闪光强烈',
+                src: CardIdCard4
+              }
+            ].map((item) => (
+              <View key={item.text} className='flex flex-col items-center justify-center'>
+                <Image
+                  src={item.src}
+                  style={{ width: pxTransformNumber(140), height: pxTransformNumber(130) }}
+                  className='mt-20'
+                />
+                <Text className='mt-10'>{item.text}</Text>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
       {showModal && (

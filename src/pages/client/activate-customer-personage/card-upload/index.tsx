@@ -7,6 +7,10 @@ import CardIcon from '@/components/card-icon';
 import SelectPhotoModal from '@/components/upload/select-photo';
 
 import CardGive from '@/assets/images/client/card-give.png';
+import CardIdCard5 from '@/assets/images/client/card-id-card-5.png';
+import CardIdCard6 from '@/assets/images/client/card-id-card-6.png';
+import CardIdCard7 from '@/assets/images/client/card-id-card-7.png';
+import CardIdCard8 from '@/assets/images/client/card-id-card-8.png';
 import CardNational from '@/assets/images/client/card-national.png';
 import CardPortrait from '@/assets/images/client/card-portrait.png';
 import photo from '@/assets/images/client/photo.png';
@@ -131,11 +135,35 @@ const UploadAvatarCard = (props: Props) => {
           <Text className='text-hint'>
             请确保证件边框完整，字体清晰，亮度均匀；支持jpg、jpeg、bmp、png图片格式，大小5M内
           </Text>
-          <Image
-            src={CardGive}
-            style={{ width: pxTransformNumber(670), height: pxTransformNumber(174) }}
-            className='mt-20'
-          />
+          <View className='flex flex-row items-center justify-between'>
+            {[
+              {
+                text: '标准',
+                src: CardIdCard5
+              },
+              {
+                text: '边框缺失',
+                src: CardIdCard6
+              },
+              {
+                text: '照片模糊',
+                src: CardIdCard7
+              },
+              {
+                text: '闪光强烈',
+                src: CardIdCard8
+              }
+            ].map((item) => (
+              <View key={item.text} className='flex flex-col items-center justify-center'>
+                <Image
+                  src={item.src}
+                  style={{ width: pxTransformNumber(140), height: pxTransformNumber(130) }}
+                  className='mt-20'
+                />
+                <Text className='mt-10'>{item.text}</Text>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
       {showModal && (

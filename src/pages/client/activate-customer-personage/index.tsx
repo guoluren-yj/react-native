@@ -187,7 +187,6 @@ const Page = (props: PageProps) => {
                   <Form.Item
                     label='身份证号码'
                     name='cardNo'
-                    wrapperStyle={{ alignItems: 'flex-end' }}
                     rules={[
                       { required: true, message: '身份证号码不能为空' },
                       {
@@ -204,7 +203,6 @@ const Page = (props: PageProps) => {
                   <Form.Item
                     label='请上传企业营业执照'
                     name='uploadAvatarCard'
-                    wrapperStyle={{ alignItems: 'flex-end' }}
                     rules={[{ required: true, message: '请上传企业营业执照' }]}
                     layout='vertical'
                   >
