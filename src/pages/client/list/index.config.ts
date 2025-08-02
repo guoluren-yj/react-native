@@ -1,5 +1,5 @@
 export default definePageConfig({
-  navigationBarTitleText: '客户管理',
+  navigationBarTitleText: '客户',
   navigationStyle: 'custom',
   disableScroll: true
 });

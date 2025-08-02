@@ -19,6 +19,7 @@ import ActionBar from './components/action-bar';
 import FollowUpRecord from './components/follow-up-record';
 import Materials from './components/materials';
 import MissionLog from './components/mission-log';
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Tabs from '@/components/tabs';
 
 import styles from './index.module.scss';
@@ -145,15 +146,16 @@ const Page: React.FC = () => {
           {detail?.isTransformCustomer === 1 && <View className={`${styles['page__info-card-status']}`}>已转客户</View>}
 
           {detail?.isTransform === 1 && (
-            <View
-              className={`${styles['page__info-card-btn']} text-card-content`}
-              onClick={() => {
-                Taro.navigateTo({
-                  url: `/pages/clue/share-detail/index?leadsId=${detailId}&tenantCustomerId=${detail.tenantCustomerId ?? ''}&fromTenantId=${detail.fromTenantId ?? ''}`
-                });
-              }}
-            >
-              平台共享信息 {'>'}
+            <View className={`${styles['page__info-card-btn']} text-card-content`}>
+              <TouchableOpacityIcon
+                onPress={() => {
+                  Taro.navigateTo({
+                    url: `/pages/clue/share-detail/index?leadsId=${detailId}&tenantCustomerId=${detail.tenantCustomerId ?? ''}&fromTenantId=${detail.fromTenantId ?? ''}`
+                  });
+                }}
+              >
+                <Text>平台共享信息 {'>'}</Text>
+              </TouchableOpacityIcon>
             </View>
           )}
         </View>

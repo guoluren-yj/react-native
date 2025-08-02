@@ -173,10 +173,10 @@ const Page: React.FC = () => {
               });
             }}
           >
-            <Icon name='search' />
+            <Icon size='sm' name='search' />
           </TouchableOpacityIcon>
         </View>
-        <View className={styles['page__header-title']}>客户管理</View>
+        <View className={styles['page__header-title']}>客户</View>
         <TouchableOpacityIcon
           onPress={() => {
             setData('clientFilter', currentFilter.current);
@@ -185,7 +185,11 @@ const Page: React.FC = () => {
         >
           <View className='page-header-side'>
             <Text style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}>筛选</Text>
-            <Icon style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }} name='filter' />
+            <Icon
+              size='xs'
+              style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
+              name='filter'
+            />
           </View>
         </TouchableOpacityIcon>
       </View>

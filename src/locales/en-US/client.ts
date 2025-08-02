@@ -1,9 +1,7 @@
 export default {
-  pages: {
-    client: {
-      add: {
-        title: 'Client'
-      }
+  client: {
+    add: {
+      title: 'Client'
     }
   }
 };

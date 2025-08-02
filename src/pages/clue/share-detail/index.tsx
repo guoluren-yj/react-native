@@ -141,7 +141,7 @@ const Page = () => {
 
       const addValue = {
         ...newValue,
-        '1202000,region': `${newValue['1202000,province_name'] || ''}${newValue['1202000,city_name'] ? newValue['1202000,city_name'] + '-' : ''}-${newValue['1202000,district_name'] || ''}`
+        '1202000,region': `${newValue['1202000,province_name'] || ''}${newValue['1202000,city_name'] ? '-' + newValue['1202000,city_name'] : ''}${newValue['1202000,district_name'] ? '-' + newValue['1202000,district_name'] : ''}`
       };
       setBaseInfo(addValue);
     } catch (error) {

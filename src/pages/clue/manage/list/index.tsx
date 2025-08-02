@@ -1,7 +1,8 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
+import Taro, { useDidHide, useDidShow, useLoad } from '@tarojs/taro';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
 
@@ -23,6 +24,7 @@ import styles from './index.module.scss';
 
 const Page: React.FC = () => {
   const { statusBarHeight } = useWindowInfo();
+  const { t } = useTranslation(['clue', 'common']);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
 
   /** 是否下拉loading */
@@ -161,18 +163,20 @@ const Page: React.FC = () => {
   return (
     <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
       <View className={styles['page__header']}>
-        <View className='page-header-side'>
-          <TouchableOpacityIcon
-            onPress={() => {
-              Taro.navigateTo({
-                url: `/pages/client/search/index?pageCount=0`
-              });
-            }}
-          >
-            <Icon name='search' />
-          </TouchableOpacityIcon>
-        </View>
-        <View className={styles['page__header-title']}>线索管理</View>
+        <TouchableOpacityIcon
+          onPress={() => {
+            Taro.navigateTo({
+              url: `/pages/client/search/index?pageCount=0`
+            });
+          }}
+        >
+          <View className='page-header-side'>
+            <Icon size='sm' name='search' />
+          </View>
+        </TouchableOpacityIcon>
+
+        <View className={styles['page__header-title']}>{t('manage.list.title')}</View>
+
         <TouchableOpacityIcon
           onPress={() => {
             setData('clueFilter', currentFilter.current);
@@ -181,9 +185,13 @@ const Page: React.FC = () => {
         >
           <View className='page-header-side'>
             <Text className='text-btn' style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}>
-              筛选
+              {t('manage.list.filter')}
             </Text>
-            <Icon style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }} name='filter' />
+            <Icon
+              size='xs'
+              style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
+              name='filter'
+            />
           </View>
         </TouchableOpacityIcon>
       </View>
