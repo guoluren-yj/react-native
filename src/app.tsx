@@ -54,7 +54,7 @@ const App: React.FC<AppProps> = (props) => {
     return () => {
       Taro.eventCenter.off('ChangeCompanyEvent', handleChangeCompany);
     };
-  }, [isInitAuth]);
+  }, [isInitAuth, isLogin]);
 
   const { run } = useRequest(
     async () => {
@@ -78,7 +78,7 @@ const App: React.FC<AppProps> = (props) => {
     return () => {
       Taro.eventCenter.off('UserLoginAgain', handleChangeCompany);
     };
-  }, []);
+  }, [isLogin, isInitAuth]);
 
   /** 应用启动 */
   useLaunch(async () => {
