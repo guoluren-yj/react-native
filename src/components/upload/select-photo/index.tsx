@@ -67,7 +67,6 @@ const Component = (props: ComponentProps) => {
         sourceType: [sourceType]
       });
 
-      // console.log(res?.tempFiles, 'chooseImagechooseImage');
       if (!res?.tempFiles?.length) {
         return;
       }

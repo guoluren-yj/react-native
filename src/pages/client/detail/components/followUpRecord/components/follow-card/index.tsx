@@ -1,3 +1,4 @@
+import baseStyles from '@/styles/base-rn';
 import { Image, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React from 'react';
@@ -5,7 +6,6 @@ import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { linearGradientShadowProps } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -19,8 +19,8 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
 
   return (
     <LinearGradientStyle
-      {...linearGradientShadowProps}
-      style={{ padding: pxTransformNumber(linearGradientShadowProps.padding) }}
+      {...baseStyles.linearGradientShadowProps}
+      style={{ padding: pxTransformNumber(baseStyles.linearGradientShadowProps.padding) }}
       className='rounded-12'
     >
       <View className='flex flex-col'>
