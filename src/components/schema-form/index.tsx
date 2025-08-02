@@ -356,6 +356,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   // }
                   rules={schemaRow['x-validator'] ?? []}
                   align='top'
+                  multipleLine
                   noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
                   normalize={normalizeFn}
                   {...schemaRow?.['x-decorator-props']}

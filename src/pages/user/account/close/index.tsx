@@ -1,6 +1,6 @@
 import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { pxTransform } from '@tarojs/taro';
 import { useState } from 'react';
 
 import { mergeTheme } from '@/theme';
@@ -49,10 +49,9 @@ const LogoffAccount = () => {
   return (
     <View className={`${styles['page']} 'page-container'`}>
       <Text className={`${styles['page-top']} text-title`}>注销账号</Text>
-      <Text className='text-subtitle px-32 leading-36'>{`账户注销请注意以下事项：
-• 数据清除：注销完成后，所有账户信息、客户数据及
-历史记录将被永久删除且不可恢复，请确保已提前备份。
-• 服务终止：系统访问权限将立即关闭，包括移动端、APl接口及第三方集成功能。
+      <Text className='text-subtitle px-32' style={{ lineHeight: Number(pxTransform(45)) }}>{`账户注销请注意以下事项：
+• 数据清除：注销完成后，所有账户信息、客户数据及历史记录将被永久删除且不可恢复，请确保已提前备份。
+• 服务终止：系统访问权限将立即关闭，包括移动端、API接口及第三方集成功能。
 • 费用与权益：账户余额、未消耗服务或权益将自动失效，恕不退还(如有特殊约定除外）。
 • 后续影响：若需重新使用，需重新注册并配置数据。`}</Text>
       <View className={styles['page-bottom']}>
