@@ -67,8 +67,6 @@ const Component: React.FC<Props> = (props) => {
     loadDetail(schema);
   });
 
-  useDidHide(() => {});
-
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {

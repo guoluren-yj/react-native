@@ -129,7 +129,10 @@ const Component: React.FC<ComponentProps> = (props) => {
   return (
     <LinearGradientStyle
       {...baseStyles.linearGradientShadowProps}
-      style={{ padding: noShadow ? 0 : pxTransformNumber(baseStyles.linearGradientShadowProps.padding) }}
+      style={{
+        padding: noShadow ? 0 : pxTransformNumber(baseStyles.linearGradientShadowProps.padding),
+        minHeight: pxTransformNumber(schema.length * 90)
+      }}
       className='rounded-12'
     >
       <View className={`${styles['component']} rounded-12`}>
