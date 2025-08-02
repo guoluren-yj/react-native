@@ -179,9 +179,12 @@ const Page: React.FC = () => {
       await addTask(params);
       Taro.showToast({
         title: '保存成功',
-        icon: 'none'
+        icon: 'none',
+        duration: 1500
       });
-      Taro.navigateBack();
+      setTimeout(() => {
+        Taro.navigateBack();
+      }, 1500);
     } catch (error) {
       console.info(error);
     }
