@@ -18,7 +18,7 @@ export const EMAIL =
 export const DECIMALS = /^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)?)$/;
 
 /** 金额 */
-export const MONEY = /^-?\d{1,3}(,\d{3})*(\.\d{1,2})?$/;
+export const MONEY = /^(0|[1-9]\d*)(\.\d{0,2})?$/;
 
 /** 校验器-金额 */
 export const validatorMoney = (tip = '请输入的数字，最多小数点后两位') => {
