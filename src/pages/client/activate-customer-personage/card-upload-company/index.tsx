@@ -125,7 +125,6 @@ const UploadAvatarCard = (props: Props) => {
             setValues(params);
             onChange?.(params);
           }}
-          isFile
         />
       )}
     </View>
