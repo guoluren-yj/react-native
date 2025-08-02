@@ -1,19 +1,11 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { isStartTimeLimitEndTime } from '@/utils/date-util';
-import {
-  blockToSchema,
-  extJsonToObject,
-  formatSchemaToValue,
-  formatValueToSchema,
-  getApiFieldByBlockCode,
-  mergeSchema
-} from '@/utils/schema';
+import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
+import { blockToSchema, extJsonToObject, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
 
 import { addCustomerContract, editCustomerContract, queryCustomerContractDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -214,7 +206,9 @@ const Page: React.FC = () => {
         extJson: contract?.extJson,
         contractingPartyId: contract?.contractingPartyId?.personId,
         contractingPartyIdValue: contract?.contractingPartyId?.personName,
-        productIds: (contract?.productIds && contract?.productIds?.split(',')) || null
+        productIds: (contract?.productIds && contract?.productIds?.split(',')) || null,
+        startDate: formatToDate(contract?.startDate, 'YYYY-MM-DD'),
+        endDate: formatToDate(contract?.endDate, 'YYYY-MM-DD')
       };
       if (contactsId) {
         await editCustomerContract(params);

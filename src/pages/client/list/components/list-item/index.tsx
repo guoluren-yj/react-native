@@ -2,7 +2,8 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
@@ -19,9 +20,10 @@ import StarRating from '@/components/star-rating';
 import styles from './index.module.scss';
 
 export default (props: { search?: Boolean; row?: any }) => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
   const addClientFollow = getPermission(btnList, `${APP_CODE}100010`);
   const addClientTask = getPermission(btnList, `${APP_CODE}100011`);
   const callPhone = getPermission(btnList, `${APP_CODE}100012`);
@@ -58,7 +60,7 @@ export default (props: { search?: Boolean; row?: any }) => {
 
           <View className='flex flex-row justify-between mb-10'>
             <View className='flex flex-row justify-between'>
-              <Text className='text-content'>最后跟进：</Text>
+              <Text className='text-content'>{t('client.list.lastFollow')}：</Text>
               <Text className='text-content'>{formatToMinute(row?.lastFollowTime) || '-'}</Text>
             </View>
             <View className='text-content'>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</View>
@@ -66,11 +68,11 @@ export default (props: { search?: Boolean; row?: any }) => {
 
           <View className='flex flex-row justify-between mb-10'>
             <View className='flex flex-row justify-between'>
-              <Text className='text-content'>客户星级：</Text>
+              <Text className='text-content'>{t('client.list.starRating')}：</Text>
               <StarRating value={row?.starRating} />
             </View>
             <View className='flex flex-row justify-between'>
-              <Text className='text-content'>归属：</Text>
+              <Text className='text-content'>{t('client.list.principal')}：</Text>
               <Text className='text-content'>{row?.principalIdValue || '-'}</Text>
             </View>
           </View>
@@ -117,7 +119,7 @@ export default (props: { search?: Boolean; row?: any }) => {
               >
                 <View className='flex flex-row items-center'>
                   <Icon className='mr-10' name='edit' size={iconSize} />
-                  <Text className='text-btn'>跟进</Text>
+                  <Text className='text-btn'>{t('client.list.follow')}</Text>
                 </View>
               </Button>
               <Button
@@ -141,7 +143,7 @@ export default (props: { search?: Boolean; row?: any }) => {
               >
                 <View className='flex flex-row items-center'>
                   <Icon className='mr-10' name='folder-add' size={iconSize} />
-                  <Text className='text-btn'>任务</Text>
+                  <Text className='text-btn'>{t('client.list.task')}</Text>
                 </View>
               </Button>
               <Button
@@ -164,7 +166,7 @@ export default (props: { search?: Boolean; row?: any }) => {
               >
                 <View className='flex flex-row items-center'>
                   <Icon className='mr-10' name='phone' size={iconSize} />
-                  <Text className='text-btn'>电话</Text>
+                  <Text className='text-btn'>{t('client.list.callPhone')}</Text>
                 </View>
               </Button>
             </View>
