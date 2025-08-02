@@ -34,6 +34,12 @@ const Page: React.FC<PageProps> = () => {
     // 跟进的时候查询查询联系人
     if (id) {
       getContactList();
+    } else {
+      setValues({
+        ...values,
+        '1209000,follow_time': getDateTiem(),
+        '1208000,follow_time': getDateTiem()
+      });
     }
   });
 
@@ -159,19 +165,13 @@ const Page: React.FC<PageProps> = () => {
             {
               name: '1208000,attachments',
               isSystem: 1,
-              title: '合同附件',
+              title: '拜访照片',
               'x-decorator': 'FormItem',
               'x-component': 'Upload',
               'x-component-props': {
                 max: 5,
                 fileTypeKey: 'fileTypeDesc'
-              },
-              'x-validator': [
-                {
-                  required: true,
-                  message: `请上传合同附件`
-                }
-              ]
+              }
             }
           ]
         }
@@ -181,6 +181,7 @@ const Page: React.FC<PageProps> = () => {
           const obj = customSchemaFeild.find((feild: any) => feild.blockCode === schemaItem.name);
           return {
             ...schemaItem,
+            title: '',
             properties: [...(obj?.feild || []), ...(schemaItem?.properties || []), ...(obj?.pushFeild || [])]?.map(
               (item) => {
                 if (item.name === '1208000,follow_time') {
@@ -189,6 +190,8 @@ const Page: React.FC<PageProps> = () => {
                     maxDateQuick: 'Today',
                     precision: 'minute'
                   };
+                }
+                if (item.blockCode == 1208000) {
                 }
                 return item;
               }
@@ -222,7 +225,6 @@ const Page: React.FC<PageProps> = () => {
           ?.map((item) => {
             const schemaItem = { ...item };
             if (item.name === '1209000,task_content') {
-              schemaItem.title = '';
               schemaItem['x-component-props']!.placeholder = '跟进任务内容';
             }
             schemaItem['x-reactions'] = {
@@ -335,6 +337,7 @@ const Page: React.FC<PageProps> = () => {
           }
         ]
       });
+
       setSchema(newSchema);
     } catch (error) {
       Taro.hideLoading();
