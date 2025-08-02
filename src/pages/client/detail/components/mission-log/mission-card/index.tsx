@@ -1,3 +1,4 @@
+import baseStyles from '@/styles/base-rn';
 import { Text, View } from '@tarojs/components';
 import React from 'react';
 import LinearGradientStyle from 'react-native-linear-gradient';
@@ -5,7 +6,6 @@ import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
-import { linearGradientShadowProps } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -26,8 +26,8 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
 
   return (
     <LinearGradientStyle
-      {...linearGradientShadowProps}
-      style={{ padding: pxTransformNumber(linearGradientShadowProps.padding) }}
+      {...baseStyles.linearGradientShadowProps}
+      style={{ padding: pxTransformNumber(baseStyles.linearGradientShadowProps.padding) }}
       className='rounded-12'
     >
       <View className={`${styles['page__list-item']} rounded-12`}>
