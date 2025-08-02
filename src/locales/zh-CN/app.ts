@@ -1,9 +1,7 @@
 export default {
-  app: {
-    tabBar: {
-      list: {
-        home: '首页'
-      }
+  tabBar: {
+    list: {
+      home: '首页'
     }
   }
 };

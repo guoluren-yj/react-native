@@ -42,8 +42,7 @@ const Page: React.FC<PageProps> = () => {
     if (!detailId) {
       setDefaultValue({
         isCreateLastFollow: false,
-        taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
-        '1209000,follow_time': getDateTiem()
+        taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
       });
     }
     getSchemaConfig();

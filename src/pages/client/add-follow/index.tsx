@@ -37,7 +37,6 @@ const Page: React.FC<PageProps> = () => {
     } else {
       setValues({
         ...values,
-        '1209000,follow_time': getDateTiem(),
         '1208000,follow_time': getDateTiem()
       });
     }
@@ -61,7 +60,6 @@ const Page: React.FC<PageProps> = () => {
               dataValue: person.name
             }
           ],
-          '1209000,follow_time': getDateTiem(),
           '1208000,follow_time': getDateTiem()
         });
       }

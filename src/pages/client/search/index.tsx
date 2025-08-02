@@ -81,10 +81,10 @@ const Page: React.FC<PageProps> = () => {
         setStorage(StorageKeys.SearchClient, filterHistory(searchKey));
 
         const res1 = await tenantLeadsListClient({ searchKey: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
+        Taro.hideLoading();
         if (!isRefresh && !res1.data?.records?.length) {
           return;
         }
-        Taro.hideLoading();
         setRefreshing(false);
         setList({
           client: isRefresh ? res1.data?.records : [...list.client, ...res1.data?.records],
@@ -93,10 +93,10 @@ const Page: React.FC<PageProps> = () => {
       } else {
         setStorage(StorageKeys.SearchClue, filterHistory(searchKey));
         const res2 = await tenantLeadsListClue({ companyName: searchKey, pageIndex: pageIndex.current, pageSize: 25 });
+        Taro.hideLoading();
         if (!isRefresh && !res2.data?.records?.length) {
           return;
         }
-        Taro.hideLoading();
         setRefreshing(false);
         setList({
           client: list.client,
@@ -361,7 +361,7 @@ const Page: React.FC<PageProps> = () => {
           }}
           className='flex flex-start'
         >
-          <View style={{ width: '30%', height: 40 }} className='ml-24'>
+          <View style={{ width: '30%', height: 40, marginBottom: pxTransformNumber(20) }} className='ml-24'>
             <Tabs
               // renderTab={(item) => renderTab(item)}
               tabs={tabs2}

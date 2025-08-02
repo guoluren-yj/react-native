@@ -132,8 +132,7 @@ const Page: React.FC = () => {
   useLoad(() => {
     if (!detailId) {
       setDefaultValue({
-        '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
-        '1104000,follow_time': getDateTiem()
+        '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
       });
     }
     getSchemaConfig();

@@ -1,5 +1,5 @@
 export default definePageConfig({
-  navigationBarTitleText: '线索管理',
+  navigationBarTitleText: '线索',
   navigationStyle: 'custom',
   disableScroll: true
 });
