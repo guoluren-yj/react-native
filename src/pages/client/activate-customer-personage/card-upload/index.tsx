@@ -3,11 +3,13 @@ import React, { useRef, useState } from 'react';
 
 import { pxTransformNumber } from '@/utils/tools';
 
+import CardIcon from '@/components/card-icon';
 import SelectPhotoModal from '@/components/upload/select-photo';
 
 import CardGive from '@/assets/images/client/card-give.png';
 import CardNational from '@/assets/images/client/card-national.png';
 import CardPortrait from '@/assets/images/client/card-portrait.png';
+import photo from '@/assets/images/client/photo.png';
 
 import styles from './index.module.scss';
 
@@ -44,11 +46,23 @@ const UploadAvatarCard = (props: Props) => {
                 <Text className={`${styles['page-card__text']} text-title`}>上传人像面</Text>
                 <Text className='mt-10'>上传您的身份证人像面</Text>
               </View>
-              <Image
-                className='rounded-16'
-                src={CardPortrait}
-                style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }}
-              />
+              <View className='flex flex-row items-center justify-center'>
+                <View
+                  style={{
+                    position: 'absolute',
+                    zIndex: 999
+                  }}
+                >
+                  <CardIcon>
+                    <Image src={photo} style={{ width: pxTransformNumber(32), height: pxTransformNumber(32) }} />
+                  </CardIcon>
+                </View>
+                <Image
+                  className='rounded-16'
+                  src={CardPortrait}
+                  style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }}
+                />
+              </View>
             </View>
           ) : (
             <View
@@ -77,11 +91,24 @@ const UploadAvatarCard = (props: Props) => {
                 <Text className={`${styles['page-card__text']} text-title`}>上传国徽面</Text>
                 <Text className='mt-10'>上传您的身份证国徽面</Text>
               </View>
-              <Image
-                className='rounded-16'
-                src={CardNational}
-                style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }}
-              />
+
+              <View className='flex flex-row items-center justify-center'>
+                <View
+                  style={{
+                    position: 'absolute',
+                    zIndex: 999
+                  }}
+                >
+                  <CardIcon>
+                    <Image src={photo} style={{ width: pxTransformNumber(32), height: pxTransformNumber(32) }} />
+                  </CardIcon>
+                </View>
+                <Image
+                  className='rounded-16'
+                  src={CardNational}
+                  style={{ width: pxTransformNumber(250), height: pxTransformNumber(176) }}
+                />
+              </View>
             </View>
           ) : (
             <View

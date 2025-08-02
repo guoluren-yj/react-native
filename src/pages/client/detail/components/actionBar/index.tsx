@@ -449,7 +449,7 @@ const Page: React.FC<PageProps> = (props) => {
       title: '启动客户',
       type: 'startClient',
       icon: ClientStartClient,
-      disabled: detail?.status == 1 || !isStartClient || !detail?.collaborateIds?.length
+      disabled: detail?.status == 1 || !isStartClient || !detail?.principalIdValue
     },
     {
       title: '添加合同',
