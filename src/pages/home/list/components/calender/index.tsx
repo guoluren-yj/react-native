@@ -198,8 +198,17 @@ const Calender = forwardRef((props: TProps, ref: any) => {
             Taro.navigateTo({ url: '/pages/home/list-filter/index' });
           }}
         >
-          <Text className={`${styles['calender__change-right-title']} ${isFilter ? 'text-brand' : ''}`}>筛选</Text>
-          <Icon className={`${isFilter ? 'text-brand' : ''}`} name='filter' size='xs' />
+          <Text
+            className={`${styles['calender__change-right-title']}`}
+            style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
+          >
+            筛选
+          </Text>
+          <Icon
+            name='filter'
+            size='xs'
+            style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
+          />
         </View>
       </View>
     );

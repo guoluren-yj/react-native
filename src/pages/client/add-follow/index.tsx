@@ -109,6 +109,9 @@ const Page: React.FC<PageProps> = () => {
                 selectMode: 'jump',
                 disabled: !!id || from,
                 selectConfig: {
+                  searchKey: 'searchKey',
+                  hideRole: true,
+                  hidePhone: true,
                   title: '选择客户',
                   url: '/tenantCustomer/queryTenantCustomerPage',
                   pageUrl: '/pages/common/select-personnel/index',
@@ -137,7 +140,6 @@ const Page: React.FC<PageProps> = () => {
                 selectMode: 'modal',
                 metaType: 'enum',
                 metaValue: 'crm.customer.stage',
-
                 selectConfig: {}
               },
               'x-validator': [

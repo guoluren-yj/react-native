@@ -1,6 +1,6 @@
 import { Provider as AntdProvider } from '@ant-design/react-native';
 import Taro, { useLaunch } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
 
@@ -37,6 +37,18 @@ const App: React.FC<AppProps> = (props) => {
   const lang = store.getState()?.locale.language;
 
   const [app, setApp] = useState({ appVisible: false, versionInfo: {} });
+
+  const handleChangeCompany = (res: any) => {
+    console.log('公司切换了', res);
+    setIsInitAuth(res?.data?.isInitAuth);
+  };
+
+  useEffect(() => {
+    Taro.eventCenter.on('ChangeCompanyEvent', handleChangeCompany);
+    return () => {
+      Taro.eventCenter.off('ChangeCompanyEvent', handleChangeCompany);
+    };
+  }, [isInitAuth]);
 
   /** 应用启动 */
   useLaunch(async () => {
