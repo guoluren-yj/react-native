@@ -80,6 +80,7 @@ const useLogin = (props?: LoginProps) => {
     } catch (error) {
       console.info('init user info error ====>', error);
     } finally {
+      Taro.eventCenter.trigger('ChangeCompanyEvent', { data: { isInitAuth: true } });
       console.info('<==== 初始化用户信息结束 ====>');
     }
   };
@@ -162,7 +163,7 @@ const useLogin = (props?: LoginProps) => {
         setData('cleanHomeFilter', true);
         setData('cleanClueFilter', true);
         setData('cleanClientFilter', true);
-
+        Taro.eventCenter.trigger('ChangeCompanyEvent', { data: { isInitAuth: false } });
         initUserInfo();
         initDictionary();
         Taro.reLaunch({
