@@ -76,7 +76,7 @@ const App: React.FC<AppProps> = (props) => {
   useEffect(() => {
     Taro.eventCenter.on('UserLoginAgain', handleUserLoginAgain);
     return () => {
-      Taro.eventCenter.off('UserLoginAgain', handleChangeCompany);
+      Taro.eventCenter.off('UserLoginAgain', handleUserLoginAgain);
     };
   }, [isLogin, isInitAuth]);
 

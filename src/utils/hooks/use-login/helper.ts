@@ -30,5 +30,6 @@ export const clearLoginCache = () => {
 /** 登录失效 */
 export const loginAuthInvalid = () => {
   clearLoginCache();
+  Taro.hideLoading(); // 防止有接口loading 没有关闭
   Taro.eventCenter.trigger('UserLoginAgain', { data: {} });
 };
