@@ -1,12 +1,14 @@
 import { colorVariable } from '../styles/variable';
 import { antdDefaultTheme } from './antd';
+import { baseTheme } from './base';
 import { taroAppTheme } from './taro';
 
 /** 合并主题 */
 const mergeTheme: any = {
   ...antdDefaultTheme,
   ...taroAppTheme,
-  ...colorVariable
+  ...colorVariable,
+  ...baseTheme
 };
 
 export const setMergeTheme = (theme: any) => {

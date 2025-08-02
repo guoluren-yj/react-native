@@ -9,7 +9,7 @@ import { useSelector } from 'react-redux';
 import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
-import { iconSize, linearGradientProps } from '@/utils/const';
+import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
@@ -100,7 +100,7 @@ const Page: React.FC<PageProps> = () => {
         backgroundColor={mergeTheme.brand_primary} // 背景色
       />
       <View className='pb-10'>
-        <LinearGradientStyle {...linearGradientProps}>
+        <LinearGradientStyle colors={[mergeTheme.brand_primary, 'transparent']} locations={[0, 1]}>
           <View className={styles['page__header']}>
             <TouchableOpacityIcon
               onPress={() => {

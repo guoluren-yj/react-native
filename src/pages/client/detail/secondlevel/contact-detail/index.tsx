@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
-import { iconSize, linearGradientProps } from '@/utils/const';
+import { iconSize } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { blockToSchema, extJsonToObject, formatValueToSchema, mergeSchema } from '@/utils/schema';
@@ -123,7 +123,7 @@ const Page: React.FC<PageProps> = () => {
         backgroundColor={mergeTheme.brand_primary} // 背景色
       />
       <View>
-        <LinearGradientStyle {...linearGradientProps}>
+        <LinearGradientStyle colors={[mergeTheme.brand_primary, 'transparent']} locations={[0, 1]}>
           <View className={styles['page__header']}>
             <View
               onClick={() => {
