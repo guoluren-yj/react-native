@@ -141,9 +141,9 @@ const Component = (props: ComponentProps) => {
         if (isFilterSize && isFilterType) {
           title = '有文件大小超过10M，或者大小类型不支持，未上传';
         } else if (isFilterSize) {
-          title = '有大小大小超过10M，未上传';
+          title = '有文件大小超过10M，未上传';
         } else if (isFilterType) {
-          title = '有大小类型不支持，未上传';
+          title = '有文件类型不支持，未上传';
         }
         setTimeout(() => {
           Taro.showToast({
