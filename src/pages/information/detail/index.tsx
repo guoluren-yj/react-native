@@ -1,6 +1,5 @@
 import { Text, View } from '@tarojs/components';
-import { pxTransform, useRouter } from '@tarojs/taro';
-import Taro from '@tarojs/taro';
+import Taro, { pxTransform, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 
 import { mergeTheme } from '@/theme';
@@ -13,6 +12,8 @@ type PageProps = {
   id: string;
 };
 const InformationDetail = () => {
+  const ThemeColor = mergeTheme.brand_primary;
+
   const pageRouter = useRouter<PageProps>();
   const { id } = pageRouter.params;
 
@@ -67,12 +68,12 @@ const InformationDetail = () => {
           {detail?.extraData && (
             <View
               className={styles['information-detail__bottom-bt']}
-              style={{ borderColor: mergeTheme.colorBrand6 }}
+              style={{ borderColor: ThemeColor }}
               onClick={goDetail}
             >
               <Text
                 className={styles['information-detail__bottom-bt-title']}
-                style={{ color: mergeTheme.colorBrand6 }}
+                style={{ color: ThemeColor }}
               >{`去查看 >`}</Text>
             </View>
           )}

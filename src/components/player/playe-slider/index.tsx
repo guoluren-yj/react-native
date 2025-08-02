@@ -1,5 +1,6 @@
 import { Icon } from '@ant-design/react-native';
 import { Image, Slider, Text, View } from '@tarojs/components';
+import { pxTransform } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { Modal } from 'react-native';
 import TrackPlayer, {
@@ -12,12 +13,12 @@ import TrackPlayer, {
 
 import { mergeTheme } from '@/theme';
 
+import CardIcon from '@/components/card-icon';
+
 import PlayStartIcon from '@/assets/images/play_start.png';
 import PlayStopIcon from '@/assets/images/play_stop.png';
 
 import styles from './index.module.scss';
-
-const ThemeColor = mergeTheme.colorBrand6;
 
 // 格式化时间为 MM:SS
 export const formatTime = (seconds: number) => {
@@ -34,6 +35,8 @@ type ComponentProps = {
 };
 
 const PlayeSlider = (props: ComponentProps) => {
+  const ThemeColor = mergeTheme.brand_primary;
+
   const { visible, url, onClose, time } = props;
 
   const [isPlaying, setIsPlaying] = useState(false);
@@ -120,11 +123,22 @@ const PlayeSlider = (props: ComponentProps) => {
       <View className={styles['modal__content']}>
         <View className={styles['modal__center']}>
           <View className={`flex flex-row items-center ${styles['modal__center-content']}`}>
-            <Image
-              className={styles['modal__center-content-icon']}
-              src={isPlaying ? PlayStopIcon : PlayStartIcon}
-              onClick={togglePlayback}
-            />
+            <View onClick={togglePlayback}>
+              <CardIcon
+                style={{
+                  width: pxTransform(80),
+                  height: pxTransform(80),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: pxTransform(80)
+                }}
+              >
+                <Image
+                  className={styles['modal__center-content-icon']}
+                  src={isPlaying ? PlayStopIcon : PlayStartIcon}
+                />
+              </CardIcon>
+            </View>
             <View className={`flex flex-col ${styles['modal__center-content-slider-box']}`}>
               <View
                 className={`flex flex-row items-center justify-between  ${styles['modal__center-content-slider-box-top']}`}
@@ -138,7 +152,7 @@ const PlayeSlider = (props: ComponentProps) => {
                 value={position}
                 min={0}
                 max={time}
-                activeColor='#2660FF'
+                activeColor={ThemeColor}
                 blockColor={ThemeColor}
                 onChange={onSlidingStart}
                 onChanging={onValueChange}

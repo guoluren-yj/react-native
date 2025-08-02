@@ -56,7 +56,7 @@ const Version = () => {
   return (
     <View className='page-container'>
       <ScrollView className={styles['page-list']}>
-        {renderItem(versionInfo, 0)}
+        {renderItem({ ...versionInfo, isNew: false }, 0)}
         {versionInfo.isNew && renderItem(versionInfo, 1)}
         <Text className={`${styles['page-content']} text-subtitle`}>
           {versionInfo.isNew ? `最新版本更新内容：${versionInfo.upgradePoint}` : `当前已经是最新版本`}

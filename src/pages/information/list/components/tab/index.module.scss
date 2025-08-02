@@ -11,22 +11,15 @@
       align-items: center;
       width: 140px;
 
+      &-page-mine {
+        width: 130px;
+      }
       &-page-max {
         width: 150px;
       }
       &-title {
-        &-selected {
-          font-weight: bold;
-          font-size: 32px;
-
-          color: #2660ff;
-        }
-        &-unselected {
-          font-weight: bold;
-          font-size: 32px;
-
-          color: #000;
-        }
+        font-weight: bold;
+        font-size: 32px;
       }
 
       &-line {

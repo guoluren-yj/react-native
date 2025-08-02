@@ -2,6 +2,9 @@ import { Badge } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+import { Platform } from 'react-native';
+
+import { mergeTheme } from '@/theme';
 
 import { messageCategory } from '@/services/information';
 
@@ -12,6 +15,7 @@ type TProps = {
   selectedCategoryId: number;
 };
 const TabView = forwardRef((props: TProps, ref: any) => {
+  const ThemeColor = mergeTheme.brand_primary;
   const { selectedAction, selectedCategoryId } = props;
   const [tabs, setTabs] = useState<any[]>([]);
   useImperativeHandle(ref, () => ({
@@ -50,24 +54,22 @@ const TabView = forwardRef((props: TProps, ref: any) => {
       {tabs.map((item, index) => (
         <Badge key={index} text={item.unReadCount}>
           <View
-            className={`${styles['page__tab-tab-item']} ${item.unReadCount > 9 ? styles['page__tab-tab-item-page-max'] : ''}`}
+            className={`${styles['page__tab-tab-item']} ${item.unReadCount > 9 ? styles['page__tab-tab-item-page-max'] : Platform.OS === 'android' ? '' : styles['page__tab-tab-item-page-mine']}`}
             onClick={() => selectedAction(item.categoryId)}
           >
             <Text
-              className={
-                selectedCategoryId === item.categoryId
-                  ? styles['page__tab-tab-item-title-selected']
-                  : styles['page__tab-tab-item-title-unselected']
-              }
+              className={styles['page__tab-tab-item-title']}
+              style={{
+                color: selectedCategoryId === item.categoryId ? ThemeColor : '#000'
+              }}
             >
               {item.categoryName}
             </Text>
             <View
-              className={`${styles['page__tab-tab-item-line']} ${
-                selectedCategoryId === item.categoryId
-                  ? styles['page__tab-tab-item-line-selected']
-                  : styles['page__tab-tab-item-line-unselected']
-              }`}
+              className={`${styles['page__tab-tab-item-line']}`}
+              style={{
+                backgroundColor: selectedCategoryId === item.categoryId ? ThemeColor : 'transparent'
+              }}
             />
           </View>
         </Badge>

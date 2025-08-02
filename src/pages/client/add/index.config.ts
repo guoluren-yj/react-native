@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '添加客户',
+  navigationBarTitleText: i18next.t('client:client.clientDetail.title'),
   disableScroll: true
 });
