@@ -186,13 +186,13 @@ const Page: React.FC = () => {
           <View className='page-header-side'>
             <Text
               className={`text-btn ${isFilter ? 'text-brand' : ''}`}
-              style={{ color: isFilter ? mergeTheme.brand_primary : '' }}
+              style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
             >
               筛选
             </Text>
             <Icon
               className={`${isFilter ? 'text-brand' : ''}`}
-              style={{ color: isFilter ? mergeTheme.brand_primary : '' }}
+              style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
               name='filter'
             />
           </View>
