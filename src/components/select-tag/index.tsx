@@ -131,7 +131,14 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   // 解析地区格式
   const parseArea = (arr: any) => {
-    return `${arr?.children[0]?.label}-${arr?.children[0]?.children[0]?.label}`;
+    return `${arr?.label}-${arr?.children[0]?.label}-${arr?.children[0]?.children[0]?.label}`;
+  };
+
+  // 解析地区格式Area组件回显
+  const parseAreaArr = () => {
+    const newValue: any = value[0];
+    const arr: any = [newValue.value, newValue?.children[0]?.value];
+    return arr;
   };
 
   return (
@@ -220,6 +227,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       {/* 地区 */}
       {treeAreaPickerModalVisible && (
         <AreaPicker
+          value={Array.isArray(value) ? parseAreaArr() : []}
           onChange={(val) => {
             onChange?.([...val]);
             setTreeAreaPickerModalVisible(false);
