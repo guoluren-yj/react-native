@@ -2,6 +2,8 @@ import { Modal } from '@ant-design/react-native';
 import { Text } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
 
+import { mergeTheme } from '@/theme';
+
 type FooterButton = {
   text: string;
   style?: any;
@@ -25,6 +27,7 @@ const Alert = (props: TProps) => {
     },
     {
       text: '确定',
+      style: { color: mergeTheme.brand_primary },
       onPress: onConfirm
     }
   ];

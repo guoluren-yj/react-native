@@ -82,8 +82,10 @@ const Calender = forwardRef((props: TProps, ref: any) => {
   };
 
   useEffect(() => {
-    setWeekList(getCurrentWeekDates(selected));
-    currentSelectAction(selected);
+    if (selected) {
+      setWeekList(getCurrentWeekDates(selected));
+      currentSelectAction(selected);
+    }
   }, [selected]);
 
   const changeCalender = () => {
@@ -141,7 +143,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
               }}
               key={index}
               onClick={() => {
-                if (isDate) {
+                if (isDate && item) {
                   setSelected(item);
                 }
               }}

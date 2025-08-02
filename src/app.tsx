@@ -1,5 +1,6 @@
 import { Provider as AntdProvider } from '@ant-design/react-native';
 import Taro, { useLaunch } from '@tarojs/taro';
+import { useRequest } from 'ahooks';
 import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
@@ -10,10 +11,12 @@ import { initDateUtil } from '@/utils/date-util';
 import useLogin from '@/utils/hooks/use-login';
 import { initI18N } from '@/utils/i18n';
 
+import Alert from './components/alert';
 import UpdateApp from './components/update-app';
 import { compareVersions, loadVersion } from './components/update-app/update';
 
 import { VERSION } from './constants/application';
+import { goLogin } from './utils/hooks/use-login/helper';
 
 import './app.scss';
 
@@ -38,6 +41,9 @@ const App: React.FC<AppProps> = (props) => {
 
   const [app, setApp] = useState({ appVisible: false, versionInfo: {} });
 
+  /** 是否登录 */
+  const [isLogin, setIsLogin] = useState(false);
+
   const handleChangeCompany = (res: any) => {
     console.log('公司切换了', res);
     setIsInitAuth(res?.data?.isInitAuth);
@@ -48,7 +54,31 @@ const App: React.FC<AppProps> = (props) => {
     return () => {
       Taro.eventCenter.off('ChangeCompanyEvent', handleChangeCompany);
     };
-  }, [isInitAuth]);
+  }, [isInitAuth, isLogin]);
+
+  const { run } = useRequest(
+    async () => {
+      console.log('执行登录');
+      setIsLogin(true);
+      return new Promise((resolve, reject) => {});
+    },
+    {
+      debounceWait: 500,
+      manual: true
+    }
+  );
+
+  const handleUserLoginAgain = () => {
+    console.log('登录失效了');
+    run();
+  };
+
+  useEffect(() => {
+    Taro.eventCenter.on('UserLoginAgain', handleUserLoginAgain);
+    return () => {
+      Taro.eventCenter.off('UserLoginAgain', handleUserLoginAgain);
+    };
+  }, [isLogin, isInitAuth]);
 
   /** 应用启动 */
   useLaunch(async () => {
@@ -92,22 +122,47 @@ const App: React.FC<AppProps> = (props) => {
     initSoket();
   };
 
+  const renderLoginAlert = () => {
+    return (
+      isLogin && (
+        <Alert
+          content='登录已失效请重新登录'
+          footerButtons={[
+            {
+              text: '去登录',
+              style: { color: mergeTheme.brand_primary },
+              onPress: () => {
+                setIsLogin(false);
+                goLogin();
+              }
+            }
+          ]}
+        />
+      )
+    );
+  };
+
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
       {isInitAuth && (
         <AntdProvider locale={lang} theme={mergeTheme}>
           {children}
+          {renderLoginAlert()}
         </AntdProvider>
       )}
-      <UpdateApp
-        visible={app.appVisible}
-        versionInfo={app.versionInfo}
-        onCancel={() => {
-          setApp({ appVisible: false, versionInfo: {} });
-          initUserConfig();
-        }}
-      />
+      {!isInitAuth && (
+        <AntdProvider>
+          <UpdateApp
+            visible={app.appVisible}
+            versionInfo={app.versionInfo}
+            onCancel={() => {
+              setApp({ appVisible: false, versionInfo: {} });
+              initUserConfig();
+            }}
+          />
+        </AntdProvider>
+      )}
     </Provider>
   );
 };

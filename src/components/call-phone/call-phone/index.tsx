@@ -34,6 +34,10 @@ export default (props: TProps) => {
   const [isShowCity, setShowCity] = useState<boolean>(false); // 选择城市
   const [type, setType] = useState<number>(0); // 0 生成虚拟号 1拨打虚拟号
 
+  useEffect(() => {
+    currentPhone.current = phone;
+  }, [phone]);
+
   const checkPermiss = async () => {
     const res1 = await check(PERMISSIONS.ANDROID.CALL_PHONE);
     if (res1 === RESULTS.DENIED) {

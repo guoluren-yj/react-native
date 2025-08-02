@@ -151,6 +151,9 @@ const ModalPopup = (props: Props) => {
             <View className='text-content fs-32'>{headerText}</View>
             <View
               className={`${styles['page__content__header__confirm']} fs-28`}
+              style={{
+                color: mergeTheme.brand_primary
+              }}
               onClick={() => {
                 if (selectData.current.length === 0) {
                   Taro.showToast({
@@ -192,24 +195,10 @@ const ModalPopup = (props: Props) => {
                   data={groupTree}
                   onCheck={handleSelectionChange}
                   onExpand={handleExpanded}
-                  ExpandCollapseIconComponent={(expandCollapse) => {
-                    return (
-                      <View className='flex text-link flex-row'>
-                        {expandCollapse.isExpanded ? (
-                          <View className='flex text-link flex-row'>
-                            收起
-                            <Icon name='down' size={iconSize} color={mergeTheme.color_link} />
-                          </View>
-                        ) : (
-                          <View className='flex text-link flex-row'>
-                            展开
-                            <Icon name='right' size={iconSize} color={mergeTheme.color_link} />
-                          </View>
-                        )}
-                      </View>
-                    );
-                  }}
                   checkBoxViewStyleProps={{
+                    checkboxProps: {
+                      color: mergeTheme.brand_primary
+                    },
                     textProps: {
                       style: {
                         fontSize: pxTransformNumber(30),
@@ -217,6 +206,49 @@ const ModalPopup = (props: Props) => {
                         width: '100%'
                       }
                     }
+                  }}
+                  selectionPropagation={{
+                    toChildren: false,
+                    toParents: false
+                  }}
+                  ExpandCollapseIconComponent={(expandCollapse) => {
+                    return (
+                      <View className='flex text-link flex-row items-center'>
+                        {expandCollapse.isExpanded ? (
+                          <View
+                            className='flex flex-row items-center'
+                            style={{
+                              color: mergeTheme.brand_primary
+                            }}
+                          >
+                            <Text
+                              style={{
+                                color: mergeTheme.brand_primary
+                              }}
+                            >
+                              收起
+                            </Text>
+                            <Icon name='down' size={iconSize} color={mergeTheme.brand_primary} />
+                          </View>
+                        ) : (
+                          <View
+                            className='flex flex-row items-center'
+                            style={{
+                              color: mergeTheme.brand_primary
+                            }}
+                          >
+                            <Text
+                              style={{
+                                color: mergeTheme.brand_primary
+                              }}
+                            >
+                              展开
+                            </Text>
+                            <Icon name='right' size={iconSize} color={mergeTheme.brand_primary} />
+                          </View>
+                        )}
+                      </View>
+                    );
                   }}
                 />
               </View>

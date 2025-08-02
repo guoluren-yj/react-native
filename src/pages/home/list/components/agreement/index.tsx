@@ -5,6 +5,7 @@ import { BackHandler, Modal, Platform } from 'react-native';
 
 import { SERVICE_H5_DOMAIN } from '@/constants/application';
 import { mergeTheme } from '@/theme';
+import { setFirst } from '@/utils/auth';
 import { StorageKeys, setStorage } from '@/utils/storage';
 
 import styles from './index.module.scss';
@@ -93,7 +94,7 @@ const Agreement = (props: TProps) => {
               style={{ color: mergeTheme.colorBrand6 }}
               onClick={async () => {
                 onSuccess(true);
-                await setStorage(StorageKeys.AppFirst, '1');
+                setFirst('1');
               }}
             >
               同意
