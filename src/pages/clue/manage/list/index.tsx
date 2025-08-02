@@ -1,6 +1,6 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
+import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -29,8 +29,10 @@ const Page: React.FC = () => {
   const [refreshing, setRefreshing] = useState(false);
   const currentFilter = useRef<any>();
   const addClue = getPermission(btnList, `${APP_CODE}100037`);
+  const isShowPage = useRef(false);
 
   useDidShow(() => {
+    isShowPage.current = true;
     const newValue: any = getData('clueFilter');
     if (newValue) {
       const copy = JSON.parse(JSON.stringify(newValue));
@@ -53,6 +55,10 @@ const Page: React.FC = () => {
     clueReload(1);
   });
 
+  useDidHide(() => {
+    isShowPage.current = false;
+  });
+
   const getFil = (item: any[]) => {
     let newItem;
     if (item) {
@@ -66,9 +72,7 @@ const Page: React.FC = () => {
 
   /** 格式化参数 */
   const formatParams = (result: any) => {
-    const { values, schema } = result;
-
-    const extJson: any = [];
+    const { values } = result;
     let lastFollowTimeStartStr;
     let lastFollowTimeEndStr;
     if (values.lastFollow) {
@@ -83,7 +87,6 @@ const Page: React.FC = () => {
       orgIds: values['groupCodes']?.map((item: any) => item.dataKey)?.join(','),
       lastFollowTimeStartStr,
       lastFollowTimeEndStr
-      // extJson: JSON.stringify(extJson)
     };
 
     return params;
@@ -141,7 +144,7 @@ const Page: React.FC = () => {
 
   /** 上拉加载 */
   const handleLoad = () => {
-    if (clueLoading) {
+    if (clueLoading || isShowPage.current === false) {
       return;
     }
     const nextPage = (cluePagination.current ?? 0) + 1;
@@ -195,7 +198,7 @@ const Page: React.FC = () => {
             Taro.navigateTo({ url: '/pages/clue/manage/add/index' });
           }}
         >
-          <View className='flex flex-row items-center disabled' style={{ opacity: addClue ? 1 : 0.5 }}>
+          <View className='flex flex-row items-center disabled h-full' style={{ opacity: addClue ? 1 : 0.5 }}>
             <Icon
               className='text-link'
               style={{ fontSize: pxTransformNumber(32), color: mergeTheme.brand_primary }}

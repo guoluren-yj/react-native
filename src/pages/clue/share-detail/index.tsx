@@ -156,7 +156,7 @@ const Page = () => {
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
           <View key={idx}>
-            <CardTitle text={schemaItem.title} noPt />
+            <CardTitle text={schemaItem.title} />
             <SchemaView schema={schemaItem?.properties} tenantFullDict={originaDict} schemaValue={baseInfo} />
           </View>
         );

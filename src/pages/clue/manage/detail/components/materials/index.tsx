@@ -133,16 +133,11 @@ const Component: React.FC<ComponentProps> = (props) => {
   };
 
   return (
-    <View className={`${styles['page']}`}>
-      {schema.map?.((schemaItem) => {
+    <View className={`${styles['component']}`}>
+      {schema.map?.((schemaItem, schemaIndex) => {
         return (
-          <View
-            key={schemaItem.name}
-            style={{
-              paddingBottom: pxTransformNumber(40)
-            }}
-          >
-            <CardTitle text={schemaItem.title} noPt />
+          <View key={schemaItem.name}>
+            <CardTitle text={schemaItem.title} noPt={schemaIndex === 0 ? true : false} />
             <SchemaView schema={schemaItem?.properties || []} schemaValue={formValue} />
           </View>
         );
