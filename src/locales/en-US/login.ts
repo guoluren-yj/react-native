@@ -1,5 +1,7 @@
 export default {
   login: {
-    noLogin: '账号未登录请登录'
+    noLogin: 'Account not logged in. Please log in.',
+    tokenExpired: 'Login has expired. Please log in again.',
+    confirm: 'Go to Login'
   }
 };

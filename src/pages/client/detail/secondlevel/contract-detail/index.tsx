@@ -25,7 +25,7 @@ const Component = () => {
   const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
-  const { id, contactsId } = pageRouter.params;
+  const { contactsId } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
   const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
 
@@ -86,9 +86,14 @@ const Component = () => {
       ]
     }
   ];
+
   useEffect(() => {
     getSchemaConfig();
   }, []);
+
+  useEffect(() => {
+    loadDetail(schema);
+  }, [schema]);
 
   useDidShow(() => {
     loadDetail(schema);
@@ -107,6 +112,14 @@ const Component = () => {
           '1201000': { companyName: result?.companyName }
         },
         fullDict
+      );
+
+      console.log(
+        'newValue',
+        {
+          ...newValue,
+          '1207000,contracting_party_id': newValue['1207000,contracting_party_id_value']
+        }['1207000,attachments'].length
       );
 
       setBaseInfo({
