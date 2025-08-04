@@ -4,7 +4,7 @@ import { colorVariable } from '../styles/variable';
  * 默认主题
  * 变量参考文档 https://github.com/ant-design/ant-design-mobile-rn/blob/master/components/style/themes/default.tsx
  */
-export const antdDefaultTheme = {
+export const antdDefaultTheme: Recordable = {
   // 文字色
   color_text_base: colorVariable.colorGray10, // 基本
   color_text_base_inverse: colorVariable.colorGray1, // 基本 _ 反色

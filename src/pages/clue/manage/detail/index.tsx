@@ -1,16 +1,16 @@
+import baseStyles from '@/styles/base-rn';
 import { Icon, WingBlank } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, ScrollView, StatusBar } from 'react-native';
+import { RefreshControl, ScrollView } from 'react-native';
 import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
@@ -21,6 +21,7 @@ import FollowUpRecord from './components/follow-up-record';
 import Materials from './components/materials';
 import MissionLog from './components/mission-log';
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
+import StatusBar from '@/components/status-bar';
 import Tabs from '@/components/tabs';
 
 import styles from './index.module.scss';
@@ -37,8 +38,6 @@ const cardItemStyle = {
 const Page: React.FC = () => {
   const { t } = useTranslation(['clue', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-
-  const { statusBarHeight } = useWindowInfo();
 
   const pageRouter = useRouter<PageProps>();
   const { detailId } = pageRouter.params;
@@ -83,13 +82,13 @@ const Page: React.FC = () => {
   };
 
   return (
-    <View className={`${styles['page']} page-container`} style={{ paddingTop: statusBarHeight }}>
+    <View className={`${styles['page']} page-container`}>
       {/* 顶部信号区颜色 */}
       <StatusBar backgroundColor={mergeTheme.brand_primary} />
 
       <LinearGradientStyle colors={[mergeTheme.brand_primary, 'transparent']} locations={[0, 1]}>
         {/* 导航栏 */}
-        <View className='page-header bg-transparent mb-24'>
+        <View className='page-header bg-transparent'>
           <View
             className='page-header-side'
             onClick={() => {
