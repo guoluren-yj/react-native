@@ -1,18 +1,11 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import {
-  blockToSchema,
-  extJsonToObject,
-  formatSchemaToValue,
-  formatValueToSchema,
-  getApiFieldByBlockCode,
-  mergeSchema
-} from '@/utils/schema';
+import { blockToSchema, extJsonToObject, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
 
 import { getTenantCustomerInvoiceDetail, saveOrUpdateTenantCustomerInvoice } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -34,6 +27,7 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['client', 'common']);
   const user = useSelector((state: RootState) => state.user);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
@@ -54,7 +48,7 @@ const Page: React.FC = () => {
             metaValue: '/tenant/getTenantEmployee',
             selectMode: 'jump',
             selectConfig: {
-              title: '选择人员',
+              title: t('common:navigatorTopText.seletePerson'),
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1206000,handled_by_id'
@@ -64,8 +58,8 @@ const Page: React.FC = () => {
       ],
       pushFeild: [
         {
-          name: '1206000,attachmentVOList',
-          title: '发票附件',
+          name: '1206000,attachmentVOList ',
+          title: t('client.clientDetail.invoice.invoiceAttachment'),
           'x-decorator': 'FormItem',
           'x-component': 'Upload',
           'x-component-props': {
@@ -76,7 +70,7 @@ const Page: React.FC = () => {
           'x-validator': [
             {
               required: true,
-              message: `请上传发票附件`
+              message: t('client.clientDetail.invoice.confirmDeleteInvoice')
             }
           ]
         }
@@ -96,7 +90,7 @@ const Page: React.FC = () => {
   useEffect(() => {
     if (invoiceId && schema && fullDict) {
       Taro.setNavigationBarTitle({
-        title: '编辑发票'
+        title: t('client.clientDetail.invoice.editInvoice')
       });
       loadDetail(schema);
     }
@@ -105,7 +99,7 @@ const Page: React.FC = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await getTenantCustomerInvoiceDetail({ id: invoiceId ?? '' });
       const result: any = res?.data ?? {};
       const newValue = formatValueToSchema(
@@ -164,7 +158,7 @@ const Page: React.FC = () => {
       };
       await saveOrUpdateTenantCustomerInvoice(params);
       Taro.showToast({
-        title: '保存成功',
+        title: t('common:message.actionSuccess'),
         icon: 'none',
         mask: true
       });

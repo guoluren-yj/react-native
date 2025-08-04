@@ -1,6 +1,7 @@
 import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -29,6 +30,7 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
@@ -48,10 +50,10 @@ const Page: React.FC = () => {
           'x-component-props': {
             metaType: 'url',
             metaValue: '/companyOrg/queryPage/relevanceCompany',
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             selectConfig: {
-              title: '选择签约主体',
+              title: t('client.contractAdd.selectSigning'),
               url: '/companyOrg/queryPage/relevanceCompany',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1207000,contracting_party_id',
@@ -73,7 +75,7 @@ const Page: React.FC = () => {
         {
           name: '1207000,attachments',
           isSystem: 1,
-          title: '合同附件',
+          title: t('client.contractAdd.attachments'),
           'x-decorator': 'FormItem',
           'x-component': 'Upload',
           'x-component-props': {
@@ -84,7 +86,7 @@ const Page: React.FC = () => {
           'x-validator': [
             {
               required: true,
-              message: `请上传合同附件`
+              message: t('client.contractAdd.attachmentsPlaceholder')
             }
           ]
         }
@@ -102,7 +104,7 @@ const Page: React.FC = () => {
   useEffect(() => {
     if (contactsId && schema && fullDict) {
       Taro.setNavigationBarTitle({
-        title: '编辑合同'
+        title: t('client.contractAdd.editContract')
       });
       loadDetail(schema);
     }
@@ -111,7 +113,7 @@ const Page: React.FC = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryCustomerContractDetail({ id: contactsId });
       const result: any = res?.data ?? {};
       const newValue = formatValueToSchema(
@@ -193,7 +195,7 @@ const Page: React.FC = () => {
       const isValidContractTime = isStartTimeLimitEndTime(contract.startDate, contract.endDate);
       if (isValidContractTime === 'invalid' || isValidContractTime) {
         Taro.showToast({
-          title: '开始日期不能超过结束日期',
+          title: t('common:message.startDateCannotExceedEndDate'),
           icon: 'none',
           mask: true
         });
@@ -216,7 +218,7 @@ const Page: React.FC = () => {
         await addCustomerContract(params);
       }
       Taro.showToast({
-        title: '保存成功',
+        title: t('common:message.saveSuccess'),
         icon: 'none',
         duration: 1500,
         mask: true

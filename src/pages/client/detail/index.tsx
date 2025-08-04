@@ -2,6 +2,7 @@ import { Icon, WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
@@ -26,8 +27,6 @@ import MissionLog from './components/mission-log';
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Tabs from '@/components/tabs';
 
-import Gradual from '@/assets/images/gradual.png';
-
 import styles from './index.module.scss';
 
 const cardItemStyle = {
@@ -40,6 +39,7 @@ type PageProps = {
 };
 
 const Page: React.FC<PageProps> = () => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { statusBarHeight } = useWindowInfo();
@@ -49,13 +49,13 @@ const Page: React.FC<PageProps> = () => {
   const [detail, setDetail] = useState<API.Client.QueryDetailRow | null>(null);
 
   const tabs = [
-    { title: '跟进记录', index: '1' },
-    { title: '资料详情', index: '2' },
-    { title: '任务记录', index: '3' },
-    { title: '联系人', index: '5' },
-    { title: '财务', index: '6' },
-    { title: '合同', index: '7' },
-    { title: '应用信息', index: '4' }
+    { title: t('client.clientDetail.followUpRecordTitle'), index: '1' },
+    { title: t('client.clientDetail.materialsTitle'), index: '2' },
+    { title: t('client.clientDetail.missionLogTitle'), index: '3' },
+    { title: t('client.clientDetail.contactTitle'), index: '5' },
+    { title: t('client.clientDetail.financeTitle'), index: '6' },
+    { title: t('client.clientDetail.contractTitle'), index: '7' },
+    { title: t('client.clientDetail.applicationMessageTitle'), index: '4' }
   ];
 
   /** 加载详情 */
@@ -64,7 +64,7 @@ const Page: React.FC<PageProps> = () => {
       if (!detailId) {
         return;
       }
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryTenantCustomerBase({ id: detailId });
       setDetail(res?.data ?? null);
       setRefreshing(false);
@@ -120,7 +120,7 @@ const Page: React.FC<PageProps> = () => {
           <View className={`${styles['page__info-card']} mb-20`}>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                客户阶段
+                {t('client.clientDetail.customerStage')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>
                 {detail?.stage != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
@@ -128,7 +128,7 @@ const Page: React.FC<PageProps> = () => {
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                客户类型
+                {t('client.clientDetail.customerType')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>
                 {detail?.companyType != null
@@ -138,13 +138,13 @@ const Page: React.FC<PageProps> = () => {
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                客户身份
+                {t('client.clientDetail.customerIdentity')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.identityNames}</Text>
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                客户状态
+                {t('client.clientDetail.customerStatus')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>
                 {getTextByDict(PKS_CLIENT_STATUS, `${detail?.status}`)}
@@ -152,7 +152,7 @@ const Page: React.FC<PageProps> = () => {
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                客户归属
+                {t('client.clientDetail.customerBelong')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>
                 {detail?.principalIdValue || '-'}
@@ -160,7 +160,7 @@ const Page: React.FC<PageProps> = () => {
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                客户协作人
+                {t('client.clientDetail.customerCollaborate')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>
                 {detail?.collaboratePersons || '-'}

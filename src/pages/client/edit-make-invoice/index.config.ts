@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '编辑开票信息',
+  navigationBarTitleText: i18next.t('client:navigationBarTitleText.editInvoice'),
   disableScroll: true
 });

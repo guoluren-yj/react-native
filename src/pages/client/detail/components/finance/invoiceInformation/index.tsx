@@ -1,7 +1,7 @@
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { blockToSchema } from '@/utils/schema';
 import { camelToSnake } from '@/utils/tools';
@@ -12,7 +12,6 @@ import { queryTenantFieldsByBlock } from '@/services/common';
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CardTitle from '@/components/card-title';
 import Empty from '@/components/empty';
-import SchemaView from '@/components/schema-view';
 
 import InvoiceInformationCard from './invoiceInformation-card';
 
@@ -23,6 +22,7 @@ type Props = {
   tenantCustomerId: string;
 };
 const Component: React.FC<Props> = (props) => {
+  const { t } = useTranslation(['client', 'common']);
   const { detail, tenantCustomerId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
@@ -32,7 +32,7 @@ const Component: React.FC<Props> = (props) => {
   /** 加载详情 */
   const loadDetail = async () => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryTenantCustomerInvoiceByTenantCustomerId({
         tenantCustomerId: detail.id,
         pageIndex: 1,

@@ -2,15 +2,16 @@ import { Icon, Modal } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
-import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
+import { getPermission, pxTransformNumber } from '@/utils/tools';
 
 import { terminateCustomerContract } from '@/services/client';
 
@@ -34,6 +35,7 @@ type Props = {
 };
 
 export default (props: Props) => {
+  const { t } = useTranslation(['client', 'common']);
   const insets = useSafeAreaInsets();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
@@ -46,14 +48,14 @@ export default (props: Props) => {
   const [visible, setVisible] = useState(false);
 
   const footerButtons = [
-    { text: '取消', onPress: () => setVisible(false) },
+    { text: t('common:button.cancel'), onPress: () => setVisible(false) },
     {
-      text: '确定',
+      text: t('common:button.confirm'),
       onPress: async () => {
         await terminateCustomerContract({ id: contactsId });
         setVisible(false);
         Taro.showToast({
-          title: '操作成功',
+          title: t('common:message.actionSuccess'),
           icon: 'none',
           duration: 1500,
           mask: true
@@ -92,7 +94,7 @@ export default (props: Props) => {
               <Icon name='download' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              下载附件
+              {t('client.clientDetail.contract.downloadAttachment')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -111,7 +113,7 @@ export default (props: Props) => {
               <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              编辑合同
+              {t('client.clientDetail.contract.editContract')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -131,7 +133,7 @@ export default (props: Props) => {
               <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              终止合同
+              {t('client.clientDetail.contract.terminateContract')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -144,12 +146,14 @@ export default (props: Props) => {
             fontWeight: 'bold'
           }
         }}
-        title='终止确认'
+        title={t('client.clientDetail.contract.terminateConfirm')}
         transparent
         visible={visible}
         footer={footerButtons}
       >
-        <Text className=' text-subtitle mt-32 text-center'>确定终止合同吗？</Text>
+        <Text className=' text-subtitle mt-32 text-center'>
+          {t('client.clientDetail.contract.terminateConfirmContent')}
+        </Text>
       </Modal>
     </View>
   );

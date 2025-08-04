@@ -1,7 +1,7 @@
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
+import { View } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { blockToSchema } from '@/utils/schema';
 import { camelToSnake } from '@/utils/tools';
@@ -10,7 +10,6 @@ import { queryCustomerContacts } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
 import CardTitle from '@/components/card-title';
-import SchemaView from '@/components/schema-view';
 
 import ContactCard from './contact-card';
 
@@ -21,6 +20,7 @@ type Props = {
   detail: any;
 };
 const Component: React.FC<Props> = (props) => {
+  const { t } = useTranslation(['client', 'common']);
   const { moduleCode, detail } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
@@ -83,7 +83,7 @@ const Component: React.FC<Props> = (props) => {
   /** 加载详情 */
   const loadDetail = async () => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryCustomerContacts({
         id: detail?.id,
         pageIndex: 1,

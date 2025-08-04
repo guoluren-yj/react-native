@@ -2,6 +2,7 @@ import baseStyles from '@/styles/base-rn';
 import { Image, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
@@ -14,6 +15,7 @@ import PlayerButton from '@/components/player/player-button';
 import styles from './index.module.scss';
 
 export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { fillFeild, schemaValue } = props;
 
@@ -37,7 +39,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
               )}
             </View>
             <View className='flex flex-row items-center '>
-              <Text>联系人：</Text>
+              <Text>{t('client.clientDetail.contactTitle')}：</Text>
               <Text style={{ maxWidth: pxTransformNumber(240) }} numberOfLines={1}>
                 {!fillFeild?.includes('contactsName') && schemaValue['contactsName']}
               </Text>

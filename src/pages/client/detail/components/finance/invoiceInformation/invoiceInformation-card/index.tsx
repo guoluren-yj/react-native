@@ -1,19 +1,18 @@
 import baseStyles from '@/styles/base-rn';
-import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
-import React, { useState } from 'react';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 import LinearGradientStyle from 'react-native-linear-gradient';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import { formatToDate, formatToMinute } from '@/utils/date-util';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
 export default (props: { schemaValue?: any }) => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { schemaValue } = props;
 
@@ -27,7 +26,7 @@ export default (props: { schemaValue?: any }) => {
         <View className='flex flex-row justify-between mt-20 mb-28'>
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>
-              <Text className='text-content'>开票日期：</Text>
+              <Text className='text-content'>{t('client.clientDetail.finance.invoiceDate')}：</Text>
               <Text className='text-content'>{formatToDate(schemaValue['invoice_date']) || '-'}</Text>
             </Text>
           </View>
@@ -40,7 +39,7 @@ export default (props: { schemaValue?: any }) => {
         <View className='flex flex-row justify-between mb-28'>
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>
-              <Text className='text-content'>开票金额：</Text>
+              <Text className='text-content'>{t('client.clientDetail.finance.invoiceAmount')}：</Text>
               <Text className='text-content'>{schemaValue['amount'] ?? '-'}</Text>
             </Text>
           </View>
@@ -48,7 +47,7 @@ export default (props: { schemaValue?: any }) => {
         <View className='flex flex-row justify-between mb-10'>
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>
-              <Text className='text-content'>发票经手人：</Text>
+              <Text className='text-content'>{t('client.clientDetail.finance.handledBy')}：</Text>
               <Text className='text-content'>{schemaValue['handled_by_id_value'] || '-'}</Text>
             </Text>
           </View>

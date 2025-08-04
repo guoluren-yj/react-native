@@ -1,26 +1,17 @@
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import {
-  blockToSchema,
-  extJsonToObject,
-  formatSchemaToValue,
-  formatValueToSchema,
-  getApiFieldByBlockCode,
-  mergeSchema
-} from '@/utils/schema';
+import { blockToSchema, extJsonToObject, formatValueToSchema, mergeSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
 import { queryCustomerContractDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
-import CardTitle from '@/components/card-title';
 import SchemaView from '@/components/schema-view';
-import MissionCard from '@/pages/client/detail/components/mission-log/mission-card';
 
 import ActionBar from './actionBar';
 
@@ -31,6 +22,7 @@ type PageProps = {
   contactsId: string; // 联系人Id
 };
 const Component = () => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { id, contactsId } = pageRouter.params;
@@ -46,10 +38,10 @@ const Component = () => {
           'x-component-props': {
             metaType: 'url',
             metaValue: '/companyOrg/queryPage/relevanceCompany',
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             selectConfig: {
-              title: '选择签约主体',
+              title: t('client.clientDetail.contract.selectSigning'),
               url: '/companyOrg/queryPage/relevanceCompany',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1207000,contracting_party_id',
@@ -69,12 +61,12 @@ const Component = () => {
       pushFeild: [
         {
           name: '1207000,contract_status',
-          title: '合同状态',
+          title: t('client.clientDetail.contract.contractStatus'),
           'x-decorator': 'FormItem',
           'x-decorator-props': {},
           'x-component': 'Dict',
           'x-component-props': {
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'modal',
             metaType: 'enum',
             metaValue: 'crm.contract.status',
@@ -83,7 +75,7 @@ const Component = () => {
         },
         {
           name: '1207000,attachments',
-          title: '合同附件',
+          title: t('client.clientDetail.contract.contractAttachment'),
           'x-decorator': 'FormItem',
           'x-component': 'attachments',
           'x-component-props': {
@@ -105,7 +97,7 @@ const Component = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryCustomerContractDetail({ id: contactsId });
       const result: any = res?.data ?? {};
       const newValue = formatValueToSchema(

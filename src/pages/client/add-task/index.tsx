@@ -1,10 +1,10 @@
 import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { getDateTiem } from '@/utils/date-util';
 import {
   blockToSchema,
   extJsonToObject,
@@ -27,6 +27,7 @@ type PageProps = {
   detailId?: string;
 };
 const Page: React.FC<PageProps> = () => {
+  const { t } = useTranslation(['client', 'common']);
   const { fullDict, user } = useSelector((state: RootState) => {
     return {
       fullDict: state.dict.fullDict,
@@ -52,7 +53,7 @@ const Page: React.FC<PageProps> = () => {
   const getSchemaConfig = async () => {
     try {
       Taro.showLoading({
-        title: '加载中',
+        title: t('common:message.loading'),
         mask: true
       });
       const res2 = await queryTenantFieldsByBlock({
@@ -74,7 +75,7 @@ const Page: React.FC<PageProps> = () => {
           ?.map((item) => {
             const schemaItem = { ...item };
             if (item.name === '1209000,task_content') {
-              schemaItem['x-component-props']!.placeholder = '跟进任务内容';
+              schemaItem['x-component-props']!.placeholder = t('client.clientDetail.followTaskContent');
             }
             if (item.name === '1209000,follow_time') {
               schemaItem['x-component-props'] = {
@@ -89,17 +90,17 @@ const Page: React.FC<PageProps> = () => {
       const feildArr: any = [
         {
           name: 'taskFollowUserId',
-          title: '跟进人员',
+          title: t('client.clientDetail.followTaskPerson'),
           type: 'Array<string | number>',
           'x-decorator': 'FormItem',
           'x-component': 'Select.Single',
           isSystem: 1,
           'x-component-props': {
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             disabled: detailId ? true : false,
             selectConfig: {
-              title: '选择',
+              title: t('common:schema.select.placeholder'),
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: 'taskFollowUserId'
@@ -108,24 +109,24 @@ const Page: React.FC<PageProps> = () => {
           'x-validator': [
             {
               required: true,
-              message: `请选择跟进人员`
+              message: t('client.clientDetail.followTaskPersonPlaceholder')
             }
           ],
           'x-index': 2
         },
         {
           name: 'notifyUserList',
-          title: '通知人员',
+          title: t('client.clientDetail.notifyPerson'),
           'x-decorator': 'FormItem',
           isSystem: 1,
-          'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
+          'x-decorator-props': { required: false, help: t('client.clientDetail.notifyPersonDetail') },
           'x-component': 'Select.Multi',
           'x-component-props': {
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             disabled: detailId ? true : false,
             selectConfig: {
-              title: '选择',
+              title: t('common:schema.select.placeholder'),
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: 'notifyUserList'
@@ -137,19 +138,19 @@ const Page: React.FC<PageProps> = () => {
       if (!id) {
         feildArr.push({
           name: 'sysIdentityConfigIds',
-          title: '关联业务',
+          title: t('client.addTask.relatedBusiness'),
           type: 'Array<string | number>',
           'x-decorator': 'FormItem',
           isSystem: 1,
           'x-component': 'Select.Single',
           'x-component-props': {
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             disabled: detailId ? true : false,
             hidePhone: true,
             hideRole: true,
             selectConfig: {
-              title: '选择客户',
+              title: t('client.clientDetail.selectCustomer'),
               searchKey: 'searchKey',
               url: '/tenantCustomer/queryTenantCustomerPage',
               pageUrl: '/pages/common/select-personnel/index',
@@ -162,7 +163,7 @@ const Page: React.FC<PageProps> = () => {
           'x-validator': [
             {
               required: true,
-              message: `请选择关联业务`
+              message: t('client.addTask.relatedBusinessPlaceholder')
             }
           ]
         });
@@ -210,7 +211,7 @@ const Page: React.FC<PageProps> = () => {
       };
       await addTenantCustomerTask(params);
       Taro.showToast({
-        title: '新建任务成功',
+        title: t('client.addTask.addTaskSuccess'),
         icon: 'none',
         mask: true,
         duration: 1500
@@ -229,7 +230,7 @@ const Page: React.FC<PageProps> = () => {
   useEffect(() => {
     if (detailId && schema.length > 0) {
       Taro.setNavigationBarTitle({
-        title: '编辑客户任务'
+        title: t('client.addTask.editTask')
       });
       loadDetail(schema);
     }
@@ -238,7 +239,7 @@ const Page: React.FC<PageProps> = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryTaskDetail(detailId, '2');
       const result: any = res?.data?.extra ?? {};
       const values: any = {};
@@ -276,7 +277,7 @@ const Page: React.FC<PageProps> = () => {
   const handleEditSubmit = async (result: any) => {
     try {
       Taro.showLoading({
-        title: '操作中..'
+        title: t('common:message.actionLoading')
       });
 
       const FIXED_FIELD: any[] = [];
@@ -292,7 +293,7 @@ const Page: React.FC<PageProps> = () => {
       if (res.result === 0) {
         setTimeout(() => {
           Taro.showToast({
-            title: '修改成功',
+            title: t('common:message.editSuccess'),
             mask: true
           });
         }, 500);
