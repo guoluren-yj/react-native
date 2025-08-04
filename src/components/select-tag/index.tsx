@@ -163,13 +163,13 @@ const Component: React.FC<ComponentProps> = (props) => {
         <ScrollView className={styles['component__value']} scrollLeft={scrollLeft} scrollX scrollWithAnimation={false}>
           <View
             onClick={handleSelect}
-            className={`${styles['component__value-wrapper']} ${textAlign === 'right' ? styles['component__value-wrapper--right'] : ''}`}
+            className={`${styles['component__value-wrapper']} ${textAlign === 'right' ? styles['component__value-wrapper--right'] : ''} ${noStyle ? styles['component__value-wrapper--nostyle'] : ''}`}
           >
             {Array.isArray(value) &&
-              value?.map((item) => {
+              value?.map((item, index) => {
                 return (
                   <View
-                    className={`${styles['component__value-item']} ${disabled || uiProps.disabled ? styles['component__value-item--disabled'] : ''}`}
+                    className={`${styles['component__value-item']} ${disabled || uiProps.disabled ? styles['component__value-item--disabled'] : ''} ${index === value.length - 1 ? styles['component__value-item--last'] : ''}`}
                     key={item[fieldName.valueName]}
                   >
                     <Text className='text-btn leading-32'>

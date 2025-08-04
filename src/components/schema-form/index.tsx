@@ -1,4 +1,4 @@
-import { Button, DatePicker, Form, Input, List, Switch } from '@ant-design/react-native';
+import { Button, Form, Input, List, Switch } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
@@ -13,6 +13,7 @@ import { pxTransformNumber } from '@/utils/tools';
 import { NOT_NUMBER, NOT_NUMBER_AND_POINT } from '@/utils/validate';
 
 import AreaPicker from '@/components/area-picker';
+import DatePicker from '@/components/date-picker';
 import InputDuplicate from '@/components/input-duplicate';
 import InputTextarea from '@/components/input-textarea';
 import SelectTag from '@/components/select-tag';
@@ -183,6 +184,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
 
       formComponent = (
         <DatePicker
+          {...{ ...schemaRow['x-component-props'] }}
+          uiProps={schemaRow['ui-component-props']}
           precision={precision}
           minDate={
             schemaRow['x-component-props']?.minDate
@@ -195,22 +198,9 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
               : QUICK_TO_TIME[schemaRow['x-component-props']?.maxDateQuick]
           }
           format={FORMAT_MAP[precision]}
-          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
-        >
-          <List.Item
-            style={{ height: pxTransformNumber(88), paddingRight: 0 }}
-            styles={{
-              Arrow: {
-                color: mergeTheme.colorGray6,
-                marginLeft: pxTransformNumber(6)
-              },
-              Line: {
-                borderBottomWidth: 0
-              }
-            }}
-            // arrow='horizontal'
-          />
-        </DatePicker>
+          textAlign='right'
+          placeholder={t('common:schema.select.placeholder')}
+        />
       );
     }
 
@@ -228,16 +218,14 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
         return currentValue?.trim() ?? '';
       };
       formComponent = (
-        <InputTextarea
-          title={schemaRow.title}
+        <Input.TextArea
           className='line-bottom'
-          style={{
-            paddingTop: pxTransformNumber(10),
-            paddingLeft: pxTransformNumber(20),
-            paddingRight: pxTransformNumber(20)
-          }}
           placeholder={t('common:schema.input.placeholder')}
-          required={schemaRow['x-validator']?.some((item) => item.required)}
+          styles={{
+            input: {
+              paddingLeft: 0
+            }
+          }}
           rows={5}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />
@@ -313,11 +301,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
         ) : (
           <View>
             <Form.Item
-              styles={{
-                Line: {
-                  borderBottomColor: mergeTheme.colorWhite
-                }
-              }}
+              noStyle
               shouldUpdate={(prevValues, curValues) => {
                 const hasChange = prevValues[schemaRow.name] !== curValues[schemaRow.name];
                 caclDep(hasChange, schemaRow.name, curValues[schemaRow.name]);
@@ -345,21 +329,14 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                     marginRight: pxTransformNumber(20),
                     color: schemaRow['x-component-props']?.disabled ? mergeTheme.colorGray6 : mergeTheme.colorGray10
                   }}
-                  // layout={['Input.TextArea'].includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
                   name={schemaRow.name}
                   key={schemaRow.name}
                   validateFirst
-                  // arrow={
-                  //   (schemaRow['x-component']?.includes('Select') ||
-                  //     schemaRow['x-component']?.includes('Picker.Area')) &&
-                  //   schemaRow['x-component'] !== 'Select.Star'
-                  //     ? 'horizontal'
-                  //     : ''
-                  // }
                   rules={schemaRow['x-validator'] ?? []}
                   align='top'
                   multipleLine
-                  noStyle={['Input.Duplicate', 'Input.TextArea']?.includes(schemaRow?.['x-component'])}
+                  layout={['Input.TextArea']?.includes(schemaRow?.['x-component']) ? 'vertical' : 'horizontal'}
+                  noStyle={['Input.Duplicate']?.includes(schemaRow?.['x-component'])}
                   normalize={normalizeFn}
                   {...schemaRow?.['x-decorator-props']}
                   help={undefined}
@@ -370,12 +347,10 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             </Form.Item>
             {!!schemaRow?.['x-decorator-props']?.help && !middlewareReactionsVisible(schemaRow) && (
               <View
-                className='text-hint mb-20 line-bottom'
+                className='text-hint line-bottom'
                 style={{
                   marginLeft: pxTransformNumber(30),
                   marginRight: pxTransformNumber(30),
-                  paddingRight: pxTransformNumber(34),
-                  paddingLeft: pxTransformNumber(34),
                   paddingBottom: pxTransformNumber(20),
                   textAlign: schemaRow?.['x-decorator-props']?.helpAlign === 'right' ? 'right' : 'left'
                 }}
@@ -395,6 +370,11 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
         <ScrollView showsVerticalScrollIndicator={false}>
           <Form
             style={{ height: '100%' }}
+            styles={{
+              BodyBottomLine: {
+                backgroundColor: mergeTheme.colorWhite
+              }
+            }}
             className={`${styles['component__form']}`}
             layout='horizontal'
             form={form}
