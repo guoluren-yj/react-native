@@ -26,6 +26,18 @@ public class ReactNativeModule extends ReactContextBaseJavaModule {
     return "ReactNativeManager";
   }
 
+  @ReactMethod
+  public void checkAppPermission(Promise p) {
+
+    //判断是否是 android 11
+    if(!MainActivity.mainActivity.isExternalStorageManager()){
+      p.resolve(false);
+      MainActivity.mainActivity.requestExternalStorageManager();
+      return;
+    }
+
+    p.resolve(true);
+  }
 
   // 版本更新
   private  boolean isUpdate = false;
@@ -39,7 +51,6 @@ public class ReactNativeModule extends ReactContextBaseJavaModule {
         showProgressDialog(data);
       }
     });
-
   }
 
   private void  showProgressDialog(ReadableMap data){

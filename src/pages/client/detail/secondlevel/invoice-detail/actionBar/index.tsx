@@ -86,10 +86,13 @@ export default (props: Props) => {
             // if (!detail['1206000,attachment_list'] || !isLookInvoice) {
             //   return;
             // }
+            if (!isLookInvoice) {
+              return;
+            }
             goPreview(detail['1206000,attachment_list'][0]);
           }}
         >
-          <View className='flex flex-col items-center'>
+          <View className='flex flex-col items-center' style={{ opacity: isLookInvoice ? 1 : 0.5 }}>
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='file-search' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
