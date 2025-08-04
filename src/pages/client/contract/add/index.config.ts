@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '添加合同',
+  navigationBarTitleText: i18next.t('client:navigationBarTitleText.addContract'),
   disableScroll: true
 });

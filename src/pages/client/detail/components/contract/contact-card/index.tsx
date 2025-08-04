@@ -2,6 +2,7 @@ import baseStyles from '@/styles/base-rn';
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
@@ -14,6 +15,7 @@ import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 import styles from './index.module.scss';
 
 export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
+  const { t } = useTranslation(['client', 'common']);
   const { schemaValue } = props;
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
@@ -32,7 +34,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
         <View className='flex flex-row justify-between mt-20 mb-28'>
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>
-              <Text className='text-content'>签约主体：</Text>
+              <Text className='text-content'>{t('client.clientDetail.contract.signing')}：</Text>
               <Text className='text-content'>{getSplitStr(schemaValue['contracting_party_id_value'], 12) || '-'}</Text>
             </Text>
           </View>
@@ -53,14 +55,14 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
         <View className='flex flex-row justify-between mb-28'>
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>
-              <Text className='text-content'>签约日期：</Text>
+              <Text className='text-content'>{t('client.clientDetail.contract.signDate')}：</Text>
               <Text className='text-content'>{formatToDate(schemaValue['sign_date']) || '-'}</Text>
             </Text>
           </View>
         </View>
         <View className='flex flex-row justify-between mb-10 align-center'>
           <View className='flex flex-row items-center'>
-            <Text className='text-content'>合同日期：</Text>
+            <Text className='text-content'>{t('client.clientDetail.contract.contractDate')}：</Text>
             <Text className='text-content'>
               {formatToDate(schemaValue['start_date']) || '-'} - {formatToDate(schemaValue['end_date']) || '-'}
             </Text>

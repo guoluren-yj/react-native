@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '合同详情',
+  navigationBarTitleText: i18next.t('client:navigationBarTitleText.contractDetail'),
   enableShareAppMessage: true
 });

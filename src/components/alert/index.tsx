@@ -1,6 +1,7 @@
 import { Modal } from '@ant-design/react-native';
 import { Text } from '@tarojs/components';
 import { pxTransform } from '@tarojs/taro';
+import { useTranslation } from 'react-i18next';
 
 import { mergeTheme } from '@/theme';
 
@@ -18,15 +19,17 @@ type TProps = {
   onConfirm?: () => void;
 };
 const Alert = (props: TProps) => {
-  const { content, title = '提示', footerButtons, onCancel, onConfirm } = props;
+  const { t } = useTranslation(['common']);
+
+  const { content, title = t('common:button.title'), footerButtons, onCancel, onConfirm } = props;
   const footerBts = [
     {
-      text: '取消',
+      text: t('common:button.cancel'),
       style: { color: '#999' },
       onPress: onCancel
     },
     {
-      text: '确定',
+      text: t('common:button.confirm'),
       style: { color: mergeTheme.brand_primary },
       onPress: onConfirm
     }

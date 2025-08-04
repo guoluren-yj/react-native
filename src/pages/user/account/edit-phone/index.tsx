@@ -1,7 +1,8 @@
 import { Button, Form, Icon, Input } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { shallowEqual, useSelector } from 'react-redux';
 
 import { mergeTheme } from '@/theme';
@@ -18,15 +19,20 @@ const mapStateToProps = ({ user, home }: any) => ({
   user: user
 });
 const EditPhone = () => {
+  const { t } = useTranslation(['user', 'common']);
   const { user } = useSelector(mapStateToProps, shallowEqual);
   const [isShow, setIsShow] = useState(false);
   const [form] = Form.useForm();
   const [countdown, setCountdown] = useState(0);
 
+  useEffect(() => {
+    Taro.setNavigationBarTitle({ title: t('user.editAccount.title') });
+  }, []);
+
   const onSubmit = async () => {
     try {
       Taro.showLoading({
-        title: '修改中...'
+        title: t('user.editAccount.message.loading')
       });
       const values = await form.validateFields();
       const res = await fetchApi(
@@ -42,7 +48,7 @@ const EditPhone = () => {
       );
       if (res.result === 0) {
         Taro.showToast({
-          title: '修改成功',
+          title: t('user.editAccount.message.success'),
           icon: 'none',
           duration: 1500
         });
@@ -63,7 +69,7 @@ const EditPhone = () => {
     try {
       if (!PHONE.test(userName)) {
         Taro.showToast({
-          title: '请输入正确的手机号',
+          title: t('user.editAccount.userName.messageErr'),
           icon: 'error'
         });
         return;
@@ -81,10 +87,10 @@ const EditPhone = () => {
   const onCountdown = () => {
     let v = 60;
     setCountdown(v);
-    const t = setInterval(() => {
+    const time = setInterval(() => {
       v--;
       if (v < 1) {
-        clearInterval(t);
+        clearInterval(time);
       }
       setCountdown(v);
     }, 1000);
@@ -92,7 +98,7 @@ const EditPhone = () => {
 
   return (
     <View className='page-container'>
-      <Text className={`${styles['page-top']} text-title`}>修改手机号</Text>
+      <Text className={`${styles['page-top']} text-title`}>{t('user.editAccount.title')}</Text>
       <ScrollView>
         <Form
           form={form}
@@ -101,12 +107,12 @@ const EditPhone = () => {
             phoneNumber: user.userInfo.loginAccount
           }}
         >
-          <Form.Item label='当前手机号' name='phoneNumber'>
-            <Input type='number' placeholder='请输入登录密码' textAlign='right' />
+          <Form.Item label={t('user.editAccount.phoneNumber.title')} name='phoneNumber'>
+            <Input type='number' placeholder={t('user.editAccount.phoneNumber.placeholder')} textAlign='right' />
           </Form.Item>
           <Form.Item
             name='password'
-            rules={[{ required: true, message: '登录密码不能为空' }]}
+            rules={[{ required: true, message: t('user.editAccount.password.message') }]}
             extra={
               <Form.Item>
                 <View
@@ -120,14 +126,14 @@ const EditPhone = () => {
               </Form.Item>
             }
           >
-            <Input type={isShow ? 'text' : 'password'} placeholder='请输入登录密码' />
+            <Input type={isShow ? 'text' : 'password'} placeholder={t('user.editAccount.password.placeholder')} />
           </Form.Item>
-          <Form.Item name='userName' rules={[{ required: true, message: '新手机号不能为空' }]}>
-            <Input type='number' placeholder='请输入新手机号' />
+          <Form.Item name='userName' rules={[{ required: true, message: t('user.editAccount.userName.message') }]}>
+            <Input type='number' placeholder={t('user.editAccount.userName.placeholder')} />
           </Form.Item>
           <Form.Item
             name='verifCode'
-            rules={[{ required: true, message: '短信验证码不能为空' }]}
+            rules={[{ required: true, message: t('user.editAccount.verifCode.message') }]}
             extra={
               <Form.Item>
                 <Button
@@ -140,12 +146,14 @@ const EditPhone = () => {
                     marginRight: -Number(pxTransform(20))
                   }}
                 >
-                  {!countdown ? '获取验证码' : `${countdown}秒后重试`}
+                  {!countdown
+                    ? t('user.editAccount.verifCode.getCode')
+                    : `${countdown}${t('user.editAccount.verifCode.count')}`}
                 </Button>
               </Form.Item>
             }
           >
-            <Input type='number' placeholder='请输入短信验证码' />
+            <Input type='number' placeholder={t('user.editAccount.verifCode.placeholder')} />
           </Form.Item>
         </Form>
       </ScrollView>
@@ -157,7 +165,7 @@ const EditPhone = () => {
           }}
           onPress={onSubmit}
         >
-          确定
+          {t('common:button.confirm')}
         </Button>
       </View>
     </View>

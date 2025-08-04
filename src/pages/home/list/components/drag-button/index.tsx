@@ -65,11 +65,11 @@ const DragButton = () => {
       >
         <CardIcon
           style={{
-            width: pxTransform(120),
-            height: pxTransform(120),
+            width: pxTransform(100),
+            height: pxTransform(100),
             alignItems: 'center',
             justifyContent: 'center',
-            borderRadius: pxTransform(120)
+            borderRadius: pxTransform(100)
           }}
         >
           <Image className={styles['drag-button1-image']} src={HomeAddIcon} />

@@ -2,6 +2,7 @@ import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
@@ -20,8 +21,6 @@ import { queryTenantFieldsByBlock } from '@/services/common';
 import FollowUpRecord from '../../components/followUpRecord';
 
 import ActionBar from './actionBar';
-
-import Gradual from '@/assets/images/gradual.png';
 
 import styles from './index.module.scss';
 
@@ -50,6 +49,8 @@ const mergeSchemaConfig: any = [
 
 const Page: React.FC<PageProps> = () => {
   const { statusBarHeight } = useWindowInfo();
+  const { t } = useTranslation(['client', 'common']);
+
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { id, clientDetail } = pageRouter.params;
@@ -81,7 +82,7 @@ const Page: React.FC<PageProps> = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig?: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res: any = await queryCustomerContactDetail({ id: id });
 
       const newValue = formatValueToSchema(
@@ -142,7 +143,7 @@ const Page: React.FC<PageProps> = () => {
           <View className={`${styles['page__info-card']}`}>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                角色
+                {t('client.clientDetail.contact.role')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>
                 {getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`) || '-'}
@@ -150,19 +151,19 @@ const Page: React.FC<PageProps> = () => {
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                手机号码
+                {t('client.clientDetail.contact.mobilePhone')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.phone}</Text>
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                邮箱
+                {t('client.clientDetail.contact.email')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.email || '-'}</Text>
             </View>
             <View className={`${styles['page__info-card-row']} flex flex-row`}>
               <Text className='text-card-title' style={cardItemStyle}>
-                创建时间
+                {t('client.clientDetail.contact.createDate')}
               </Text>
               <Text className={`${styles['page__info-card-content']} text-card-content`}>
                 {formatToMinute(detail?.createTime)}

@@ -2,9 +2,10 @@ import { Icon, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
@@ -57,6 +58,7 @@ type PageProps = {
 };
 
 const Page: React.FC<PageProps> = (props) => {
+  const { t } = useTranslation(['client', 'common']);
   const insets = useSafeAreaInsets();
   const { fullDict, user } = useSelector((state: RootState) => {
     return {
@@ -100,7 +102,7 @@ const Page: React.FC<PageProps> = (props) => {
       });
       Taro.showToast({
         mask: true,
-        title: '操作成功',
+        title: t('common:message.actionSuccess'),
         duration: 1000
       });
       setModalOpertionVisible(false);
@@ -120,7 +122,7 @@ const Page: React.FC<PageProps> = (props) => {
 
       Taro.showToast({
         mask: true,
-        title: '操作成功',
+        title: t('common:message.actionSuccess'),
         duration: 1000
       });
       setModalOpertionVisible(false);
@@ -143,7 +145,7 @@ const Page: React.FC<PageProps> = (props) => {
 
       Taro.showToast({
         mask: true,
-        title: '操作成功',
+        title: t('common:message.actionSuccess'),
         duration: 1000
       });
       setModalOpertionVisible(false);
@@ -191,8 +193,8 @@ const Page: React.FC<PageProps> = (props) => {
     if (type === 'getClient') {
       const days = user?.businessParameters?.customerReceiveResp?.restrictResp?.days || null;
       Taro.showModal({
-        title: '是否确认领取该客户？',
-        content: days ? `领取 ${days} 天后未跟进，客户将自动进入公海` : '',
+        title: t('client.clientDetail.actionBar.confirmReceive'),
+        content: days ? t('client.clientDetail.actionBar.confirmReceiveContent', { days }) : '',
         success: async (res) => {
           if (res.confirm) {
             await claimTenantCustomer({
@@ -200,7 +202,7 @@ const Page: React.FC<PageProps> = (props) => {
             });
             Taro.showToast({
               mask: true,
-              title: '操作成功',
+              title: t('common:message.actionSuccess'),
               duration: 1500
             });
             setModalOpertionVisible(false);
@@ -219,7 +221,7 @@ const Page: React.FC<PageProps> = (props) => {
         });
         Taro.showToast({
           mask: true,
-          title: '操作成功',
+          title: t('common:message.actionSuccess'),
           duration: 1500
         });
         setModalOpertionVisible(false);
@@ -229,8 +231,8 @@ const Page: React.FC<PageProps> = (props) => {
       };
       const fn = () => {
         Taro.showModal({
-          title: '释放确认',
-          content: '确认要释放该客户吗？',
+          title: t('client.clientDetail.actionBar.moveWatersConfirm'),
+          content: t('client.clientDetail.actionBar.moveWatersConfirmContent'),
           success: async (res) => {
             if (res.confirm) {
               callBack();
@@ -249,7 +251,7 @@ const Page: React.FC<PageProps> = (props) => {
       setData('selectPageData', {
         defaultValue: [],
         mode: 'single',
-        title: '选择人员',
+        title: t('common:navigatorTopText.seletePerson'),
         url: '/tenant/getTenantEmployee',
         pageUrl: '/pages/common/select-personnel/index',
         name: 'transferCustomers'
@@ -271,7 +273,7 @@ const Page: React.FC<PageProps> = (props) => {
       setData('selectPageData', {
         defaultValue,
         mode: 'multiple',
-        title: '选择人员',
+        title: t('common:navigatorTopText.seletePerson'),
         url: '/tenant/getTenantEmployee',
         pageUrl: '/pages/common/select-personnel/index',
         name: 'editCooperation'
@@ -290,7 +292,7 @@ const Page: React.FC<PageProps> = (props) => {
         });
         Taro.showToast({
           mask: true,
-          title: '操作成功',
+          title: t('common:message.actionSuccess'),
           duration: 1500
         });
         setModalOpertionVisible(false);
@@ -299,8 +301,8 @@ const Page: React.FC<PageProps> = (props) => {
         }, 1500);
       } else {
         Taro.showModal({
-          title: '取消关注？',
-          content: '确认取消对该客户的重点关注',
+          title: t('client.clientDetail.actionBar.cancelFollowConfirm'),
+          content: t('client.clientDetail.actionBar.cancelFollowConfirmContent'),
           success: async (res) => {
             if (res.confirm) {
               await focusOnTenantCustomer({
@@ -309,7 +311,7 @@ const Page: React.FC<PageProps> = (props) => {
               });
               Taro.showToast({
                 mask: true,
-                title: '操作成功',
+                title: t('common:message.actionSuccess'),
                 duration: 1500
               });
               setModalOpertionVisible(false);
@@ -374,49 +376,52 @@ const Page: React.FC<PageProps> = (props) => {
 
   const Arr = [
     {
-      title: '写新跟进',
+      title: t('client.clientDetail.actionBar.writeNewFollow'),
       type: 'follow',
       icon: ClientFollow,
       disabled: !addClientFollow
     },
     {
-      title: '新建任务',
+      title: t('client.clientDetail.actionBar.newTask'),
       type: 'task',
       icon: ClientTask,
       disabled: !addClientTask
     },
     {
-      title: '变更阶段',
+      title: t('client.clientDetail.actionBar.changeStage'),
       type: 'stage',
       icon: ClientStage,
       disabled: !isStage
     },
     {
-      title: '转移客户',
+      title: t('client.clientDetail.actionBar.transferCustomers'),
       type: 'transferCustomers',
       icon: ClientTransferCustomers,
       disabled: detail?.collaborateIds?.includes(user?.userInfo?.userId) || !isTransferCustomers
     },
     {
-      title: '领取客户',
+      title: t('client.clientDetail.actionBar.receiveCustomer'),
       type: 'getClient',
       icon: ClientGetClient,
       disabled: detail?.pond == 2 || !isGetClient
     },
     {
-      title: '移入公海',
+      title: t('client.clientDetail.actionBar.moveWaters'),
       type: 'moveWaters',
       icon: ClientMoveWaters,
       disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId) || !isMoveWaters
     },
     {
-      title: '编辑协作',
+      title: t('client.clientDetail.actionBar.editCollaborate'),
       type: 'editCooperation',
       icon: ClientEditCooperation,
       disabled: detail?.pond != 2 || detail?.collaborateIds?.includes(user?.userInfo?.userId) || !isEditCooperation
     },
     {
-      title: detail?.focusFlag == 0 ? '重点关注' : '取消关注',
+      title:
+        detail?.focusFlag == 0
+          ? t('client.clientDetail.actionBar.focusOnTenantCustomer')
+          : t('client.clientDetail.actionBar.cancelFollow'),
       type: 'focusOnTenantCustomer',
       icon: ClientFocusOnTenantCustomer,
       disabled:
@@ -426,43 +431,43 @@ const Page: React.FC<PageProps> = (props) => {
         !isFocusOnTenantCustomer
     },
     {
-      title: '编辑客户',
+      title: t('client.clientDetail.actionBar.editCustomer'),
       type: 'editClient',
       icon: ClientEdit,
       disabled: !isEditClient
     },
     {
-      title: '编辑银行卡信息',
+      title: t('client.clientDetail.actionBar.editBankCard'),
       type: 'editBankCard',
       icon: ClientEditBankCard,
       disabled: !isEditBankCard
     },
     {
-      title: '编辑开票信息',
+      title: t('client.clientDetail.actionBar.editInvoice'),
       type: 'editInvoice',
       icon: ClientEditInvoice,
       disabled: !isEditInvoice
     },
     {
-      title: '添加联系人',
+      title: t('client.clientDetail.actionBar.addContact'),
       type: 'addContact',
       icon: ClientAddContact,
       disabled: !isAddContact
     },
     {
-      title: '启动客户',
+      title: t('client.clientDetail.actionBar.startClient'),
       type: 'startClient',
       icon: ClientStartClient,
       disabled: detail?.status == 1 || !isStartClient || !detail?.principalIdValue
     },
     {
-      title: '添加合同',
+      title: t('client.clientDetail.actionBar.addContract'),
       type: 'addContract',
       icon: ClientAddInvoice,
       disabled: !isAddContract
     },
     {
-      title: '添加发票',
+      title: t('client.clientDetail.actionBar.addInvoice'),
       type: 'addInvoice',
       icon: ClientAddContract,
       disabled: !isAddInvoice
@@ -529,7 +534,7 @@ const Page: React.FC<PageProps> = (props) => {
                 <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
               <Text className='text-content' style={stylesSt.textDefault}>
-                写新跟进
+                {t('client.clientDetail.actionBar.writeNewFollow')}
               </Text>
             </View>
           </View>
@@ -548,7 +553,7 @@ const Page: React.FC<PageProps> = (props) => {
                 <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
               <Text className='text-content' style={stylesSt.textDefault}>
-                新建任务
+                {t('client.clientDetail.actionBar.newTask')}
               </Text>
             </View>
           </View>
@@ -567,7 +572,7 @@ const Page: React.FC<PageProps> = (props) => {
                 <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
               <Text className='text-content' style={stylesSt.textDefault}>
-                变更阶段
+                {t('client.clientDetail.actionBar.changeStage')}
               </Text>
             </View>
           </View>
@@ -582,7 +587,7 @@ const Page: React.FC<PageProps> = (props) => {
               <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              更多操作
+              {t('client.clientDetail.actionBar.moreOperation')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -620,7 +625,7 @@ const Page: React.FC<PageProps> = (props) => {
                 className={`${styles['page__content__header']} flex flex-row justify-center items-center line-bottom text-title`}
                 style={{ fontWeight: 500 }}
               >
-                更多操作
+                {t('client.clientDetail.actionBar.moreOperation')}
               </View>
               <View className={`${styles['modal__list']} flex flex-col`}>
                 <View className='flex flex-row flex-wrap'>{Arr.map((item, index) => renderItem(item, index))}</View>
@@ -645,7 +650,7 @@ const Page: React.FC<PageProps> = (props) => {
                       setModalOpertionVisible(false);
                     }}
                   >
-                    取消
+                    {t('client.clientDetail.actionBar.cancel')}
                   </View>
                 </View>
               </View>

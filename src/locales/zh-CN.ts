@@ -5,6 +5,7 @@ import common from './zh-CN/common';
 import components from './zh-CN/components';
 import home from './zh-CN/home';
 import login from './zh-CN/login';
+import user from './zh-CN/user';
 
 export default {
   app,
@@ -13,5 +14,6 @@ export default {
   clue,
   home,
   login,
+  user,
   components
 };

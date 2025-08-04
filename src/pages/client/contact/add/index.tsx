@@ -2,6 +2,7 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -37,6 +38,7 @@ const mergeSchemaConfig: any = [
 ];
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { contactId, defaultValue, tenantCustomerId } = pageRouter.params;
@@ -51,7 +53,7 @@ const Page: React.FC = () => {
   useEffect(() => {
     if (contactId && schema && fullDict) {
       Taro.setNavigationBarTitle({
-        title: '编辑联系人'
+        title: t('client.contactAdd.editContact')
       });
       loadDetail(schema);
     }
@@ -60,7 +62,7 @@ const Page: React.FC = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryCustomerContactDetail({ id: contactId });
       const result: any = res?.data ?? {};
       const newValue = formatValueToSchema(
@@ -122,7 +124,7 @@ const Page: React.FC = () => {
       await addCustomerContact(params);
     }
     Taro.showToast({
-      title: '操作成功',
+      title: t('common:message.actionSuccess'),
       icon: 'none',
       duration: 1500,
       mask: true

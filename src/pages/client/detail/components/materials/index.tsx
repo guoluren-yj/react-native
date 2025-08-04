@@ -1,6 +1,7 @@
 import { View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { blockToSchema } from '@/utils/schema';
 import { camelToSnake, pxTransformNumber } from '@/utils/tools';
@@ -18,6 +19,7 @@ type Props = {
   detail: any;
 };
 const Component: React.FC<Props> = (props) => {
+  const { t } = useTranslation(['client', 'common']);
   const { moduleCode, detail } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]); // 页面配置信息
@@ -33,7 +35,7 @@ const Component: React.FC<Props> = (props) => {
       feild: [
         {
           name: 'region',
-          title: '所在地区',
+          title: t('client.clientDetail.materials.region'),
           type: 'Array<string | number>',
           isSystem: 1,
           'x-decorator': 'FormItem',
@@ -48,49 +50,49 @@ const Component: React.FC<Props> = (props) => {
   const newBlock: API.Common.SchemaConfig[] = [
     {
       name: 'belonger',
-      title: '系统信息',
+      title: t('client.clientDetail.materials.systemInfo'),
       'x-decorator': 'FormItem',
       'x-component': 'FormGrid',
       properties: [
         {
           name: 'id',
-          title: '系统编号',
+          title: t('client.clientDetail.materials.systemId'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: 'createName',
-          title: '创建人员',
+          title: t('client.clientDetail.materials.createName'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: 'lastPrincial',
-          title: '前归属人',
+          title: t('client.clientDetail.materials.lastPrincial'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: 'createTime',
-          title: '创建时间',
+          title: t('client.clientDetail.materials.createTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
           name: 'updateTime',
-          title: '更新时间',
+          title: t('client.clientDetail.materials.updateTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
           name: 'lastFollowTime',
-          title: '最后跟进时间',
+          title: t('client.clientDetail.materials.lastFollowTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
           name: 'nextFollowTime',
-          title: '下次跟进时间',
+          title: t('client.clientDetail.materials.nextFollowTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         }
@@ -101,7 +103,7 @@ const Component: React.FC<Props> = (props) => {
   /** 加载详情 */
   const loadDetail = async () => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryTenantCustomerInfoDetail({ id: detail?.id });
       const result: any = res?.data ?? {};
       const formatBaseInfo: any = {};

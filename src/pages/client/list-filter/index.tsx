@@ -1,7 +1,7 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
 import { blockToSchema, flatSchema } from '@/utils/schema';
@@ -14,6 +14,7 @@ import SchemaFilter from '@/components/schema-filter';
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['client', 'common']);
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const formRef = useRef<any>(null);
 
@@ -34,7 +35,7 @@ const Page: React.FC = () => {
       const newSchema: API.Common.SchemaConfig[] = [
         {
           name: 'customerClass',
-          title: '客户分类',
+          title: t('client.listFilter.customerType'),
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Multi',
           'x-component-props': {
@@ -45,7 +46,7 @@ const Page: React.FC = () => {
         ...flatSchema(blockToSchema(res.data.records, 'filter')),
         {
           name: 'status',
-          title: '客户状态',
+          title: t('client.listFilter.customerStatus'),
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Single',
           'x-component-props': {
@@ -53,36 +54,36 @@ const Page: React.FC = () => {
           },
           enum: [
             {
-              dataValue: '全部',
+              dataValue: t('client.listFilter.all'),
               dataKey: '-1'
             },
             {
-              dataValue: '未启动',
+              dataValue: t('client.listFilter.unactivated'),
               dataKey: '0'
             },
             {
-              dataValue: '已启动',
+              dataValue: t('client.listFilter.activated'),
               dataKey: '1'
             }
           ]
         },
         {
           name: 'belonger',
-          title: '归属人员',
+          title: t('client.listFilter.belonger'),
           'x-decorator': 'FormItem',
           'x-component': 'FormGrid',
           properties: [
             {
               name: 'searchUserIds',
-              title: '指定人员',
+              title: t('client.listFilter.specifyPerson'),
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
               'x-component-props': {
-                title: '指定人员',
-                placeholder: '请选择',
+                title: t('client.listFilter.specifyPerson'),
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '选择指定人员',
+                  title: t('common:schema.select.placeholder'),
                   url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'searchUserIds'
@@ -91,12 +92,12 @@ const Page: React.FC = () => {
             },
             {
               name: 'groupCodes',
-              title: '指定部门',
+              title: t('client.listFilter.specifyDepartment'),
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
               'x-component-props': {
-                title: '指定部门',
-                placeholder: '请选择',
+                title: t('client.listFilter.specifyDepartment'),
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'treeModal',
                 selectConfig: {
                   url: ''
@@ -107,7 +108,7 @@ const Page: React.FC = () => {
         },
         {
           name: 'lastFollow',
-          title: '最后跟进时间',
+          title: t('client.listFilter.lastFollowTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.RangePicker'
         }
@@ -165,7 +166,7 @@ const Page: React.FC = () => {
       }
       if (isStartTimeLimitEndTime(lastFollow[0], lastFollow[1])) {
         Taro.showToast({
-          title: '开始时间不能大于结束时间',
+          title: t('common:message.startDateCannotExceedEndDate'),
           icon: 'none',
           mask: true
         });

@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '数据筛选',
+  navigationBarTitleText: i18next.t('client:navigationBarTitleText.listFilter'),
   disableScroll: true
 });
