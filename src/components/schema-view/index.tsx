@@ -115,9 +115,12 @@ const Component: React.FC<ComponentProps> = (props) => {
         <View
           className={`flex flex-row justify-between ${noBorder || isLast ? '' : 'line-bottom'} items-center ${styles['component__list-item-content']}`}
         >
-          <Text className='text-tip'>{schemaRow.title || ''}</Text>
+          <Text className='text-tip' style={{ maxWidth: pxTransformNumber(300) }}>
+            {schemaRow.title || ''}
+          </Text>
           <View
             className={`text-subtitle ml-24 ${styles['component__list-item-rigth-text']} flex flex-row justify-end items-end`}
+            style={{ maxWidth: pxTransformNumber(420) }}
           >
             {formComponent || formComponent === 0 ? formComponent : '-'}
           </View>
