@@ -30,7 +30,7 @@ export const fetchApi = <T = any>(
     Authorization: token,
     Mscid: cid,
     tenantId: tenantId,
-    lang: getCurrentLang() ?? LangEnum.ZH,
+    lang: getCurrentLang() ?? LangEnum.zh_CN,
     'x-timezone': getCurrentTimezone()
   };
   if (!token) {

@@ -9,13 +9,13 @@ import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 import { getSystemLanguage } from '@/utils/system';
 
 export enum LangEnum {
-  EN = 'en',
-  ZH = 'zh',
+  'en_US' = 'en-US',
+  'zh_CN' = 'zh-CN',
   LOCALE = 'locale'
 }
 
 /** 当前语言 */
-let currentLang: any = LangEnum.ZH;
+let currentLang: any = LangEnum.zh_CN;
 
 /** 设置当前语言 */
 export const setCurrentLang = (lang: ToUnion<typeof LangEnum>) => {
@@ -39,7 +39,7 @@ const languageDetector = {
   async: true,
   detect: async (callback: any) => {
     const res = await getCurrentLangAsync();
-    const newLang = res || LangEnum.ZH;
+    const newLang = res || LangEnum.zh_CN;
     setCurrentLang(newLang as LangEnum);
     callback(newLang);
   }
@@ -51,12 +51,12 @@ export const initI18N = () => {
     .use(languageDetector)
     .use(initReactI18next)
     .init({
-      fallbackLng: LangEnum.ZH, // 切换语言失败时的使用的语言
+      fallbackLng: LangEnum.zh_CN, // 切换语言失败时的使用的语言
       // debug: __DEV__, // 开发环境开启调试   污染控制台，暂不启用
       // 资源文件
       resources: {
-        en: enUS,
-        zh: zhCN
+        [LangEnum.en_US]: enUS,
+        [LangEnum.zh_CN]: zhCN
       },
       react: {
         useSuspense: false
