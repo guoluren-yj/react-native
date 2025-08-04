@@ -2,9 +2,10 @@ import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
@@ -34,6 +35,7 @@ type Props = {
 };
 
 export default (props: Props) => {
+  const { t } = useTranslation(['client', 'common']);
   const insets = useSafeAreaInsets();
 
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
@@ -75,7 +77,7 @@ export default (props: Props) => {
               <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              编辑联系人
+              {t('client.clientDetail.contact.editContact')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -117,7 +119,7 @@ export default (props: Props) => {
               <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              写新跟进
+              {t('client.clientDetail.contact.writeNewFollow')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -135,7 +137,7 @@ export default (props: Props) => {
               <Icon name='phone' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              拨打电话
+              {t('client.clientDetail.contact.callPhone')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -145,13 +147,13 @@ export default (props: Props) => {
               return;
             }
             Taro.showModal({
-              title: '是否确认删除该联系人？',
-              content: '删除后不可恢复',
+              title: t('client.clientDetail.contact.confirmDeleteContact'),
+              content: t('client.clientDetail.contact.deleteContactDesc'),
               success: async (res) => {
                 if (res.confirm) {
                   await deleteCustomerContact({ id: detail?.id });
                   Taro.showToast({
-                    title: '操作成功',
+                    title: t('common:message.actionSuccess'),
                     icon: 'none',
                     duration: 1500,
                     mask: true
@@ -169,7 +171,7 @@ export default (props: Props) => {
               <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              删除联系人
+              {t('client.clientDetail.contact.deleteContact')}
             </Text>
           </View>
         </TouchableOpacityIcon>

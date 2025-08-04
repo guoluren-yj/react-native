@@ -1,10 +1,11 @@
 import baseStyles from '@/styles/base-rn';
-import { Button, Icon } from '@ant-design/react-native';
+import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import LinearGradientStyle from 'react-native-linear-gradient';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 import { APP_CODE } from '@/constants/application';
 import type { RootState } from '@/store';
@@ -18,6 +19,7 @@ import CallPhone from '@/components/call-phone/call-phone';
 import styles from './index.module.scss';
 
 export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: number; detail?: any }) => {
+  const { t } = useTranslation(['client', 'common']);
   const { fillFeild, schemaValue, moduleCode, detail } = props;
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
 
@@ -43,7 +45,9 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
             <View className='flex flex-row items-center'>
               <Text className='font-bold fs-32 text-title'>{schemaValue?.name}</Text>
               {schemaValue.is_primary == 1 && (
-                <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
+                <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>
+                  {t('client.clientDetail.contact.title')}
+                </View>
               )}
             </View>
 
@@ -65,11 +69,11 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
           </View>
           <View className='flex flex-row justify-between'>
             <View className='flex flex-row justify-between mb-10'>
-              <Text className='text-tip'>手机号码：</Text>
+              <Text className='text-tip'>{t('client.clientDetail.contact.mobilePhone')}：</Text>
               <Text className='text-tip'>{schemaValue?.phone}</Text>
             </View>
             <View className='flex flex-row justify-between mb-10 items-center'>
-              <Text className='text-tip'>角色：</Text>
+              <Text className='text-tip'>{t('client.clientDetail.contact.role')}：</Text>
               <Text className='text-tip'>
                 {(!fillFeild?.includes('role_type') &&
                   getTextByDict(fullDict['crm.roleType'], `${schemaValue['role_type']}`)) ||

@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '添加发票',
+  navigationBarTitleText: i18next.t('client:navigationBarTitleText.addInvoice'),
   disableScroll: true
 });

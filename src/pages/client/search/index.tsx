@@ -2,6 +2,7 @@ import { Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidHide, useRouter } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -25,6 +26,7 @@ type PageProps = {
   pageCount: string;
 };
 const Page: React.FC<PageProps> = () => {
+  const { t } = useTranslation(['client', 'common']);
   const { statusBarHeight } = useWindowInfo();
   const insets = useSafeAreaInsets();
   const pageRouter = useRouter<PageProps>();
@@ -48,8 +50,8 @@ const Page: React.FC<PageProps> = () => {
   const timeRef = useRef(false);
 
   const placeHolderText: any = {
-    '1': '输入客户名称',
-    '0': '输入线索名称'
+    '1': t('client.search.inputCustomerName'),
+    '0': t('client.search.inputClueName')
   };
 
   const pageIndex = useRef<number>(1);
@@ -76,7 +78,7 @@ const Page: React.FC<PageProps> = () => {
   const loadList = async (searchKey: string, isRefresh?: boolean) => {
     clearTime();
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       if (activeRef.current == 1) {
         setStorage(StorageKeys.SearchClient, filterHistory(searchKey));
 
@@ -129,7 +131,7 @@ const Page: React.FC<PageProps> = () => {
     }
   }, [pageCount]);
 
-  const tabs2 = [{ title: '线索' }, { title: '客户' }];
+  const tabs2 = [{ title: t('client.search.clue') }, { title: t('client.search.customer') }];
 
   const onEndReached = async () => {
     if (timeRef.current) {
@@ -253,7 +255,7 @@ const Page: React.FC<PageProps> = () => {
           onSubmitEditing={() => {
             setIsHistory(false);
             Taro.showLoading({
-              title: '加载中',
+              title: t('common:message.loading'),
               mask: true
             });
 
@@ -290,7 +292,7 @@ const Page: React.FC<PageProps> = () => {
       {isHistory ? (
         <View className='page-container px-32'>
           <View className='flex flex-row justify-between items-center mt-10 mb-10'>
-            <Text className='text-card-content'>历史搜索</Text>
+            <Text className='text-card-content'>{t('client.search.historySearch')}</Text>
             <View
               className='flex flex-row items-center'
               style={{
@@ -298,8 +300,8 @@ const Page: React.FC<PageProps> = () => {
               }}
               onClick={() => {
                 Taro.showModal({
-                  title: '提示',
-                  content: '确认清空历史记录？',
+                  title: t('client.search.prompt'),
+                  content: t('client.search.confirmClearHistory'),
                   confirmColor: mergeTheme.brand_primary,
                   success: function (res) {
                     if (res.confirm) {
@@ -316,7 +318,7 @@ const Page: React.FC<PageProps> = () => {
               }}
             >
               <Icon name='clear' size={iconSize} />
-              <Text>清空</Text>
+              <Text>{t('client.search.clearHistory')}</Text>
             </View>
           </View>
           {historyData && historyData?.length > 0 ? (
@@ -337,7 +339,7 @@ const Page: React.FC<PageProps> = () => {
                     color: mergeTheme.brand_primary
                   });
                   Taro.showLoading({
-                    title: '加载中',
+                    title: t('common:message.loading'),
                     mask: true
                   });
                 }}
@@ -347,7 +349,7 @@ const Page: React.FC<PageProps> = () => {
             ))
           ) : (
             <View className='px-24 pt-10'>
-              <Text className='text-tip'>暂无历史搜索</Text>
+              <Text className='text-tip'>{t('client.search.noHistorySearch')}</Text>
             </View>
           )}
         </View>

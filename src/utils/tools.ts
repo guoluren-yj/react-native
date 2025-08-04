@@ -128,7 +128,7 @@ export const goPreview = (file: API.Common.FileType) => {
   const fileType = getExtFromPathParam(file.fileUrl);
   if (['pdf'].includes(fileType)) {
     const url = encodeURIComponent(
-      `https://preuploadv2.viphrm.com/filemanager/viewer.html?file=${encodeURIComponent(file.fileUrl)}`
+      `https://preuploadv2.viphrm.com/filemanager/viewer.html?file=${encodeURIComponent(file.fileUrl)}&sidebar=0`
     );
     Taro.navigateTo({
       url: `/pages/common/webview/index?url=${url}`

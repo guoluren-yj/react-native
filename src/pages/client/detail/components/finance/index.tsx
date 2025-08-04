@@ -1,6 +1,7 @@
 import { View } from '@tarojs/components';
-import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -22,6 +23,7 @@ type Props = {
   detail: any;
 };
 const Component: React.FC<Props> = (props) => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { moduleCode, detail } = props;
 
@@ -37,7 +39,7 @@ const Component: React.FC<Props> = (props) => {
       feild: [
         {
           name: '1204000,create_time',
-          title: '录入时间',
+          title: t('client.clientDetail.finance.entryTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         }
@@ -50,7 +52,7 @@ const Component: React.FC<Props> = (props) => {
       feild: [
         {
           name: '1205000,create_time',
-          title: '录入时间',
+          title: t('client.clientDetail.finance.entryTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         }
@@ -70,7 +72,7 @@ const Component: React.FC<Props> = (props) => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res1 = await queryInvoiceConfigByTenantCustomerId({ tenantCustomerId: detail?.id });
       const res2 = await queryTenantBankByTenantCustomerId({ tenantCustomerId: detail?.id });
       const result1: any = res1?.data ?? {};

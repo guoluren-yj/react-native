@@ -2,6 +2,7 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -23,6 +24,7 @@ type PageProps = {
 };
 
 const Page: React.FC<PageProps> = () => {
+  const { t } = useTranslation(['client', 'common']);
   const user = useSelector((state: RootState) => state.user);
   const pageRouter = useRouter<PageProps>();
   const { defaultValue, id, from } = pageRouter.params;
@@ -70,7 +72,7 @@ const Page: React.FC<PageProps> = () => {
   const getSchemaConfig = async () => {
     try {
       Taro.showLoading({
-        title: '加载中',
+        title: t('common:message.loading'),
         mask: true
       });
       const res1 = await queryTenantFieldsByBlock({
@@ -97,20 +99,20 @@ const Page: React.FC<PageProps> = () => {
           feild: [
             {
               name: 'sysIdentityConfigIds',
-              title: '客户名称',
+              title: t('client.addFollow.customerName'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               'x-component': 'Select.Single',
               isSystem: 1,
               'x-component-props': {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 disabled: !!id || from,
                 selectConfig: {
                   searchKey: 'searchKey',
                   hideRole: true,
                   hidePhone: true,
-                  title: '选择客户',
+                  title: t('common:navigatorTopText.selectCustomer'),
                   url: '/tenantCustomer/queryTenantCustomerPage',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'sysIdentityConfigIds',
@@ -121,20 +123,20 @@ const Page: React.FC<PageProps> = () => {
               'x-validator': [
                 {
                   required: true,
-                  message: `请选择客户名称`
+                  message: t('client.addFollow.customerNameSelete')
                 }
               ],
               'x-index': 2
             },
             {
               name: 'stage',
-              title: '客户阶段',
+              title: t('client.addFollow.stage'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               isSystem: 1,
               'x-component': 'Select.Single',
               'x-component-props': {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'modal',
                 metaType: 'enum',
                 metaValue: 'crm.customer.stage',
@@ -143,14 +145,14 @@ const Page: React.FC<PageProps> = () => {
               'x-validator': [
                 {
                   required: true,
-                  message: `请选择客户阶段`
+                  message: t('client.addFollow.stageSelect')
                 }
               ],
               'x-index': 2
             },
             {
               name: 'star_rating',
-              title: '客户星级',
+              title: t('client.addFollow.starRating'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               'x-decorator-props': { required: false },
@@ -165,7 +167,7 @@ const Page: React.FC<PageProps> = () => {
             {
               name: '1208000,attachments',
               isSystem: 1,
-              title: '拜访照片',
+              title: t('client.addFollow.visitPhoto'),
               'x-decorator': 'FormItem',
               'x-component': 'Upload',
               'x-component-props': {
@@ -225,7 +227,7 @@ const Page: React.FC<PageProps> = () => {
           ?.map((item) => {
             const schemaItem = { ...item };
             if (item.name === '1209000,task_content') {
-              schemaItem['x-component-props']!.placeholder = '跟进任务内容';
+              schemaItem['x-component-props']!.placeholder = t('client.clientDetail.followTaskContent');
             }
             schemaItem['x-reactions'] = {
               dependencies: {
@@ -246,14 +248,14 @@ const Page: React.FC<PageProps> = () => {
 
       newSchema.push({
         name: '1209000',
-        title: '跟进任务',
+        title: t('client.clientDetail.followTask'),
         type: 'void',
         'x-decorator': 'FormItem',
         'x-component': 'FormGrid',
         properties: [
           {
             name: 'isCreateLastFollow',
-            title: '创建下次跟进任务',
+            title: t('client.clientDetail.createNextFollowTask'),
             type: 'string',
             'x-decorator': 'FormItem',
             isSystem: 1,
@@ -265,16 +267,16 @@ const Page: React.FC<PageProps> = () => {
           ...taskSchema,
           {
             name: 'taskFollowUserId',
-            title: '跟进人员',
+            title: t('client.clientDetail.followTaskPerson'),
             type: 'Array<string | number>',
             'x-decorator': 'FormItem',
             isSystem: 1,
             'x-component': 'Select.Single',
             'x-component-props': {
-              placeholder: '请选择',
+              placeholder: t('common:schema.select.placeholder'),
               selectMode: 'jump',
               selectConfig: {
-                title: '选择',
+                title: t('common:schema.select.placeholder'),
                 url: '/tenant/getTenantEmployee',
                 pageUrl: '/pages/common/select-personnel/index',
                 name: 'taskFollowUserId'
@@ -283,7 +285,7 @@ const Page: React.FC<PageProps> = () => {
             'x-validator': [
               {
                 required: true,
-                message: `请选择跟进人员`
+                message: t('client.clientDetail.followTaskPersonPlaceholder')
               }
             ],
             'x-index': 2,
@@ -304,16 +306,16 @@ const Page: React.FC<PageProps> = () => {
           },
           {
             name: 'notifyUserList',
-            title: '通知人员',
+            title: t('client.clientDetail.notifyPerson'),
             'x-decorator': 'FormItem',
-            'x-decorator-props': { required: false, help: '任务创建成功后将以系统消息通知用户' },
+            'x-decorator-props': { required: false, help: t('client.clientDetail.notifyPersonDetail') },
             isSystem: 1,
             'x-component': 'Select.Multi',
             'x-component-props': {
-              placeholder: '请选择',
+              placeholder: t('common:schema.select.placeholder'),
               selectMode: 'jump',
               selectConfig: {
-                title: '选择',
+                title: t('common:schema.select.placeholder'),
                 url: '/tenant/getTenantEmployee',
                 pageUrl: '/pages/common/select-personnel/index',
                 name: 'notifyUserList'
@@ -385,7 +387,7 @@ const Page: React.FC<PageProps> = () => {
       await addTenantCustomerFollow(params);
 
       Taro.showToast({
-        title: '新建跟进成功',
+        title: t('client.addFollow.addFollowSuccess'),
         icon: 'none',
         mask: true,
         duration: 1500

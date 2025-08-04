@@ -2,6 +2,7 @@ import { Steps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -27,6 +28,7 @@ type Props = {
 };
 
 export default (props: Props) => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const { moduleCode, detailId, isContact } = props;
 
@@ -109,7 +111,7 @@ export default (props: Props) => {
   /** 加载详情 */
   const loadDetail = async () => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = !isContact
         ? await queryTenantCustomerFollowsPage({
             id: detailId,
@@ -135,7 +137,7 @@ export default (props: Props) => {
 
   return (
     <View style={{ marginRight: pxTransformNumber(20) }} className={`${styles['component']}`}>
-      <CardTitle text='跟进记录' noPt />
+      <CardTitle text={t('client.clientDetail.followUpRecord')} noPt />
       <Steps size='small' current={list.length}>
         {[...list]?.map((item: any, index: any) => (
           <Step

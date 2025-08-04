@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '编辑银行卡',
+  navigationBarTitleText: i18next.t('client:navigationBarTitleText.editBankCard'),
   disableScroll: true
 });

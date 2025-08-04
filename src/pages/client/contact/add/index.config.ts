@@ -1,4 +1,6 @@
+import i18next from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '添加联系人',
+  navigationBarTitleText: i18next.t('client:navigationBarTitleText.addContact'),
   disableScroll: true
 });

@@ -75,7 +75,175 @@ export default {
       duplicateType: '类型',
       lastFollow: '最后跟进',
       followUp: '归属',
-      lastFollowContent: '最后跟进内容'
+      lastFollowContent: '最后跟进内容',
+      followUpRecord: '跟进记录',
+
+      followUpRecordTitle: '跟进记录',
+      materialsTitle: '资料详情',
+      missionLogTitle: '任务记录',
+      contactTitle: '联系人',
+      financeTitle: '财务',
+      contractTitle: '合同',
+      applicationMessageTitle: '应用信息',
+      customerStage: '客户阶段',
+      customerType: '客户类型',
+      customerStatus: '客户状态',
+      customerBelong: '客户归属',
+      customerCollaborate: '客户协作人',
+
+      materials: {
+        region: '所在地区',
+        systemInfo: '系统信息',
+        systemId: '系统编号',
+        createName: '创建人员',
+        lastPrincial: '前归属人',
+        createTime: '创建时间',
+        updateTime: '更新时间',
+        lastFollowTime: '最后跟进时间',
+        nextFollowTime: '下次跟进时间'
+      },
+
+      actionBar: {
+        confirmReceive: '是否确认领取该客户？',
+        confirmReceiveContent: '领取 {{days}} 天后未跟进，客户将自动进入公海',
+        moveWatersConfirm: '释放确认',
+        moveWatersConfirmContent: '确认要释放该客户吗？',
+        cancelFollowConfirm: '取消关注？',
+        cancelFollowConfirmContent: '确认取消对该客户的重点关注',
+        writeNewFollow: '写新跟进',
+        newTask: '新建任务',
+        changeStage: '变更阶段',
+        transferCustomers: '转移客户',
+        receiveCustomer: '领取客户',
+        moveWaters: '移入公海',
+        editCollaborate: '编辑协作',
+        focusOnTenantCustomer: '重点关注',
+        cancelFollow: '取消关注',
+        editCustomer: '编辑客户',
+        editBankCard: '编辑银行卡信息',
+        editInvoice: '编辑开票信息',
+        addContact: '添加联系人',
+        startClient: '启动客户',
+        addContract: '添加合同',
+        addInvoice: '添加发票',
+        moreOperation: '更多操作',
+        cancel: '取消'
+      },
+      applicationMessage: {
+        title: '应用信息',
+        appCount: '开通平台应用数量',
+        superAdminName: '超管姓名',
+        superAdminPhone: '超管手机号',
+        superAdminEmail: '电子邮箱',
+        createDate: '创建时间'
+      },
+      contact: {
+        title: '首联系人',
+        mobilePhone: '手机号码',
+        role: '角色',
+        email: '邮箱',
+        createDate: '创建时间',
+        editContact: '编辑联系人',
+        writeNewFollow: '写新跟进',
+        callPhone: '拨打电话',
+        confirmDeleteContact: '是否确认删除该联系人？',
+        deleteContactDesc: '删除后不可恢复',
+        deleteContact: '删除联系人'
+      },
+      contract: {
+        signing: '签约主体',
+        signDate: '签约日期',
+        contractDate: '合同日期',
+        selectSigning: '选择签约主体',
+        selectSigningPlaceholder: '请选择签约主体',
+        contractStatus: '合同状态',
+        contractAttachment: '合同附件',
+        downloadAttachment: '下载附件',
+        editContract: '编辑合同',
+        terminateContract: '终止合同',
+        terminateConfirm: '终止确认',
+        terminateConfirmContent: '确定终止合同吗？'
+      },
+      finance: {
+        entryTime: '录入时间',
+        invoiceDate: '开票日期',
+        invoiceAmount: '开票金额',
+        handledBy: '发票经手人'
+      },
+      invoice: {
+        createTime: '创建时间',
+        contractAttachment: '合同附件',
+        viewInvoice: '查看发票',
+        downloadInvoice: '下载发票',
+        editInvoice: '编辑发票',
+        deleteInvoice: '删除发票',
+        confirmDeleteInvoice: '确定删除发票吗？',
+        invoiceAttachment: '发票附件',
+        invoiceAttachmentPlaceholder: '请上传发票附件'
+      }
+    },
+    addFollow: {
+      customerName: '客户名称',
+      customerNameSelete: '请选择客户名称',
+      stage: '客户阶段',
+      stageSelect: '请选择客户阶段',
+      starRating: '客户星级',
+      visitPhoto: '拜访照片',
+      visitPhotoPlaceholder: '请上传拜访照片',
+      addFollowSuccess: '新建跟进成功'
+    },
+    addTask: {
+      relatedBusiness: '关联业务',
+      relatedBusinessPlaceholder: '请选择关联业务',
+      addTaskSuccess: '新建任务成功',
+      editTask: '编辑客户任务',
+      editTaskSuccess: '编辑客户任务成功'
+    },
+    contactAdd: {
+      editContact: '编辑联系人',
+      editContactSuccess: '编辑联系人成功'
+    },
+    contractAdd: {
+      selectSigning: '选择签约主体',
+      selectSigningPlaceholder: '请选择签约主体',
+      attachments: '合同附件',
+      attachmentsPlaceholder: '请上传合同附件',
+      editContract: '编辑合同',
+      editContractSuccess: '编辑合同成功'
+    },
+    listFilter: {
+      customerType: '客户分类',
+      customerStatus: '客户状态',
+      all: '全部',
+      unactivated: '未启动',
+      activated: '已启动',
+      belonger: '归属人员',
+      specifyPerson: '指定人员',
+      specifyDepartment: '指定部门',
+      lastFollowTime: '最后跟进时间'
+    },
+    search: {
+      inputCustomerName: '输入客户名称',
+      inputClueName: '输入线索名称',
+      clue: '线索',
+      customer: '客户',
+      historySearch: '历史搜索',
+      prompt: '提示',
+      confirmClearHistory: '确认清空历史记录？',
+      clearHistory: '清空历史记录',
+      noHistorySearch: '暂无历史搜索'
     }
+  },
+  navigationBarTitleText: {
+    addFollow: '新建跟进',
+    addTask: '新建任务',
+    addContact: '添加联系人',
+    addContract: '添加合同',
+    contractDetail: '合同详情',
+    invoiceDetail: '发票详情',
+    editBankCard: '编辑银行卡',
+    editInvoice: '编辑开票信息',
+    addInvoice: '添加发票',
+    listFilter: '数据筛选'
   }
 };

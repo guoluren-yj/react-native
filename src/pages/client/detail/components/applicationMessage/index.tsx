@@ -1,8 +1,7 @@
 import { View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
-
-import { pxTransformNumber } from '@/utils/tools';
+import { useTranslation } from 'react-i18next';
 
 import { queryCustomerAppInfo } from '@/services/client';
 
@@ -15,6 +14,7 @@ type Props = {
   detail: any;
 };
 const Component: React.FC<Props> = (props) => {
+  const { t } = useTranslation(['client', 'common']);
   const { detail } = props;
 
   const [baseInfo, setBaseInfo] = useState<API.Client.QueryDetailRow>({});
@@ -28,7 +28,7 @@ const Component: React.FC<Props> = (props) => {
   /** 加载详情 */
   const loadDetail = async () => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryCustomerAppInfo({ id: detail?.id });
       const result: any = res?.data ?? {};
       setBaseInfo(result);
@@ -46,37 +46,37 @@ const Component: React.FC<Props> = (props) => {
       const newBlock: API.Common.SchemaConfig[] = [
         {
           name: 'belonger',
-          title: '应用信息',
+          title: t('client.clientDetail.applicationMessage.title'),
           'x-decorator': 'FormItem',
           'x-component': 'FormGrid',
           properties: [
             {
               name: 'appCount',
-              title: '开通平台应用数量',
+              title: t('client.clientDetail.applicationMessage.appCount'),
               'x-decorator': 'FormItem',
               'x-component': 'Input'
             },
             {
               name: 'superAdminName',
-              title: '超管姓名',
+              title: t('client.clientDetail.applicationMessage.superAdminName'),
               'x-decorator': 'FormItem',
               'x-component': 'Input'
             },
             {
               name: 'superAdminPhone',
-              title: '超管手机号',
+              title: t('client.clientDetail.applicationMessage.superAdminPhone'),
               'x-decorator': 'FormItem',
               'x-component': 'Input'
             },
             {
               name: 'superAdminEmail',
-              title: '电子邮箱',
+              title: t('client.clientDetail.applicationMessage.superAdminEmail'),
               'x-decorator': 'FormItem',
               'x-component': 'Input'
             },
             {
               name: 'createDate',
-              title: '创建时间',
+              title: t('client.clientDetail.applicationMessage.createDate'),
               'x-decorator': 'FormItem',
               'x-component': 'Input'
             }

@@ -1,19 +1,17 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import {
   blockToSchema,
   extJsonToObject,
   filterEmptyBlock,
-  flatSchema,
   formatSchemaToValue,
   formatValueToSchema
 } from '@/utils/schema';
-import { camelToSnake, snakeToCamel } from '@/utils/tools';
 
 import { queryInvoiceConfigByTenantCustomerId, saveOrUpdateTenantCustomerInvoiceConfig } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -29,6 +27,7 @@ type PageProps = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { id, tenantCustomerId, tenantCustomerName } = pageRouter.params;
@@ -44,7 +43,7 @@ const Page: React.FC = () => {
   /** 加载详情 */
   const loadDetail = async (newSchema: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryInvoiceConfigByTenantCustomerId({ tenantCustomerId: tenantCustomerId });
       if (!res?.data?.id) {
         return;
@@ -100,7 +99,7 @@ const Page: React.FC = () => {
     // 编辑
     await saveOrUpdateTenantCustomerInvoiceConfig(params);
     Taro.showToast({
-      title: '操作成功',
+      title: t('common:message.actionSuccess'),
       icon: 'none',
       duration: 1500,
       mask: true

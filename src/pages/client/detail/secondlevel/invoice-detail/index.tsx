@@ -1,26 +1,17 @@
-import { WingBlank } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import {
-  blockToSchema,
-  extJsonToObject,
-  formatSchemaToValue,
-  formatValueToSchema,
-  getApiFieldByBlockCode,
-  mergeSchema
-} from '@/utils/schema';
+import { blockToSchema, extJsonToObject, formatValueToSchema, mergeSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
 import { getTenantCustomerInvoiceDetail } from '@/services/client';
 import { queryTenantFieldsByBlock } from '@/services/common';
 
-import CardTitle from '@/components/card-title';
 import SchemaView from '@/components/schema-view';
-import MissionCard from '@/pages/client/detail/components/mission-log/mission-card';
 
 import ActionBar from './actionBar';
 
@@ -32,6 +23,7 @@ type PageProps = {
   tenantCustomerId: string; // 客户id
 };
 const Component = () => {
+  const { t } = useTranslation(['client', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
   const { id, invoiceId, tenantCustomerId } = pageRouter.params;
@@ -45,13 +37,13 @@ const Component = () => {
       pushFeild: [
         {
           name: '1206000,create_time',
-          title: '创建时间',
+          title: t('client.clientDetail.invoice.createTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
           name: '1206000,attachment_list',
-          title: '合同附件',
+          title: t('client.clientDetail.invoice.contractAttachment'),
           'x-decorator': 'FormItem',
           'x-component': 'attachments',
           'x-component-props': {
@@ -73,7 +65,7 @@ const Component = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await getTenantCustomerInvoiceDetail({ id: invoiceId });
       const result: any = res?.data ?? {};
       const newValue = formatValueToSchema(
