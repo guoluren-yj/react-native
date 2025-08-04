@@ -2,6 +2,7 @@ import { Icon, Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { type TreeNode, TreeView, type TreeViewRef } from 'react-native-tree-multi-select';
 
 import { mergeTheme } from '@/theme';
@@ -35,13 +36,14 @@ type Props = {
 };
 
 const ModalPopup = (props: Props) => {
+  const { t } = useTranslation(['components', 'common']);
   const {
     onCancel,
     onConfirm,
     isHeaderCancel = false,
     mode = 'single',
     defaultSelectData,
-    headerText = '请选择部门'
+    headerText = t('modalPopupOrganizationTreeSelect.headerText')
   } = props;
 
   const [groupTree, setGroupTree] = useState<any[]>([]);
@@ -146,7 +148,7 @@ const ModalPopup = (props: Props) => {
                 onCancel();
               }}
             >
-              取消
+              {t('common:button.cancel')}
             </View>
             <View className='text-content fs-32'>{headerText}</View>
             <View
@@ -158,7 +160,7 @@ const ModalPopup = (props: Props) => {
                 if (selectData.current.length === 0) {
                   Taro.showToast({
                     icon: 'error',
-                    title: '请至少选择一条数据！',
+                    title: t('common:message.pleaseSelectAtLeastOneData'),
                     duration: 2000
                   });
                   return;
@@ -169,7 +171,7 @@ const ModalPopup = (props: Props) => {
                 onConfirm(arr);
               }}
             >
-              确认
+              {t('common:button.confirm')}
             </View>
           </View>
           <View className={`${styles['page__content__container']}`}>
@@ -226,7 +228,7 @@ const ModalPopup = (props: Props) => {
                                 color: mergeTheme.brand_primary
                               }}
                             >
-                              收起
+                              {t('common:button.collapse')}
                             </Text>
                             <Icon name='down' size={iconSize} color={mergeTheme.brand_primary} />
                           </View>
@@ -242,7 +244,7 @@ const ModalPopup = (props: Props) => {
                                 color: mergeTheme.brand_primary
                               }}
                             >
-                              展开
+                              {t('common:button.expand')}
                             </Text>
                             <Icon name='right' size={iconSize} color={mergeTheme.brand_primary} />
                           </View>
@@ -261,7 +263,7 @@ const ModalPopup = (props: Props) => {
                 }}
               >
                 <View className={`${styles['page__content__container__underline']}`}></View>
-                <View className={`${styles['page__content__header__cancel']} fs-28`}>取消</View>
+                <View className={`${styles['page__content__header__cancel']} fs-28`}>{t('common:button.cancel')}</View>
               </View>
             )}
           </View>

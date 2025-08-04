@@ -10,8 +10,8 @@ type Tprops = {
   title?: string;
 };
 const Empty = (props: Tprops) => {
-  const { t } = useTranslation(['components']);
-  const { src = EmptyIcon, title = t('components:empty.title') } = props;
+  const { t } = useTranslation(['components', 'common']);
+  const { src = EmptyIcon, title = t('common:pagination.noData') } = props;
   return (
     <View className={styles['empty']}>
       <Image className={styles['empty-iamge']} src={src} />

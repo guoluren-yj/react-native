@@ -3,7 +3,8 @@ import { Input } from 'postcss';
 export default {
   pagination: {
     more: '没有更多',
-    total: '共{{total}}条'
+    total: '共{{total}}条',
+    noData: '暂无数据'
   },
   message: {
     loading: '加载中...',
@@ -13,7 +14,10 @@ export default {
     editSuccess: '修改成功',
     actionLoading: '操作中...',
     exitConfirmation: '退出确认',
-    startDateCannotExceedEndDate: '开始日期不能超过结束日期'
+    startDateCannotExceedEndDate: '开始日期不能超过结束日期',
+    pleaseSelectAtLeastOneData: '请至少选择一条数据！',
+    deleteConfirmation: '删除确认',
+    deleteConfirmationSubTitle: '确定删除吗？'
   },
   modalContent: {
     exitEdit: '资料尚未保存，是否取消编辑?'
@@ -38,5 +42,15 @@ export default {
     title: '提示',
     goSetting: '去设置',
     thinkAgain: '再想想'
+  },
+  constants: {
+    'PKS_EBICYCLE_FAULT_ENABLE.0': '不可租',
+    'PKS_EBICYCLE_FAULT_ENABLE.1': '可租',
+
+    'PKS_CLUE_CLIENT.1': '线索',
+    'PKS_CLUE_CLIENT.2': '客户',
+
+    'PKS_CLIENT_STATUS.0': '未启动',
+    'PKS_CLIENT_STATUS.1': '已启动'
   }
 };
