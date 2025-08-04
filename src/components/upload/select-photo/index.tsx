@@ -9,7 +9,6 @@ import { uploadFile } from '@/utils/upload';
 
 import ModalPopup from '@/components/modal-popup-select';
 
-import { handleDownload } from '../upload-button/down';
 import { requestCameraPermission, requestFilePermission, requestPhtotPermission } from './permisson';
 
 const RNFS = require('react-native-fs');
@@ -24,17 +23,16 @@ type ComponentProps = {
 
 const Component = (props: ComponentProps) => {
   const { t } = useTranslation(['components', 'common']);
-
   const { onChange, max = 1, onCancel, isFile = false } = props;
   const filesRef = useRef<any[]>([]);
   const [list, setList] = useState<any[]>([
-    { dataKey: '0', dataValue: t('components:upload.selectPhoto.items.camera') },
-    { dataKey: '1', dataValue: t('components:upload.selectPhoto.items.album') }
+    { dataKey: '0', dataValue: t('components:selectPhoto.camera') },
+    { dataKey: '1', dataValue: t('components:selectPhoto.album') }
   ]);
 
   useEffect(() => {
     if (isFile) {
-      setList([list[1], { dataKey: '2', dataValue: t('components:upload.selectPhoto.items.file') }]);
+      setList([list[1], { dataKey: '2', dataValue: t('components:selectPhoto.file') }]);
     }
   }, [isFile]);
 
@@ -43,14 +41,10 @@ const Component = (props: ComponentProps) => {
     if (sourceType === 'album') {
       const hasPermission = await requestPhtotPermission();
       if (!hasPermission) {
-        Alert.alert(
-          t('components:upload.selectPhoto.permission.album.title'),
-          t('components:upload.selectPhoto.permission.album.content'),
-          [
-            { text: t('common:button.cancel'), style: 'cancel' },
-            { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }
-          ]
-        );
+        Alert.alert(t('components:selectPhoto.needAlbumPermission'), t('components:selectPhoto.goSettingPre'), [
+          { text: t('components:selectPhoto.cancel'), style: 'cancel' },
+          { text: t('components:selectPhoto.goSetting'), onPress: () => Linking.openSettings() }
+        ]);
         return;
       }
     }
@@ -58,14 +52,10 @@ const Component = (props: ComponentProps) => {
     if (sourceType === 'camera') {
       const hasPermission = await requestCameraPermission();
       if (!hasPermission) {
-        Alert.alert(
-          t('components:upload.selectPhoto.permission.camera.title'),
-          t('components:upload.selectPhoto.permission.camera.content'),
-          [
-            { text: t('common:button.cancel'), style: 'cancel' },
-            { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }
-          ]
-        );
+        Alert.alert(t('components:selectPhoto.needCameraPermission'), t('components:selectPhoto.goSettingPreCamera'), [
+          { text: t('components:selectPhoto.cancel'), style: 'cancel' },
+          { text: t('components:selectPhoto.goSetting'), onPress: () => Linking.openSettings() }
+        ]);
 
         return;
       }
@@ -81,10 +71,10 @@ const Component = (props: ComponentProps) => {
       if (!res?.tempFiles?.length) {
         return;
       }
-      if (5 - filesRef.current.length - res?.tempFiles?.length < 0) {
+      if (max - filesRef.current.length - res?.tempFiles?.length < 0) {
         Taro.showToast({
           icon: 'none',
-          title: `${t('components:upload.selectPhoto.error.errorStart1')}${max}${t('components:upload.selectPhoto.error.errorEnd1')}`,
+          title: t('components:selectPhoto.maxUpload', { max }),
           duration: 2000
         });
         return;
@@ -101,11 +91,11 @@ const Component = (props: ComponentProps) => {
       const hasPermission = await requestFilePermission();
       if (!hasPermission) {
         Alert.alert(
-          t('components:upload.selectPhoto.permission.file.title'),
-          t('components:upload.selectPhoto.permission.file.content'),
+          t('components:selectPhoto.needFileAccessPermission'),
+          t('components:selectPhoto.goSettingPreFile'),
           [
-            { text: t('common:button.cancel'), style: 'cancel' },
-            { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }
+            { text: t('components:selectPhoto.cancel'), style: 'cancel' },
+            { text: t('components:selectPhoto.goSetting'), onPress: () => Linking.openSettings() }
           ]
         );
         return [];
@@ -123,7 +113,7 @@ const Component = (props: ComponentProps) => {
       if (maxFiles - filesRef.current.length - result.length < 0) {
         Taro.showToast({
           icon: 'none',
-          title: `${t('components:upload.selectPhoto.error.errorStart1')}${maxFiles}${t('components:upload.selectPhoto.error.errorEnd2')}`,
+          title: t('components:selectPhoto.maxUploadFiles', { maxFiles }),
           duration: 2000
         });
         return [];
@@ -154,11 +144,11 @@ const Component = (props: ComponentProps) => {
       if (isFilterSize || isFilterType) {
         let title = '';
         if (isFilterSize && isFilterType) {
-          title = t('components:upload.selectPhoto.error.error2');
+          title = t('components:selectPhoto.filterSizeType');
         } else if (isFilterSize) {
-          title = t('components:upload.selectPhoto.error.error3');
+          title = t('components:selectPhoto.filterSize');
         } else if (isFilterType) {
-          title = t('components:upload.selectPhoto.error.error4');
+          title = t('components:selectPhoto.filterType');
         }
         setTimeout(() => {
           Taro.showToast({
@@ -172,7 +162,7 @@ const Component = (props: ComponentProps) => {
       if (typeFilterFiles.length) {
         const newFiles = [...filesRef.current];
         Taro.showLoading({
-          title: t('components:upload.selectPhoto.message.loading')
+          title: t('components:selectPhoto.processing')
         });
         const uploadPromise: any = typeFilterFiles.map((item: any) => {
           return uploadFile(item.uri, item.fileName || `IMG_${new Date().getTime()}.jpg`);
@@ -197,7 +187,7 @@ const Component = (props: ComponentProps) => {
   // 文件选择处理
   const selectFiles = async () => {
     try {
-      const oldTempFiles: any = await pickFilesWithPermission(5, [types.pdf, types.docx, types.images, types.doc]);
+      const oldTempFiles: any = await pickFilesWithPermission(max, [types.pdf, types.docx, types.images, types.doc]);
       if (oldTempFiles.length > 0) {
         const tempFiles = await Promise.all(
           oldTempFiles.map(async (item: any) => {
@@ -264,7 +254,7 @@ const Component = (props: ComponentProps) => {
 
   return (
     <ModalPopup
-      headerText={t('components:upload.selectPhoto.title')}
+      headerText={t('components:selectPhoto.selectPhoto')}
       list={list}
       onConfirm={(res: any) => {
         showActionSheet(Number(res[0].dataKey));

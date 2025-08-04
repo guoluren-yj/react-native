@@ -27,7 +27,6 @@ type TProps = {
 };
 export default (props: TProps) => {
   const { t } = useTranslation(['components', 'common']);
-
   const { baseInfo, onCancel, visible } = props;
   const { phone } = baseInfo;
   const [isPermission, setPermission] = useState<boolean>(false); // 是否显示获取权限弹窗
@@ -59,9 +58,9 @@ export default (props: TProps) => {
       if (grantedCamera === RESULTS.GRANTED) {
         Linking.openURL(`tel:${currentPhone.current}`);
       } else {
-        Alert.alert(t('components:callPhone.permission.title'), t('components:callPhone.permission.content'), [
-          { text: t('common:button.cancel'), style: 'cancel' },
-          { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }
+        Alert.alert(t('components:callPhone.needCallPhonePermission'), t('components:callPhone.goSettingPre'), [
+          { text: t('components:callPhone.cancel'), style: 'cancel' },
+          { text: t('components:callPhone.goSetting'), onPress: () => Linking.openSettings() }
         ]);
       }
     }
@@ -96,10 +95,10 @@ export default (props: TProps) => {
     <>
       {visible && (
         <ModalPopup
-          headerText={t('components:callPhone.callSelect.title')}
+          headerText={t('components:callPhone.title')}
           list={[
-            { dataKey: '0', dataValue: t('components:callPhone.callSelect.privacyCall') },
-            { dataKey: '1', dataValue: t('components:callPhone.callSelect.call') }
+            { dataKey: '0', dataValue: t('components:callPhone.privacyPhoneCall') },
+            { dataKey: '1', dataValue: t('components:callPhone.directCall') }
           ]}
           onConfirm={(res: any) => {
             showActionSheet(res[0].dataKey);
@@ -109,7 +108,7 @@ export default (props: TProps) => {
       )}
       {isPermission && (
         <AlertModal
-          content={t('components:callPhone.permission.alertTitle')}
+          content={t('components:callPhone.needCallPhonePermissionAlert')}
           onCancel={() => {
             setPermission(false);
           }}

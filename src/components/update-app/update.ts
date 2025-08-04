@@ -3,7 +3,7 @@ import { Alert, Linking, NativeModules, PermissionsAndroid, Platform } from 'rea
 
 import fetchApi from '@/utils/http';
 
-import { requestFilePermission } from '../upload/select-photo/permisson';
+import { requestFilePermission, requestFileWritePermission } from '../upload/select-photo/permisson';
 
 const ReactNativeManager = Platform.OS === 'android' ? NativeModules.ReactNativeManager : null;
 
@@ -35,10 +35,21 @@ export const updateAction = async (updateUrl: string) => {
   if (Platform.OS === 'android') {
     const hasPermission = await requestFilePermission();
     if (!hasPermission) {
-      Alert.alert('需要文件存储权限才能选择下载文件', '请前往设置开启文件存储权限', [
+      Alert.alert('需要文件存储权限才能安装文件', '请前往设置开启文件存储权限', [
         { text: '去设置', onPress: () => Linking.openSettings() }
       ]);
       return [];
+    }
+    const hasWritePermission = await requestFileWritePermission();
+    if (!hasWritePermission) {
+      Alert.alert('需要文件存储权限才能下载文件', '请前往设置开启文件存储权限', [
+        { text: '去设置', onPress: () => Linking.openSettings() }
+      ]);
+      return [];
+    }
+    const res = await ReactNativeManager.checkAppPermission();
+    if (!res) {
+      return;
     }
     if (!updateUrl) {
       Taro.showToast({

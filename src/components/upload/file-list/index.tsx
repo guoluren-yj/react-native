@@ -2,6 +2,7 @@ import { Button, Icon, Modal } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { mergeTheme } from '@/theme';
 import { getExtFromPathParam, goPreview, pxTransformNumber } from '@/utils/tools';
@@ -24,6 +25,7 @@ type ComponentProps = {
 };
 
 const Component = (props: ComponentProps) => {
+  const { t } = useTranslation(['components', 'common']);
   const { data = [], disabled, deleteSubTitle, onChange } = props;
   const [visible, setVisible] = useState(false);
   const [currentData, setCurrentData] = useState(data);
@@ -49,9 +51,9 @@ const Component = (props: ComponentProps) => {
   };
 
   const footerButtons = [
-    { text: '取消', onPress: () => setVisible(false) },
+    { text: t('common:button.cancel'), onPress: () => setVisible(false) },
     {
-      text: '确定',
+      text: t('common:button.confirm'),
       onPress: () => {
         onDelete(currentIndex.current);
       }
@@ -104,12 +106,14 @@ const Component = (props: ComponentProps) => {
             fontWeight: 'bold'
           }
         }}
-        title='删除确认'
+        title={t('common:message.deleteConfirmation')}
         transparent
         visible={visible}
         footer={footerButtons}
       >
-        <Text className=' text-subtitle mt-32 text-center'>{deleteSubTitle || '确定删除吗？'}</Text>
+        <Text className=' text-subtitle mt-32 text-center'>
+          {deleteSubTitle || t('common:message.deleteConfirmationSubTitle')}
+        </Text>
       </Modal>
     </View>
   );

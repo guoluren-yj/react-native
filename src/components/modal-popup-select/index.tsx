@@ -1,12 +1,11 @@
 import { Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
+import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import { mergeTheme } from '@/theme';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { pxTransformNumber } from '@/utils/tools';
 
 import styles from './index.module.scss';
 
@@ -59,6 +58,7 @@ type Props = {
 };
 
 const ModalPopup = (props: Props) => {
+  const { t } = useTranslation(['components', 'common']);
   const { safeBottom } = useWindowInfo();
 
   const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '选择' } = props;
@@ -154,7 +154,7 @@ const ModalPopup = (props: Props) => {
           {/* 顶部操作栏 */}
           <View className={`${styles['page__content__header']} flex flex-row justify-between items-center line-bottom`}>
             <View className={`${styles['page__content__header__cancel']} fs-28`} style={{ opacity: 0 }}>
-              取消
+              {t('common:button.cancel')}
             </View>
             <View className='text-content fs-32'>{headerText}</View>
             <View
@@ -167,7 +167,7 @@ const ModalPopup = (props: Props) => {
                 if (selectData.length === 0) {
                   Taro.showToast({
                     icon: 'error',
-                    title: '请至少选择一条数据！',
+                    title: t('common:message.pleaseSelectAtLeastOneData'),
                     duration: 2000
                   });
                   return;
@@ -175,7 +175,7 @@ const ModalPopup = (props: Props) => {
                 onConfirm(selectData);
               }}
             >
-              确认
+              {t('common:button.confirm')}
             </View>
           </View>
 
@@ -229,7 +229,7 @@ const ModalPopup = (props: Props) => {
                     color: mergeTheme.brand_primary
                   }}
                 >
-                  取消
+                  {t('common:button.cancel')}
                 </View>
               </View>
             )}

@@ -1,9 +1,10 @@
-import { Button, Icon, Input, Modal } from '@ant-design/react-native';
+import { Input, Modal } from '@ant-design/react-native';
 import type { InputProps } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
+import Taro from '@tarojs/taro';
 import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
@@ -12,7 +13,6 @@ import { formatToMinute } from '@/utils/date-util';
 import usePropsValue from '@/utils/hooks/use-props-value';
 import fetchApi from '@/utils/http';
 import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
-import { getData, resetData } from '@/utils/transform';
 
 import styles from './index.module.scss';
 
@@ -32,6 +32,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const { t } = useTranslation(['components', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const {
@@ -61,7 +62,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         setVisible(res.data.records);
       } else {
         Taro.showToast({
-          title: '未查询到相同客户',
+          title: t('inputDuplicate.notFound'),
           icon: 'none'
         });
       }
@@ -88,18 +89,18 @@ const Component: React.FC<ComponentProps> = (props) => {
         style={{ color: mergeTheme.brand_primary }}
         onClick={handleCheckDuplicate}
       >
-        查重
+        {t('inputDuplicate.checkDuplicate')}
       </Text>
 
       {!!visible && (
         <Modal
-          title='查重结果'
+          title={t('inputDuplicate.checkDuplicateResult')}
           transparent
           maskClosable
           visible={visible}
           footer={[
             {
-              text: '我知道了',
+              text: t('common:button.iSee'),
               onPress: () => {
                 setVisible(false);
               }
@@ -111,7 +112,9 @@ const Component: React.FC<ComponentProps> = (props) => {
               {[...visible].map((item: any) => {
                 return (
                   <View className='mt-10 line-bottom ps-16' key={item.companyName}>
-                    <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
+                    <Text className='text-hint mb-10'>
+                      {t('inputDuplicate.type')}: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}
+                    </Text>
                     <View className='flex flex-row justify-between items-center mb-10'>
                       <Text className='text-btn'>{getSplitStr(item.companyName, 15) || '-'}</Text>
                       <Text className='text-hint'>
@@ -121,14 +124,18 @@ const Component: React.FC<ComponentProps> = (props) => {
                       </Text>
                     </View>
                     <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                      <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime) || '-'}</Text>
+                      <Text className='text-hint'>
+                        {t('inputDuplicate.lastFollow')}: {formatToMinute(item.lastFollowTime) || '-'}
+                      </Text>
                     </View>
                     <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                      <Text className='text-hint mt-10'>归属: {item.followUpName || '-'}</Text>
+                      <Text className='text-hint mt-10'>
+                        {t('inputDuplicate.followUp')}: {item.followUpName || '-'}
+                      </Text>
                     </View>
                     <View>
                       <Text style={{ width: pxTransformNumber(430) }} numberOfLines={1}>
-                        最后跟进内容：{item.lastFollowContent || '-'}
+                        {t('inputDuplicate.lastFollowContent')}: {item.lastFollowContent || '-'}
                       </Text>
                     </View>
                   </View>

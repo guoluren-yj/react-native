@@ -26,7 +26,6 @@ type Tprops = {
 };
 export default (props: Tprops) => {
   const { t } = useTranslation(['components', 'common']);
-
   const { baseInfo, onCancel, calllAction } = props;
   const ThemeColor = mergeTheme.brand_primary;
   const { companyInfo, userInfo } = useSelector((state: RootState) => state.user);
@@ -323,13 +322,11 @@ export default (props: Tprops) => {
   const renderCallPhone = () => {
     return (
       <>
-        <Text className='text-subtitle'>{t('components:callPhone.privacyPhone.callPhone.title')}</Text>
+        <Text className='text-subtitle'>{t('callPhone.privacyPhoneCallAlert')}</Text>
         <View className={styles['component-input-box']}>
           <View className={`flex flex-row align-center ${styles['component__phone-box']}`}>
             <View className={`${styles['component__phone-box-left-box']}`}>
-              <Text className={`${styles['component__phone-box-left-box-text']}`}>
-                {t('components:callPhone.privacyPhone.callPhone.type')}
-              </Text>
+              <Text className={`${styles['component__phone-box-left-box-text']}`}>{t('callPhone.virtualPhone')}</Text>
             </View>
             <Text className={`${styles['component__phone-box-phone-text']}`}>{virtualPhone}</Text>
             <View className={`${styles['component__phone-box-right-box']}`} style={{ backgroundColor: ThemeColor }}>
@@ -344,12 +341,11 @@ export default (props: Tprops) => {
             calllAction(virtualPhone);
           }}
         >
-          {t('components:callPhone.privacyPhone.callPhone.buttonTitle')}
+          {t('callPhone.title')}
         </Button>
         <Text className='text-hint mt-32' onClick={editPhone}>
-          {t('components:callPhone.privacyPhone.callPhone.currentPhone')}
-          {maskingPhone}{' '}
-          <Text style={{ color: ThemeColor }}> {t('components:callPhone.privacyPhone.callPhone.edit')}</Text>
+          {t('callPhone.currentWorkPhone')}：{maskingPhone}{' '}
+          <Text style={{ color: ThemeColor }}> {t('callPhone.edit')}</Text>
         </Text>
       </>
     );
@@ -358,7 +354,7 @@ export default (props: Tprops) => {
   const renderLoadPhone = () => {
     return (
       <>
-        <Text className='text-subtitle'>{t('components:callPhone.privacyPhone.loadPhone.title')}</Text>
+        <Text className='text-subtitle'>{t('callPhone.workPhone')}</Text>
         <View className={styles['component-input-box']}>
           <Input
             style={{ width: '100%', height: '100%' }}
@@ -366,7 +362,7 @@ export default (props: Tprops) => {
               prefix: { color: '#000' },
               input: { fontSize: Number(pxTransform(48)), fontWeight: 'bold' }
             }}
-            placeholder={t('components:callPhone.privacyPhone.loadPhone.placeholder')}
+            placeholder={t('callPhone.placeholder')}
             textAlign='center'
             placeholderTextColor='#C8C9CC'
             value={inputPhone}
@@ -380,9 +376,9 @@ export default (props: Tprops) => {
           style={{ borderRadius: 36, width: '100%', backgroundColor: ThemeColor, borderWidth: 0 }}
           onPress={checkEncryptPhoneAmount}
         >
-          {t('components:callPhone.privacyPhone.loadPhone.buttonTitle')}
+          {t('callPhone.generateVirtualPhone')}
         </Button>
-        <Text className='text-hint mt-32'>{t('components:callPhone.privacyPhone.loadPhone.tips')}</Text>
+        <Text className='text-hint mt-32'>{t('callPhone.callQualityWarning')}</Text>
       </>
     );
   };
@@ -418,13 +414,13 @@ export default (props: Tprops) => {
     return (
       <Modal transparent visible footer={footerBts}>
         <View className='flex flex-col items-center'>
-          <Text className=' text-title'>{t('components:callPhone.privacyPhone.consumeView.title')}</Text>
-          <Text className=' text-tip mt-16 mb-32'>{t('components:callPhone.privacyPhone.consumeView.content')}</Text>
+          <Text className=' text-title'>{t('callPhone.privacyPhone.consumeView.title')}</Text>
+          <Text className=' text-tip mt-16 mb-32'>{t('callPhone.privacyPhone.consumeView.content')}</Text>
           <View className=' flex flex-row items-center' onClick={onChange}>
             <View className={styles['component__checkbox']}>
               <Checkbox checked={encryptedPhoneAmount.rememberChoice} onChange={onChange} />
             </View>
-            <Text className=' text-content'>{t('components:callPhone.privacyPhone.consumeView.btTitle')}</Text>
+            <Text className=' text-content'>{t('callPhone.privacyPhone.consumeView.btTitle')}</Text>
           </View>
         </View>
       </Modal>

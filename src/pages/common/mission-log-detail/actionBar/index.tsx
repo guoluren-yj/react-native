@@ -223,7 +223,7 @@ export default (props: Tprops) => {
             const { dataKey: newTaskStatus } = res[0];
             if (newTaskStatus === 2 && taskInfo.bizType === 1) {
               Taro.navigateTo({
-                url: `/pages/clue/follow/index?clientId=${taskInfo.businessId ?? ''}&clientName=${taskInfo?.companyName ?? ''}&clientStatus=${taskInfo.businessStatus ?? ''}&from=changeTaskStatus`
+                url: `/pages/clue/follow/index?clientId=${taskInfo.businessId ?? ''}&clientName=${encodeURIComponent(taskInfo?.companyName) ?? ''}&clientStatus=${taskInfo.businessStatus ?? ''}&from=changeTaskStatus`
               });
               return;
             }
@@ -232,7 +232,7 @@ export default (props: Tprops) => {
                 sysIdentityConfigIds: [
                   {
                     dataKey: taskInfo?.businessId,
-                    dataValue: taskInfo?.companyName
+                    dataValue: encodeURIComponent(taskInfo?.companyName)
                   }
                 ]
               };

@@ -21,7 +21,6 @@ type ComponentProps = {
 
 const Component = (props: ComponentProps) => {
   const { t } = useTranslation(['components', 'common']);
-
   const { onChange, disabled, max = 1, isFile } = props;
   const [value, setValue] = usePropsValue({
     value: props.value || [],
@@ -51,7 +50,7 @@ const Component = (props: ComponentProps) => {
             onPress={() => {
               if (max - curentList.length <= 0) {
                 Taro.showToast({
-                  title: `${t('components:upload.uploadButton.message.title')}${max}${t('components:upload.uploadButton.message.title1')}`,
+                  title: t('selectPhoto.maxUploadFiles', { maxFiles: max }),
                   icon: 'none'
                 });
                 return;
@@ -61,7 +60,7 @@ const Component = (props: ComponentProps) => {
           >
             <View className=' flex flex-row  items-center'>
               <Icon name='cloud-upload' style={{ marginRight: pxTransformNumber(10) }} />
-              <Text className=' text-subtitle fs-24'>{t('components:upload.uploadButton.title')}</Text>
+              <Text className=' text-subtitle fs-24'>{t('selectPhoto.uploadFile')}</Text>
             </View>
           </Button>
         )}

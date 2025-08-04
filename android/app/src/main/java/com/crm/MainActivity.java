@@ -5,6 +5,7 @@ import static com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.getFa
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 
+import com.crm.util.ExternalStorageUtils;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.defaults.DefaultReactActivityDelegate;
@@ -41,5 +42,14 @@ public class MainActivity extends ReactActivity {
         getFabricEnabled()
       )
     );
+  }
+
+  // 因sdk 升级到 android 11 也就是 compileSdkVersion 30 需要单独 适配 MANAGE_EXTERNAL_STORAGE
+  public  boolean isExternalStorageManager(){
+    return  ExternalStorageUtils.isExternalStorageManager();
+  }
+
+  public void requestExternalStorageManager(){
+    ExternalStorageUtils.requestExternalStorageManager(this);
   }
 }

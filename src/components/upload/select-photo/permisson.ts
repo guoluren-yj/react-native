@@ -77,3 +77,29 @@ export const requestFilePermission = async () => {
     return false;
   }
 };
+
+/**
+ * 检查并申请文件写入权限
+ */
+export const requestFileWritePermission = async () => {
+  let permission;
+
+  if (Platform.OS === 'android') {
+    permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+  } else {
+    // iOS不需要动态权限，直接返回true
+    return true;
+  }
+
+  try {
+    const checkResult = await check(permission);
+    if (checkResult === RESULTS.GRANTED) {
+      return true;
+    }
+    const requestResult = await request(permission);
+    return requestResult === RESULTS.GRANTED;
+  } catch (err) {
+    console.log('requestFilePermission:', err);
+    return false;
+  }
+};
