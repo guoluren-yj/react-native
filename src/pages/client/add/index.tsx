@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
-import { formatToMinute, getDateTiem } from '@/utils/date-util';
+import { formatToMinute } from '@/utils/date-util';
 import {
   blockToSchema,
   extJsonToObject,
