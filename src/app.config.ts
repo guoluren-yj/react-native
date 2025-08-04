@@ -7,11 +7,9 @@ export default defineAppConfig({
   entryPagePath: 'pages/client/list/index',
   pages: routes,
   window: {
-    backgroundTextStyle: mergeTheme.taroBackgroundTextStyle,
     navigationBarBackgroundColor: mergeTheme.taroNavigationBarBackgroundColor,
     navigationBarTitleText: '',
-    navigationBarTextStyle: mergeTheme.taroNavigationBarTextStyle,
-    backgroundColor: mergeTheme.taroBackgroundColor
+    navigationBarTextStyle: mergeTheme.taroNavigationBarTextStyle
   },
   /** tabBar配置 */
   tabBar: {
@@ -19,7 +17,6 @@ export default defineAppConfig({
     selectedColor: mergeTheme.taroTabBarSelectedColor,
     backgroundColor: mergeTheme.taroTabBarBackgroundColor,
     borderStyle: mergeTheme.taroTabBarBorderStyle,
-    custom: false,
     list: [
       {
         pagePath: 'pages/home/list/index',

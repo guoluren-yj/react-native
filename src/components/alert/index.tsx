@@ -19,16 +19,17 @@ type TProps = {
   onConfirm?: () => void;
 };
 const Alert = (props: TProps) => {
-  const { t } = useTranslation(['components', 'common']);
-  const { content, title = t('components:alert.title'), footerButtons, onCancel, onConfirm } = props;
+  const { t } = useTranslation(['common']);
+
+  const { content, title = t('common:button.title'), footerButtons, onCancel, onConfirm } = props;
   const footerBts = [
     {
-      text: t('components:alert.cancel'),
+      text: t('common:button.cancel'),
       style: { color: '#999' },
       onPress: onCancel
     },
     {
-      text: t('components:alert.confirm'),
+      text: t('common:button.confirm'),
       style: { color: mergeTheme.brand_primary },
       onPress: onConfirm
     }

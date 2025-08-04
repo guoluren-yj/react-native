@@ -71,7 +71,7 @@ const Component = (props: ComponentProps) => {
       if (!res?.tempFiles?.length) {
         return;
       }
-      if (5 - filesRef.current.length - res?.tempFiles?.length < 0) {
+      if (max - filesRef.current.length - res?.tempFiles?.length < 0) {
         Taro.showToast({
           icon: 'none',
           title: t('components:selectPhoto.maxUpload', { max }),
@@ -187,7 +187,7 @@ const Component = (props: ComponentProps) => {
   // 文件选择处理
   const selectFiles = async () => {
     try {
-      const oldTempFiles: any = await pickFilesWithPermission(5, [types.pdf, types.docx, types.images, types.doc]);
+      const oldTempFiles: any = await pickFilesWithPermission(max, [types.pdf, types.docx, types.images, types.doc]);
       if (oldTempFiles.length > 0) {
         const tempFiles = await Promise.all(
           oldTempFiles.map(async (item: any) => {

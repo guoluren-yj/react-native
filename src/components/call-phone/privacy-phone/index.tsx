@@ -98,7 +98,7 @@ export default (props: Tprops) => {
         }
       );
       if (res.result === 0) {
-        if (res.data && res.data.telphone !== '') {
+        if (res.data && res.data.telphone && res.data.telphone !== '') {
           setLoading(false);
           const start = `${res.data.telphone?.slice(0, 3)} `;
           const center = `${res.data.telphone?.slice(3, 7)}`;
@@ -385,14 +385,14 @@ export default (props: Tprops) => {
 
   const footerBts = [
     {
-      text: '确定',
+      text: t('common:button.confirm'),
       style: { color: '#999' },
       onPress: () => {
         confirmCostPrivacyNumber();
       }
     },
     {
-      text: '再想想',
+      text: t('common:button.thinkAgain'),
       style: { color: ThemeColor },
       onPress: () => {
         setEncryptedPhoneAmount({
@@ -414,13 +414,13 @@ export default (props: Tprops) => {
     return (
       <Modal transparent visible footer={footerBts}>
         <View className='flex flex-col items-center'>
-          <Text className=' text-title'>将消耗一次虚拟号权益，确定吗？</Text>
-          <Text className=' text-tip mt-16 mb-32'>虚拟号权益1小时恢复默认</Text>
+          <Text className=' text-title'>{t('callPhone.privacyPhone.consumeView.title')}</Text>
+          <Text className=' text-tip mt-16 mb-32'>{t('callPhone.privacyPhone.consumeView.content')}</Text>
           <View className=' flex flex-row items-center' onClick={onChange}>
             <View className={styles['component__checkbox']}>
               <Checkbox checked={encryptedPhoneAmount.rememberChoice} onChange={onChange} />
             </View>
-            <Text className=' text-content'>30天内不再提示</Text>
+            <Text className=' text-content'>{t('callPhone.privacyPhone.consumeView.btTitle')}</Text>
           </View>
         </View>
       </Modal>
@@ -470,10 +470,10 @@ export default (props: Tprops) => {
           <View className={`${styles['select-city__component__content']}`}>
             <View className={`${styles['select-city__component-top-box']}`}>
               <Text className={`${styles['select-city__component-top-box-title']}`}>
-                请选择与人才期望城市或招聘需求城市相同的号码拨打，更容易接通哦！
+                {t('components:callPhone.privacyPhone.selectCity.tip')}
               </Text>
             </View>
-            <Text className=' text-title mt-32'>选择虚拟号归属地</Text>
+            <Text className=' text-title mt-32'>{t('components:callPhone.privacyPhone.selectCity.select')}</Text>
             <View className=' mt-20'>
               <ChechBoxTag
                 allKey=''

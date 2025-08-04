@@ -19,6 +19,7 @@ import { tenantLeadsList } from '@/services/client';
 import ListItem from './components/list-item';
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Empty from '@/components/empty';
+import StatusBar from '@/components/status-bar';
 
 import styles from './index.module.scss';
 
@@ -163,8 +164,10 @@ const Page: React.FC = () => {
   };
 
   return (
-    <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
-      <View className={styles['page__header']}>
+    <View className={`${styles['page']} page-container`}>
+      <StatusBar />
+
+      <View className='page-header'>
         <View className='page-header-side'>
           <TouchableOpacityIcon
             onPress={() => {
@@ -176,7 +179,7 @@ const Page: React.FC = () => {
             <Icon size='sm' name='search' />
           </TouchableOpacityIcon>
         </View>
-        <View className={styles['page__header-title']}>{t('client.list.title')}</View>
+        <View className='page-header-title'>{t('client.list.title')}</View>
         <TouchableOpacityIcon
           onPress={() => {
             setData('clientFilter', currentFilter.current);
@@ -195,7 +198,8 @@ const Page: React.FC = () => {
           </View>
         </TouchableOpacityIcon>
       </View>
-      <View className={styles['page__total']}>
+
+      <View className={`${styles['page__total']} bg-gray`}>
         <View className='flex flex-row text-btn'>
           {t('client.list.totalAll', { total: clientPagination.total ?? 0 })}
         </View>
@@ -226,6 +230,7 @@ const Page: React.FC = () => {
           </View>
         </TouchableOpacityIcon>
       </View>
+
       <FlatList
         data={clientData}
         keyExtractor={(item) => item.id}

@@ -134,7 +134,7 @@ const Page: React.FC = () => {
       unshiftFeild: [
         {
           name: '1104000,isCreateLastFollow',
-          title: t('follow.add.attachmentVOList.title'),
+          title: t('follow.add.isCreateLastFollow.title'),
           type: 'string',
           'x-decorator': 'FormItem',
           'x-component': 'Switch'

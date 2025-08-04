@@ -2,6 +2,7 @@ import { Provider as AntdProvider } from '@ant-design/react-native';
 import Taro, { useLaunch } from '@tarojs/taro';
 import { useRequest } from 'ahooks';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StatusBar } from 'react-native';
 import { Provider } from 'react-redux';
 
@@ -31,6 +32,7 @@ type AppProps = {
 
 const App: React.FC<AppProps> = (props) => {
   const { children } = props;
+  const { t } = useTranslation(['login', 'common']);
 
   const { initUserInfo, initDictionary, initSoket, initToken } = useLogin();
 
@@ -126,10 +128,10 @@ const App: React.FC<AppProps> = (props) => {
     return (
       isLogin && (
         <Alert
-          content='登录已失效请重新登录'
+          content={t('login.tokenExpired')}
           footerButtons={[
             {
-              text: '去登录',
+              text: t('login.confirm'),
               style: { color: mergeTheme.brand_primary },
               onPress: () => {
                 setIsLogin(false);

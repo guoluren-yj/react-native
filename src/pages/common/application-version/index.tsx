@@ -2,6 +2,7 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
 import { VERSION } from '@/constants/application';
@@ -15,16 +16,19 @@ import HomeCompanyIcon from '@/assets/images/home_company_icon.png';
 import styles from './index.module.scss';
 
 const Version = () => {
+  const { t } = useTranslation(['user', 'common']);
+
   const [versionInfo, setVersionInfo] = useState<any>({});
 
   useEffect(() => {
+    Taro.setNavigationBarTitle({ title: t('user.logoff.title') });
     getVersion();
   }, []);
 
   const getVersion = async () => {
     try {
       Taro.showLoading({
-        title: '加载中...'
+        title: t('common:message.loading')
       });
       const res = await loadVersion();
       if (res.result === 0) {
@@ -45,9 +49,11 @@ const Version = () => {
       <View key={index} className={`${styles['page-item']}`}>
         <Image src={HomeCompanyIcon} className={styles['page-item-icon']} />
         <View>
-          <Text className=' text-title'>CRM管理</Text>
+          <Text className=' text-title'>{t('user.appUpdate.item.title')}</Text>
           <Text style={{ marginTop: pxTransform(12) }} className=' text-subtitle'>
-            {item.isNew ? `最新版本：${item.version}` : `当前版本：${VERSION}`}
+            {item.isNew
+              ? `${t('user.appUpdate.item.newTitle')}${item.version}`
+              : `${t('user.appUpdate.item.currentTitle')}${VERSION}`}
           </Text>
         </View>
       </View>
@@ -59,7 +65,9 @@ const Version = () => {
         {renderItem({ ...versionInfo, isNew: false }, 0)}
         {versionInfo.isNew && renderItem(versionInfo, 1)}
         <Text className={`${styles['page-content']} text-subtitle`}>
-          {versionInfo.isNew ? `最新版本更新内容：${versionInfo.upgradePoint}` : `当前已经是最新版本`}
+          {versionInfo.isNew
+            ? `${t('user.appUpdate.versionNewTitle')}${versionInfo.upgradePoint}`
+            : t('user.appUpdate.versionTitle')}
         </Text>
       </ScrollView>
       <View className={styles['page-bottom']}>
@@ -71,7 +79,7 @@ const Version = () => {
           disabled={!versionInfo.isNew}
           onPress={() => updateAction(versionInfo.apkUrl)}
         >
-          下载安装最新版本
+          {t('user.appUpdate.downTitle')}
         </Button>
       </View>
     </View>

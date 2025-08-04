@@ -231,7 +231,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       {/* 地区 */}
       {treeAreaPickerModalVisible && (
         <AreaPicker
-          value={Array.isArray(value) ? parseAreaArr() : []}
+          value={Array.isArray(value) && value.length > 0 ? parseAreaArr() : []}
           onChange={(val) => {
             onChange?.([...val]);
             setTreeAreaPickerModalVisible(false);

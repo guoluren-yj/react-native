@@ -1,5 +1,6 @@
 export default {
   home: {
+    title: '首页',
     filter: {
       title: '数据筛选',
       all: '全部',

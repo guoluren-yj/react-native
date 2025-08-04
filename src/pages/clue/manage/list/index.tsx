@@ -10,7 +10,6 @@ import { APP_CODE } from '@/constants/application';
 import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import useSearchTable from '@/utils/hooks/search-table';
-import useWindowInfo from '@/utils/hooks/use-window-info';
 import { getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
@@ -19,11 +18,11 @@ import { tenantLeadsList } from '@/services/clue';
 import ListItem from './components/list-item';
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Empty from '@/components/empty';
+import StatusBar from '@/components/status-bar';
 
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
-  const { statusBarHeight } = useWindowInfo();
   const { t } = useTranslation(['clue', 'common']);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
 
@@ -161,8 +160,10 @@ const Page: React.FC = () => {
   };
 
   return (
-    <View className={styles['page']} style={{ paddingTop: statusBarHeight }}>
-      <View className={styles['page__header']}>
+    <View className={`${styles['page']} page-container`}>
+      <StatusBar />
+
+      <View className='page-header'>
         <TouchableOpacityIcon
           onPress={() => {
             Taro.navigateTo({
@@ -175,7 +176,7 @@ const Page: React.FC = () => {
           </View>
         </TouchableOpacityIcon>
 
-        <View className={styles['page__header-title']}>{t('manage.list.title')}</View>
+        <View className='page-header-title'>{t('manage.list.title')}</View>
 
         <TouchableOpacityIcon
           onPress={() => {
@@ -196,7 +197,7 @@ const Page: React.FC = () => {
         </TouchableOpacityIcon>
       </View>
 
-      <View className={styles['page__total']}>
+      <View className={`${styles['page__total']} bg-gray`}>
         <View className='flex flex-row text-btn'>
           {t('common:pagination.total', { total: cluePagination.total ?? 0 })}
         </View>
