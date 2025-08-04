@@ -3,11 +3,15 @@ import client from './en-US/client';
 import clue from './en-US/clue';
 import common from './en-US/common';
 import components from './en-US/components';
+import home from './en-US/home';
+import login from './en-US/login';
 
 export default {
   app,
   common,
   client,
   clue,
+  home,
+  login,
   components
 };

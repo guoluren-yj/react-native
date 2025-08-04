@@ -1,6 +1,7 @@
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { RootState } from '@/store';
@@ -11,6 +12,8 @@ import SchemaFilter from '@/components/schema-filter';
 import styles from './index.module.scss';
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['home', 'common']);
+
   const dispatch = useDispatch();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const homeFilter = useSelector((state: RootState) => state.home.homeFilter);
@@ -103,7 +106,7 @@ const Page: React.FC = () => {
       const newSchema: API.Common.SchemaConfig[] = [
         {
           name: 'taskStatus',
-          title: '日程状态筛选',
+          title: t('home.filter.taskStatus.title'),
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Multi',
           'x-component-props': {
@@ -111,7 +114,7 @@ const Page: React.FC = () => {
           },
           enum: [
             {
-              dataValue: '全部',
+              dataValue: t('home.filter.all'),
               dataKey: ''
             },
             ...fullDict['crm.taskStatus']
@@ -119,7 +122,7 @@ const Page: React.FC = () => {
         },
         {
           name: 'userType',
-          title: '日程负责人筛选',
+          title: t('home.filter.userType.title'),
           'x-decorator': 'FormItem',
           'x-component': 'Checkbox.Tag.Single',
           'x-component-props': {
@@ -127,15 +130,15 @@ const Page: React.FC = () => {
           },
           enum: [
             {
-              dataValue: '全部',
+              dataValue: t('home.filter.all'),
               dataKey: ''
             },
             {
-              dataValue: '本人的',
+              dataValue: t('home.filter.userType.enum.self'),
               dataKey: '1'
             },
             {
-              dataValue: '下属的',
+              dataValue: t('home.filter.userType.enum.under'),
               dataKey: '2'
             }
           ]
@@ -148,15 +151,15 @@ const Page: React.FC = () => {
           properties: [
             {
               name: 'searchUserIds',
-              title: '指定人员',
+              title: t('home.filter.searchUserIds.title'),
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
               'x-component-props': {
-                title: '指定人员',
-                placeholder: '请选择',
+                title: t('home.filter.searchUserIds.title'),
+                placeholder: t('home.filter.select'),
                 selectMode: 'jump',
                 selectConfig: {
-                  title: '指定人员',
+                  title: t('home.filter.searchUserIds.title'),
                   pageUrl: '/pages/common/select-personnel/index',
                   url: '/tenant/getTenantEmployee',
                   name: 'searchUserIds'
@@ -165,12 +168,12 @@ const Page: React.FC = () => {
             },
             {
               name: 'groupCodes',
-              title: '指定部门',
+              title: t('home.filter.groupCodes.title'),
               'x-decorator': 'FormItem',
               'x-component': 'Select.Multi',
               'x-component-props': {
-                title: '指定部门',
-                placeholder: '请选择',
+                title: t('home.filter.groupCodes.title'),
+                placeholder: t('home.filter.select'),
                 selectMode: 'treeModal',
                 selectConfig: {
                   url: ''
