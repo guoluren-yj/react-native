@@ -307,7 +307,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View
         key={index}
         className={`${styles['modal__item']} items-center`}
-        style={{ opacity: item.disabled ? 0.5 : 1 }}
+        style={{ opacity: item.disabled ? 0.5 : 1, width: '25%' }}
       >
         <TouchableOpacityIcon
           onPress={() => {
@@ -319,7 +319,9 @@ const Component: React.FC<ComponentProps> = (props) => {
         >
           <View className='items-center'>
             <Image className={styles['modal__item-icon']} src={item.icon} />
-            <Text className={`${styles['modal__item-title']} text-center`}>{item.title}</Text>
+            <Text className={`${styles['modal__item-title']} text-center`} style={{ width: 'auto' }}>
+              {item.title}
+            </Text>
           </View>
         </TouchableOpacityIcon>
       </View>
@@ -339,8 +341,9 @@ const Component: React.FC<ComponentProps> = (props) => {
         paddingBottom: insets.bottom < pxTransformNumber(40) ? pxTransformNumber(40) : insets.bottom
       }}
     >
-      <View className='flex flex-row justify-between items-center px-32 ps-8'>
+      <View className='flex flex-row justify-between items-start px-32 ps-8'>
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             if (detail?.isTransformCustomer === 1 || !addClueFollow) {
               return;
@@ -361,6 +364,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           </View>
         </TouchableOpacityIcon>
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             if (detail?.isTransformCustomer === 1 || !addClueTask) {
               return;
@@ -382,6 +386,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         </TouchableOpacityIcon>
 
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             if (detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient) {
               return;
@@ -405,6 +410,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         </TouchableOpacityIcon>
 
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             setMoreVisible(true);
           }}

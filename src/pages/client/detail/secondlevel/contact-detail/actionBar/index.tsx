@@ -1,7 +1,7 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,7 +13,7 @@ import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
 import { getPermission, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
-import { deleteCustomerContact } from '@/services/client';
+import { deleteCustomerContact, queryTenantCustomerBase } from '@/services/client';
 
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CallPhone from '@/components/call-phone/call-phone';
@@ -31,7 +31,7 @@ const stylesSt = StyleSheet.create({
 type Props = {
   detail: any;
   loadDetail: () => void;
-  clientDetail: any;
+  clientId: any;
 };
 
 export default (props: Props) => {
@@ -39,14 +39,34 @@ export default (props: Props) => {
   const insets = useSafeAreaInsets();
 
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
-  const { detail, clientDetail } = props;
+  const { detail, clientId } = props;
   const [callPhoneVisible, setCallPhoneVisible] = useState<boolean>(false);
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const [clientDetailObj, setClientDetailObj] = useState<any>({});
   const isEditContact = getPermission(btnList, `${APP_CODE}100025`);
   const isDeleteContact = getPermission(btnList, `${APP_CODE}100026`);
   const isCallPhone = getPermission(btnList, `${APP_CODE}100012`);
   const addClientFollow = getPermission(btnList, `${APP_CODE}100010`);
-  const clientDetailObj = clientDetail ? JSON.parse(clientDetail) : '';
+
+  useEffect(() => {
+    loadDetail();
+  }, []);
+
+  /** 加载详情 */
+  const loadDetail = async () => {
+    try {
+      if (!clientId) {
+        return;
+      }
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
+      const res = await queryTenantCustomerBase({ id: clientId });
+      setClientDetailObj(res?.data ?? null);
+    } catch (error) {
+      console.info(error);
+    } finally {
+      Taro.hideLoading();
+    }
+  };
 
   return (
     <View
@@ -91,13 +111,13 @@ export default (props: Props) => {
               '1208000,contacts_id': [
                 {
                   dataKey: id,
-                  dataValue: name
+                  dataValue: encodeURIComponent(name)
                 }
               ],
               sysIdentityConfigIds: [
                 {
                   dataKey: clientDetailObj?.id,
-                  dataValue: clientDetailObj?.companyName
+                  dataValue: encodeURIComponent(clientDetailObj?.companyName)
                 }
               ],
 

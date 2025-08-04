@@ -30,7 +30,12 @@ import Tabs from '@/components/tabs';
 import styles from './index.module.scss';
 
 const cardItemStyle = {
-  width: pxTransformNumber(160),
+  minWidth: pxTransformNumber(160),
+  maxWidth: pxTransformNumber(200),
+  marginRight: pxTransformNumber(22)
+};
+const cardTextStyle = {
+  maxWidth: pxTransformNumber(500),
   marginRight: pxTransformNumber(22)
 };
 
@@ -119,7 +124,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               {t('client.clientDetail.customerStage')}
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+            <Text className={`${styles['page__info-card-content']} text-card-content`} style={cardTextStyle}>
               {detail?.stage != null ? getTextByDict(fullDict['crm.customer.stage'], `${detail?.stage}`) || '-' : '-'}
             </Text>
           </View>
@@ -127,7 +132,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               {t('client.clientDetail.customerType')}
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+            <Text className={`${styles['page__info-card-content']} text-card-content`} style={cardTextStyle}>
               {detail?.companyType != null
                 ? getTextByDict(fullDict['crm.customer.type'], `${detail?.companyType}`) || '-'
                 : '-'}
@@ -137,13 +142,15 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               {t('client.clientDetail.customerIdentity')}
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>{detail?.identityNames}</Text>
+            <Text className={`${styles['page__info-card-content']} text-card-content`} style={cardTextStyle}>
+              {detail?.identityNames}
+            </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>
             <Text className='text-card-title' style={cardItemStyle}>
               {t('client.clientDetail.customerStatus')}
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+            <Text className={`${styles['page__info-card-content']} text-card-content`} style={cardTextStyle}>
               {getTextByDict(PKS_CLIENT_STATUS, `${detail?.status}`)}
             </Text>
           </View>
@@ -151,7 +158,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               {t('client.clientDetail.customerBelong')}
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+            <Text className={`${styles['page__info-card-content']} text-card-content`} style={cardTextStyle}>
               {detail?.principalIdValue || '-'}
             </Text>
           </View>
@@ -159,7 +166,7 @@ const Page: React.FC<PageProps> = () => {
             <Text className='text-card-title' style={cardItemStyle}>
               {t('client.clientDetail.customerCollaborate')}
             </Text>
-            <Text className={`${styles['page__info-card-content']} text-card-content`}>
+            <Text className={`${styles['page__info-card-content']} text-card-content`} style={cardTextStyle}>
               {detail?.collaboratePersons || '-'}
             </Text>
           </View>

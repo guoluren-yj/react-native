@@ -31,7 +31,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any; moduleCode: nu
     <TouchableOpacityIcon
       onPress={() => {
         Taro.navigateTo({
-          url: `/pages/client/detail/secondlevel/contact-detail/index?moduleCode=${moduleCode}&id=${schemaValue?.id}&clientDetail=${detail ? JSON.stringify(detail) : ''}`
+          url: `/pages/client/detail/secondlevel/contact-detail/index?moduleCode=${moduleCode}&id=${schemaValue?.id}&clientId=${detail?.id}`
         });
       }}
     >

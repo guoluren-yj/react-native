@@ -31,7 +31,7 @@ const cardItemStyle = {
 
 type PageProps = {
   id: string;
-  clientDetail: any;
+  clientId: any;
 };
 
 /** 联系人区块 */
@@ -53,7 +53,7 @@ const Page: React.FC<PageProps> = () => {
 
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const pageRouter = useRouter<PageProps>();
-  const { id, clientDetail } = pageRouter.params;
+  const { id, clientId } = pageRouter.params;
   const [activeIndex, setActiveIndex] = useState<string | undefined>('1');
   const [refreshing, setRefreshing] = useState(false);
   const [detail, setDetail] = useState<any>(null);
@@ -199,7 +199,7 @@ const Page: React.FC<PageProps> = () => {
       </View>
 
       {/* 操作栏 */}
-      <ActionBar detail={detail} loadDetail={loadDetail} clientDetail={clientDetail} />
+      <ActionBar detail={detail} loadDetail={loadDetail} clientId={clientId} />
     </View>
   );
 };

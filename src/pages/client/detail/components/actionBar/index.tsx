@@ -163,7 +163,7 @@ const Page: React.FC<PageProps> = (props) => {
         sysIdentityConfigIds: [
           {
             dataKey: id,
-            dataValue: companyName
+            dataValue: encodeURIComponent(companyName)
           }
         ],
         star_rating: starRating,
@@ -487,7 +487,7 @@ const Page: React.FC<PageProps> = (props) => {
       <View
         key={index}
         className={`${styles['modal__item']} items-center`}
-        style={{ opacity: item.disabled ? 0.5 : 1 }}
+        style={{ opacity: item.disabled ? 0.5 : 1, width: '25%' }}
       >
         <TouchableOpacityIcon
           onPress={() => {
@@ -499,7 +499,9 @@ const Page: React.FC<PageProps> = (props) => {
         >
           <View className='items-center'>
             <Image className={styles['modal__item-icon']} src={item.icon} />
-            <Text className={`${styles['modal__item-title']} text-center`}>{item.title}</Text>
+            <Text className={`${styles['modal__item-title']} text-center`} style={{ width: 'auto' }}>
+              {item.title}
+            </Text>
           </View>
         </TouchableOpacityIcon>
       </View>
@@ -519,8 +521,9 @@ const Page: React.FC<PageProps> = (props) => {
         paddingBottom: insets.bottom < pxTransformNumber(40) ? pxTransformNumber(40) : insets.bottom
       }}
     >
-      <View className='flex flex-row justify-between items-center px-32 ps-8'>
+      <View className='flex flex-row justify-between items-start px-32 ps-8'>
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             if (!addClientFollow) {
               return;
@@ -540,6 +543,7 @@ const Page: React.FC<PageProps> = (props) => {
           </View>
         </TouchableOpacityIcon>
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             if (!addClientTask) {
               return;
@@ -559,6 +563,7 @@ const Page: React.FC<PageProps> = (props) => {
           </View>
         </TouchableOpacityIcon>
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             if (!isStage) {
               return;
@@ -578,6 +583,7 @@ const Page: React.FC<PageProps> = (props) => {
           </View>
         </TouchableOpacityIcon>
         <TouchableOpacityIcon
+          styles={{ width: '25%' }}
           onPress={() => {
             setModalOpertionVisible(true);
           }}

@@ -99,7 +99,7 @@ export default (props: { search?: Boolean; row?: any }) => {
                     sysIdentityConfigIds: [
                       {
                         dataKey: id,
-                        dataValue: companyName
+                        dataValue: encodeURIComponent(companyName)
                       }
                     ],
                     star_rating: row?.starRating,
