@@ -127,9 +127,9 @@ const Page: React.FC = () => {
       setFormValue({
         '1201000,company_name': result?.companyName,
         ...newValue,
-        '1207000,contracting_party_id': [
-          { dataKey: result?.contractingPartyId, dataValue: result?.contractingPartyIdValue }
-        ]
+        '1207000,contracting_party_id': result?.contractingPartyId
+          ? [{ dataKey: result?.contractingPartyId, dataValue: result?.contractingPartyIdValue }]
+          : []
       });
     } catch (error) {
       console.info(error);
@@ -156,32 +156,7 @@ const Page: React.FC = () => {
         mergeSchemaConfig
       );
 
-      setSchema([
-        // {
-        //   name: 1201000,
-        //   title: '基本信息',
-        //   'x-decorator': 'FormItem',
-        //   'x-component': 'FormGrid',
-        //   properties: [
-        //     {
-        //       name: '1201000,company_name',
-        //       title: '客户名称',
-        //       'x-validator': [
-        //         {
-        //           required: true,
-        //           message: `请输入客户名称`
-        //         }
-        //       ],
-        //       'x-decorator': 'FormItem',
-        //       'x-component': 'Input',
-        //       'x-component-props': {
-        //         disabled: true
-        //       }
-        //     }
-        //   ]
-        // },
-        ...newSchema
-      ]);
+      setSchema([...newSchema]);
     } catch (error) {
       console.info(error);
     }
@@ -212,11 +187,17 @@ const Page: React.FC = () => {
         startDate: formatToDate(contract?.startDate, 'YYYY-MM-DD'),
         endDate: formatToDate(contract?.endDate, 'YYYY-MM-DD')
       };
+
+      Taro.showLoading({
+        title: t('common:message.loading'),
+        mask: true
+      });
       if (contactsId) {
         await editCustomerContract(params);
       } else {
         await addCustomerContract(params);
       }
+      Taro.hideLoading();
       Taro.showToast({
         title: t('common:message.saveSuccess'),
         icon: 'none',

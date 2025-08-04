@@ -43,6 +43,7 @@ const Page: React.FC = () => {
       editFeild: [
         {
           name: '1206000,handled_by_id',
+          isSystem: 1,
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenant/getTenantEmployee',
@@ -58,7 +59,8 @@ const Page: React.FC = () => {
       ],
       pushFeild: [
         {
-          name: '1206000,attachmentVOList ',
+          name: '1206000,attachmentVOList',
+          isSystem: 1,
           title: t('client.clientDetail.invoice.invoiceAttachment'),
           'x-decorator': 'FormItem',
           'x-component': 'Upload',
@@ -156,7 +158,14 @@ const Page: React.FC = () => {
         handledById: invoice?.handledById?.personId,
         handledByIdValue: invoice?.handledById?.personName
       };
+
+      Taro.showLoading({
+        title: t('common:message.loading'),
+        mask: true
+      });
+
       await saveOrUpdateTenantCustomerInvoice(params);
+      Taro.hideLoading();
       Taro.showToast({
         title: t('common:message.actionSuccess'),
         icon: 'none',
