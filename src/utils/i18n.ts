@@ -30,12 +30,7 @@ export const getCurrentLang = () => {
 
 /** 获取当前语言异步（可获取本地缓存） */
 export const getCurrentLangAsync = async () => {
-  // const localLang = await getStorage(StorageKeys.Lang);
-  // if (localLang?.lang) {
-  //   return localLang.lang || '';
-  // } else {
   return getSystemLanguage() || '';
-  // }
 };
 
 /** 自动检测用户语言插件 */

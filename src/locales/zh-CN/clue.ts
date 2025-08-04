@@ -146,7 +146,7 @@ export default {
         }
       },
       status: {
-        title: '客户名称',
+        title: '线索状态',
         validator: {
           requiredMessage: '请选择线索状态'
         }
