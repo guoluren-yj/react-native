@@ -191,7 +191,7 @@ const Home = () => {
           <Image className={`${styles['page-box__header-image']}`} src={user?.tenantInfo?.logoUrl || HomeCompanyIcon} />
         </View>
         {/* <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View> */}
-        <View className={styles['page-box__header-title']}>首页</View>
+        <View className={styles['page-box__header-title']}>{t('home.title')}</View>
         <View className={styles['page-box__header-image']} />
       </View>
     );

@@ -2,6 +2,7 @@ import { ActionSheet, Icon, List, ListView, SwipeAction } from '@ant-design/reac
 import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, FlatList, ScrollView } from 'react-native';
 
 import useSearchTable from '@/utils/hooks/search-table';
@@ -20,6 +21,7 @@ import UploadButton from '@/components/upload/upload-button';
 import styles from './index.module.scss';
 
 const Information = () => {
+  const { t } = useTranslation(['information', 'common']);
   const [selectedCategoryId, setSelectedCategoryId] = useState<number>(0);
   const [deleteAlertVisible, setDeleteAlertVisible] = useState(false);
   const currentItem = useRef<any>(null);
@@ -27,6 +29,9 @@ const Information = () => {
   const tabRef = useRef<any>(null);
 
   useDidShow(() => {
+    Taro.setNavigationBarTitle({
+      title: t('information.title')
+    });
     refushPage();
   });
 
@@ -50,7 +55,7 @@ const Information = () => {
   /** 加载列表 */
   const loadHomeList = async (params: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
 
       const res = await queryByPageFromUser({
         ...params,
@@ -99,7 +104,7 @@ const Information = () => {
     if (nextPage > (cluePagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',
-        title: '没有更多'
+        title: t('common:pagination.more')
       });
       return;
     }
@@ -111,7 +116,7 @@ const Information = () => {
       text: (
         <View className='flex flex-col items-center' style={{ width: pxTransform(144) }}>
           <Icon name='delete' color='#fff' />
-          <Text className='fs-28 text-white '>删除</Text>
+          <Text className='fs-28 text-white '>{t('information.item.delete')}</Text>
         </View>
       ),
       onPress: () => {
@@ -135,13 +140,13 @@ const Information = () => {
 
   const deleteMessage = async () => {
     try {
-      Taro.showLoading({ title: '删除中...', mask: true });
+      Taro.showLoading({ title: t('information.message.loading'), mask: true });
       const res = await delMsg(currentItem.current.id);
       if (res?.result === 0) {
         setTimeout(() => {
           Taro.showToast({
             icon: 'success',
-            title: '删除成功'
+            title: t('information.message.success')
           });
         }, 500);
         refushPage();
@@ -204,17 +209,17 @@ const Information = () => {
       </View>
       {deleteAlertVisible && (
         <Alert
-          content='是否删除消息?'
+          content={t('information.message.title')}
           footerButtons={[
             {
-              text: '取消',
+              text: t('common:button.cancel'),
               style: { color: '#999' },
               onPress: () => {
                 setDeleteAlertVisible(false);
               }
             },
             {
-              text: '确定',
+              text: t('common:button.confirm'),
               onPress: () => {
                 setDeleteAlertVisible(false);
                 deleteMessage();
