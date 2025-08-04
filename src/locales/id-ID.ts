@@ -4,6 +4,7 @@ import clue from './id-ID/clue';
 import common from './id-ID/common';
 import components from './id-ID/components';
 import home from './id-ID/home';
+import information from './id-ID/information';
 import login from './id-ID/login';
 import user from './id-ID/user';
 
@@ -15,5 +16,6 @@ export default {
   home,
   login,
   user,
+  information,
   components
 };

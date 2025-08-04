@@ -1,6 +1,7 @@
 import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useRouter } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { mergeTheme } from '@/theme';
 
@@ -12,6 +13,7 @@ type PageProps = {
   id: string;
 };
 const InformationDetail = () => {
+  const { t } = useTranslation(['information', 'common']);
   const ThemeColor = mergeTheme.brand_primary;
 
   const pageRouter = useRouter<PageProps>();
@@ -20,12 +22,15 @@ const InformationDetail = () => {
   const [detail, setDetail] = useState<any>();
 
   useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('information.detail')
+    });
     getDetail();
   }, []);
 
   const getDetail = async () => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await getMsgDetail({ id });
       if (res.result === 0) {
         setDetail(res.data);
@@ -74,7 +79,7 @@ const InformationDetail = () => {
               <Text
                 className={styles['information-detail__bottom-bt-title']}
                 style={{ color: ThemeColor }}
-              >{`去查看 >`}</Text>
+              >{`${t('information.goLook')} >`}</Text>
             </View>
           )}
         </View>

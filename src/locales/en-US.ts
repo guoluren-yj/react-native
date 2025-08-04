@@ -4,6 +4,7 @@ import clue from './en-US/clue';
 import common from './en-US/common';
 import components from './en-US/components';
 import home from './en-US/home';
+import information from './en-US/information';
 import login from './en-US/login';
 import user from './en-US/user';
 
@@ -15,5 +16,6 @@ export default {
   home,
   login,
   user,
+  information,
   components
 };
