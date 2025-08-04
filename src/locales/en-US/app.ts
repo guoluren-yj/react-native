@@ -1,7 +1,10 @@
 export default {
   tabBar: {
     list: {
-      home: '首页'
+      home: 'Home',
+      client: 'Client',
+      clue: 'Clue',
+      setting: 'Message'
     }
   }
 };

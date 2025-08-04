@@ -1,10 +1,66 @@
 export default {
   user: {
     account: {
-      title: '账号管理'
+      title: 'Account Management',
+      editTips: 'After successful modification, you can log in with the new phone number.',
+      loginOff: 'Deactivate Account'
+    },
+    editAccount: {
+      title: 'Modify Phone Number',
+      message: {
+        loading: 'Modifying...',
+        success: 'Modified successfully'
+      },
+      phoneNumber: {
+        title: 'Current Phone Number',
+        placeholder: 'Please enter your login password'
+      },
+      password: {
+        message: 'Login password cannot be empty',
+        placeholder: 'Please enter your login password'
+      },
+      userName: {
+        message: 'New phone number cannot be empty',
+        messageErr: 'New phone number cannot be empty',
+        placeholder: 'Please enter your new phone number'
+      },
+      verifCode: {
+        message: 'SMS verification code cannot be empty',
+        getCode: 'Get Verification Code',
+        count: 'Retry after {{seconds}} seconds',
+        placeholder: 'Please enter the SMS verification code'
+      }
+    },
+    logoff: {
+      title: 'Deactivate Account',
+      message: {
+        loading: 'Deactivating...',
+        success: 'Deactivated successfully',
+        title: 'Are you sure you want to deactivate your account?'
+      },
+      content: {
+        title: `Please note the following when deactivating your account:
+• Data Clearance: After deactivation, all account information, customer data, and historical records will be permanently deleted and cannot be recovered. Please ensure you have backed up your data in advance.
+• Service Termination: System access rights will be immediately closed, including mobile access, API interfaces, and third-party integration functions.
+• Fees and Benefits: Account balances, unconsumed services, or benefits will automatically expire and are non-refundable (unless otherwise specified in special agreements).
+• Subsequent Impact: If you need to reuse the service, you will need to re-register and reconfigure your data.`,
+        tips: 'After successful deactivation, all account data will be permanently deleted and cannot be recovered. Please consider carefully.'
+      }
     },
     changeCompany: {
-      title: '切换公司'
+      title: 'Switch Company',
+      selectCompany: 'Please select a company'
+    },
+    appUpdate: {
+      title: 'Version Update',
+      item: {
+        title: 'CRM Management',
+        newTitle: 'Latest Version:',
+        currentTitle: 'Current Version:'
+      },
+      versionNewTitle: 'Update Content for the Latest Version:',
+      versionTitle: 'You are already using the latest version',
+      downTitle: 'Download and Install the Latest Version'
     }
   }
 };

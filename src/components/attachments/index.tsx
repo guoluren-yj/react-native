@@ -24,9 +24,9 @@ export default (props: { data: any }) => {
       {props.data?.map((item: any) => {
         return (
           <View
-            className={`${styles['component__file-item']} flex flex-row items-center border-outline rounded ${props.data?.length > 1 ? 'mt-10' : ''}`}
+            className={`${styles['component__file-item']} flex flex-row items-center border-outline rounded ${props.data?.length > 1 ? 'mt-10 mb-10' : ''}`}
             style={{ borderColor: mergeTheme.colorBrand6 }}
-            key={item.fileName}
+            key={item.url}
             onClick={() => {
               goPreview(item);
             }}

@@ -32,7 +32,7 @@ type AppProps = {
 
 const App: React.FC<AppProps> = (props) => {
   const { children } = props;
-  const { t } = useTranslation(['login', 'common']);
+  const { t } = useTranslation(['login', 'common', 'app']);
 
   const { initUserInfo, initDictionary, initSoket, initToken } = useLogin();
 
@@ -52,10 +52,23 @@ const App: React.FC<AppProps> = (props) => {
 
   useEffect(() => {
     Taro.eventCenter.on('ChangeCompanyEvent', handleChangeCompany);
+
     return () => {
       Taro.eventCenter.off('ChangeCompanyEvent', handleChangeCompany);
     };
   }, [isInitAuth, isLogin]);
+
+  // 设置多语言tabBar文字
+  useEffect(() => {
+    ['app:tabBar.list.home', 'app:tabBar.list.client', 'app:tabBar.list.clue', 'app:tabBar.list.setting'].forEach(
+      (item: any, index) => {
+        Taro.setTabBarItem({
+          index: index,
+          text: t(item)
+        });
+      }
+    );
+  }, [lang]);
 
   const { run } = useRequest(
     async () => {

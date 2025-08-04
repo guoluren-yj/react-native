@@ -1,56 +1,57 @@
 export default {
   home: {
+    title: 'Home',
     filter: {
-      title: '数据筛选',
-      all: '全部',
-      select: '请选择',
+      title: 'Data Filtering',
+      all: 'All',
+      select: 'Please select',
       taskStatus: {
-        title: '日程状态筛选'
+        title: 'Schedule Status Filter'
       },
       userType: {
-        title: '日程负责人筛选',
+        title: 'Schedule Owner Filter',
         enum: {
-          self: '本人的',
-          under: '下属的'
+          self: 'My own',
+          under: 'Subordinates'
         }
       },
       searchUserIds: {
-        title: '指定人员'
+        title: 'Specified Personnel'
       },
       groupCodes: {
-        title: '指定部门'
+        title: 'Specified Department'
       }
     },
     list: {
-      filter: '筛选',
-      calendarTask: '日历任务',
+      filter: 'Filter',
+      calendarTask: 'Calendar Tasks',
       week: {
-        day: '日',
-        one: '一',
-        two: '二',
-        three: '三',
-        four: '四',
-        five: '五',
-        six: '六'
+        day: 'Sun',
+        one: 'Mon',
+        two: 'Tue',
+        three: 'Wed',
+        four: 'Thu',
+        five: 'Fri',
+        six: 'Sat'
       },
       addModal: {
-        addClue: '添加线索',
-        addClient: '添加客户',
-        addTaskClue: '线索任务',
-        addTaskClient: '客户任务',
-        followClue: '跟进线索',
-        followClient: '跟进客户',
-        add: '新增'
+        addClue: 'Add Lead',
+        addClient: 'Add Customer',
+        addTaskClue: 'Lead Task',
+        addTaskClient: 'Customer Task',
+        followClue: 'Follow Up Lead',
+        followClient: 'Follow Up Customer',
+        add: 'Add'
       },
       drawerContent: {
-        changeCompany: '切换公司',
-        update: '版本更新',
-        account: '账号管理',
-        exit: '退出登录',
-        exitTitle: '确定要退出登录？'
+        changeCompany: 'Switch Company',
+        update: 'Version Update',
+        account: 'Account Management',
+        exit: 'Log Out',
+        exitTitle: 'Are you sure you want to log out?'
       },
       empty: {
-        title: '今天还没有安排日程哦'
+        title: 'No schedule arranged for today yet'
       }
     }
   }

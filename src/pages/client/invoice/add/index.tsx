@@ -72,7 +72,7 @@ const Page: React.FC = () => {
           'x-validator': [
             {
               required: true,
-              message: t('client.clientDetail.invoice.confirmDeleteInvoice')
+              message: t('client.clientDetail.invoice.invoiceAttachmentPlaceholder')
             }
           ]
         }
