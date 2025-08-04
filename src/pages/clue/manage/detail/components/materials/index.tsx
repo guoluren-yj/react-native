@@ -1,6 +1,6 @@
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import Taro, { useDidShow, useLoad } from '@tarojs/taro';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -27,6 +27,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<API.Clue.QueryDetailRow>({});
+  const isFirstOver = useRef(false);
 
   /** 回显区块 */
   const VIEW_BLOCK = '1101000,1102000';
@@ -43,6 +44,13 @@ const Component: React.FC<ComponentProps> = (props) => {
     }
   }, [schema, detailId, fullDict]);
 
+  useDidShow(() => {
+    if (isFirstOver.current) {
+      getSchemaConfig();
+      loadDetail(schema);
+    }
+  });
+
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
@@ -58,6 +66,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     } catch (error) {
       console.info(error);
     } finally {
+      isFirstOver.current = true;
       Taro.hideLoading();
     }
   };

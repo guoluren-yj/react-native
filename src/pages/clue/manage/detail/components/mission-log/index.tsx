@@ -1,7 +1,7 @@
 import { WingBlank } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import Taro, { useDidShow, useLoad } from '@tarojs/taro';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -25,11 +25,11 @@ type ComponentProps = { detailId: string };
 
 const Component: React.FC<ComponentProps> = (props) => {
   const { t } = useTranslation(['clue', 'common']);
-  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
+  const isFirstOver = useRef(false);
 
   useEffect(() => {
     if (detailId != null) {
@@ -40,6 +40,13 @@ const Component: React.FC<ComponentProps> = (props) => {
   useEffect(() => {
     getSchemaConfig();
   }, []);
+
+  useDidShow(() => {
+    if (isFirstOver.current) {
+      getSchemaConfig();
+      recordReload();
+    }
+  });
 
   /** 加载任务记录列表 */
   const loadRecordList = async (params: any) => {

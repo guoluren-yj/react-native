@@ -1,7 +1,7 @@
 import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
-import React, { useEffect, useState } from 'react';
+import Taro, { useDidShow, useLoad } from '@tarojs/taro';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -28,21 +28,25 @@ type ComponentProps = {
 
 const Component = (props: ComponentProps) => {
   const { t } = useTranslation(['clue', 'common']);
-  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
-
-  useEffect(() => {
-    getSchemaConfig();
-  }, []);
+  const isFirstOver = useRef(false);
 
   useEffect(() => {
     if (detailId != null) {
+      getSchemaConfig();
       recordReload();
     }
   }, [detailId]);
+
+  useDidShow(() => {
+    if (isFirstOver.current) {
+      getSchemaConfig();
+      recordReload();
+    }
+  });
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
@@ -90,6 +94,9 @@ const Component = (props: ComponentProps) => {
       console.info(error);
       return Promise.reject();
     } finally {
+      if (!isFirstOver.current) {
+        isFirstOver.current = true;
+      }
       Taro.hideLoading();
     }
   };
