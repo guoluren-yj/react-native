@@ -302,6 +302,8 @@ const Page: React.FC<PageProps> = () => {
                 Taro.showModal({
                   title: t('client.search.prompt'),
                   content: t('client.search.confirmClearHistory'),
+                  confirmText: t('common:button.confirm'),
+                  cancelText: t('common:button.cancel'),
                   confirmColor: mergeTheme.brand_primary,
                   success: function (res) {
                     if (res.confirm) {
@@ -363,7 +365,7 @@ const Page: React.FC<PageProps> = () => {
           }}
           className='flex flex-start'
         >
-          <View style={{ width: '30%', height: 40, marginBottom: pxTransformNumber(20) }} className='ml-24'>
+          <View style={{ width: '50%', height: 40, marginBottom: pxTransformNumber(20) }} className='ml-24'>
             <Tabs
               // renderTab={(item) => renderTab(item)}
               tabs={tabs2}
@@ -375,8 +377,8 @@ const Page: React.FC<PageProps> = () => {
                 backgroundColor: mergeTheme.brand_primary,
                 height: pxTransformNumber(8),
                 borderRadius: pxTransformNumber(6),
-                width: pxTransformNumber(40),
-                marginLeft: pxTransformNumber(35)
+                width: pxTransformNumber(70),
+                marginLeft: pxTransformNumber(60)
               }}
               tabBarActiveTextColor={mergeTheme.brand_primary}
               tabBarBackgroundColor='transparent'

@@ -42,6 +42,8 @@ const LogoffAccount = () => {
     Taro.showModal({
       title: t('user.logoff.message.title'),
       content: '',
+      confirmText: t('common:button.confirm'),
+      cancelText: t('common:button.cancel'),
       confirmColor: mergeTheme.colorBrand6,
       success: function (res) {
         if (res.confirm) {

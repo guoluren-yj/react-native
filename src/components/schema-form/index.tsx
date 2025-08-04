@@ -402,6 +402,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             Taro.showModal({
               title: t('common:message.exitConfirmation'),
               content: t('common:modalContent.exitEdit'),
+              confirmText: t('common:button.confirm'),
+              cancelText: t('common:button.cancel'),
               confirmColor: mergeTheme.brand_primary,
               success: async (res) => {
                 if (res.confirm) {

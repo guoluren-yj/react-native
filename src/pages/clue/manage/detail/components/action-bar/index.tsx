@@ -231,6 +231,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (type === 'clue_get') {
       Taro.showModal({
         title: t('manage.detail.actionItem.clueGet.title'),
+        confirmText: t('common:button.confirm'),
+        cancelText: t('common:button.cancel'),
         content: t('manage.detail.actionItem.clueGet.content', {
           day: businessParameters?.leadsResp?.ruleList?.[0]?.unfollowedDays ?? '-'
         }),
@@ -268,6 +270,8 @@ const Component: React.FC<ComponentProps> = (props) => {
       Taro.showModal({
         title: t('clue:manage.detail.actionItem.clueRelease.tiele'),
         content: t('clue:manage.detail.actionItem.clueRelease.content'),
+        confirmText: t('common:button.confirm'),
+        cancelText: t('common:button.cancel'),
         success: async (res) => {
           if (res.confirm) {
             confirmOpertions('clue_release');
@@ -292,6 +296,8 @@ const Component: React.FC<ComponentProps> = (props) => {
       Taro.showModal({
         title: t('clue:manage.detail.actionItem.clueDel.tiele'),
         content: t('clue:manage.detail.actionItem.clueDel.content'),
+        confirmText: t('common:button.confirm'),
+        cancelText: t('common:button.cancel'),
         success: async (res) => {
           if (res.confirm) {
             confirmOpertions('clue_del');

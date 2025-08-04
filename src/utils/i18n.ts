@@ -4,6 +4,7 @@ import type { ModuleType } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import enUS from '@/locales/en-US.ts';
+import idID from '@/locales/id-ID.ts';
 import zhCN from '@/locales/zh-CN.ts';
 import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 import { getSystemLanguage } from '@/utils/system';
@@ -11,6 +12,7 @@ import { getSystemLanguage } from '@/utils/system';
 export enum LangEnum {
   'en_US' = 'en-US',
   'zh_CN' = 'zh-CN',
+  'id_ID' = 'id-ID',
   LOCALE = 'locale'
 }
 
@@ -56,7 +58,8 @@ export const initI18N = () => {
       // 资源文件
       resources: {
         [LangEnum.en_US]: enUS,
-        [LangEnum.zh_CN]: zhCN
+        [LangEnum.zh_CN]: zhCN,
+        [LangEnum.id_ID]: idID
       },
       react: {
         useSuspense: false

@@ -1,5 +1,6 @@
 import Taro from '@tarojs/taro';
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { APP_ID } from '@/constants/application';
@@ -18,6 +19,7 @@ import { clearLoginCache, goLogin } from './helper';
 type LoginProps = {};
 
 const useLogin = (props?: LoginProps) => {
+  const { t } = useTranslation(['login', 'common']);
   /** 点击校验是否登录 */
   const checkLogin = (isTip = true, loginRedirect = '') => {
     if (getToken()) {
@@ -25,9 +27,10 @@ const useLogin = (props?: LoginProps) => {
     } else {
       if (isTip) {
         Taro.showModal({
-          title: '提示',
-          content: '该服务需要登录',
-          confirmText: '去登录',
+          title: t('login.tip'),
+          content: t('login.needLogin'),
+          confirmText: t('login.confirm'),
+          cancelText: t('login.cancel'),
           confirmColor: mergeTheme.colorBrand6,
           success: (res) => {
             if (res.confirm) {

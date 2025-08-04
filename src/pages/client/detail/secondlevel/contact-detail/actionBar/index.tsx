@@ -169,6 +169,8 @@ export default (props: Props) => {
             Taro.showModal({
               title: t('client.clientDetail.contact.confirmDeleteContact'),
               content: t('client.clientDetail.contact.deleteContactDesc'),
+              confirmText: t('common:button.confirm'),
+              cancelText: t('common:button.cancel'),
               success: async (res) => {
                 if (res.confirm) {
                   await deleteCustomerContact({ id: detail?.id });

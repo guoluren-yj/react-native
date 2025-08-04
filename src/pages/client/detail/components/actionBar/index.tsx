@@ -195,6 +195,8 @@ const Page: React.FC<PageProps> = (props) => {
       Taro.showModal({
         title: t('client.clientDetail.actionBar.confirmReceive'),
         content: days ? t('client.clientDetail.actionBar.confirmReceiveContent', { days }) : '',
+        confirmText: t('common:button.confirm'),
+        cancelText: t('common:button.cancel'),
         success: async (res) => {
           if (res.confirm) {
             await claimTenantCustomer({
@@ -233,6 +235,8 @@ const Page: React.FC<PageProps> = (props) => {
         Taro.showModal({
           title: t('client.clientDetail.actionBar.moveWatersConfirm'),
           content: t('client.clientDetail.actionBar.moveWatersConfirmContent'),
+          confirmText: t('common:button.confirm'),
+          cancelText: t('common:button.cancel'),
           success: async (res) => {
             if (res.confirm) {
               callBack();
@@ -303,6 +307,8 @@ const Page: React.FC<PageProps> = (props) => {
         Taro.showModal({
           title: t('client.clientDetail.actionBar.cancelFollowConfirm'),
           content: t('client.clientDetail.actionBar.cancelFollowConfirmContent'),
+          confirmText: t('common:button.confirm'),
+          cancelText: t('common:button.cancel'),
           success: async (res) => {
             if (res.confirm) {
               await focusOnTenantCustomer({
