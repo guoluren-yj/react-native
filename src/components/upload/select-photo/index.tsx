@@ -2,13 +2,13 @@ import DocumentPicker, { pick, types } from '@react-native-documents/picker';
 import { viewDocument } from '@react-native-documents/viewer';
 import Taro, { chooseImage } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Platform } from 'react-native';
 
 import { uploadFile } from '@/utils/upload';
 
 import ModalPopup from '@/components/modal-popup-select';
 
-import { handleDownload } from '../upload-button/down';
 import { requestCameraPermission, requestFilePermission, requestPhtotPermission } from './permisson';
 
 const RNFS = require('react-native-fs');
@@ -22,16 +22,17 @@ type ComponentProps = {
 };
 
 const Component = (props: ComponentProps) => {
+  const { t } = useTranslation(['components', 'common']);
   const { onChange, max = 1, onCancel, isFile = false } = props;
   const filesRef = useRef<any[]>([]);
   const [list, setList] = useState<any[]>([
-    { dataKey: '0', dataValue: '相机' },
-    { dataKey: '1', dataValue: '相册' }
+    { dataKey: '0', dataValue: t('components:selectPhoto.camera') },
+    { dataKey: '1', dataValue: t('components:selectPhoto.album') }
   ]);
 
   useEffect(() => {
     if (isFile) {
-      setList([list[1], { dataKey: '2', dataValue: '文件' }]);
+      setList([list[1], { dataKey: '2', dataValue: t('components:selectPhoto.file') }]);
     }
   }, [isFile]);
 
@@ -40,9 +41,9 @@ const Component = (props: ComponentProps) => {
     if (sourceType === 'album') {
       const hasPermission = await requestPhtotPermission();
       if (!hasPermission) {
-        Alert.alert('需要相册权限', '请前往设置开启相册权限', [
-          { text: '取消', style: 'cancel' },
-          { text: '去设置', onPress: () => Linking.openSettings() }
+        Alert.alert(t('components:selectPhoto.needAlbumPermission'), t('components:selectPhoto.goSettingPre'), [
+          { text: t('components:selectPhoto.cancel'), style: 'cancel' },
+          { text: t('components:selectPhoto.goSetting'), onPress: () => Linking.openSettings() }
         ]);
         return;
       }
@@ -51,9 +52,9 @@ const Component = (props: ComponentProps) => {
     if (sourceType === 'camera') {
       const hasPermission = await requestCameraPermission();
       if (!hasPermission) {
-        Alert.alert('需要相机权限', '请前往设置开启相机权限', [
-          { text: '取消', style: 'cancel' },
-          { text: '去设置', onPress: () => Linking.openSettings() }
+        Alert.alert(t('components:selectPhoto.needCameraPermission'), t('components:selectPhoto.goSettingPreCamera'), [
+          { text: t('components:selectPhoto.cancel'), style: 'cancel' },
+          { text: t('components:selectPhoto.goSetting'), onPress: () => Linking.openSettings() }
         ]);
 
         return;
@@ -73,7 +74,7 @@ const Component = (props: ComponentProps) => {
       if (5 - filesRef.current.length - res?.tempFiles?.length < 0) {
         Taro.showToast({
           icon: 'none',
-          title: `最多只能上传${max}张图片`,
+          title: t('components:selectPhoto.maxUpload', { max }),
           duration: 2000
         });
         return;
@@ -89,10 +90,14 @@ const Component = (props: ComponentProps) => {
       // 1. 检查权限
       const hasPermission = await requestFilePermission();
       if (!hasPermission) {
-        Alert.alert('需要文件访问权限才能选择文件', '请前往设置开启文件访问权限', [
-          { text: '取消', style: 'cancel' },
-          { text: '去设置', onPress: () => Linking.openSettings() }
-        ]);
+        Alert.alert(
+          t('components:selectPhoto.needFileAccessPermission'),
+          t('components:selectPhoto.goSettingPreFile'),
+          [
+            { text: t('components:selectPhoto.cancel'), style: 'cancel' },
+            { text: t('components:selectPhoto.goSetting'), onPress: () => Linking.openSettings() }
+          ]
+        );
         return [];
       }
 
@@ -108,7 +113,7 @@ const Component = (props: ComponentProps) => {
       if (maxFiles - filesRef.current.length - result.length < 0) {
         Taro.showToast({
           icon: 'none',
-          title: `最多只能上传${maxFiles}个文件`,
+          title: t('components:selectPhoto.maxUploadFiles', { maxFiles }),
           duration: 2000
         });
         return [];
@@ -139,11 +144,11 @@ const Component = (props: ComponentProps) => {
       if (isFilterSize || isFilterType) {
         let title = '';
         if (isFilterSize && isFilterType) {
-          title = '有文件大小超过10M，或者大小类型不支持，未上传';
+          title = t('components:selectPhoto.filterSizeType');
         } else if (isFilterSize) {
-          title = '有文件大小超过10M，未上传';
+          title = t('components:selectPhoto.filterSize');
         } else if (isFilterType) {
-          title = '有文件类型不支持，未上传';
+          title = t('components:selectPhoto.filterType');
         }
         setTimeout(() => {
           Taro.showToast({
@@ -157,7 +162,7 @@ const Component = (props: ComponentProps) => {
       if (typeFilterFiles.length) {
         const newFiles = [...filesRef.current];
         Taro.showLoading({
-          title: '处理中，请稍后...'
+          title: t('components:selectPhoto.processing')
         });
         const uploadPromise: any = typeFilterFiles.map((item: any) => {
           return uploadFile(item.uri, item.fileName || `IMG_${new Date().getTime()}.jpg`);
@@ -249,7 +254,7 @@ const Component = (props: ComponentProps) => {
 
   return (
     <ModalPopup
-      headerText='请选择'
+      headerText={t('components:selectPhoto.selectPhoto')}
       list={list}
       onConfirm={(res: any) => {
         showActionSheet(Number(res[0].dataKey));

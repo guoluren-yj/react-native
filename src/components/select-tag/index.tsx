@@ -1,13 +1,12 @@
 import { Icon } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
-import React, { useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import usePropsValue from '@/utils/hooks/use-props-value';
-import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import AreaPicker from '@/components/area-picker';
@@ -39,6 +38,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const { t } = useTranslation(['components', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const {
@@ -157,7 +157,7 @@ const Component: React.FC<ComponentProps> = (props) => {
           onClick={handleSelect}
           className={`${styles['component__placeholder']} text-placeholder ${textAlign === 'right' ? styles['component__placeholder--right'] : ''}`}
         >
-          {placeholder || '请选择'}
+          {placeholder || t('common:schema.select.placeholder')}
         </View>
       ) : (
         <ScrollView className={styles['component__value']} scrollLeft={scrollLeft} scrollX scrollWithAnimation={false}>

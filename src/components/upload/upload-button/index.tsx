@@ -2,6 +2,7 @@ import { Button, Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import usePropsValue from '@/utils/hooks/use-props-value';
 import { pxTransformNumber } from '@/utils/tools';
@@ -19,6 +20,7 @@ type ComponentProps = {
 };
 
 const Component = (props: ComponentProps) => {
+  const { t } = useTranslation(['components', 'common']);
   const { onChange, disabled, max = 1, isFile } = props;
   const [value, setValue] = usePropsValue({
     value: props.value || [],
@@ -48,7 +50,7 @@ const Component = (props: ComponentProps) => {
             onPress={() => {
               if (max - curentList.length <= 0) {
                 Taro.showToast({
-                  title: '最多只能上传' + max + '个文件',
+                  title: t('selectPhoto.maxUploadFiles', { maxFiles: max }),
                   icon: 'none'
                 });
                 return;
@@ -58,7 +60,7 @@ const Component = (props: ComponentProps) => {
           >
             <View className=' flex flex-row  items-center'>
               <Icon name='cloud-upload' style={{ marginRight: pxTransformNumber(10) }} />
-              <Text className=' text-subtitle fs-24'>上传文件</Text>
+              <Text className=' text-subtitle fs-24'>{t('selectPhoto.uploadFile')}</Text>
             </View>
           </Button>
         )}

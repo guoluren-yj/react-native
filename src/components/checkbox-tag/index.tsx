@@ -1,9 +1,9 @@
 import { Icon, Tag } from '@ant-design/react-native';
 import type { TagProps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
-import Taro, { useLoad } from '@tarojs/taro';
-import React, { useMemo, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
@@ -26,6 +26,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const { t } = useTranslation(['components', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const {
@@ -48,7 +49,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (allKey && Array.isArray(newOptions)) {
       return [
         {
-          [fieldName.keyName]: '全部',
+          [fieldName.keyName]: t('checkboxTag.all'),
           [fieldName.valueName]: allKey
         },
         ...newOptions

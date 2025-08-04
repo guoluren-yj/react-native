@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import Alert from '../alert';
 import { updateAction } from './update';
@@ -9,18 +10,19 @@ type Tprops = {
   onCancel: () => void;
 };
 const UpdateApp = (props: Tprops) => {
+  const { t } = useTranslation(['components', 'common']);
   const { visible, versionInfo, onCancel } = props;
   const [footerBts, setFooterBts] = useState<any>([]);
   const onConfirm = () => {
     updateAction(versionInfo.apkUrl);
   };
   const cancel = {
-    text: '取消',
+    text: t('common:button.cancel'),
     style: { color: '#999' },
     onPress: onCancel
   };
   const confirm = {
-    text: '确定',
+    text: t('common:button.confirm'),
     onPress: onConfirm
   };
   useEffect(() => {

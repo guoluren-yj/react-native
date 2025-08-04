@@ -1,5 +1,6 @@
 import { Text, View } from '@tarojs/components';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Platform } from 'react-native';
 import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 
@@ -25,6 +26,7 @@ type TProps = {
   onCancel: () => void;
 };
 export default (props: TProps) => {
+  const { t } = useTranslation(['components', 'common']);
   const { baseInfo, onCancel, visible } = props;
   const { phone } = baseInfo;
   const [isPermission, setPermission] = useState<boolean>(false); // 是否显示获取权限弹窗
@@ -56,9 +58,9 @@ export default (props: TProps) => {
       if (grantedCamera === RESULTS.GRANTED) {
         Linking.openURL(`tel:${currentPhone.current}`);
       } else {
-        Alert.alert('需要通话权限才能拨打电话', '请前往设置开启通话权限', [
-          { text: '取消', style: 'cancel' },
-          { text: '去设置', onPress: () => Linking.openSettings() }
+        Alert.alert(t('components:callPhone.needCallPhonePermission'), t('components:callPhone.goSettingPre'), [
+          { text: t('components:callPhone.cancel'), style: 'cancel' },
+          { text: t('components:callPhone.goSetting'), onPress: () => Linking.openSettings() }
         ]);
       }
     }
@@ -93,10 +95,10 @@ export default (props: TProps) => {
     <>
       {visible && (
         <ModalPopup
-          headerText='拨打电话'
+          headerText={t('components:callPhone.title')}
           list={[
-            { dataKey: '0', dataValue: '隐私号外呼' },
-            { dataKey: '1', dataValue: '直接外呼' }
+            { dataKey: '0', dataValue: t('components:callPhone.privacyPhoneCall') },
+            { dataKey: '1', dataValue: t('components:callPhone.directCall') }
           ]}
           onConfirm={(res: any) => {
             showActionSheet(res[0].dataKey);
@@ -106,7 +108,7 @@ export default (props: TProps) => {
       )}
       {isPermission && (
         <AlertModal
-          content='需要通话权限才能拨打电话,允许吗?'
+          content={t('components:callPhone.needCallPhonePermissionAlert')}
           onCancel={() => {
             setPermission(false);
           }}

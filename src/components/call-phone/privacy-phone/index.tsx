@@ -2,6 +2,7 @@ import { Button, Checkbox, Icon, Input, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import { RootState } from '@/store';
@@ -24,6 +25,7 @@ type Tprops = {
   calllAction: (newPhone: string) => void;
 };
 export default (props: Tprops) => {
+  const { t } = useTranslation(['components', 'common']);
   const { baseInfo, onCancel, calllAction } = props;
   const ThemeColor = mergeTheme.brand_primary;
   const { companyInfo, userInfo } = useSelector((state: RootState) => state.user);
@@ -76,7 +78,7 @@ export default (props: Tprops) => {
 
   const setLoading = (loading: boolean) => {
     if (loading) {
-      Taro.showLoading({ title: '加载中' });
+      Taro.showLoading({ title: t('common:message.loading') });
     } else {
       Taro.hideLoading();
     }
@@ -320,11 +322,11 @@ export default (props: Tprops) => {
   const renderCallPhone = () => {
     return (
       <>
-        <Text className='text-subtitle'>隐私号拨打</Text>
+        <Text className='text-subtitle'>{t('callPhone.privacyPhoneCallAlert')}</Text>
         <View className={styles['component-input-box']}>
           <View className={`flex flex-row align-center ${styles['component__phone-box']}`}>
             <View className={`${styles['component__phone-box-left-box']}`}>
-              <Text className={`${styles['component__phone-box-left-box-text']}`}>虚拟号</Text>
+              <Text className={`${styles['component__phone-box-left-box-text']}`}>{t('callPhone.virtualPhone')}</Text>
             </View>
             <Text className={`${styles['component__phone-box-phone-text']}`}>{virtualPhone}</Text>
             <View className={`${styles['component__phone-box-right-box']}`} style={{ backgroundColor: ThemeColor }}>
@@ -339,10 +341,11 @@ export default (props: Tprops) => {
             calllAction(virtualPhone);
           }}
         >
-          拨打电话
+          {t('callPhone.title')}
         </Button>
         <Text className='text-hint mt-32' onClick={editPhone}>
-          当前工作手机号：{maskingPhone} <Text style={{ color: ThemeColor }}> 修改</Text>
+          {t('callPhone.currentWorkPhone')}：{maskingPhone}{' '}
+          <Text style={{ color: ThemeColor }}> {t('callPhone.edit')}</Text>
         </Text>
       </>
     );
@@ -351,7 +354,7 @@ export default (props: Tprops) => {
   const renderLoadPhone = () => {
     return (
       <>
-        <Text className='text-subtitle'>工作手机号</Text>
+        <Text className='text-subtitle'>{t('callPhone.workPhone')}</Text>
         <View className={styles['component-input-box']}>
           <Input
             style={{ width: '100%', height: '100%' }}
@@ -359,7 +362,7 @@ export default (props: Tprops) => {
               prefix: { color: '#000' },
               input: { fontSize: Number(pxTransform(48)), fontWeight: 'bold' }
             }}
-            placeholder='请输入号码'
+            placeholder={t('callPhone.placeholder')}
             textAlign='center'
             placeholderTextColor='#C8C9CC'
             value={inputPhone}
@@ -373,9 +376,9 @@ export default (props: Tprops) => {
           style={{ borderRadius: 36, width: '100%', backgroundColor: ThemeColor, borderWidth: 0 }}
           onPress={checkEncryptPhoneAmount}
         >
-          生成虚拟号码
+          {t('callPhone.generateVirtualPhone')}
         </Button>
-        <Text className='text-hint mt-32'>为保障通话质量，您的通话可能会被录音</Text>
+        <Text className='text-hint mt-32'>{t('callPhone.callQualityWarning')}</Text>
       </>
     );
   };
