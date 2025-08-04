@@ -6,10 +6,10 @@ import { SERVICE_H5_DOMAIN } from '@/constants/application';
 import { setCompanyInfo, setUserInfo } from '@/store/reducer/user';
 import { setToken } from '@/utils/auth';
 import useLogin from '@/utils/hooks/use-login';
-
-const webUrl = `${SERVICE_H5_DOMAIN}/#/pages/login/index`;
+import { getCurrentLang } from '@/utils/i18n';
 
 const Login = () => {
+  const webUrl = `${SERVICE_H5_DOMAIN}/#/pages/login/index?lang=${getCurrentLang()}`;
   const dispatch = useDispatch();
   const { checkOpenApp } = useLogin();
 
