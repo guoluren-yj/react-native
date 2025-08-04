@@ -45,7 +45,6 @@ const App: React.FC<AppProps> = (props) => {
   const [isLogin, setIsLogin] = useState(false);
 
   const handleChangeCompany = (res: any) => {
-    console.log('公司切换了', res);
     setIsInitAuth(res?.data?.isInitAuth);
   };
 
@@ -58,7 +57,6 @@ const App: React.FC<AppProps> = (props) => {
 
   const { run } = useRequest(
     async () => {
-      console.log('执行登录');
       setIsLogin(true);
       setTimeout(() => {
         Taro.hideLoading(); // 防止有接口loading 没有关闭
@@ -72,7 +70,6 @@ const App: React.FC<AppProps> = (props) => {
   );
 
   const handleUserLoginAgain = () => {
-    console.log('登录失效了');
     run();
   };
 

@@ -1,6 +1,7 @@
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -19,6 +20,7 @@ type ComponentProps = {
   detailId: string;
 };
 const Component: React.FC<ComponentProps> = (props) => {
+  const { t } = useTranslation(['clue', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { detailId } = props;
@@ -44,7 +46,7 @@ const Component: React.FC<ComponentProps> = (props) => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryDetail({ id: detailId });
       const result: any = res?.data?.extra ?? {};
       const values: any = {};
@@ -64,49 +66,49 @@ const Component: React.FC<ComponentProps> = (props) => {
   const fixedSchema: API.Common.SchemaConfig[] = [
     {
       name: 'system',
-      title: '系统信息',
+      title: t('manage.detail.materials.system.title'),
       'x-decorator': 'FormItem',
       'x-component': 'FormGrid',
       properties: [
         {
           name: '1101000,id',
-          title: '系统编号',
+          title: t('manage.detail.materials.system.id'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: '1101000,create_name',
-          title: '创建人员',
+          title: t('manage.detail.materials.system.createName'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: '1101000,former_follow_up_name',
-          title: '前归属人',
+          title: t('manage.detail.materials.system.formerFollowUpName'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: '1101000,create_time',
-          title: '创建时间',
+          title: t('manage.detail.materials.system.createTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
           name: '1101000,update_time',
-          title: '更新时间',
+          title: t('manage.detail.materials.system.updateTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
           name: '1101000,last_follow_time',
-          title: '最后跟进',
+          title: t('manage.detail.materials.system.lastFollowTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         },
         {
           name: '1101000,next_follow_time',
-          title: '下次跟进',
+          title: t('manage.detail.materials.system.nextFollowTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         }

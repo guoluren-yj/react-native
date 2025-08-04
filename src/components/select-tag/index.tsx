@@ -137,7 +137,11 @@ const Component: React.FC<ComponentProps> = (props) => {
   // 解析地区格式Area组件回显
   const parseAreaArr = () => {
     const newValue: any = value[0];
-    const arr: any = [newValue.value, newValue?.children[0]?.value];
+    const arr: any = [
+      `${newValue.value}`,
+      `${newValue?.children[0]?.value}`,
+      `${newValue?.children[0]?.children[0]?.value}`
+    ];
     return arr;
   };
 

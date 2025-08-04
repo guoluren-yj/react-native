@@ -2,6 +2,7 @@ import { Button, DatePicker, Form, Input, List } from '@ant-design/react-native'
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getDateTiem } from '@/utils/date-util';
@@ -24,6 +25,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const { t } = useTranslation(['clue', 'common']);
   const { safeBottom } = useWindowInfo();
 
   const { defaultValue, schema, onChange, getRef, onFieldsChange } = props;
@@ -134,7 +136,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             paddingLeft: pxTransformNumber(20),
             paddingRight: pxTransformNumber(20)
           }}
-          placeholder='请输入'
+          placeholder={t('common:schema.input.placeholder')}
           rows={5}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />
@@ -166,7 +168,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         <Input
           type={COMPONENT_TO_TYPE[schemaRow['x-component']] || 'text'}
           className='border-outline rounded-12'
-          placeholder='请输入'
+          placeholder={t('common:schema.input.placeholder')}
           maxLength={COMPONENT_TO_MAX_LENGTH[schemaRow['x-component']] || 0}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />
@@ -239,11 +241,11 @@ const Component: React.FC<ComponentProps> = (props) => {
             form.resetFields();
           }}
         >
-          重置
+          {t('common:button.reset')}
         </Button>
         <View style={{ width: pxTransformNumber(24) }}></View>
         <Button className='flex-1' style={{ borderRadius: 999 }} type='primary' onPress={handleSubmit}>
-          确定
+          {t('common:button.confirm')}
         </Button>
       </View>
     </View>

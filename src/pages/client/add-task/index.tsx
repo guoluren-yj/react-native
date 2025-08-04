@@ -155,7 +155,7 @@ const Page: React.FC<PageProps> = () => {
               pageUrl: '/pages/common/select-personnel/index',
               name: 'sysIdentityConfigIds',
               params: {
-                permissionLimitFlag: 0
+                permissionLimitFlag: 1
               }
             }
           },

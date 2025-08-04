@@ -5,7 +5,7 @@ import { initReactI18next } from 'react-i18next';
 
 import enUS from '@/locales/en-US.ts';
 import zhCN from '@/locales/zh-CN.ts';
-import { StorageKeys, getStorage, removeStorage, setStorage } from '@/utils/storage';
+import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 import { getSystemLanguage } from '@/utils/system';
 
 export enum LangEnum {
@@ -30,12 +30,12 @@ export const getCurrentLang = () => {
 
 /** 获取当前语言异步（可获取本地缓存） */
 export const getCurrentLangAsync = async () => {
-  const localLang = await getStorage(StorageKeys.Lang);
-  if (localLang?.lang) {
-    return localLang.lang || '';
-  } else {
-    return getSystemLanguage() || '';
-  }
+  // const localLang = await getStorage(StorageKeys.Lang);
+  // if (localLang?.lang) {
+  //   return localLang.lang || '';
+  // } else {
+  return getSystemLanguage() || '';
+  // }
 };
 
 /** 自动检测用户语言插件 */
@@ -45,7 +45,7 @@ const languageDetector = {
   detect: async (callback: any) => {
     const res = await getCurrentLangAsync();
     const newLang = res || LangEnum.ZH;
-    setCurrentLang(newLang);
+    setCurrentLang(newLang as LangEnum);
     callback(newLang);
   }
 };

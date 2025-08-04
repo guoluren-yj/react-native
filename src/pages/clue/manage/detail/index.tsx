@@ -2,6 +2,7 @@ import { Icon, WingBlank } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, StatusBar } from 'react-native';
 import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
@@ -34,6 +35,7 @@ const cardItemStyle = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['clue', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { statusBarHeight } = useWindowInfo();
@@ -45,9 +47,9 @@ const Page: React.FC = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [detail, setDetail] = useState<API.Clue.QueryDetailRow | null>(null);
   const tabs = [
-    { title: '跟进记录', index: '1' },
-    { title: '资料详情', index: '2' },
-    { title: '任务记录', index: '3' }
+    { title: t('manage.detail.tab.follow'), index: '1' },
+    { title: t('manage.detail.tab.detail'), index: '2' },
+    { title: t('manage.detail.tab.task'), index: '3' }
   ];
 
   useLoad(() => {
@@ -69,7 +71,7 @@ const Page: React.FC = () => {
   /** 加载详情 */
   const loadDetail = async () => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryDetail({ id: detailId });
       setDetail(res?.data?.extra ?? null);
     } catch (error) {
@@ -106,7 +108,7 @@ const Page: React.FC = () => {
         <View className={`${styles['page__info-card']} mb-20`}>
           <View className={`${styles['page__info-card-row']}`}>
             <Text className='text-card-title' style={cardItemStyle}>
-              线索状态
+              {t('manage.detail.baseInfo.status')}
             </Text>
             <Text className='text-card-content'>
               {detail?.status != null ? getTextByDict(fullDict['crm.leads.status'], `${detail?.status}`) : '-'}
@@ -115,21 +117,21 @@ const Page: React.FC = () => {
 
           <View className={`${styles['page__info-card-row']}`}>
             <Text className='text-card-title' style={cardItemStyle}>
-              联系人姓名
+              {t('manage.detail.baseInfo.name')}
             </Text>
             <Text className='text-card-content'>{detail?.name ?? '-'}</Text>
           </View>
 
           <View className={`${styles['page__info-card-row']}`}>
             <Text className='text-card-title' style={cardItemStyle}>
-              手机号码
+              {t('manage.detail.baseInfo.phone')}
             </Text>
             <Text className='text-card-content'>{detail?.phone ?? '-'}</Text>
           </View>
 
           <View className={`${styles['page__info-card-row']}`}>
             <Text className='text-card-title' style={cardItemStyle}>
-              联系人角色
+              {t('manage.detail.baseInfo.roleType')}
             </Text>
             <Text className='text-card-content'>
               {detail?.roleType != null ? getTextByDict(fullDict['crm.roleType'], `${detail?.roleType}`) : '-'}
@@ -138,12 +140,16 @@ const Page: React.FC = () => {
 
           <View className={`${styles['page__info-card-row']}`}>
             <Text className='text-card-title' style={cardItemStyle}>
-              线索归属
+              {t('manage.detail.baseInfo.followUpName')}
             </Text>
             <Text className='text-card-content'>{detail?.followUpName ?? '-'}</Text>
           </View>
 
-          {detail?.isTransformCustomer === 1 && <View className={`${styles['page__info-card-status']}`}>已转客户</View>}
+          {detail?.isTransformCustomer === 1 && (
+            <View className={`${styles['page__info-card-status']}`}>
+              {t('manage.detail.baseInfo.isTransformCustomer')}
+            </View>
+          )}
 
           {detail?.isTransform === 1 && (
             <View className={`${styles['page__info-card-btn']} text-card-content`}>
@@ -154,7 +160,9 @@ const Page: React.FC = () => {
                   });
                 }}
               >
-                <Text>平台共享信息 {'>'}</Text>
+                <Text>
+                  {t('manage.detail.baseInfo.isTransform')} {'>'}
+                </Text>
               </TouchableOpacityIcon>
             </View>
           )}

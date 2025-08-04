@@ -3,6 +3,7 @@ import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, ScrollView } from 'react-native';
 
 import { mergeTheme } from '@/theme';
@@ -29,6 +30,7 @@ type ComponentProps = {
 };
 
 const Component = forwardRef((props: ComponentProps, refs: any) => {
+  const { t } = useTranslation(['clue', 'common']);
   const { safeBottom } = useWindowInfo();
 
   const { defaultValue, hideBlock = false, schema, onChange, onValuesChange } = props;
@@ -234,7 +236,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             paddingLeft: pxTransformNumber(20),
             paddingRight: pxTransformNumber(20)
           }}
-          placeholder='请输入'
+          placeholder={t('common:schema.input.placeholder')}
           required={schemaRow['x-validator']?.some((item) => item.required)}
           rows={5}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
@@ -270,7 +272,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
         <Input
           type={COMPONENT_TO_TYPE[schemaRow['x-component']] || 'text'}
           inputStyle={{ textAlign: 'right' }}
-          placeholder='请输入'
+          placeholder={t('common:schema.input.placeholder')}
           maxLength={COMPONENT_TO_MAX_LENGTH[schemaRow['x-component']] || 0}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />
@@ -418,8 +420,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
           style={{ borderRadius: 999 }}
           onPress={() => {
             Taro.showModal({
-              title: '退出确认',
-              content: '资料尚未保存，是否取消编辑?',
+              title: t('common:message.exitConfirmation'),
+              content: t('common:modalContent.exitEdit'),
               confirmColor: mergeTheme.brand_primary,
               success: async (res) => {
                 if (res.confirm) {
@@ -429,11 +431,11 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             });
           }}
         >
-          取消
+          {t('common:button.cancel')}
         </Button>
         <View style={{ width: pxTransformNumber(24) }}></View>
         <Button className='flex-1' style={{ borderRadius: 999 }} type='primary' onPress={run}>
-          确定
+          {t('common:button.confirm')}
         </Button>
       </View>
     </View>

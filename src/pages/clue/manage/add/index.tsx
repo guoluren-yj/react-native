@@ -2,6 +2,7 @@ import { Modal } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { PKS_CLUE_CLIENT } from '@/constants/dictionaries';
@@ -38,6 +39,7 @@ const EDIT_BLOCK = '1101000,1102000';
 const FIXED_FIELD = ['1104000,isCreateLastFollow', '1104000,notifyPersons', '1104000,followUp'];
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['clue', 'common']);
   const user = useSelector((state: RootState) => state.user);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
@@ -77,7 +79,7 @@ const Page: React.FC = () => {
       unshiftFeild: [
         {
           name: '1104000,isCreateLastFollow',
-          title: '创建下次跟进任务',
+          title: t('manage.add.isCreateLastFollow.title'),
           type: 'string',
           'x-decorator': 'FormItem',
           'x-component': 'Switch'
@@ -86,17 +88,17 @@ const Page: React.FC = () => {
       pushFeild: [
         {
           name: '1104000,followUp',
-          title: '跟进人员',
+          title: t('manage.add.followUp.title'),
           'x-decorator': 'FormItem',
-          'x-validator': [{ required: true, message: '请选择跟进人员' }],
+          'x-validator': [{ required: true, message: t('manage.add.followUp.validator.requiredMessage') }],
           'x-component': 'Select.Single',
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenant/getTenantEmployee',
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             selectConfig: {
-              title: '选择跟进人员',
+              title: t('manage.add.followUp.componentProps.selectConfig.title'),
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1104000,followUp'
@@ -119,19 +121,19 @@ const Page: React.FC = () => {
         },
         {
           name: '1104000,notifyPersons',
-          title: '通知人员',
+          title: t('manage.add.notifyPersons.title'),
           'x-decorator': 'FormItem',
-          'x-decorator-props': { help: '任务创建成功后将以系统消息通知用户' },
+          'x-decorator-props': { help: t('manage.add.notifyPersons.decoratorProps.help') },
           'x-component': 'Select.Multi',
           'x-component-props': {
             metaType: 'url',
             metaValue: '/tenant/getTenantEmployee',
             labelKey: 'notifyPersonName',
             valueKey: 'notifyPersonId',
-            placeholder: '请选择',
+            placeholder: t('common:schema.select.placeholder'),
             selectMode: 'jump',
             selectConfig: {
-              title: '选择通知人员',
+              title: t('manage.add.notifyPersons.componentProps.selectConfig.title'),
               url: '/tenant/getTenantEmployee',
               pageUrl: '/pages/common/select-personnel/index',
               name: '1104000,notifyPersons'
@@ -169,7 +171,7 @@ const Page: React.FC = () => {
   useEffect(() => {
     if (detailId && schema && fullDict) {
       Taro.setNavigationBarTitle({
-        title: '编辑线索'
+        title: t('manage.edit.title')
       });
       loadDetail(schema);
     }
@@ -178,7 +180,7 @@ const Page: React.FC = () => {
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryDetail({ id: detailId });
       const result: any = res?.data?.extra ?? {};
       const values: any = {};
@@ -258,7 +260,7 @@ const Page: React.FC = () => {
       }
 
       Taro.showToast({
-        title: '保存成功',
+        title: t('common:message.saveSuccess'),
         icon: 'none',
         duration: 1500
       });
@@ -277,13 +279,13 @@ const Page: React.FC = () => {
 
       {!!duplicateVisible && (
         <Modal
-          title='查重结果'
+          title={t('manage.add.duplicateResult')}
           transparent
           maskClosable
           visible={duplicateVisible}
           footer={[
             {
-              text: '我知道了',
+              text: t('common:button.iSee'),
               onPress: () => {
                 setDuplicateVisible(false);
               }
@@ -294,7 +296,9 @@ const Page: React.FC = () => {
             {[...duplicateVisible].map((item: any) => {
               return (
                 <View className='mt-10 line-bottom ps-16' key={item.companyName}>
-                  <Text className='text-hint mb-10'>类型: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}</Text>
+                  <Text className='text-hint mb-10'>
+                    {t('manage.add.duplicateModal.type')}: {getTextByDict(PKS_CLUE_CLIENT, `${item.type}`)}
+                  </Text>
                   <View className='flex flex-row justify-between items-center mb-10'>
                     <Text className='text-btn'>{item.companyName || ''}</Text>
                     <Text className='text-hint'>
@@ -304,14 +308,18 @@ const Page: React.FC = () => {
                     </Text>
                   </View>
                   <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                    <Text className='text-hint'>最后跟进: {formatToMinute(item.lastFollowTime)}</Text>
+                    <Text className='text-hint'>
+                      {t('manage.add.duplicateModal.lastFollow')}: {formatToMinute(item.lastFollowTime)}
+                    </Text>
                   </View>
                   <View className='flex flex-row justify-between items-center mb-10 flex-wrap'>
-                    <Text className='text-hint mt-10'>归属: {item.followUpName || ''}</Text>
+                    <Text className='text-hint mt-10'>
+                      {t('manage.add.duplicateModal.belong')}: {item.followUpName || ''}
+                    </Text>
                   </View>
                   <View>
                     <Text style={{ width: pxTransformNumber(430) }} numberOfLines={1}>
-                      最后跟进内容：{item.lastFollowContent || ''}
+                      {t('manage.add.duplicateModal.lastFollowContent')}：{item.lastFollowContent || ''}
                     </Text>
                   </View>
                 </View>

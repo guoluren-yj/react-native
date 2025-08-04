@@ -79,7 +79,7 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   useEffect(() => {
     pickerRef.current?.toggle();
-  }, []);
+  }, [value]);
 
   return (
     <View className={styles['component']}>

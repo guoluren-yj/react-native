@@ -1,3 +1,5 @@
+import i18n from '@/utils/i18n';
+
 export default definePageConfig({
-  navigationBarTitleText: '平台共享信息'
+  navigationBarTitleText: i18n.t('clue:shareDetail.title')
 });

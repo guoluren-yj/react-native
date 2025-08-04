@@ -2,6 +2,7 @@ import { Icon, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
@@ -46,6 +47,7 @@ type ComponentProps = {
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
+  const { t } = useTranslation(['clue', 'common']);
   const insets = useSafeAreaInsets();
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
   const businessParameters = useSelector((state: RootState) => state.user.businessParameters);
@@ -76,61 +78,61 @@ const Component: React.FC<ComponentProps> = (props) => {
 
   const btns = [
     {
-      title: '写新跟进',
+      title: t('manage.detail.action.follow'),
       type: 'follow',
       icon: clue_add_follow,
       disabled: detail?.isTransformCustomer === 1 || !addClueFollow
     },
     {
-      title: '新建任务',
+      title: t('manage.detail.action.task'),
       type: 'task',
       icon: clue_add_task,
       disabled: detail?.isTransformCustomer === 1 || !addClueTask
     },
     {
-      title: '转为客户',
+      title: t('manage.detail.action.changeClient'),
       type: 'change_client',
       icon: clue_change_client,
       disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !changeClient
     },
     {
-      title: '变更状态',
+      title: t('manage.detail.action.clueChangeStatus'),
       type: 'clue_change_status',
       icon: clue_change_status,
       disabled: detail?.isTransformCustomer === 1 || !clueChangeStatus
     },
     {
-      title: '领取线索',
+      title: t('manage.detail.action.clueGet'),
       type: 'clue_get',
       icon: clue_get,
       disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 2 || !clueGet
     },
     {
-      title: '转移线索',
+      title: t('manage.detail.action.clueTransfer'),
       type: 'clue_transfer',
       icon: clue_transfer,
       disabled: detail?.isTransformCustomer === 1 || !clueTransfer
     },
     {
-      title: '释放线索',
+      title: t('manage.detail.action.clueRelease'),
       type: 'clue_release',
       icon: clue_release,
       disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !clueRelease
     },
     {
-      title: '拨打电话',
+      title: t('manage.detail.action.clueCall'),
       type: 'clue_call',
       icon: clue_call,
       disabled: detail?.isTransformCustomer === 1 || !callPhone
     },
     {
-      title: '编辑线索',
+      title: t('manage.detail.action.clueEdit'),
       type: 'clue_edit',
       icon: clue_edit,
       disabled: detail?.isTransformCustomer === 1 || !editClue
     },
     {
-      title: '删除线索',
+      title: t('manage.detail.action.clueDel'),
       type: 'clue_del',
       icon: clue_del,
       disabled: detail?.isTransformCustomer === 1 || detail?.leadsInfo?.pond == 1 || !isDeleteClue
@@ -150,7 +152,7 @@ const Component: React.FC<ComponentProps> = (props) => {
     Taro.showToast({
       mask: true,
       icon: 'none',
-      title: '操作成功'
+      title: t('common:message.actionSuccess')
     });
     setMoreVisible(false);
     setTimeout(() => {
@@ -228,8 +230,10 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     if (type === 'clue_get') {
       Taro.showModal({
-        title: '是否确认领取该线索？',
-        content: `领取后${businessParameters?.leadsResp?.ruleList?.[0]?.unfollowedDays ?? '-'}天后未跟进，线索将自动转为公共线索`,
+        title: t('manage.detail.actionItem.clueGet.title'),
+        content: t('manage.detail.actionItem.clueGet.content', {
+          day: businessParameters?.leadsResp?.ruleList?.[0]?.unfollowedDays ?? '-'
+        }),
         success: async (res) => {
           if (res.confirm) {
             await receive({
@@ -237,7 +241,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             });
             Taro.showToast({
               mask: true,
-              title: '操作成功'
+              title: t('common:message.actionSuccess')
             });
             opertionSuccess();
           }
@@ -249,7 +253,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       setData('selectPageData', {
         defaultValue: [],
         mode: 'single',
-        title: '选择人员',
+        title: t('common:navigatorTopText.seletePerson'),
         url: '/tenant/getTenantEmployee',
         pageUrl: '/pages/common/select-personnel/index',
         name: 'clue_transfer'
@@ -262,8 +266,8 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     if (type === 'clue_release') {
       Taro.showModal({
-        title: '释放确认',
-        content: '确定要释放该条线索吗？',
+        title: t('clue:manage.detail.actionItem.clueRelease.tiele'),
+        content: t('clue:manage.detail.actionItem.clueRelease.content'),
         success: async (res) => {
           if (res.confirm) {
             confirmOpertions('clue_release');
@@ -286,8 +290,8 @@ const Component: React.FC<ComponentProps> = (props) => {
 
     if (type === 'clue_del') {
       Taro.showModal({
-        title: '删除确认',
-        content: '确定要删除该条线索吗？',
+        title: t('clue:manage.detail.actionItem.clueDel.tiele'),
+        content: t('clue:manage.detail.actionItem.clueDel.content'),
         success: async (res) => {
           if (res.confirm) {
             confirmOpertions('clue_del');
@@ -352,7 +356,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              写新跟进
+              {t('manage.detail.action.follow')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -372,7 +376,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              新建任务
+              {t('manage.detail.action.task')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -395,7 +399,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Icon name='user-switch' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              转为客户
+              {t('manage.detail.action.changeClient')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -410,7 +414,7 @@ const Component: React.FC<ComponentProps> = (props) => {
               <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
             <Text className='text-content' style={stylesSt.textDefault}>
-              更多操作
+              {t('manage.detail.action.more')}
             </Text>
           </View>
         </TouchableOpacityIcon>
@@ -446,7 +450,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                 className={`${styles['page__content__header']} flex flex-row justify-center items-center line-bottom text-title`}
                 style={{ fontWeight: 500 }}
               >
-                更多操作
+                {t('manage.detail.action.more')}
               </View>
               <View className={`${styles['modal__list']} flex flex-col`}>
                 <View className='flex flex-row flex-wrap'>{btns.map((item, index) => renderItem(item, index))}</View>
@@ -466,7 +470,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                       setMoreVisible(false);
                     }}
                   >
-                    取消
+                    {t('common:button.cancel')}
                   </View>
                 </View>
               </View>

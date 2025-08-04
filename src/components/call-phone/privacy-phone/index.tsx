@@ -9,6 +9,7 @@ import { mergeTheme } from '@/theme';
 import fetchApi from '@/utils/http';
 import { PHONE } from '@/utils/validate';
 
+import CardIcon from '@/components/card-icon';
 import ChechBoxTag from '@/components/checkbox-tag';
 import FooterBtn from '@/components/footer-btn';
 
@@ -432,7 +433,18 @@ export default (props: Tprops) => {
               <Icon name='close' color='#C8C9CC' />
             </View>
           </View>
-          <Image src={CallIcon} className={`mb-28 ${styles['component-icon']}`} />
+          <CardIcon
+            style={{
+              width: pxTransform(160),
+              height: pxTransform(160),
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: pxTransform(80),
+              marginBottom: pxTransform(20)
+            }}
+          >
+            <Image src={CallIcon} className={`${styles['component-icon']}`} />
+          </CardIcon>
           {isEncrypted ? renderCallPhone() : renderLoadPhone()}
         </View>
       </Modal>
