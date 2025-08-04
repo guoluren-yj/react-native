@@ -1,6 +1,8 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { shallowEqual, useSelector } from 'react-redux';
 
 import styles from './index.module.scss';
@@ -9,7 +11,13 @@ const mapStateToProps = ({ user, home }: any) => ({
   user: user
 });
 const AccountManger = () => {
+  const { t } = useTranslation(['user', 'common']);
+
   const { user } = useSelector(mapStateToProps, shallowEqual);
+
+  useEffect(() => {
+    Taro.setNavigationBarTitle({ title: t('user:user.account.title') });
+  }, []);
 
   return (
     <View className={styles['page']}>
@@ -21,7 +29,7 @@ const AccountManger = () => {
         }}
       >
         <View className='flex flex-row items-center'>
-          <Text className=' text-title'>账号管理</Text>
+          <Text className=' text-title'>{t('user:user.account.title')}</Text>
           <View className='flex flex-row items-center' style={{ marginLeft: 'auto', marginBottom: pxTransform(24) }}>
             <Text className=' text-title'>
               {user.userInfo?.loginAccount
@@ -31,7 +39,7 @@ const AccountManger = () => {
             <Icon name='right' style={{ marginLeft: Number(pxTransform(18)) }} />
           </View>
         </View>
-        <Text className=' text-subtitle'>修改成功后，可通过新手机号登录</Text>
+        <Text className=' text-subtitle'>{t('user:user.account.editTips')}</Text>
       </View>
       <View
         className='flex flex-row items-center line-top'
@@ -42,7 +50,7 @@ const AccountManger = () => {
           });
         }}
       >
-        <Text className=' text-title'>注销账号 </Text>
+        <Text className=' text-title'>{t('user:user.account.loginOff')} </Text>
         <Icon name='right' style={{ marginLeft: 'auto' }} />
       </View>
     </View>

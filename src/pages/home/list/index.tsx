@@ -56,6 +56,7 @@ const Home = () => {
   const calenderRef = useRef<any>(null);
 
   useDidShow(() => {
+    Taro.setNavigationBarTitle({ title: t('home.title') });
     if (getData('cleanHomeFilter')) {
       dispatch(
         setHomeFilter({
@@ -269,10 +270,10 @@ const Home = () => {
           />
           {loginVisible && (
             <Alert
-              content={t('login.noLogin')}
+              content={t('login:login.noLogin')}
               footerButtons={[
                 {
-                  text: '确定',
+                  text: t('common:button.confirm'),
                   onPress: () => {
                     redirectToLogin();
                   }

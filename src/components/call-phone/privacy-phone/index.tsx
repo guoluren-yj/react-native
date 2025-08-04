@@ -2,6 +2,7 @@ import { Button, Checkbox, Icon, Input, Modal } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import { RootState } from '@/store';
@@ -24,6 +25,8 @@ type Tprops = {
   calllAction: (newPhone: string) => void;
 };
 export default (props: Tprops) => {
+  const { t } = useTranslation(['components', 'common']);
+
   const { baseInfo, onCancel, calllAction } = props;
   const ThemeColor = mergeTheme.brand_primary;
   const { companyInfo, userInfo } = useSelector((state: RootState) => state.user);
@@ -76,7 +79,7 @@ export default (props: Tprops) => {
 
   const setLoading = (loading: boolean) => {
     if (loading) {
-      Taro.showLoading({ title: '加载中' });
+      Taro.showLoading({ title: t('common:message.loading') });
     } else {
       Taro.hideLoading();
     }
@@ -96,7 +99,7 @@ export default (props: Tprops) => {
         }
       );
       if (res.result === 0) {
-        if (res.data && res.data.telphone !== '') {
+        if (res.data && res.data.telphone && res.data.telphone !== '') {
           setLoading(false);
           const start = `${res.data.telphone?.slice(0, 3)} `;
           const center = `${res.data.telphone?.slice(3, 7)}`;
@@ -320,11 +323,13 @@ export default (props: Tprops) => {
   const renderCallPhone = () => {
     return (
       <>
-        <Text className='text-subtitle'>隐私号拨打</Text>
+        <Text className='text-subtitle'>{t('components:callPhone.privacyPhone.callPhone.title')}</Text>
         <View className={styles['component-input-box']}>
           <View className={`flex flex-row align-center ${styles['component__phone-box']}`}>
             <View className={`${styles['component__phone-box-left-box']}`}>
-              <Text className={`${styles['component__phone-box-left-box-text']}`}>虚拟号</Text>
+              <Text className={`${styles['component__phone-box-left-box-text']}`}>
+                {t('components:callPhone.privacyPhone.callPhone.type')}
+              </Text>
             </View>
             <Text className={`${styles['component__phone-box-phone-text']}`}>{virtualPhone}</Text>
             <View className={`${styles['component__phone-box-right-box']}`} style={{ backgroundColor: ThemeColor }}>
@@ -339,10 +344,12 @@ export default (props: Tprops) => {
             calllAction(virtualPhone);
           }}
         >
-          拨打电话
+          {t('components:callPhone.privacyPhone.callPhone.buttonTitle')}
         </Button>
         <Text className='text-hint mt-32' onClick={editPhone}>
-          当前工作手机号：{maskingPhone} <Text style={{ color: ThemeColor }}> 修改</Text>
+          {t('components:callPhone.privacyPhone.callPhone.currentPhone')}
+          {maskingPhone}{' '}
+          <Text style={{ color: ThemeColor }}> {t('components:callPhone.privacyPhone.callPhone.edit')}</Text>
         </Text>
       </>
     );
@@ -351,7 +358,7 @@ export default (props: Tprops) => {
   const renderLoadPhone = () => {
     return (
       <>
-        <Text className='text-subtitle'>工作手机号</Text>
+        <Text className='text-subtitle'>{t('components:callPhone.privacyPhone.loadPhone.title')}</Text>
         <View className={styles['component-input-box']}>
           <Input
             style={{ width: '100%', height: '100%' }}
@@ -359,7 +366,7 @@ export default (props: Tprops) => {
               prefix: { color: '#000' },
               input: { fontSize: Number(pxTransform(48)), fontWeight: 'bold' }
             }}
-            placeholder='请输入号码'
+            placeholder={t('components:callPhone.privacyPhone.loadPhone.placeholder')}
             textAlign='center'
             placeholderTextColor='#C8C9CC'
             value={inputPhone}
@@ -373,23 +380,23 @@ export default (props: Tprops) => {
           style={{ borderRadius: 36, width: '100%', backgroundColor: ThemeColor, borderWidth: 0 }}
           onPress={checkEncryptPhoneAmount}
         >
-          生成虚拟号码
+          {t('components:callPhone.privacyPhone.loadPhone.buttonTitle')}
         </Button>
-        <Text className='text-hint mt-32'>为保障通话质量，您的通话可能会被录音</Text>
+        <Text className='text-hint mt-32'>{t('components:callPhone.privacyPhone.loadPhone.tips')}</Text>
       </>
     );
   };
 
   const footerBts = [
     {
-      text: '确定',
+      text: t('common:button.confirm'),
       style: { color: '#999' },
       onPress: () => {
         confirmCostPrivacyNumber();
       }
     },
     {
-      text: '再想想',
+      text: t('common:button.thinkAgain'),
       style: { color: ThemeColor },
       onPress: () => {
         setEncryptedPhoneAmount({
@@ -411,13 +418,13 @@ export default (props: Tprops) => {
     return (
       <Modal transparent visible footer={footerBts}>
         <View className='flex flex-col items-center'>
-          <Text className=' text-title'>将消耗一次虚拟号权益，确定吗？</Text>
-          <Text className=' text-tip mt-16 mb-32'>虚拟号权益1小时恢复默认</Text>
+          <Text className=' text-title'>{t('components:callPhone.privacyPhone.consumeView.title')}</Text>
+          <Text className=' text-tip mt-16 mb-32'>{t('components:callPhone.privacyPhone.consumeView.content')}</Text>
           <View className=' flex flex-row items-center' onClick={onChange}>
             <View className={styles['component__checkbox']}>
               <Checkbox checked={encryptedPhoneAmount.rememberChoice} onChange={onChange} />
             </View>
-            <Text className=' text-content'>30天内不再提示</Text>
+            <Text className=' text-content'>{t('components:callPhone.privacyPhone.consumeView.btTitle')}</Text>
           </View>
         </View>
       </Modal>
@@ -467,10 +474,10 @@ export default (props: Tprops) => {
           <View className={`${styles['select-city__component__content']}`}>
             <View className={`${styles['select-city__component-top-box']}`}>
               <Text className={`${styles['select-city__component-top-box-title']}`}>
-                请选择与人才期望城市或招聘需求城市相同的号码拨打，更容易接通哦！
+                {t('components:callPhone.privacyPhone.selectCity.tip')}
               </Text>
             </View>
-            <Text className=' text-title mt-32'>选择虚拟号归属地</Text>
+            <Text className=' text-title mt-32'>{t('components:callPhone.privacyPhone.selectCity.select')}</Text>
             <View className=' mt-20'>
               <ChechBoxTag
                 allKey=''

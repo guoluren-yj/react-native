@@ -2,6 +2,7 @@ import { Button, Icon } from '@ant-design/react-native';
 import { ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -15,6 +16,8 @@ import { companyTenantList } from '@/services/user';
 import styles from './index.module.scss';
 
 const ChangCompanyList = () => {
+  const { t } = useTranslation(['user', 'common']);
+
   const { checkOpenApp } = useLogin();
   const insets = useSafeAreaInsets();
   const ThemeColor = mergeTheme.brand_primary;
@@ -26,6 +29,7 @@ const ChangCompanyList = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    Taro.setNavigationBarTitle({ title: t('user.changeCompany.title') });
     getCompanyList();
   }, []);
 
@@ -33,7 +37,7 @@ const ChangCompanyList = () => {
     try {
       const cid = getCid();
       Taro.showLoading({
-        title: '加载中'
+        title: t('common:message.loading')
       });
       setLoading(true);
       const res: any = await companyTenantList();
@@ -55,7 +59,7 @@ const ChangCompanyList = () => {
   const sure = async () => {
     if (selectedCompany === -1) {
       Taro.showToast({
-        title: '请选择公司'
+        title: t('user:user.changeCompany.selectCompany')
       });
       return;
     }
@@ -93,7 +97,7 @@ const ChangCompanyList = () => {
         className={`'page-container' ${styles['page']}`}
         style={{ paddingBottom: insets.bottom + pxTransform(150) }}
       >
-        <Text className={`${styles['page-top']} text-title`}>请选择公司</Text>
+        <Text className={`${styles['page-top']} text-title`}>{t('user:user.changeCompany.selectCompany')}</Text>
         <ScrollView className={styles['page-list']}>
           {!!companyList.length && companyList.map((item, index) => renderItem(item, index))}
         </ScrollView>
@@ -107,7 +111,7 @@ const ChangCompanyList = () => {
             }}
             onPress={sure}
           >
-            确定
+            {t('common:button.confirm')}
           </Button>
         </View>
       </View>

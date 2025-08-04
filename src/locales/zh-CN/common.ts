@@ -31,6 +31,9 @@ export default {
     iSee: '我知道了',
     confirm: '确定',
     cancel: '取消',
-    reset: '重置'
+    reset: '重置',
+    title: '提示',
+    goSetting: '去设置',
+    thinkAgain: '再想想'
   }
 };

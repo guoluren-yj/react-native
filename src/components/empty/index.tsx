@@ -1,4 +1,5 @@
 import { Image, Text, View } from '@tarojs/components';
+import { useTranslation } from 'react-i18next';
 
 import EmptyIcon from '@/assets/images/home_empty.png';
 
@@ -9,7 +10,8 @@ type Tprops = {
   title?: string;
 };
 const Empty = (props: Tprops) => {
-  const { src = EmptyIcon, title = '暂无数据' } = props;
+  const { t } = useTranslation(['components']);
+  const { src = EmptyIcon, title = t('components:empty.title') } = props;
   return (
     <View className={styles['empty']}>
       <Image className={styles['empty-iamge']} src={src} />
