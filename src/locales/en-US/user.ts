@@ -60,7 +60,15 @@ export default {
       },
       versionNewTitle: 'Update Content for the Latest Version:',
       versionTitle: 'You are already using the latest version',
-      downTitle: 'Download and Install the Latest Version'
+      downTitle: 'Download and Install the Latest Version',
+      permission: {
+        title: 'File storage permission is required to download files',
+        content: 'Please go to settings to enable file storage permission'
+      },
+      down: {
+        err: 'Download URL is missing',
+        err1: 'Please contact customer service for download'
+      }
     }
   }
 };

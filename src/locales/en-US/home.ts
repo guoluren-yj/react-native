@@ -43,6 +43,8 @@ export default {
         followClient: 'Follow Up Customer',
         add: 'Add'
       },
+      year: 'Year',
+      month: 'Month',
       drawerContent: {
         changeCompany: 'Switch Company',
         update: 'Version Update',

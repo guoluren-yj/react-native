@@ -31,29 +31,29 @@ export const loadVersion = async () => {
   });
 };
 
-export const updateAction = async (updateUrl: string) => {
+export const updateAction = async (updateUrl: string, t: any) => {
   if (Platform.OS === 'android') {
-    const hasPermission = await requestFilePermission();
-    if (!hasPermission) {
-      Alert.alert('需要文件存储权限才能安装文件', '请前往设置开启文件存储权限', [
-        { text: '去设置', onPress: () => Linking.openSettings() }
-      ]);
-      return [];
-    }
     const hasWritePermission = await requestFileWritePermission();
     if (!hasWritePermission) {
-      Alert.alert('需要文件存储权限才能下载文件', '请前往设置开启文件存储权限', [
-        { text: '去设置', onPress: () => Linking.openSettings() }
+      Alert.alert(t('user.appUpdate.permission.title'), t('user.appUpdate.permission.content'), [
+        { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }
       ]);
-      return [];
+      return;
     }
+    // const hasPermission = await requestFilePermission();
+    // if (!hasPermission) {
+    //   Alert.alert('需要文件存储权限才能安装文件', '请前往设置开启文件存储权限', [
+    //     { text: '去设置', onPress: () => Linking.openSettings() }
+    //   ]);
+    //   return;
+    // }
     const res = await ReactNativeManager.checkAppPermission();
     if (!res) {
       return;
     }
     if (!updateUrl) {
       Taro.showToast({
-        title: '缺少下载地址',
+        title: t('user.appUpdate.down.err'),
         icon: 'none'
       });
       return;
@@ -63,7 +63,7 @@ export const updateAction = async (updateUrl: string) => {
   }
 
   Taro.showToast({
-    title: '请联系客服下载',
+    title: t('user.appUpdate.down.err1'),
     icon: 'none'
   });
 

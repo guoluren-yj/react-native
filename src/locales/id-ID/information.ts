@@ -2,7 +2,7 @@ export default {
   information: {
     title: 'Pesan',
     detail: 'Detail Pesan',
-    goLook: '',
+    goLook: 'Pergi melihat',
     tab: {
       clue: 'Petunjuk',
       client: 'Klien',
