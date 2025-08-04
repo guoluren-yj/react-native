@@ -43,6 +43,8 @@ export default {
         followClient: '跟进客户',
         add: '新增'
       },
+      year: '年',
+      month: '月',
       drawerContent: {
         changeCompany: '切换公司',
         update: '版本更新',

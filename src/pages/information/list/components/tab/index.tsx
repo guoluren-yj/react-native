@@ -54,7 +54,7 @@ const TabView = forwardRef((props: TProps, ref: any) => {
       {tabs.map((item, index) => (
         <Badge key={index} text={item.unReadCount}>
           <View
-            className={`${styles['page__tab-tab-item']} ${item.unReadCount > 9 ? styles['page__tab-tab-item-page-max'] : Platform.OS === 'android' ? '' : styles['page__tab-tab-item-page-mine']}`}
+            className={`${styles['page__tab-tab-item']} ${item.unReadCount > 9 ? styles['page__tab-tab-item-page-max'] : Platform.OS === 'android' ? styles['page__tab-tab-item-page-mine-android'] : styles['page__tab-tab-item-page-mine']}`}
             onClick={() => selectedAction(item.categoryId)}
           >
             <Text

@@ -60,7 +60,15 @@ export default {
       },
       versionNewTitle: 'Konten pembaruan versi terbaru:',
       versionTitle: 'Sudah menggunakan versi terbaru',
-      downTitle: 'Unduh dan instal versi terbaru'
+      downTitle: 'Unduh dan instal versi terbaru',
+      permission: {
+        title: 'Diperlukan izin penyimpanan file untuk mengunduh file',
+        content: 'Silakan pergi ke pengaturan untuk mengaktifkan izin penyimpanan file'
+      },
+      down: {
+        err: 'Alamat unduhan tidak ada',
+        err1: 'Silakan hubungi layanan pelanggan untuk mengunduh'
+      }
     }
   }
 };

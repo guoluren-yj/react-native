@@ -3,7 +3,11 @@ package com.crm;
 import static com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.getFabricEnabled;
 
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+
+import androidx.core.content.ContextCompat;
 
 import com.crm.util.ExternalStorageUtils;
 import com.facebook.react.ReactActivity;

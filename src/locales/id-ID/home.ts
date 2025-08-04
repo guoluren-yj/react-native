@@ -43,6 +43,8 @@ export default {
         followClient: 'Ikuti Klien',
         add: 'Tambah'
       },
+      year: 'Tahun',
+      month: 'Bulan',
       drawerContent: {
         changeCompany: 'Ganti Perusahaan',
         update: 'Pembaruan Versi',

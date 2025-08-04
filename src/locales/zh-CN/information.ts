@@ -2,7 +2,7 @@ export default {
   information: {
     title: '消息',
     detail: '消息详情',
-    goLook: '',
+    goLook: '去查看',
     tab: {
       clue: '线索',
       client: '客户',

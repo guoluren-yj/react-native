@@ -60,7 +60,15 @@ export default {
       },
       versionNewTitle: '最新版本更新内容：',
       versionTitle: '当前已经是最新版本',
-      downTitle: '下载安装最新版本'
+      downTitle: '下载安装最新版本',
+      permission: {
+        title: '需要文件存储权限才能下载文件',
+        content: '请前往设置开启文件存储权限'
+      },
+      down: {
+        err: '缺少下载地址',
+        err1: '请联系客服下载'
+      }
     }
   }
 };

@@ -2,7 +2,7 @@ export default {
   information: {
     title: 'Message',
     detail: 'Message Details',
-    goLook: '',
+    goLook: 'Go to view',
     tab: {
       clue: 'Clue',
       client: 'Client',

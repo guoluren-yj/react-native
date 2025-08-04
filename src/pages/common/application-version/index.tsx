@@ -77,7 +77,7 @@ const Version = () => {
             borderRadius: 32
           }}
           disabled={!versionInfo.isNew}
-          onPress={() => updateAction(versionInfo.apkUrl)}
+          onPress={() => updateAction(versionInfo.apkUrl, t)}
         >
           {t('user.appUpdate.downTitle')}
         </Button>
