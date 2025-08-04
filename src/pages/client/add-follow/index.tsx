@@ -2,6 +2,7 @@ import { Button } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -23,6 +24,7 @@ type PageProps = {
 };
 
 const Page: React.FC<PageProps> = () => {
+  const { t } = useTranslation(['client', 'common']);
   const user = useSelector((state: RootState) => state.user);
   const pageRouter = useRouter<PageProps>();
   const { defaultValue, id, from } = pageRouter.params;
@@ -70,7 +72,7 @@ const Page: React.FC<PageProps> = () => {
   const getSchemaConfig = async () => {
     try {
       Taro.showLoading({
-        title: '加载中',
+        title: t('common:message.loading'),
         mask: true
       });
       const res1 = await queryTenantFieldsByBlock({
@@ -97,20 +99,20 @@ const Page: React.FC<PageProps> = () => {
           feild: [
             {
               name: 'sysIdentityConfigIds',
-              title: '客户名称',
+              title: t('client.addFollow.customerName'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
               'x-component': 'Select.Single',
               isSystem: 1,
               'x-component-props': {
-                placeholder: '请选择',
+                placeholder: t('common:schema.select.placeholder'),
                 selectMode: 'jump',
                 disabled: !!id || from,
                 selectConfig: {
                   searchKey: 'searchKey',
                   hideRole: true,
                   hidePhone: true,
-                  title: '选择客户',
+                  title: t('common:navigatorTopText.selectCustomer'),
                   url: '/tenantCustomer/queryTenantCustomerPage',
                   pageUrl: '/pages/common/select-personnel/index',
                   name: 'sysIdentityConfigIds',

@@ -1,5 +1,6 @@
 import { Image, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
+import { useTranslation } from 'react-i18next';
 import { Modal } from 'react-native';
 import { useSelector } from 'react-redux';
 
@@ -16,39 +17,40 @@ import FollowClueIcon from '@/assets/images/home_follow_clue.png';
 
 import styles from './index.module.scss';
 
-const Arr = [
-  {
-    title: '添加线索',
-    icon: AddClueIcon
-  },
-  {
-    title: '添加客户',
-    icon: AddClientIcon
-  },
-  {
-    title: '线索任务',
-    icon: AddTaskClueIcon
-  },
-  {
-    title: '客户任务',
-    icon: AddTaskClientIcon
-  },
-  {
-    title: '跟进线索',
-    icon: FollowClueIcon
-  },
-  {
-    title: '跟进客户',
-    icon: FollowClientIcon
-  }
-];
-
 type TProps = {
   visible: boolean;
   onClose: () => void;
 };
 
 const AddModal = (props: TProps) => {
+  const { t } = useTranslation(['home']);
+  const Arr = [
+    {
+      title: t('home.list.addModal.addClue'),
+      icon: AddClueIcon
+    },
+    {
+      title: t('home.list.addModal.addClient'),
+      icon: AddClientIcon
+    },
+    {
+      title: t('home.list.addModal.addTaskClue'),
+      icon: AddTaskClueIcon
+    },
+    {
+      title: t('home.list.addModal.addTaskClient'),
+      icon: AddTaskClientIcon
+    },
+    {
+      title: t('home.list.addModal.followClue'),
+      icon: FollowClueIcon
+    },
+    {
+      title: t('home.list.addModal.followClient'),
+      icon: FollowClientIcon
+    }
+  ];
+
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { visible, onClose } = props;
   const addClue = getPermission(btnList, `${APP_CODE}100037`);
@@ -137,7 +139,7 @@ const AddModal = (props: TProps) => {
       <View className={styles['modal__content']} onClick={onClose}>
         <View className={styles['modal__bottom']}>
           <View className={`flex flex-row items-center  ${styles['modal-top']} line-bottom `}>
-            <Text className='text-title'>新增</Text>
+            <Text className='text-title'>{t('home.list.addModal.add')}</Text>
           </View>
           <View className={styles['modal__list']}>{Arr.map((item, index) => renderItem(item, index))}</View>
         </View>

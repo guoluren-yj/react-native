@@ -20,32 +20,6 @@ import VersionIcon from '@/assets/images/info_version.png';
 
 import styles from './index.module.scss';
 
-const itemArr = [
-  {
-    title: '切换公司',
-    icon: ChangeIcon,
-    id: 0,
-    url: 'pages/user/company/change/index'
-  },
-  {
-    title: '版本更新',
-    icon: VersionIcon,
-    id: 1,
-    url: 'pages/common/application-version/index'
-  },
-  {
-    title: '账号管理',
-    icon: AccountIcon,
-    id: 2,
-    url: 'pages/user/account/manger/index'
-  },
-  {
-    title: '退出登录',
-    icon: ExitIcon,
-    id: 3,
-    url: null
-  }
-];
 type DrawerModalProps = {
   visible: boolean;
   onClose: () => void;
@@ -56,12 +30,39 @@ const mapStateToProps = ({ user }: RootState) => ({
 });
 
 const DrawerContent: React.FC<DrawerModalProps> = (props) => {
+  const { t } = useTranslation(['home']);
+
+  const itemArr = [
+    {
+      title: t('home.list.drawerContent.changeCompany'),
+      icon: ChangeIcon,
+      id: 0,
+      url: 'pages/user/company/change/index'
+    },
+    {
+      title: t('home.list.drawerContent.update'),
+      icon: VersionIcon,
+      id: 1,
+      url: 'pages/common/application-version/index'
+    },
+    {
+      title: t('home.list.drawerContent.account'),
+      icon: AccountIcon,
+      id: 2,
+      url: 'pages/user/account/manger/index'
+    },
+    {
+      title: t('home.list.drawerContent.exit'),
+      icon: ExitIcon,
+      id: 3,
+      url: null
+    }
+  ];
   const { user } = useSelector(mapStateToProps, shallowEqual);
 
   const { visible, onClose } = props;
   const [selectedItem, setSelectedItem] = useState(itemArr[0]);
   const { loginOut } = useLogin();
-  const { t } = useTranslation();
   const [loginOunt, setLoginOut] = useState<boolean>(false);
 
   const renderItem = (item: any) => {
@@ -122,7 +123,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
       </Modal>
       {loginOunt && (
         <Alert
-          content='确定要退出登录？'
+          content={t('home.list.drawerContent.exitTitle')}
           onCancel={() => setLoginOut(false)}
           onConfirm={() => {
             setLoginOut(false);

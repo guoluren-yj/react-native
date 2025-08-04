@@ -76,6 +76,9 @@ export default {
       lastFollow: '最后跟进',
       followUp: '归属',
       lastFollowContent: '最后跟进内容'
+    },
+    addFollow: {
+      customerName: '客户名称'
     }
   }
 };

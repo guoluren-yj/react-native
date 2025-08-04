@@ -37,9 +37,9 @@ const mapStateToProps = ({ user, home }: any) => ({
   homeFilter: home.homeFilter
 });
 
-const tabs = [{ title: '任务日历' }];
-
 const Home = () => {
+  const { t } = useTranslation(['home', 'common', 'login']);
+  const tabs = [{ title: t('home.list.calendarTask') }];
   const ThemeColor = mergeTheme.brand_primary;
 
   const { statusBarHeight } = useWindowInfo();
@@ -89,7 +89,7 @@ const Home = () => {
   /** 加载列表 */
   const loadHomeList = async (params: any) => {
     try {
-      Taro.showLoading({ title: '加载中...', mask: true });
+      Taro.showLoading({ title: t('common:message.loading'), mask: true });
       let newParams = {
         ...params,
         taskTime: selectDayRef.current,
@@ -140,7 +140,7 @@ const Home = () => {
     if (nextPage > (cluePagination?.totalPages ?? 0)) {
       Taro.showToast({
         icon: 'none',
-        title: '没有更多'
+        title: t('common:pagination.more')
       });
       return;
     }
@@ -252,7 +252,7 @@ const Home = () => {
                 refreshing={refreshing}
                 onEndReached={handleLoad}
                 onRefresh={handleRefresh}
-                ListEmptyComponent={<Empty title='今天还没有安排日程哦' />}
+                ListEmptyComponent={<Empty title={t('home.list.empty.title')} />}
                 showsVerticalScrollIndicator={false}
               />
             </View>
@@ -269,7 +269,7 @@ const Home = () => {
           />
           {loginVisible && (
             <Alert
-              content='账号未登录请登录'
+              content={t('login.noLogin')}
               footerButtons={[
                 {
                   text: '确定',

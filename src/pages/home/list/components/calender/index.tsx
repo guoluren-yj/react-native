@@ -3,6 +3,7 @@ import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import dayjs from 'dayjs';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import { useSelector } from 'react-redux';
 
@@ -18,19 +19,6 @@ import { getHomeFilterReq } from '../../model';
 import UpIcon from '../../../../../assets/images/home_up.png';
 
 import styles from './index.module.scss';
-
-const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
-
-const dayNamesShort = ['日', '一', '二', '三', '四', '五', '六'];
-
-LocaleConfig.locales['zh'] = {
-  monthNames,
-  monthNamesShort: monthNames,
-  dayNames: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
-  dayNamesShort
-};
-
-LocaleConfig.defaultLocale = 'zh';
 
 const INITIAL_DATE = dayjs(new Date()).format('YYYY-MM-DD');
 
@@ -64,6 +52,28 @@ type TProps = {
 };
 
 const Calender = forwardRef((props: TProps, ref: any) => {
+  const { t } = useTranslation(['home']);
+  const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+
+  const dayNamesShort = [
+    t('home.list.week.day'),
+    t('home.list.week.one'),
+    t('home.list.week.two'),
+    t('home.list.week.three'),
+    t('home.list.week.four'),
+    t('home.list.week.five'),
+    t('home.list.week.six')
+  ];
+
+  LocaleConfig.locales['zh'] = {
+    monthNames,
+    monthNamesShort: monthNames,
+    dayNames: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
+    dayNamesShort
+  };
+
+  LocaleConfig.defaultLocale = 'zh';
+
   const ThemeColor = mergeTheme.brand_primary;
   const homeFilter = useSelector((state: RootState) => state.home.homeFilter);
   const { currentSelectAction, isFilter } = props;
@@ -204,7 +214,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
             className={`${styles['calender__change-right-title']}`}
             style={{ color: isFilter ? mergeTheme.brand_primary : mergeTheme.baseTextBtn }}
           >
-            筛选
+            {t('home.list.filter')}
           </Text>
           <Icon
             name='filter'

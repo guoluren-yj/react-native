@@ -25,7 +25,8 @@ export default {
     }
   },
   navigatorTopText: {
-    seletePerson: '选择人员'
+    seletePerson: '选择人员',
+    selectCustomer: '选择客户'
   },
   button: {
     iSee: '我知道了',
