@@ -85,7 +85,14 @@ export const requestFileWritePermission = async () => {
   let permission;
 
   if (Platform.OS === 'android') {
+    // 对于 Android < 13
     permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+
+    // 对于 Android 13+
+    if (Platform.Version >= 33) {
+      permission = PERMISSIONS.ANDROID.WRITE_MEDIA_IMAGES;
+      // 或者 WRITE_MEDIA_VIDEO/WRITE_MEDIA_AUDIO 根据你的需求
+    }
   } else {
     // iOS不需要动态权限，直接返回true
     return true;
