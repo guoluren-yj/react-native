@@ -6,20 +6,10 @@ import { BackHandler, Modal, Platform } from 'react-native';
 import { SERVICE_H5_DOMAIN } from '@/constants/application';
 import { mergeTheme } from '@/theme';
 import { setFirst } from '@/utils/auth';
+import { getCurrentLang } from '@/utils/i18n';
 import { StorageKeys, setStorage } from '@/utils/storage';
 
 import styles from './index.module.scss';
-
-const WebViewUrl = {
-  Service: {
-    url: `${SERVICE_H5_DOMAIN}/#/pages/app-privacy/index`,
-    title: '服务协议'
-  },
-  Privacy: {
-    url: `${SERVICE_H5_DOMAIN}/#/pages/app-service/index`,
-    title: '隐私政策'
-  }
-};
 
 type TProps = {
   visible: boolean;
@@ -27,6 +17,16 @@ type TProps = {
 };
 
 const Agreement = (props: TProps) => {
+  const WebViewUrl = {
+    Service: {
+      url: `${SERVICE_H5_DOMAIN}/#/pages/app-service/index?lang=${getCurrentLang()}`,
+      title: '服务协议'
+    },
+    Privacy: {
+      url: `${SERVICE_H5_DOMAIN}/#/pages/app-privacy/index?lang=${getCurrentLang()}`,
+      title: '隐私政策'
+    }
+  };
   const { visible, onSuccess } = props;
   const [visibleToast, setVisibleToast] = useState<boolean>(false);
 
