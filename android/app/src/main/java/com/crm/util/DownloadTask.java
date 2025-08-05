@@ -77,9 +77,32 @@ public class DownloadTask extends AsyncTask<String,Integer,String> {
       // download the file
       input = connection.getInputStream();
 
-      File file = FileUtils.getUpDataAppDir(fileName,context);
+      File updateDir = FileUtils.getUpDataAppDir(fileName,context);
+      File apkFile = new File(updateDir, fileName);  // 目标文件路径
+      Log.e("apkFile", "apkFile: " + apkFile.getAbsolutePath());
+      // 检查是否已存在同名目录，如果是则删除
+      if (apkFile.exists()) {
+        if (apkFile.isDirectory()) {
+          // 删除冲突的目录
+          if (!FileUtils.deleteDirectory(apkFile)) {
+            Log.e("FileUtils", "无法删除同名目录: " + apkFile.getAbsolutePath());
+          }
+        } else {
+          // 如果是文件，删除旧文件（可选）
+          if (!apkFile.delete()) {
+            Log.e("FileUtils", "无法删除旧文件: " + apkFile.getAbsolutePath());
+          }
+        }
+      }
 
-      output = new FileOutputStream(file);
+      // 确保父目录存在
+      if (!updateDir.exists()) {
+        if (!updateDir.mkdirs()) {
+          Log.e("FileUtils", "无法创建目录: " + updateDir.getAbsolutePath());
+        }
+      }
+
+      output = new FileOutputStream(apkFile);
       byte data[] = new byte[4096];
       long total = 0;
       int count;
@@ -138,7 +161,9 @@ public class DownloadTask extends AsyncTask<String,Integer,String> {
       return;
     }
 
-    File file = FileUtils.getUpDataAppDir(fileName,context);
-    FileUtils.installAPK(file.getPath(),context);
+    File updateDir = FileUtils.getUpDataAppDir(fileName,context);
+    File apkFile = new File(updateDir, fileName);  // 目标文件路径
+
+    FileUtils.installAPK(apkFile.getPath(),context);
   }
 }

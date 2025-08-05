@@ -89,7 +89,7 @@ const Agreement = (props: TProps) => {
                 }
               }}
             >
-              {t('user.agreement.message.agreee')}
+              {t('user.agreement.message.disAgree')}
             </Text>
             <View className={styles['modal__center-bottom-line']} />
             <Text
@@ -100,7 +100,7 @@ const Agreement = (props: TProps) => {
                 setFirst('1');
               }}
             >
-              {t('user.agreement.message.disAgree')}
+              {t('user.agreement.message.agree')}
             </Text>
           </View>
         </View>
