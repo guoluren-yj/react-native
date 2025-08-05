@@ -3,7 +3,7 @@ import { Alert, Linking, NativeModules, PermissionsAndroid, Platform } from 'rea
 
 import fetchApi from '@/utils/http';
 
-import { requestFilePermission, requestFileWritePermission } from '../upload/select-photo/permisson';
+import { requestFileAndWritePermission, requestFilePermission } from '../upload/select-photo/permisson';
 
 const ReactNativeManager = Platform.OS === 'android' ? NativeModules.ReactNativeManager : null;
 
@@ -33,7 +33,7 @@ export const loadVersion = async () => {
 
 export const updateAction = async (updateUrl: string, t: any) => {
   if (Platform.OS === 'android') {
-    const hasWritePermission = await requestFileWritePermission();
+    const hasWritePermission = await requestFileAndWritePermission();
     if (!hasWritePermission) {
       Alert.alert(t('user.appUpdate.permission.title'), t('user.appUpdate.permission.content'), [
         { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }

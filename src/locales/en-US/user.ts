@@ -69,6 +69,16 @@ export default {
         err: 'Download URL is missing',
         err1: 'Please contact customer service for download'
       }
+    },
+    agreement: {
+      server: 'User Agreement',
+      privacy: 'Privacy Policy',
+      des: 'This application respects and protects the personal privacy rights of all users. In order to provide you with more accurate and personalized services, this application will use and disclose your personal information in accordance with the provisions of the Privacy Policy. You can read the',
+      and: 'and',
+      message: {
+        agreee: 'Agree',
+        disAgree: 'Disagree'
+      }
     }
   }
 };

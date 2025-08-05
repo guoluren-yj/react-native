@@ -1,6 +1,7 @@
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BackHandler, Modal, Platform } from 'react-native';
 
 import { SERVICE_H5_DOMAIN } from '@/constants/application';
@@ -17,14 +18,16 @@ type TProps = {
 };
 
 const Agreement = (props: TProps) => {
+  const { t } = useTranslation(['user', 'common']);
+
   const WebViewUrl = {
     Service: {
       url: `${SERVICE_H5_DOMAIN}/#/pages/app-service/index?lang=${getCurrentLang()}`,
-      title: '服务协议'
+      title: t('user.agreement.server')
     },
     Privacy: {
       url: `${SERVICE_H5_DOMAIN}/#/pages/app-privacy/index?lang=${getCurrentLang()}`,
-      title: '隐私政策'
+      title: t('user.agreement.privacy')
     }
   };
   const { visible, onSuccess } = props;
@@ -48,9 +51,9 @@ const Agreement = (props: TProps) => {
     <Modal transparent visible={visible}>
       <View className={styles['modal__content']}>
         <View className={styles['modal__center']}>
-          <Text className=' text-title'>隐私政策</Text>
+          <Text className=' text-title'>{t('user.agreement.server')}</Text>
           <Text className={styles['modal__center-des']}>
-            本应用尊重并保护所有用户的个人隐私权。为了给您提供更准确、更有个性化的服务，本应用会按照隐私政策的规定使用和披露您的个人信息。可阅读
+            {t('user.agreement.des')}
             <Text
               style={{ color: mergeTheme.colorBrand6 }}
               onClick={() => {
@@ -58,9 +61,9 @@ const Agreement = (props: TProps) => {
                 goWeb('Service');
               }}
             >
-              “用户协议”
+              “{t('user.agreement.server')}”
             </Text>
-            和
+            {t('user.agreement.and')}
             <Text
               style={{ color: mergeTheme.colorBrand6 }}
               onClick={() => {
@@ -68,7 +71,7 @@ const Agreement = (props: TProps) => {
                 goWeb('Privacy');
               }}
             >
-              “隐私政策”
+              “{t('user.agreement.privacy')}”
             </Text>
             。
           </Text>
@@ -86,7 +89,7 @@ const Agreement = (props: TProps) => {
                 }
               }}
             >
-              不同意
+              {t('user.agreement.message.agreee')}
             </Text>
             <View className={styles['modal__center-bottom-line']} />
             <Text
@@ -97,7 +100,7 @@ const Agreement = (props: TProps) => {
                 setFirst('1');
               }}
             >
-              同意
+              {t('user.agreement.message.disAgree')}
             </Text>
           </View>
         </View>
