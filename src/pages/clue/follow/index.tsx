@@ -223,6 +223,9 @@ const Page: React.FC = () => {
   ];
 
   useLoad(() => {
+    Taro.setNavigationBarTitle({
+      title: t('follow.add.title')
+    });
     setDefaultValue({
       '1103000,follow_time': getDateTiem(),
       '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],

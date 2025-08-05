@@ -132,6 +132,9 @@ const Page: React.FC = () => {
   ];
 
   useLoad(() => {
+    Taro.setNavigationBarTitle({
+      title: t('task.title')
+    });
     if (!detailId) {
       setDefaultValue({
         '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
