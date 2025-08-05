@@ -99,6 +99,10 @@ export default {
     filterSizeType: 'Some files exceed 10MB or have unsupported file types and were not uploaded',
     processing: 'Processing, please wait...',
     selectPhoto: 'Please select',
-    uploadFile: 'Upload File'
+    uploadFile: 'Upload File',
+    needFileAccessPermissionAlert: 'File access permission is required to upload files.',
+    goSettingPreFileUpload: 'Please go to the settings to enable file access permission.',
+    downloadSuccess: 'Download complete. Please check the downloaded file on your mobile phone.',
+    importSuccess: 'Import successful.'
   }
 };

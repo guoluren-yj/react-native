@@ -4,6 +4,8 @@ import { Alert, Linking, Platform } from 'react-native';
 import RNFS from 'react-native-fs';
 import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
 
+import i18n from '@/utils/i18n';
+
 export const DownloadDirectoryPath = RNFS.DownloadDirectoryPath;
 export const DocumentDirectoryPath = RNFS.DocumentDirectoryPath;
 
@@ -31,10 +33,14 @@ export const checkDownloadPermission = async () => {
     const res = await request(permission);
     return res === RESULTS.GRANTED;
   } else {
-    Alert.alert('需要权限', '请前往设置开启文件访问权限', [
-      { text: '取消', style: 'cancel' },
-      { text: '去设置', onPress: () => Linking.openSettings() }
-    ]);
+    Alert.alert(
+      i18n.t('components:selectPhoto.needFileAccessPermissionAlert'),
+      i18n.t('components:selectPhoto.goSettingPreFileUpload'),
+      [
+        { text: i18n.t('common:button.cancel'), style: 'cancel' },
+        { text: i18n.t('common:button.goSetting'), onPress: () => Linking.openSettings() }
+      ]
+    );
     return false;
   }
 };
@@ -43,7 +49,7 @@ export const currentFileExists = async (filePath: string) => {
   // 3. 检查文件是否已存在
   const fileExists = await RNFS.exists(filePath);
   if (fileExists) {
-    console.info('文件已存在');
+    // console.info('文件已存在');
     return true;
   }
   return false;
@@ -52,7 +58,7 @@ export const currentFileExists = async (filePath: string) => {
 /** 下载文件 */
 const downloadFile = async (fileUrl: string, fileName = '') => {
   try {
-    console.info('开始下载文件 ====>', fileName);
+    // console.info('开始下载文件 ====>', fileName);
     const name = `${new Date().getTime()}-${fileName || ''}`;
     const url = fileUrl || '';
 
@@ -73,7 +79,7 @@ const downloadFile = async (fileUrl: string, fileName = '') => {
     // 3. 检查文件是否已存在
     const isSameName = await currentFileExists(filePath);
     if (isSameName) {
-      console.info('文件已存在 ====>', name);
+      // console.info('文件已存在 ====>', name);
       return filePath;
     }
 
@@ -89,7 +95,7 @@ const downloadFile = async (fileUrl: string, fileName = '') => {
     const { statusCode } = await download.promise;
 
     if (statusCode !== 200) {
-      console.info('下载失败, 错误码 ====>', statusCode);
+      // console.info('下载失败, 错误码 ====>', statusCode);
       return Promise.reject(statusCode);
     }
 
@@ -103,11 +109,11 @@ const downloadFile = async (fileUrl: string, fileName = '') => {
     // 复制文件到app沙盒用于打开文档
     await RNFS.copyFile(filePath, targetPath);
 
-    console.info('文件下载完成 ====>', fileName);
+    // console.info('文件下载完成 ====>', fileName);
 
     return filePath;
   } catch (err) {
-    console.info('文件下载错误 ====>', err);
+    // console.info('文件下载错误 ====>', err);
     return Promise.reject(err);
   }
 };
@@ -116,18 +122,18 @@ const downloadFile = async (fileUrl: string, fileName = '') => {
 export const handleDownload = async (fileList: API.Common.FileType[]) => {
   try {
     const res = await Promise.all([...fileList?.map((item) => downloadFile(item.fileUrl, item.fileName))]);
-    console.log(res, 'resresres');
+    // console.log(res, 'resresres');
 
     if (Platform.OS === 'ios') {
       exportDocumentPicker(res);
       return;
     }
     Taro.showToast({
-      title: '下载完成请在手机下载文件查看',
+      title: i18n.t('components:selectPhoto.downloadSuccess'),
       icon: 'none'
     });
   } catch (err: any) {
-    console.info('下载失败', err);
+    // console.info('下载失败', err);
   }
 };
 
@@ -145,11 +151,11 @@ const exportDocumentPicker = async (filesToExport: any[]) => {
       fileName: ''
     });
     Taro.showToast({
-      title: '导入成功',
+      title: i18n.t('components:selectPhoto.importSuccess'),
       icon: 'none'
     });
-    console.log('导入结果:', results);
+    // console.log('导入结果:', results);
   } catch (err) {
-    console.error('导入错误:', err);
+    // console.error('导入错误:', err);
   }
 };

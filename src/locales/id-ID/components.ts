@@ -99,6 +99,10 @@ export default {
     filterSizeType: 'Ada file dengan ukuran lebih dari 10M, atau tipe tidak didukung, tidak diunggah',
     processing: 'Sedang diproses, mohon tunggu...',
     selectPhoto: 'Silakan pilih',
-    uploadFile: 'Unggah file'
+    uploadFile: 'Unggah file',
+    needFileAccessPermissionAlert: 'Diperlukan izin akses file untuk mengunggah file.',
+    goSettingPreFileUpload: 'Silakan pergi ke pengaturan untuk mengaktifkan izin akses file.',
+    downloadSuccess: 'Unduhan selesai. Silakan cek file yang telah diunduh di ponsel Anda.',
+    importSuccess: 'Impor berhasil.'
   }
 };
