@@ -191,9 +191,7 @@ const Calender = forwardRef((props: TProps, ref: any) => {
           >
             <Icon name='left' size='xs' color='#c3c3c3' />
           </View>
-          <Text className={styles['calender__change-title']}>
-            {dayjs(selected).format(`YY[${t('home.list.year')}]MM[${t('home.list.month')}]`)}
-          </Text>
+          <Text className={styles['calender__change-title']}>{dayjs(selected).format(`YY[ / ]MM`)}</Text>
           <View
             className={styles['calender__change-bt-box']}
             onClick={() => {

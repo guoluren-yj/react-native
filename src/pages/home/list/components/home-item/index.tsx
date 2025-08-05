@@ -11,7 +11,7 @@ import styles from './index.module.scss';
 const MapStatus: any = {
   0: '#999', // 未开始
   1: '#18BE6B', //进行中
-  2: '#000', // 已经完成
+  2: '#18BE6B', // 已经完成
   3: '#999', //已取消
   4: '#F33F3F' //已超时
 };

@@ -4,7 +4,7 @@ import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, StatusBar, StyleSheet } from 'react-native';
+import { FlatList, Platform, StyleSheet } from 'react-native';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { setHomeFilter } from '@/store/reducer/home';
@@ -25,6 +25,7 @@ import DragButton from './components/drag-button';
 import HomeItem from './components/home-item';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
+import StatusBar from '@/components/status-bar';
 
 import { getHomeFilterReq, getMessageCategory } from './model';
 
@@ -187,8 +188,11 @@ const Home = () => {
   const TopView = () => {
     return (
       <View className={`${styles['page-box__header']} line-bottom`}>
-        <View className={`${styles['page-box__header-image']}`} onClick={() => setVisible(true)}>
-          <Image className={`${styles['page-box__header-image']}`} src={user?.tenantInfo?.logoUrl || HomeCompanyIcon} />
+        <View className={`${styles['page-box__header-image-box']}`} onClick={() => setVisible(true)}>
+          <Image
+            className={`${styles['page-box__header-image-box-image']}`}
+            src={user?.tenantInfo?.logoUrl || HomeCompanyIcon}
+          />
         </View>
         {/* <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View> */}
         <View className={styles['page-box__header-title']}>{t('home.title')}</View>
@@ -233,6 +237,7 @@ const Home = () => {
 
   return (
     <View style={pageStyles.container}>
+      <StatusBar />
       <DragButton />
       <View style={{ ...pageStyles.mainContainer, paddingTop: statusBarHeight }}>
         <View className={styles['page-box']}>
@@ -302,7 +307,7 @@ const pageStyles = StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    backgroundColor: '#fbfbfb',
+    backgroundColor: 'white',
     zIndex: -1
   }
 });

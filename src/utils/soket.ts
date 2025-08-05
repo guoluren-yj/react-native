@@ -113,7 +113,7 @@ const openWs = (fn: Function) => {
     // 监听收到信息
     socketTask?.onMessage((res: any) => {
       let serverData = res.data ? JSON.parse(res.data) : {};
-      console.log('onMessage', serverData);
+      // console.log('onMessage', serverData);
       //与后端规定好返回值分别代表什么，写业务逻辑
       // type=8 场景触发推送 type=9 场景消息已读未读状态发生改变
       if (serverData.type === 8 || serverData.type === 9) {
