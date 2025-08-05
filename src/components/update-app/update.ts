@@ -58,7 +58,7 @@ export const updateAction = async (updateUrl: string, t: any) => {
       });
       return;
     }
-    ReactNativeManager.showUpdate({ updateUrl });
+    ReactNativeManager.showUpdate({ updateUrl, progressTitle: t('user.appUpdate.down.loading') });
     return;
   }
 

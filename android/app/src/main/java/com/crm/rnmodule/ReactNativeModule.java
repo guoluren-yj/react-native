@@ -57,6 +57,7 @@ public class ReactNativeModule extends ReactContextBaseJavaModule {
     Context context  = MainActivity.mainActivity;
     if (isUpdate ==false && data != null){
       String updateUrl = data.getString("updateUrl");
+      String progressTitle = data.getString("progressTitle");
 
       if (updateUrl != null){
 
@@ -65,7 +66,7 @@ public class ReactNativeModule extends ReactContextBaseJavaModule {
           progressDialog1 =new ProgressDialog(context);
         }
 
-        progressDialog1.setMessage("正在下载...");
+        progressDialog1.setMessage(progressTitle);
         progressDialog1.setIndeterminate(true);
         progressDialog1.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
         progressDialog1.setCancelable(false);//false 空白，返回建都不能点击

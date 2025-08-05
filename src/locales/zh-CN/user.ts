@@ -71,7 +71,8 @@ export default {
       down: {
         err: '缺少下载地址',
         err1: '请联系客服下载',
-        update: '更新'
+        update: '更新',
+        loading: '正在下载...'
       }
     },
     agreement: {
