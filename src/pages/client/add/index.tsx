@@ -65,12 +65,18 @@ const Page: React.FC = () => {
       Taro.setNavigationBarTitle({
         title: t('client.clientDetail.convertCustomer')
       });
+      return;
     }
     if (clientId) {
       Taro.setNavigationBarTitle({
         title: t('client.clientDetail.editCustomer')
       });
+      return;
     }
+
+    Taro.setNavigationBarTitle({
+      title: t('client.clientDetail.title')
+    });
   });
 
   useEffect(() => {

@@ -1,7 +1,6 @@
-import { Button } from '@ant-design/react-native';
-import { Text, View } from '@tarojs/components';
+import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
@@ -30,6 +29,12 @@ const Page: React.FC<PageProps> = () => {
   const { defaultValue, id, from } = pageRouter.params;
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [values, setValues] = useState<any>(defaultValue ? JSON.parse(defaultValue) : {});
+
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.addFollow')
+    });
+  }, []);
 
   useLoad(() => {
     getSchemaConfig();

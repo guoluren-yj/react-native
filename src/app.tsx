@@ -60,7 +60,7 @@ const App: React.FC<AppProps> = (props) => {
 
   // 设置多语言tabBar文字
   useEffect(() => {
-    ['app:tabBar.list.home', 'app:tabBar.list.client', 'app:tabBar.list.clue', 'app:tabBar.list.setting'].forEach(
+    ['app:tabBar.list.home', 'app:tabBar.list.clue', 'app:tabBar.list.client', 'app:tabBar.list.setting'].forEach(
       (item: any, index) => {
         Taro.setTabBarItem({
           index: index,

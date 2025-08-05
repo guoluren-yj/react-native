@@ -1,13 +1,10 @@
-import { Button, Icon } from '@ant-design/react-native';
+import { Button } from '@ant-design/react-native';
 import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform } from 'react-native';
 
 import { VERSION } from '@/constants/application';
-import { mergeTheme } from '@/theme';
-import fetchApi from '@/utils/http';
 
 import { compareVersions, loadVersion, updateAction } from '@/components/update-app/update';
 

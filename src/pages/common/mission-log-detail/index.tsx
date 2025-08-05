@@ -1,7 +1,7 @@
-import { WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 
@@ -10,7 +10,7 @@ import { blockToSchema, extJsonToObject, formatValueToSchema } from '@/utils/sch
 import { pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
-import { editTask, queryTaskDetail } from '@/services/home';
+import { queryTaskDetail } from '@/services/home';
 
 import SchemaView from '@/components/schema-view';
 
@@ -35,6 +35,7 @@ type PageProps = {
 };
 
 const Component = () => {
+  const { t } = useTranslation(['commonPage', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const pageRouter = useRouter<PageProps>();
@@ -53,25 +54,25 @@ const Component = () => {
       feild: [
         {
           name: 'companyName',
-          title: '关联业务', // （不同点：此处的客户名称无需显示）产品说隐不隐藏都可以
+          title: t('missionLogDetail.associatedBusiness'), // （不同点：此处的客户名称无需显示）产品说隐不隐藏都可以
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: 'followUpName',
-          title: '跟进负责人',
+          title: t('missionLogDetail.followUpLeader'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: 'createName',
-          title: '创建人',
+          title: t('missionLogDetail.creator'),
           'x-decorator': 'FormItem',
           'x-component': 'Input'
         },
         {
           name: 'createTime',
-          title: '创建时间',
+          title: t('missionLogDetail.createTime'),
           'x-decorator': 'FormItem',
           'x-component': 'DatePicker.Time'
         }
@@ -90,10 +91,10 @@ const Component = () => {
 
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
-    Taro.setNavigationBarTitle({ title: '任务详情' });
+    Taro.setNavigationBarTitle({ title: t('missionLogDetail.taskDetail') });
     try {
       Taro.showLoading({
-        title: '加载中..'
+        title: t('common:message.loading')
       });
       const res = await queryTenantFieldsByBlock({
         moduleCode: Number(PageConfig[bizType].moduleCode),

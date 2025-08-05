@@ -2,6 +2,7 @@ import app from './id-ID/app';
 import client from './id-ID/client';
 import clue from './id-ID/clue';
 import common from './id-ID/common';
+import commonPage from './id-ID/commonPage';
 import components from './id-ID/components';
 import home from './id-ID/home';
 import information from './id-ID/information';
@@ -17,5 +18,6 @@ export default {
   login,
   user,
   information,
-  components
+  components,
+  commonPage
 };

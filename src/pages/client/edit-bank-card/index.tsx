@@ -1,6 +1,6 @@
 import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
@@ -34,6 +34,12 @@ const Page: React.FC = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [baseInfo, setBaseInfo] = useState<any>({});
   const detailId = useRef<any>(null);
+
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.editBankCard')
+    });
+  }, []);
 
   useLoad(() => {
     getSchemaConfig();

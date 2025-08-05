@@ -94,6 +94,12 @@ const Page: React.FC = () => {
     }
   ];
 
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.addContract')
+    });
+  }, []);
+
   useLoad(() => {
     setFormValue({
       '1201000,company_name': tenantCustomerName

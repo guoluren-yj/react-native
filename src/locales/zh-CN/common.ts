@@ -7,6 +7,8 @@ export default {
     noData: '暂无数据'
   },
   message: {
+    delLoading: '删除中...',
+    delSuccess: '删除成功',
     loading: '加载中...',
     checkDuplicate: '查重中...',
     saveSuccess: '保存成功',

@@ -1,6 +1,6 @@
 import { View } from '@tarojs/components';
 import Taro, { useLoad, useRouter } from '@tarojs/taro';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
@@ -39,6 +39,12 @@ const Page: React.FC = () => {
   useLoad(() => {
     getSchemaConfig();
   });
+
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.editInvoice')
+    });
+  }, []);
 
   /** 加载详情 */
   const loadDetail = async (newSchema: API.Common.SchemaConfig[]) => {

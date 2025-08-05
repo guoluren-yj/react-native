@@ -1,6 +1,7 @@
 import { Text, View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -22,6 +23,7 @@ type listType = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['commonPage', 'common']);
   const user = useSelector((state: RootState) => state.user);
 
   const { statusBarHeight } = useWindowInfo();
@@ -41,6 +43,10 @@ const Page: React.FC = () => {
     // 清空
     resetData('selectPageData');
   });
+
+  useEffect(() => {
+    Taro.setNavigationBarTitle({ title: t('commonPage:clientIdentity.customerIdentityPerson') });
+  }, []);
 
   useEffect(() => {
     // 接口数据
@@ -81,7 +87,7 @@ const Page: React.FC = () => {
   const getList = async (keyWord?: string) => {
     try {
       Taro.showLoading({
-        title: '加载中',
+        title: t('common:message.loading'),
         mask: true
       });
       const res = await post<API.Common.QueryTenantFieldsByBlockRes>(
@@ -106,19 +112,19 @@ const Page: React.FC = () => {
       {/* 内容区 */}
       <View className={`${styles['page__container']} flex`}>
         <View className='flex flex-row mb-20'>
-          <Text className='text-tip'>当前所属公司：</Text>
-          <Text className='text-subtitle flex-1'>{user?.companyInfo?.companyName}</Text>
+          <Text className='text-tip'>{t('commonPage:clientIdentity.content')}：</Text>
+          <Text className='text-subtitle flex-1'>{user?.companyInfo?.companyName || '-'}</Text>
         </View>
         <View className='flex flex-row mb-20'>
-          <Text className='text-tip'>服务客户身份：</Text>
+          <Text className='text-tip'>{t('commonPage:clientIdentity.serviceCustomerIdentity')}：</Text>
           <Text className='text-subtitle flex-1'>{currentTenant || '-'}</Text>
         </View>
         <View className='flex flex-row mb-20'>
-          <Text className='text-tip'>请选择客户的实际身份（可多选），不在本公司服务范围则无法成为客户。</Text>
+          <Text className='text-tip'>{t('commonPage:clientIdentity.selectCustomerIdentity')}</Text>
         </View>
       </View>
       <View className={`${styles['page__content-title']} flex`}>
-        <Text className='text-title'>客户身份（可多选）</Text>
+        <Text className='text-title'>{t('commonPage:clientIdentity.customerIdentity')}</Text>
       </View>
       <View className={` ${styles['page__content']} flex`}>
         <CheckboxTag
