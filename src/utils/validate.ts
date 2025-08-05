@@ -1,3 +1,5 @@
+import i18next from '@/utils/i18n';
+
 /** 正整数 */
 export const POSITIVE_INTEGER = /^[1-9]\d*$/;
 
@@ -21,7 +23,7 @@ export const DECIMALS = /^[+-]?(\d+([.]\d*)?([eE][+-]?\d+)?|[.]\d+([eE][+-]?\d+)
 export const MONEY = /^(0|[1-9]\d*)(\.\d{0,2})?$/;
 
 /** 校验器-金额 */
-export const validatorMoney = (tip = '请输入的数字，最多小数点后两位') => {
+export const validatorMoney = (tip = i18next.t('common:validate.money')) => {
   return (rule: any, value: any) => {
     if (!value) {
       return Promise.resolve();
@@ -35,7 +37,7 @@ export const validatorMoney = (tip = '请输入的数字，最多小数点后两
 };
 
 /** 校验器-手机号 */
-export const validatorPhone = (tip = '请输入正确的手机号') => {
+export const validatorPhone = (tip = i18next.t('common:validate.phone')) => {
   return (rule: any, value: any) => {
     if (!value) {
       return Promise.resolve();
@@ -49,7 +51,7 @@ export const validatorPhone = (tip = '请输入正确的手机号') => {
 };
 
 /** 校验器-邮箱 */
-export const validatorEmail = (tip = '请输入正确的邮箱') => {
+export const validatorEmail = (tip = i18next.t('common:validate.email')) => {
   return (rule: any, value: any) => {
     if (!value) {
       return Promise.resolve();
@@ -66,7 +68,7 @@ export const validatorEmail = (tip = '请输入正确的邮箱') => {
 export const validatorStringMinMax = (min = 0, max = 0, tip = '') => {
   return (rule: any, value: any) => {
     if ((min !== 0 && value?.length < min) || (max !== 0 && value?.length > max)) {
-      return Promise.reject(tip || `长度需在${min}-${max}字`);
+      return Promise.reject(tip || i18next.t('common:validate.stringMinMax', { min, max }));
     } else {
       return Promise.resolve();
     }

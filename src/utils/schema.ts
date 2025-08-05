@@ -1,3 +1,4 @@
+import i18next from '@/utils/i18n';
 import { camelToSnake, getExtFromPathParam, getTextByDict, snakeToCamel } from '@/utils/tools';
 import { validatorEmail, validatorMoney, validatorPhone, validatorStringMinMax } from '@/utils/validate';
 
@@ -138,7 +139,7 @@ const formatValidator = (
   if (item.isNotNull && data['x-decorator-props']) {
     data['x-validator']?.push({
       required: true,
-      message: `${data['x-component']?.includes('Input') ? '请输入' : '请选择'}${item.fieldName}`
+      message: `${data['x-component']?.includes('Input') ? i18next.t('common:schema.input.placeholder') : i18next.t('common:schema.select.placeholder')}${item.fieldName}`
     });
   }
 
