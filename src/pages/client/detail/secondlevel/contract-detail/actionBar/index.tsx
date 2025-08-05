@@ -88,6 +88,9 @@ export default (props: Props) => {
             }
             handleDownload(detail['1207000,attachments']);
           }}
+          styles={{
+            width: '33%'
+          }}
         >
           <View className='flex flex-col items-center' style={{ opacity: isDownContact ? 1 : 0.5 }}>
             <View style={{ borderRadius: pxTransformNumber(16) }}>
@@ -99,6 +102,9 @@ export default (props: Props) => {
           </View>
         </TouchableOpacityIcon>
         <TouchableOpacityIcon
+          styles={{
+            width: '33%'
+          }}
           onPress={() => {
             if (!isEditContact) {
               return;
@@ -118,13 +124,16 @@ export default (props: Props) => {
           </View>
         </TouchableOpacityIcon>
         <TouchableOpacityIcon
+          styles={{
+            width: '33%',
+            opacity: isNoContact ? 1 : 0.5
+          }}
           onPress={() => {
             if (detail['1207000,contract_status'] != 1 || !isNoContact) {
               return;
             }
             setVisible(true);
           }}
-          styles={{ opacity: isNoContact ? 1 : 0.5 }}
         >
           <View
             className={`flex flex-col items-center ${detail['1207000,contract_status'] == 1 ? styles['page__footer-edit'] : styles['page__footer-no-edit']}`}
