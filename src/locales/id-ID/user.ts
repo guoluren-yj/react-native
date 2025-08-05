@@ -69,6 +69,16 @@ export default {
         err: 'Alamat unduhan tidak ada',
         err1: 'Silakan hubungi layanan pelanggan untuk mengunduh'
       }
+    },
+    agreement: {
+      server: 'Perjanjian Pengguna',
+      privacy: 'Kebijakan Privasi',
+      des: 'Aplikasi ini menghormati dan melindungi hak privasi pribadi semua pengguna. Untuk memberikan layanan yang lebih akurat dan personal kepada Anda, aplikasi ini akan menggunakan dan mengungkapkan informasi pribadi Anda sesuai dengan ketentuan Kebijakan Privasi. Anda dapat membaca',
+      and: 'dan',
+      message: {
+        agreee: 'Setuju',
+        disAgree: 'Tidak Setuju'
+      }
     }
   }
 };
