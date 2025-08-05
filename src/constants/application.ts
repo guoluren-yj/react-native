@@ -8,4 +8,4 @@ export const SERVICE_WSS_DOMAIN = process.env.TARO_APP_WSS_API;
 export const APP_ID = '20250701';
 export const APP_CODE = '10010';
 /** 当前版本号/修改需要同步ios-info，安卓build.gradle文件 */
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.2';

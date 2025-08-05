@@ -22,7 +22,7 @@ const UpdateApp = (props: Tprops) => {
     onPress: onCancel
   };
   const confirm = {
-    text: t('common:button.confirm'),
+    text: t('user.appUpdate.down.update'),
     onPress: onConfirm
   };
   useEffect(() => {
@@ -36,6 +36,10 @@ const UpdateApp = (props: Tprops) => {
       setFooterBts(list);
     }
   }, [visible, versionInfo]);
-  return visible && <Alert content={versionInfo?.upgradePoint} footerButtons={footerBts}></Alert>;
+  return (
+    visible && (
+      <Alert title={t('user.appUpdate.title')} content={versionInfo?.upgradePoint} footerButtons={footerBts}></Alert>
+    )
+  );
 };
 export default UpdateApp;
