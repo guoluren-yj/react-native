@@ -46,6 +46,12 @@ const Page: React.FC = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [formValue, setFormValue] = useState<any>({});
 
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.addContact')
+    });
+  }, []);
+
   useLoad(() => {
     getSchemaConfig();
   });

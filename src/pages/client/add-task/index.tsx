@@ -39,6 +39,12 @@ const Page: React.FC<PageProps> = () => {
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const [defaultValue, setDefaultValue] = useState<any>({});
 
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.addTask')
+    });
+  }, []);
+
   useLoad(() => {
     if (!detailId) {
       setDefaultValue({

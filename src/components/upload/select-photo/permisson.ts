@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
+import { PERMISSIONS, RESULTS, check, checkMultiple, request, requestMultiple } from 'react-native-permissions';
 
 /**
  * 检查并申请相机访问权限
@@ -81,25 +81,32 @@ export const requestFilePermission = async () => {
 /**
  * 检查并申请文件写入权限
  */
-export const requestFileWritePermission = async () => {
-  let permission;
+export const requestFileAndWritePermission = async () => {
+  let permission: any = [];
 
   if (Platform.OS === 'android') {
-    permission = PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE;
+    permission.push(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE);
+    permission.push(PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE);
   } else {
     // iOS不需要动态权限，直接返回true
     return true;
   }
 
   try {
-    const checkResult = await check(permission);
-    if (checkResult === RESULTS.GRANTED) {
+    const checkResult = await checkMultiple(permission);
+    if (
+      checkResult[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
+      checkResult[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED
+    ) {
       return true;
     }
-    const requestResult = await request(permission);
-    return requestResult === RESULTS.GRANTED;
+    const requestResult = await requestMultiple(permission);
+    return (
+      requestResult[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
+      requestResult[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED
+    );
   } catch (err) {
-    console.log('requestFilePermission:', err);
+    console.log('requestFileAndWritePermission:', err);
     return false;
   }
 };

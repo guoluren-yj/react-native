@@ -231,6 +231,8 @@ const Component: React.FC<ComponentProps> = (props) => {
     if (type === 'clue_get') {
       Taro.showModal({
         title: t('manage.detail.actionItem.clueGet.title'),
+        confirmText: t('common:button.confirm'),
+        cancelText: t('common:button.cancel'),
         content: t('manage.detail.actionItem.clueGet.content', {
           day: businessParameters?.leadsResp?.ruleList?.[0]?.unfollowedDays ?? '-'
         }),
@@ -268,6 +270,8 @@ const Component: React.FC<ComponentProps> = (props) => {
       Taro.showModal({
         title: t('clue:manage.detail.actionItem.clueRelease.tiele'),
         content: t('clue:manage.detail.actionItem.clueRelease.content'),
+        confirmText: t('common:button.confirm'),
+        cancelText: t('common:button.cancel'),
         success: async (res) => {
           if (res.confirm) {
             confirmOpertions('clue_release');
@@ -292,6 +296,8 @@ const Component: React.FC<ComponentProps> = (props) => {
       Taro.showModal({
         title: t('clue:manage.detail.actionItem.clueDel.tiele'),
         content: t('clue:manage.detail.actionItem.clueDel.content'),
+        confirmText: t('common:button.confirm'),
+        cancelText: t('common:button.cancel'),
         success: async (res) => {
           if (res.confirm) {
             confirmOpertions('clue_del');
@@ -358,7 +364,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.follow')}
             </Text>
           </View>
@@ -379,7 +385,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.task')}
             </Text>
           </View>
@@ -403,7 +409,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='user-switch' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.changeClient')}
             </Text>
           </View>
@@ -419,7 +425,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.more')}
             </Text>
           </View>

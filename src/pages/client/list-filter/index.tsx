@@ -1,6 +1,6 @@
 import { View } from '@tarojs/components';
 import Taro, { useLoad } from '@tarojs/taro';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
@@ -17,6 +17,12 @@ const Page: React.FC = () => {
   const { t } = useTranslation(['client', 'common']);
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const formRef = useRef<any>(null);
+
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.listFilter')
+    });
+  }, []);
 
   useLoad(() => {
     getSchemaConfig();

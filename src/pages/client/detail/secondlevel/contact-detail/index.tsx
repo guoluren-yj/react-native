@@ -127,6 +127,7 @@ const Page: React.FC<PageProps> = () => {
         <LinearGradientStyle colors={[mergeTheme.brand_primary, 'transparent']} locations={[0, 1]}>
           <View className={styles['page__header']}>
             <View
+              className='page-header-side'
               onClick={() => {
                 Taro.navigateBack({
                   delta: 1
@@ -136,7 +137,8 @@ const Page: React.FC<PageProps> = () => {
               <Icon name='left' color={mergeTheme.colorGray2} size={iconSize} />
             </View>
             <View className={`${styles['page__header-title']}`}>{detail?.name}</View>
-            <View className='flex flex-row'></View>
+
+            <View className='page-header-side'></View>
           </View>
 
           {/* 信息卡片 */}

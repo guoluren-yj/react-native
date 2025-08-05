@@ -6,5 +6,5 @@ import { getLocales } from 'react-native-localize';
  */
 export const getSystemLanguage = () => {
   const locales = getLocales() || {};
-  return locales?.[0]?.languageCode ?? '';
+  return locales?.[0]?.languageTag ?? '';
 };

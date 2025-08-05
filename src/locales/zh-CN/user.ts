@@ -60,7 +60,25 @@ export default {
       },
       versionNewTitle: '最新版本更新内容：',
       versionTitle: '当前已经是最新版本',
-      downTitle: '下载安装最新版本'
+      downTitle: '下载安装最新版本',
+      permission: {
+        title: '需要文件存储权限才能下载文件',
+        content: '请前往设置开启文件存储权限'
+      },
+      down: {
+        err: '缺少下载地址',
+        err1: '请联系客服下载'
+      }
+    },
+    agreement: {
+      server: '用户协议',
+      privacy: '隐私政策',
+      des: '本应用尊重并保护所有用户的个人隐私权。为了给您提供更准确、更有个性化的服务，本应用会按照隐私政策的规定使用和披露您的个人信息。可阅读',
+      and: '和',
+      message: {
+        agree: '同意',
+        disAgree: '不同意'
+      }
     }
   }
 };

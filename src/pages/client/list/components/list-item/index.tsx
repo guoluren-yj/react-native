@@ -11,7 +11,7 @@ import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import { formatToMinute } from '@/utils/date-util';
-import { getPermission, getSplitStr, getTextByDict } from '@/utils/tools';
+import { getPermission, getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import CallPhone from '@/components/call-phone/call-phone';
@@ -48,7 +48,7 @@ export default (props: { search?: Boolean; row?: any }) => {
           }}
         >
           <View className='flex flex-row justify-between mb-10'>
-            <View className='text-title' style={{ fontWeight: 500 }}>
+            <View className='text-title' style={{ fontWeight: 500, maxWidth: pxTransformNumber(470) }}>
               {getSplitStr(row?.companyName, 15)}
             </View>
             {!props.search && (
@@ -60,7 +60,9 @@ export default (props: { search?: Boolean; row?: any }) => {
 
           <View className='flex flex-row justify-between mb-10'>
             <View className='flex flex-row justify-between'>
-              <Text className='text-content'>{t('client.list.lastFollow')}：</Text>
+              <Text className='text-content' style={{ maxWidth: pxTransformNumber(200) }}>
+                {t('client.list.lastFollow')}：
+              </Text>
               <Text className='text-content'>{formatToMinute(row?.lastFollowTime) || '-'}</Text>
             </View>
             <View className='text-content'>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</View>
@@ -68,11 +70,15 @@ export default (props: { search?: Boolean; row?: any }) => {
 
           <View className='flex flex-row justify-between mb-10'>
             <View className='flex flex-row justify-between'>
-              <Text className='text-content'>{t('client.list.starRating')}：</Text>
+              <Text className='text-content' style={{ maxWidth: pxTransformNumber(200) }}>
+                {t('client.list.starRating')}：
+              </Text>
               <StarRating value={row?.starRating} />
             </View>
             <View className='flex flex-row justify-between'>
-              <Text className='text-content'>{t('client.list.principal')}：</Text>
+              <Text className='text-content' style={{ maxWidth: pxTransformNumber(200) }}>
+                {t('client.list.principal')}：
+              </Text>
               <Text className='text-content'>{row?.principalIdValue || '-'}</Text>
             </View>
           </View>

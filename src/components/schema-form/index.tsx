@@ -327,7 +327,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                   label={schemaRow.title}
                   labelStyle={{
                     marginRight: pxTransformNumber(20),
-                    color: schemaRow['x-component-props']?.disabled ? mergeTheme.colorGray6 : mergeTheme.colorGray10
+                    color: schemaRow['x-component-props']?.disabled ? mergeTheme.colorGray6 : mergeTheme.colorGray10,
+                    maxWidth: pxTransformNumber(300)
                   }}
                   name={schemaRow.name}
                   key={schemaRow.name}
@@ -402,6 +403,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
             Taro.showModal({
               title: t('common:message.exitConfirmation'),
               content: t('common:modalContent.exitEdit'),
+              confirmText: t('common:button.confirm'),
+              cancelText: t('common:button.cancel'),
               confirmColor: mergeTheme.brand_primary,
               success: async (res) => {
                 if (res.confirm) {

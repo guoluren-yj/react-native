@@ -90,6 +90,12 @@ const Page: React.FC = () => {
   });
 
   useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.addInvoice')
+    });
+  }, []);
+
+  useEffect(() => {
     if (invoiceId && schema && fullDict) {
       Taro.setNavigationBarTitle({
         title: t('client.clientDetail.invoice.editInvoice')

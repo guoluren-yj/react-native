@@ -14,7 +14,7 @@ const UpdateApp = (props: Tprops) => {
   const { visible, versionInfo, onCancel } = props;
   const [footerBts, setFooterBts] = useState<any>([]);
   const onConfirm = () => {
-    updateAction(versionInfo.apkUrl);
+    updateAction(versionInfo.apkUrl, t);
   };
   const cancel = {
     text: t('common:button.cancel'),
