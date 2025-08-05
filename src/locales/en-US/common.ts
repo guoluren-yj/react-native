@@ -30,7 +30,7 @@ export default {
   },
   schema: {
     select: {
-      placeholder: 'Please select'
+      placeholder: 'Please select '
     },
     input: {
       placeholder: 'Please enter'
