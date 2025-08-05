@@ -201,10 +201,10 @@ const ModalPopup = (props: Props) => {
                       }
                     }
                   }}
-                  selectionPropagation={{
-                    toChildren: false,
-                    toParents: false
-                  }}
+                  // selectionPropagation={{
+                  //   toChildren: false,
+                  //   toParents: false
+                  // }}
                   ExpandCollapseIconComponent={(expandCollapse) => {
                     return (
                       <View className='flex text-link flex-row items-center'>
