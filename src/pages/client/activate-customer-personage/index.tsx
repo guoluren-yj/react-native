@@ -149,6 +149,11 @@ const Page = (props: PageProps) => {
                 name='person'
                 wrapperStyle={{ alignItems: 'flex-end' }}
                 rules={[{ required: true, message: t('client.activateCustomerPersonage.personPlaceholder') }]}
+                styles={{
+                  error: {
+                    textAlign: 'right'
+                  }
+                }}
                 onPress={() => {
                   setData('selectPageData', {
                     defaultValue: [],
@@ -181,12 +186,22 @@ const Page = (props: PageProps) => {
                     name='uploadAvatarCard'
                     rules={[{ required: true, message: t('client.activateCustomerPersonage.cardNoRequired') }]}
                     layout='vertical'
+                    styles={{
+                      error: {
+                        textAlign: 'right'
+                      }
+                    }}
                   >
                     <UploadAvatarCard />
                   </Form.Item>
                   <Form.Item
                     label={t('client.activateCustomerPersonage.cardNo')}
                     name='cardNo'
+                    styles={{
+                      error: {
+                        textAlign: 'right'
+                      }
+                    }}
                     rules={[
                       { required: true, message: t('client.activateCustomerPersonage.cardNoPlaceholder') },
                       {
@@ -207,6 +222,11 @@ const Page = (props: PageProps) => {
                   <Form.Item
                     label={t('client.activateCustomerPersonage.uploadAvatarCardCompany')}
                     name='uploadAvatarCard'
+                    styles={{
+                      error: {
+                        textAlign: 'right'
+                      }
+                    }}
                     rules={[
                       {
                         required: true,
@@ -221,6 +241,11 @@ const Page = (props: PageProps) => {
                     label={t('client.activateCustomerPersonage.businessLicenseCode')}
                     name='businessLicenseCode'
                     wrapperStyle={{ alignItems: 'flex-end' }}
+                    styles={{
+                      error: {
+                        textAlign: 'right'
+                      }
+                    }}
                     rules={[
                       { required: true, message: t('client.activateCustomerPersonage.businessLicenseCodeFormatError') },
                       {
