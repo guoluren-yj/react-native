@@ -7,15 +7,17 @@ export default {
     noData: 'No data available'
   },
   message: {
+    delLoading: 'Deleting...',
+    delSuccess: 'Deletion successful',
     loading: 'Loading...',
     checkDuplicate: 'Checking for duplicates...',
     saveSuccess: 'Saved successfully',
     actionSuccess: 'Operation successful',
-    editSuccess: 'Edited successfully',
-    actionLoading: 'Operation in progress...',
+    editSuccess: 'Modification successful',
+    actionLoading: 'Processing...',
     exitConfirmation: 'Exit Confirmation',
-    startDateCannotExceedEndDate: 'The start date cannot be later than the end date',
-    pleaseSelectAtLeastOneData: 'Please select at least one piece of data!',
+    startDateCannotExceedEndDate: 'Start date cannot exceed end date',
+    pleaseSelectAtLeastOneData: 'Please select at least one item!',
     deleteConfirmation: 'Delete Confirmation',
     deleteConfirmationSubTitle: 'Are you sure you want to delete?'
   },
@@ -31,7 +33,7 @@ export default {
     }
   },
   navigatorTopText: {
-    seletePerson: 'Select Person',
+    seletePerson: 'Select Personnel',
     selectCustomer: 'Select Customer'
   },
   button: {
@@ -41,7 +43,9 @@ export default {
     reset: 'Reset',
     title: 'Prompt',
     goSetting: 'Go to Settings',
-    thinkAgain: 'Think again'
+    thinkAgain: 'Think again',
+    collapse: 'Collapse',
+    expand: 'Expand'
   },
   constants: {
     'PKS_EBICYCLE_FAULT_ENABLE.0': 'Not available for rent',
@@ -50,7 +54,7 @@ export default {
     'PKS_CLUE_CLIENT.1': 'Lead',
     'PKS_CLUE_CLIENT.2': 'Customer',
 
-    'PKS_CLIENT_STATUS.0': 'Inactive',
-    'PKS_CLIENT_STATUS.1': 'Active'
+    'PKS_CLIENT_STATUS.0': 'Not started',
+    'PKS_CLIENT_STATUS.1': 'Started'
   }
 };

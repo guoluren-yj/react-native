@@ -54,8 +54,12 @@ const Component = () => {
       ]
     }
   ];
+
   useEffect(() => {
     getSchemaConfig();
+    Taro.setNavigationBarTitle({
+      title: t('navigationBarTitleText.invoiceDetail')
+    });
   }, []);
 
   useDidShow(() => {

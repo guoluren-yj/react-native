@@ -7,6 +7,8 @@ export default {
     noData: '暂无数据'
   },
   message: {
+    delLoading: '删除中...',
+    delSuccess: '删除成功',
     loading: '加载中...',
     checkDuplicate: '查重中...',
     saveSuccess: '保存成功',
@@ -41,7 +43,9 @@ export default {
     reset: '重置',
     title: '提示',
     goSetting: '去设置',
-    thinkAgain: '再想想'
+    thinkAgain: '再想想',
+    collapse: '收起',
+    expand: '展开'
   },
   constants: {
     'PKS_EBICYCLE_FAULT_ENABLE.0': '不可租',

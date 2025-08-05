@@ -2,6 +2,7 @@ import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
@@ -35,6 +36,7 @@ type Tprops = {
 };
 
 export default (props: Tprops) => {
+  const { t } = useTranslation(['commonPage', 'common']);
   const insets = useSafeAreaInsets();
   const btnList = useSelector((state: RootState) => state.user.functionCodeList);
   const { taskInfo } = props;
@@ -65,16 +67,16 @@ export default (props: Tprops) => {
       case 0: // 未开始
         {
           taskList.current = [
-            { dataKey: 1, dataValue: '进行中' },
-            { dataKey: 2, dataValue: '已完成' },
-            { dataKey: 3, dataValue: '已取消' }
+            { dataKey: 1, dataValue: t('missionLogDetail.progress') },
+            { dataKey: 2, dataValue: t('missionLogDetail.completed') },
+            { dataKey: 3, dataValue: t('missionLogDetail.cancelled') }
           ];
         }
         break;
       case 1:
       case 4: // 进行中 已超时
         {
-          taskList.current = [{ dataKey: 2, dataValue: '已完成' }];
+          taskList.current = [{ dataKey: 2, dataValue: t('missionLogDetail.completed') }];
         }
         break;
 
@@ -88,7 +90,7 @@ export default (props: Tprops) => {
     try {
       const { dataKey: newTaskStatus } = item[0];
       Taro.showLoading({
-        title: '操作中..'
+        title: t('common:message.actionLoading')
       });
       const res: any = await editTask({
         taskId: props?.taskInfo?.id,
@@ -99,7 +101,7 @@ export default (props: Tprops) => {
       if (res.result === 0) {
         setTimeout(() => {
           Taro.showToast({
-            title: '修改成功'
+            title: t('common:message.editSuccess')
           });
         }, 500);
         props.actionType(2);
@@ -115,13 +117,13 @@ export default (props: Tprops) => {
   const deleteTaskAction = async () => {
     try {
       Taro.showLoading({
-        title: '删除中..'
+        title: t('common:message.delLoading')
       });
       const res: any = await deleteTask(props?.taskInfo?.id);
       if (res.result === 0) {
         setTimeout(() => {
           Taro.showToast({
-            title: '删除成功'
+            title: t('common:message.delSuccess')
           });
         }, 500);
         setDeleteModal(false);
@@ -165,7 +167,7 @@ export default (props: Tprops) => {
                 <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
               <Text className='text-content' style={stylesSt.textDefault}>
-                变更状态
+                {t('commonPage:missionLogDetail.changeStatus')}
               </Text>
             </View>
           </TouchableOpacityIcon>
@@ -187,7 +189,7 @@ export default (props: Tprops) => {
                 <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
               <Text className='text-content' style={stylesSt.textDefault}>
-                编辑任务
+                {t('commonPage:missionLogDetail.editTask')}
               </Text>
             </View>
           </TouchableOpacityIcon>
@@ -208,7 +210,7 @@ export default (props: Tprops) => {
                 <Icon name='delete' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
               <Text className='text-content' style={stylesSt.textDefault}>
-                删除任务
+                {t('commonPage:missionLogDetail.deleteTask')}
               </Text>
             </View>
           </TouchableOpacityIcon>
@@ -217,7 +219,7 @@ export default (props: Tprops) => {
 
       {showModal && (
         <ModalPopup
-          headerText='变更当前状态为'
+          headerText={t('commonPage:missionLogDetail.changeCurrentStatusTo')}
           list={taskList.current}
           onConfirm={(res: any) => {
             const { dataKey: newTaskStatus } = res[0];
@@ -249,16 +251,16 @@ export default (props: Tprops) => {
 
       {deleteModal && (
         <Alert
-          title='确认删除'
-          content='确定要删除该条记录吗？'
+          title={t('commonPage:missionLogDetail.confirmDelete')}
+          content={t('commonPage:missionLogDetail.confirmDeleteContent')}
           footerButtons={[
             {
-              text: '取消',
+              text: t('common:button.cancel'),
               style: { color: '#999' },
               onPress: () => setDeleteModal(false)
             },
             {
-              text: '确定',
+              text: t('common:button.confirm'),
               onPress: () => deleteTaskAction()
             }
           ]}

@@ -1,15 +1,16 @@
-import { Button, Icon, Input } from '@ant-design/react-native';
+import { Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidHide, useLoad } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
-import { FlatList, RefreshControl, ScrollView } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { FlatList } from 'react-native';
+import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import { iconSize } from '@/utils/const';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { get, post } from '@/utils/http';
+import { post } from '@/utils/http';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 import { SelectPageDataType, getData, resetData, setData } from '@/utils/transform';
 
@@ -26,6 +27,7 @@ type listType = {
 };
 
 const Page: React.FC = () => {
+  const { t } = useTranslation(['commonPage', 'common']);
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { statusBarHeight } = useWindowInfo();
@@ -85,7 +87,7 @@ const Page: React.FC = () => {
   const getList = async (keyWord?: string, isRefresh?: boolean) => {
     try {
       Taro.showLoading({
-        title: '加载中',
+        title: t('common:message.loading'),
         mask: true
       });
       const params = {
@@ -103,7 +105,7 @@ const Page: React.FC = () => {
       });
       if ((!isRefresh && !res.data?.records?.length) || !res.data?.records) {
         Taro.showToast({
-          title: '没有更多',
+          title: t('common:pagination.more'),
           icon: 'none',
           duration: 1500
         });
@@ -180,7 +182,9 @@ const Page: React.FC = () => {
               {item.dataValue}
             </Text>
             {item.isPrimary == 1 && (
-              <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>首联系人</View>
+              <View className={`ml-10 border-outline ${styles['page__tag']} text-green`}>
+                {t('selectPersonnel.primaryContact')}
+              </View>
             )}
           </View>
           {getCheck(item) && <Icon name='check' size={iconSize} color={mergeTheme.brand_primary} />}
@@ -195,7 +199,7 @@ const Page: React.FC = () => {
                   color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
                 }}
               >
-                手机号码：
+                {t('selectPersonnel.mobilePhone')}：
               </Text>
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
@@ -216,7 +220,7 @@ const Page: React.FC = () => {
                   color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
                 }}
               >
-                角色：
+                {t('selectPersonnel.role')}：
               </Text>
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
@@ -262,7 +266,7 @@ const Page: React.FC = () => {
               marginRight: 10
             }
           }}
-          placeholder='请输入'
+          placeholder={t('selectPersonnel.placeholder')}
           prefix={
             <Icon name='search' color={border.color ? border.color : mergeTheme.color_icon_base} size={iconSize} />
           }
@@ -348,7 +352,7 @@ const Page: React.FC = () => {
         onConfirm={() => {
           if (selectData.length === 0) {
             Taro.showToast({
-              title: '请至少选择一条数据',
+              title: t('selectPersonnel.pleaseSelectAtLeastOneData'),
               icon: 'none',
               duration: 1500
             });

@@ -364,7 +364,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.follow')}
             </Text>
           </View>
@@ -385,7 +385,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.task')}
             </Text>
           </View>
@@ -409,7 +409,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='user-switch' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.changeClient')}
             </Text>
           </View>
@@ -425,7 +425,7 @@ const Component: React.FC<ComponentProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('manage.detail.action.more')}
             </Text>
           </View>

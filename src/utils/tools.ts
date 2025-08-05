@@ -182,3 +182,18 @@ export const debounce = (fn: () => void, delay: number) => {
 
   return _debounce;
 };
+
+/**
+ * @param {*} obj 清空value为空的key
+ * @returns
+ */
+export const clearObjFale = (obj: any) => {
+  const keys = Object.keys(obj);
+  keys.forEach((key) => {
+    if (!obj[key]) {
+      delete obj[key];
+    }
+  });
+
+  return obj || {};
+};
