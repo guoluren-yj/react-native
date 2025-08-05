@@ -1,6 +1,6 @@
 import { Badge } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
+import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
 import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import { Platform } from 'react-native';
 
@@ -49,30 +49,45 @@ const TabView = forwardRef((props: TProps, ref: any) => {
     } catch (error) {}
   };
 
+  const getMarginLeft = (unReadCount: number) => {
+    if (unReadCount < 10) {
+      return Number(pxTransform(30));
+    }
+    if (unReadCount > 99) {
+      return Number(pxTransform(60));
+    }
+    return Number(pxTransform(50));
+  };
+
   return (
     <View className={styles['page__tab']}>
       {tabs.map((item, index) => (
-        <Badge key={index} text={item.unReadCount}>
-          <View
-            className={`${styles['page__tab-tab-item']} ${item.unReadCount > 9 ? styles['page__tab-tab-item-page-max'] : Platform.OS === 'android' ? styles['page__tab-tab-item-page-mine-android'] : styles['page__tab-tab-item-page-mine']}`}
-            onClick={() => selectedAction(item.categoryId)}
-          >
-            <Text
-              className={styles['page__tab-tab-item-title']}
-              style={{
-                color: selectedCategoryId === item.categoryId ? ThemeColor : '#000'
-              }}
-            >
-              {item.categoryName}
-            </Text>
-            <View
-              className={`${styles['page__tab-tab-item-line']}`}
-              style={{
-                backgroundColor: selectedCategoryId === item.categoryId ? ThemeColor : 'transparent'
-              }}
-            />
+        <View key={index} className={`${styles['page__tab-tab-item']}`} onClick={() => selectedAction(item.categoryId)}>
+          <View className='flex flex-row items-center'>
+            <View className='flex flex-col items-center'>
+              <Text
+                className={styles['page__tab-tab-item-title']}
+                style={{
+                  color: selectedCategoryId === item.categoryId ? ThemeColor : '#000'
+                }}
+              >
+                {item.categoryName}
+              </Text>
+              <View
+                className={`${styles['page__tab-tab-item-line']}`}
+                style={{
+                  backgroundColor: selectedCategoryId === item.categoryId ? ThemeColor : 'transparent'
+                }}
+              />
+            </View>
+            {item.unReadCount > 0 && (
+              <Badge
+                text={item.unReadCount > 99 ? '99+' : item.unReadCount}
+                style={{ marginTop: Number(-pxTransform(40)), marginLeft: getMarginLeft(item.unReadCount) }}
+              />
+            )}
           </View>
-        </Badge>
+        </View>
       ))}
     </View>
   );

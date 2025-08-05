@@ -25,18 +25,20 @@
     position: relative;
 
     &-left-box {
-      width: 48px;
+      width: 45px;
       height: 130px;
       background: #e8e8e8;
       border-radius: 12px 0px 0px 12px;
       align-items: center;
       justify-content: center;
+      flex-direction: row-reverse;
 
       &-text {
-        width: 48px;
+        width: 45px;
         font-size: 24px;
         color: #333333;
         text-align: center;
+        overflow: hidden;
       }
     }
 
@@ -92,7 +94,7 @@
   }
 
   &-top-box {
-    background-color: #eff6ff;
+    // background-color: #eff6ff;
     border-radius: 16px;
     padding: 20px 24px;
 

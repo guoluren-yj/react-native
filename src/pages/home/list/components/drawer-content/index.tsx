@@ -85,7 +85,7 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
         }}
         key={item.id}
       >
-        <View className='flex flex-row'>
+        <View className='flex flex-row items-center '>
           <Image src={item.icon} className={styles['modal__item-image']} />
           <Text className={styles['modal__item-title']}>{item.title}</Text>
         </View>
