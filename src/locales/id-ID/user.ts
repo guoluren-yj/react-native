@@ -67,7 +67,8 @@ export default {
       },
       down: {
         err: 'Alamat unduhan tidak ada',
-        err1: 'Silakan hubungi layanan pelanggan untuk mengunduh'
+        err1: 'Silakan hubungi layanan pelanggan untuk mengunduh',
+        update: 'Pembaruan'
       }
     },
     agreement: {

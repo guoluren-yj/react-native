@@ -20,7 +20,7 @@ const AccountManger = () => {
   }, []);
 
   return (
-    <View className={styles['page']}>
+    <View className={`line-top ${styles['page']}`}>
       <View
         onClick={() => {
           Taro.navigateTo({
@@ -39,7 +39,7 @@ const AccountManger = () => {
             <Icon name='right' style={{ marginLeft: Number(pxTransform(18)) }} />
           </View>
         </View>
-        <Text className=' text-subtitle'>{t('user:user.account.editTips')}</Text>
+        <Text className=' text-content'>{t('user:user.account.editTips')}</Text>
       </View>
       <View
         className='flex flex-row items-center line-top'

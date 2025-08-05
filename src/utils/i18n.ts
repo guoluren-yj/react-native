@@ -41,7 +41,6 @@ const languageDetector = {
   async: true,
   detect: async (callback: any) => {
     const res = await getCurrentLangAsync();
-    console.log(res, 'languageDetectorlanguageDetector');
     const newLang = res || LangEnum.zh_CN;
     setCurrentLang(newLang as LangEnum);
     callback(newLang);

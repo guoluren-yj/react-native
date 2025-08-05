@@ -10,11 +10,16 @@
     height: 88px;
     background-color: $color-white;
 
-    &-image {
+    &-image-box {
       width: 72px;
       height: 72px;
       border-radius: 36px;
       margin-right: 20px;
+      &-image {
+        width: 72px;
+        height: 72px;
+        border-radius: 36px;
+      }
     }
 
     &-title {
@@ -75,7 +80,6 @@
   }
 
   &__list {
-    padding: 0 32px;
     flex: 1;
     background-color: #fbfbfb;
   }

@@ -67,7 +67,8 @@ export default {
       },
       down: {
         err: 'Download URL is missing',
-        err1: 'Please contact customer service for download'
+        err1: 'Please contact customer service for download',
+        update: 'Update'
       }
     },
     agreement: {
