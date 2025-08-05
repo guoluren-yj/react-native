@@ -49,7 +49,10 @@ export default {
     },
     changeCompany: {
       title: '切换公司',
-      selectCompany: '请选择公司'
+      selectCompany: '请选择公司',
+      error: '当前公司不是平台租户，请联系平台管理员！',
+      error1: '当前公司已禁用，暂时无法登录！请联系平台管理员！',
+      error2: '登录失败，您暂无当前应用权限，请联系贵司管理员！'
     },
     appUpdate: {
       title: '版本更新',

@@ -18,7 +18,7 @@ const Version = () => {
   const [versionInfo, setVersionInfo] = useState<any>({});
 
   useEffect(() => {
-    Taro.setNavigationBarTitle({ title: t('user.logoff.title') });
+    Taro.setNavigationBarTitle({ title: t('user.appUpdate.title') });
     getVersion();
   }, []);
 

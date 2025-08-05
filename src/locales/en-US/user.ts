@@ -27,8 +27,8 @@ export default {
       verifCode: {
         message: 'SMS verification code cannot be empty',
         getCode: 'Get Verification Code',
-        count: 'Retry after {{seconds}} seconds',
-        placeholder: 'Please enter the SMS verification code'
+        count: 'Second retry',
+        placeholder: 'SMS code'
       }
     },
     logoff: {
@@ -49,7 +49,12 @@ export default {
     },
     changeCompany: {
       title: 'Switch Company',
-      selectCompany: 'Please select a company'
+      selectCompany: 'Please select a company',
+      error: 'Current company is not a platform tenant. Please contact the platform administrator!',
+      error1:
+        'Current company is disabled. Login is not possible at the moment. Please contact the platform administrator!',
+      error2:
+        'Login failed. You do not have the current application permission. Please contact your company administrator!'
     },
     appUpdate: {
       title: 'Version Update',

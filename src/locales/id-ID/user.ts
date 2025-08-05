@@ -27,7 +27,7 @@ export default {
       verifCode: {
         message: 'Kode verifikasi SMS tidak boleh kosong',
         getCode: 'Dapatkan Kode Verifikasi',
-        count: 'Coba lagi dalam detik',
+        count: 'Second retry',
         placeholder: 'Masukkan kode verifikasi SMS'
       }
     },
@@ -49,7 +49,11 @@ export default {
     },
     changeCompany: {
       title: 'Ganti Perusahaan',
-      selectCompany: 'Silakan pilih perusahaan'
+      selectCompany: 'Silakan pilih perusahaan',
+      error: 'Perusahaan saat ini bukan penyewa platform, silakan hubungi administrator platform!',
+      error1:
+        'Perusahaan saat ini telah dinonaktifkan, untuk sementara tidak dapat masuk! Silakan hubungi administrator platform!',
+      error2: 'Gagal masuk, Anda belum memiliki izin untuk aplikasi ini, silakan hubungi administrator perusahaan Anda!'
     },
     appUpdate: {
       title: 'Pembaruan Versi',

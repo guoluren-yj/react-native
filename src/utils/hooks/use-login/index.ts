@@ -19,7 +19,7 @@ import { clearLoginCache, goLogin } from './helper';
 type LoginProps = {};
 
 const useLogin = (props?: LoginProps) => {
-  const { t } = useTranslation(['login', 'common']);
+  const { t } = useTranslation(['login', 'common', 'user']);
   /** 点击校验是否登录 */
   const checkLogin = (isTip = true, loginRedirect = '') => {
     if (getToken()) {
@@ -118,7 +118,7 @@ const useLogin = (props?: LoginProps) => {
     try {
       if (!item.tenant) {
         Taro.showToast({
-          title: '当前公司不是平台租户，请联系平台管理员！',
+          title: t('user:user.changeCompany.error'),
           icon: 'none'
         });
         return;
@@ -127,7 +127,7 @@ const useLogin = (props?: LoginProps) => {
       const { status, id } = item.tenant;
       if (status === 2) {
         Taro.showToast({
-          title: '当前公司已禁用，暂时无法登录！请联系平台管理员！',
+          title: t('user:user.changeCompany.error1'),
           icon: 'none'
         });
         return;
@@ -140,7 +140,7 @@ const useLogin = (props?: LoginProps) => {
       await setCid(item.companyVo.companyId);
       await setTenantId(id);
       Taro.showLoading({
-        title: '加载中'
+        title: t('common:message.loading')
       });
       const res = await getUserAppAuth();
       Taro.hideLoading();
@@ -148,7 +148,7 @@ const useLogin = (props?: LoginProps) => {
         const isHas = res.data.records.find((i: any) => i.appCode === APP_ID);
         if (!isHas) {
           Taro.showToast({
-            title: '登录失败，您暂无当前应用权限，请联系贵司管理员！',
+            title: t('user:user.changeCompany.error2'),
             icon: 'none'
           });
           if (newCompanyId && newTenantId) {

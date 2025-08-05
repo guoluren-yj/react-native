@@ -3,6 +3,7 @@ import { Image, Text, View } from '@tarojs/components';
 import Taro, { pxTransform } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
 import { RootState } from '@/store';
@@ -468,7 +469,10 @@ export default (props: Tprops) => {
       >
         <View className={`flex flex-col ${styles['select-city__component']}`}>
           <View className={`${styles['select-city__component__content']}`}>
-            <View className={`${styles['select-city__component-top-box']}`}>
+            <View
+              className={`${styles['select-city__component-top-box']}`}
+              style={{ backgroundColor: mergeTheme.brand_primary, opacity: 0.85 }}
+            >
               <Text className={`${styles['select-city__component-top-box-title']}`}>
                 {t('components:callPhone.privacyPhone.selectCity.tip')}
               </Text>

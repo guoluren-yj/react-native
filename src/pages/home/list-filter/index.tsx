@@ -21,6 +21,7 @@ const Page: React.FC = () => {
   const formRef = useRef<any>(null);
 
   useLoad(() => {
+    Taro.setNavigationBarTitle({ title: t('home.filter.title') });
     getSchemaConfig();
   });
 

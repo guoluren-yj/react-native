@@ -237,7 +237,6 @@ const Home = () => {
 
   return (
     <View style={pageStyles.container}>
-      <StatusBar />
       <DragButton />
       <View style={{ ...pageStyles.mainContainer, paddingTop: statusBarHeight }}>
         <View className={styles['page-box']}>
@@ -307,7 +306,6 @@ const pageStyles = StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    backgroundColor: 'white',
     zIndex: -1
   }
 });
