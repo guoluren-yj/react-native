@@ -33,13 +33,13 @@ export const loadVersion = async () => {
 
 export const updateAction = async (updateUrl: string, t: any) => {
   if (Platform.OS === 'android') {
-    const hasWritePermission = await requestFileAndWritePermission();
-    if (!hasWritePermission) {
-      Alert.alert(t('user.appUpdate.permission.title'), t('user.appUpdate.permission.content'), [
-        { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }
-      ]);
-      return;
-    }
+    // const hasWritePermission = await requestFileAndWritePermission();
+    // if (!hasWritePermission) {
+    //   Alert.alert(t('user.appUpdate.permission.title'), t('user.appUpdate.permission.content'), [
+    //     { text: t('common:button.goSetting'), onPress: () => Linking.openSettings() }
+    //   ]);
+    //   return;
+    // }
     // const hasPermission = await requestFilePermission();
     // if (!hasPermission) {
     //   Alert.alert('需要文件存储权限才能安装文件', '请前往设置开启文件存储权限', [
@@ -47,10 +47,10 @@ export const updateAction = async (updateUrl: string, t: any) => {
     //   ]);
     //   return;
     // }
-    const res = await ReactNativeManager.checkAppPermission();
-    if (!res) {
-      return;
-    }
+    // const res = await ReactNativeManager.checkAppPermission();
+    // if (!res) {
+    //   return;
+    // }
     if (!updateUrl) {
       Taro.showToast({
         title: t('user.appUpdate.down.err'),

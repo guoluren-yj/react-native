@@ -60,5 +60,11 @@ export default {
 
     'PKS_CLIENT_STATUS.0': '未启动',
     'PKS_CLIENT_STATUS.1': '已启动'
+  },
+  validate: {
+    money: '请输入的数字，最多小数点后两位',
+    phone: '请输入正确的手机号',
+    email: '请输入正确的邮箱',
+    stringMinMax: `长度需在{{min}} - {{max}}字`
   }
 };

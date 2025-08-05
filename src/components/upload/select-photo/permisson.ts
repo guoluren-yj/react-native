@@ -94,13 +94,18 @@ export const requestFileAndWritePermission = async () => {
 
   try {
     const checkResult = await checkMultiple(permission);
+    console.log('checkResult:requestFileAndWritePermission', checkResult);
+
     if (
       checkResult[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
       checkResult[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED
     ) {
       return true;
     }
+
     const requestResult = await requestMultiple(permission);
+    console.log('requestResult:requestFileAndWritePermission', requestResult);
+
     return (
       requestResult[PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE] === RESULTS.GRANTED &&
       requestResult[PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE] === RESULTS.GRANTED
