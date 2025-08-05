@@ -1,4 +1,10 @@
 export default {
+  request: {
+    defaultFail: '服务异常'
+  },
+  http: {
+    fail: '网络开小差，请稍后再试！'
+  },
   pagination: {
     more: '没有更多',
     total: '共{{total}}条',

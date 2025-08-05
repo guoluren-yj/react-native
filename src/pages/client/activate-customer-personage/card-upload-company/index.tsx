@@ -76,7 +76,7 @@ const UploadAvatarCard = (props: Props) => {
         </View>
 
         <View>
-          <Text>{t('client.activateCustomerPersonage.warmPrompt')}</Text>
+          <Text className='mb-10'>{t('client.activateCustomerPersonage.warmPrompt')}</Text>
           <Text className='text-hint'>{t('client.activateCustomerPersonage.uploadIdCardPlaceholder')}</Text>
           <View className='flex flex-row items-center justify-between'>
             {[
@@ -103,7 +103,7 @@ const UploadAvatarCard = (props: Props) => {
                   style={{ width: pxTransformNumber(140), height: pxTransformNumber(130) }}
                   className='mt-20'
                 />
-                <Text className='mt-10'>{item.text}</Text>
+                <Text className='mt-10 mb-20'>{item.text}</Text>
               </View>
             ))}
           </View>

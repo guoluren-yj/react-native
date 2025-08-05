@@ -5,7 +5,7 @@ import { getCurrentTimezone } from '@/utils/date-util';
 import { loginAuthInvalid } from '@/utils/hooks/use-login/helper';
 import { LangEnum, getCurrentLang } from '@/utils/i18n';
 
-import { BUSINESS_CODE, BUSINESS_MESSAGE, HTTP_CODE, HttpMethods, MAIN_MIME } from './constants';
+import { BusinessCode, BusinessMessage, HttpCode, HttpMethods, MAIN_MIME } from './constants';
 import { getUrl, putLog } from './helper';
 import { FetchOpts } from './type';
 
@@ -59,65 +59,48 @@ export const fetchApi = <T = any>(
       ...opts,
       success: (res) => {
         // http服务异常
-        if (res.statusCode !== HTTP_CODE.SUCCESS) {
+        if (res.statusCode !== HttpCode.Success) {
           setTimeout(() => {
             Taro.showToast({
               mask: true,
               icon: 'none',
-              title: BUSINESS_MESSAGE[BUSINESS_CODE.HTTP_ERROR]
+              title: BusinessMessage.HttpFail
             });
           }, 500);
           return reject({
-            result: BUSINESS_CODE.HTTP_ERROR,
-            detail: BUSINESS_MESSAGE[BUSINESS_CODE.HTTP_ERROR]
+            result: BusinessCode.HttpFail,
+            detail: BusinessMessage.HttpFail,
+            errorCode: null
           });
         }
 
-        // 接口服务异常
-        if (res.data.result !== BUSINESS_CODE.SUCCESS) {
-          let title = res?.data?.detail || '';
-          // 处理异常提示文案
-          if (!title) {
-            switch (res.data.result) {
-              // 权限错误
-              case BUSINESS_CODE.AUTHENTICATE:
-                title = BUSINESS_MESSAGE[BUSINESS_CODE.AUTHENTICATE];
-                break;
-              // 后端服务错误
-              case BUSINESS_CODE.UNKNOWN_SERVICE_ERROR:
-                title = BUSINESS_MESSAGE[BUSINESS_CODE.UNKNOWN_SERVICE_ERROR];
-                break;
-              default:
-                // 后端服务未知问题
-                title = BUSINESS_MESSAGE[BUSINESS_CODE.MAINTENANCE];
-                break;
-            }
-          }
+        // 后端服务异常
+        if (res?.data?.result !== BusinessCode.Success) {
+          const errorMsg = res?.data?.detail || BusinessMessage.DefaultFail;
 
           // 处理异常交互
           if (!opts?.customError) {
             // 权限失效交互
-            if (res.data.result === BUSINESS_CODE.AUTHENTICATE) {
+            if (res.data.result === BusinessCode.Authenticate) {
               if (getFirst() && getToken()) {
                 loginAuthInvalid();
               }
             } else {
-              if (!opts?.notShowMsg) {
-                // 通用异常交互
-                setTimeout(() => {
-                  Taro.showToast({
-                    icon: 'none',
-                    title,
-                    mask: true
-                  });
-                }, 500);
-              }
+              // 通用异常交互
+              setTimeout(() => {
+                Taro.showToast({
+                  icon: 'none',
+                  title: errorMsg,
+                  mask: true
+                });
+              }, 500);
             }
           }
 
           return reject({
             result: res.data.result,
-            detail: title
+            detail: errorMsg,
+            errorCode: res?.data?.errorCode
           });
         }
 
@@ -125,12 +108,19 @@ export const fetchApi = <T = any>(
         resolve(res.data);
       },
       fail: (err) => {
-        // 请求发送错误
-        const title = err.errMsg || BUSINESS_MESSAGE[BUSINESS_CODE.UNKNOWN_ERROR];
-        putLog('error', 'request', `接口地址：${Full_URL}, 错误信息：${title}`);
+        // 请求发送失败
+        setTimeout(() => {
+          Taro.showToast({
+            icon: 'none',
+            title: BusinessMessage.HttpFail,
+            mask: true
+          });
+        }, 500);
+        putLog('error', 'request', `接口地址：${Full_URL}, 错误信息：${err.errMsg || ''}`);
         return reject({
-          result: BUSINESS_CODE.UNKNOWN_ERROR,
-          detail: BUSINESS_MESSAGE[BUSINESS_CODE.UNKNOWN_ERROR]
+          result: BusinessCode.HttpFail,
+          detail: BusinessMessage.HttpFail,
+          errorCode: null
         });
       }
     });

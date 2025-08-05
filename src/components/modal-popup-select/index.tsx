@@ -61,7 +61,15 @@ const ModalPopup = (props: Props) => {
   const { t } = useTranslation(['components', 'common']);
   const { safeBottom } = useWindowInfo();
 
-  const { onCancel, onConfirm, list, isHeaderCancel, mode = 'single', defaultSelectData, headerText = '选择' } = props;
+  const {
+    onCancel,
+    onConfirm,
+    list,
+    isHeaderCancel,
+    mode = 'single',
+    defaultSelectData,
+    headerText = t('common:schema.select.placeholder')
+  } = props;
 
   const [selectData, setSelectData] = useState<listType[]>([]);
 
@@ -203,7 +211,7 @@ const ModalPopup = (props: Props) => {
                     }}
                   >
                     <Text
-                      className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
+                      className={`text-form-label ${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
                       style={{
                         color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
                       }}

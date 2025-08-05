@@ -141,15 +141,7 @@ const ModalPopup = (props: Props) => {
           }}
         >
           <View className={`${styles['page__content__header']} flex flex-row justify-between items-center line-bottom`}>
-            <View
-              className={`${styles['page__content__header__cancel']} fs-28`}
-              style={{ opacity: isHeaderCancel ? 1 : 0 }}
-              onClick={() => {
-                onCancel();
-              }}
-            >
-              {t('common:button.cancel')}
-            </View>
+            <View className='page-header-side'></View>
             <View className='text-content fs-32'>{headerText}</View>
             <View
               className={`${styles['page__content__header__confirm']} fs-28`}
@@ -181,7 +173,7 @@ const ModalPopup = (props: Props) => {
               scrollWithAnimation
               style={{
                 backgroundColor: '#fff',
-                minHeight: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(300)
+                height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(300)
               }}
             >
               <View

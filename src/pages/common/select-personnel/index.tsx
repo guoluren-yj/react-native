@@ -1,6 +1,7 @@
 import { Icon, Input } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidHide, useLoad } from '@tarojs/taro';
+import { useDebounceFn } from 'ahooks';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
@@ -43,6 +44,15 @@ const Page: React.FC = () => {
     color: mergeTheme?.color_text_placeholder
   });
   const [refreshing, setRefreshing] = useState(false);
+
+  const { run } = useDebounceFn(
+    (val) => {
+      getList(val, true);
+    },
+    {
+      wait: 1500
+    }
+  );
 
   useLoad(() => {
     // 页面数据
@@ -176,7 +186,7 @@ const Page: React.FC = () => {
             <Text
               className={`text-title ${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
               style={{
-                color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorGray12
               }}
             >
               {item.dataValue}
@@ -196,7 +206,7 @@ const Page: React.FC = () => {
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
                 style={{
-                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorGray10
                 }}
               >
                 {t('selectPersonnel.mobilePhone')}：
@@ -204,7 +214,7 @@ const Page: React.FC = () => {
               <Text
                 className={`${item.disabled ? styles['page__content__container__item__disabled'] : ''}`}
                 style={{
-                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorBlack
+                  color: getCheck(item) ? mergeTheme.brand_primary : mergeTheme.colorGray10
                 }}
               >
                 {phone}
@@ -298,10 +308,10 @@ const Page: React.FC = () => {
           inputStyle={{
             color: border.color
           }}
-          onSubmitEditing={() => {
-            pageIndexRef.current = 1;
-            getList(value, true);
-          }}
+          // onSubmitEditing={() => {
+          //   pageIndexRef.current = 1;
+          //   getList(value, true);
+          // }}
           onChangeText={(val) => {
             setValue(val);
             setBorder({
@@ -309,6 +319,7 @@ const Page: React.FC = () => {
               borderColor: mergeTheme.brand_primary,
               color: mergeTheme.brand_primary
             });
+            run(val);
           }}
           onFocus={() => {
             setBorder({

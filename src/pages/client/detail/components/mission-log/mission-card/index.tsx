@@ -36,13 +36,13 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
             {!fillFeild?.includes('follow_time') && formatToMinute(schemaValue['follow_time'])}
           </Text>
 
-          <Text style={{ color: color[`${schemaValue['task_status']}`] }}>
+          <Text style={{ color: color[`${schemaValue['task_status']}`] }} className='text-hint'>
             {!fillFeild?.includes('task_status') &&
               getTextByDict(fullDict['crm.taskStatus'], `${schemaValue['task_status']}`)}
           </Text>
         </View>
 
-        <View className='flex flex-row justify-between mb-10'>
+        <View className='flex flex-row justify-between mb-10 items-start'>
           <Text className='text-subtitle' style={{ maxWidth: pxTransformNumber(500) }} numberOfLines={2}>
             {!fillFeild?.includes('task_content') && schemaValue['task_content']}
           </Text>

@@ -4,7 +4,7 @@ import Taro, { useLoad } from '@tarojs/taro';
 import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { blockToSchema, flatSchema, getFieldSchemaMap } from '@/utils/schema';
+import { blockToSchema, flatSchema } from '@/utils/schema';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { queryTenantFieldsByBlock } from '@/services/common';
@@ -19,6 +19,9 @@ const Page: React.FC = () => {
   const formRef = useRef<any>(null);
 
   useLoad(() => {
+    Taro.setNavigationBarTitle({
+      title: t('manage.filter.title')
+    });
     getSchemaConfig();
   });
 

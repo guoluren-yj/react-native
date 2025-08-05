@@ -1,6 +1,7 @@
 import { Icon, Input, Tabs } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
 import Taro, { useDidHide, useRouter } from '@tarojs/taro';
+import { useDebounceFn } from 'ahooks';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
@@ -53,6 +54,15 @@ const Page: React.FC<PageProps> = () => {
     '1': t('client.search.inputCustomerName'),
     '0': t('client.search.inputClueName')
   };
+
+  const { run } = useDebounceFn(
+    (val) => {
+      loadList(val, true);
+    },
+    {
+      wait: 1500
+    }
+  );
 
   const pageIndex = useRef<number>(1);
 
@@ -109,6 +119,7 @@ const Page: React.FC<PageProps> = () => {
       setRefreshing(false);
       return Promise.reject();
     } finally {
+      setIsHistory(false);
     }
   };
 
@@ -252,16 +263,16 @@ const Page: React.FC<PageProps> = () => {
           inputStyle={{
             color: border.color
           }}
-          onSubmitEditing={() => {
-            setIsHistory(false);
-            Taro.showLoading({
-              title: t('common:message.loading'),
-              mask: true
-            });
+          // onSubmitEditing={() => {
+          //   setIsHistory(false);
+          //   Taro.showLoading({
+          //     title: t('common:message.loading'),
+          //     mask: true
+          //   });
 
-            pageIndex.current = 1;
-            loadList(value, true);
-          }}
+          //   pageIndex.current = 1;
+          //   loadList(value, true);
+          // }}
           onChangeText={(val) => {
             setValue(val?.slice(0, 20));
             setBorder({
@@ -269,6 +280,8 @@ const Page: React.FC<PageProps> = () => {
               borderColor: mergeTheme.brand_primary,
               color: mergeTheme.brand_primary
             });
+            pageIndex.current = 1;
+            run(val);
           }}
           onFocus={() => {
             setBorder({

@@ -32,6 +32,7 @@ declare namespace API {
    */
   type ApiResponse<T = any> = {
     result: number;
+    errorCode?: string;
     detail: string;
     data: T;
   };

@@ -1,8 +1,7 @@
-import { Icon, IconProps } from '@ant-design/react-native';
 import { useDebounceFn } from 'ahooks';
 import { TouchableOpacity } from 'react-native';
 
-import { debounce, pxTransformNumber } from '@/utils/tools';
+import { pxTransformNumber } from '@/utils/tools';
 
 type Props = {
   onPress?: () => void;

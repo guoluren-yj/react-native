@@ -46,7 +46,7 @@ const Component = (props: ComponentProps) => {
       <View className='flex flex-col justify-end'>
         {!disabled && (
           <Button
-            style={{ width: pxTransformNumber(240), height: pxTransformNumber(60), marginLeft: 'auto' }}
+            style={{ height: pxTransformNumber(60), marginLeft: 'auto' }}
             onPress={() => {
               if (max - curentList.length <= 0) {
                 Taro.showToast({
@@ -58,8 +58,8 @@ const Component = (props: ComponentProps) => {
               setShowModal(true);
             }}
           >
-            <View className=' flex flex-row  items-center'>
-              <Icon name='cloud-upload' style={{ marginRight: pxTransformNumber(10) }} />
+            <View className='flex flex-row  items-center'>
+              <Icon name='cloud-upload' style={{ marginRight: pxTransformNumber(10) }} size={pxTransformNumber(32)} />
               <Text className=' text-subtitle fs-24'>{t('selectPhoto.uploadFile')}</Text>
             </View>
           </Button>
