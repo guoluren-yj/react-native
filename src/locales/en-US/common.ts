@@ -60,5 +60,11 @@ export default {
 
     'PKS_CLIENT_STATUS.0': 'Not started',
     'PKS_CLIENT_STATUS.1': 'Started'
+  },
+  validate: {
+    money: 'Please enter the number, with a maximum of two decimal places after the decimal point.',
+    phone: 'Please enter your correct mobile phone number.',
+    email: 'Please enter the correct email address.',
+    stringMinMax: `The length should be within {{min}} - {{max}}`
   }
 };

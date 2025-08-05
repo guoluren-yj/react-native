@@ -159,6 +159,9 @@ const Page: React.FC = () => {
   ];
 
   useLoad(() => {
+    Taro.setNavigationBarTitle({
+      title: t('manage.add.title')
+    });
     if (!detailId) {
       setFormValue({
         '1104000,followUp': [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],

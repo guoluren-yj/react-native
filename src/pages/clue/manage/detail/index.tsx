@@ -76,7 +76,7 @@ const Page: React.FC = () => {
       if (error?.errorCode === 'CRM_LEAD_INFO_NOT_FOUND') {
         setTimeout(() => {
           Taro.navigateBack();
-        }, 1500);
+        }, 2000);
       }
       console.info(error);
     } finally {

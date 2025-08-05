@@ -5,13 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import {
-  blockToSchema,
-  extJsonToObject,
-  formatValueToSchema,
-  getApiFieldByBlockCode,
-  mergeSchema
-} from '@/utils/schema';
+import { blockToSchema, formatValueToSchema, getApiFieldByBlockCode, mergeSchema } from '@/utils/schema';
 
 import { platformShareInfo } from '@/services/clue';
 import { queryExtraMetaMapList, queryTenantFieldsByBlock } from '@/services/common';
@@ -86,6 +80,9 @@ const Page = () => {
   ];
 
   useLoad(() => {
+    Taro.setNavigationBarTitle({
+      title: t('shareDetail.title')
+    });
     getSchemaConfig();
   });
 
