@@ -35,11 +35,14 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>
               <Text className='text-content'>{t('client.clientDetail.contract.signing')}：</Text>
-              <Text className='text-content'>{getSplitStr(schemaValue['contracting_party_id_value'], 10) || '-'}</Text>
+              <Text className='text-content'>{getSplitStr(schemaValue['contracting_party_id_value'], 8) || '-'}</Text>
             </Text>
           </View>
           <View className='flex flex-row items-center'>
-            <Text className={`${mapColor[schemaValue['contract_status']]}`}>
+            <Text
+              className={`${mapColor[schemaValue['contract_status']]}`}
+              style={{ maxWidth: pxTransformNumber(200) }}
+            >
               {getTextByDict(fullDict['crm.contract.status'], `${schemaValue['contract_status']}`) || '-'}
             </Text>
           </View>
