@@ -326,9 +326,9 @@ export default (props: Tprops) => {
         <Text className='text-subtitle'>{t('callPhone.privacyPhoneCallAlert')}</Text>
         <View className={styles['component-input-box']}>
           <View className={`flex flex-row align-center ${styles['component__phone-box']}`}>
-            <View className={`${styles['component__phone-box-left-box']}`}>
+            {/* <View className={`${styles['component__phone-box-left-box']}`}>
               <Text className={`${styles['component__phone-box-left-box-text']}`}>{t('callPhone.virtualPhone')}</Text>
-            </View>
+            </View> */}
             <Text className={`${styles['component__phone-box-phone-text']}`}>{virtualPhone}</Text>
             <View className={`${styles['component__phone-box-right-box']}`} style={{ backgroundColor: ThemeColor }}>
               <Text className={`${styles['component__phone-box-right-box-title']}`}>{bindedRevertCity}</Text>
@@ -469,16 +469,16 @@ export default (props: Tprops) => {
       >
         <View className={`flex flex-col ${styles['select-city__component']}`}>
           <View className={`${styles['select-city__component__content']}`}>
-            <View
+            {/* <View
               className={`${styles['select-city__component-top-box']}`}
               style={{ backgroundColor: mergeTheme.brand_primary, opacity: 0.85 }}
             >
               <Text className={`${styles['select-city__component-top-box-title']}`}>
                 {t('components:callPhone.privacyPhone.selectCity.tip')}
               </Text>
-            </View>
+            </View> */}
             <Text className=' text-title mt-32'>{t('components:callPhone.privacyPhone.selectCity.select')}</Text>
-            <View className=' mt-20'>
+            <View className=' mt-32'>
               <ChechBoxTag
                 allKey=''
                 options={phonePoolArray}
