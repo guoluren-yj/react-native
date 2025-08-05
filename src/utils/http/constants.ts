@@ -1,3 +1,4 @@
+import i18n from '@/utils/i18n';
 import { isDev } from '@/utils/is';
 
 /** http类型 */
@@ -34,56 +35,20 @@ export const CustomService = {
   Privacy: '/privacy'
 };
 
-/** 业务 code */
-export const BUSINESS_CODE: Recordable<number> = {
-  SUCCESS: 0,
-  AUTHENTICATE: 401,
-  UNKNOWN_ERROR: 997,
-  NETWORK_OUTAGE: 998,
-  MAINTENANCE: 999,
-  UNKNOWN_SERVICE_ERROR: 99996,
-  HTTP_ERROR: 9999
+/** 业务code */
+export const BusinessCode = {
+  Success: 0,
+  Authenticate: 401,
+  HttpFail: 800
 };
 
-/** 业务 msg */
-export const BUSINESS_MESSAGE: Recordable<string> = {
-  0: '成功',
-  401: '登陆已过期，请重新登陆！',
-  997: '网络请求异常',
-  998: '网络原因，请检查网络后继续！',
-  999: '系统维护中，请联系管理员。',
-  9999: '服务异常',
-  99996: '未知错误'
+/** 业务错误信息 */
+export const BusinessMessage = {
+  DefaultFail: i18n.t('common:request.defaultFail'),
+  HttpFail: i18n.t('common:http.fail')
 };
 
 /** http code */
-export const HTTP_CODE: Recordable<number> = {
-  SUCCESS: 200,
-  CLIENT_ERROR: 400,
-  AUTHENTICATE: 401,
-  FORBIDDEN: 403,
-  NOT_FOUND: 404,
-  SERVER_ERROR: 500,
-  BAD_GATEWAY: 502,
-  SERVICE_UNAVAILABLE: 503,
-  GATEWAY_TIMEOUT: 504
-};
-
-/** http msg */
-export const HTTP_MESSAGE: Recordable<string> = {
-  200: '服务器成功返回请求的数据。',
-  201: '新建或修改数据成功。',
-  202: '一个请求已经进入后台排队（异步任务）。',
-  204: '删除数据成功。',
-  400: '发出的请求有错误，服务器没有进行新建或修改数据的操作。',
-  401: '用户没有权限（令牌、用户名、密码错误）。',
-  403: '用户得到授权，但是访问是被禁止的。',
-  404: '发出的请求针对的是不存在的记录，服务器没有进行操作。',
-  406: '请求的格式不可得。',
-  410: '请求的资源被永久删除，且不会再得到的。',
-  422: '当创建一个对象时，发生一个验证错误。',
-  500: '服务器发生错误，请检查服务器。',
-  502: '网关错误。',
-  503: '服务不可用，服务器暂时过载或维护。',
-  504: '网关超时。'
+export const HttpCode = {
+  Success: 200
 };

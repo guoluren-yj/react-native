@@ -1,6 +1,10 @@
-import { Input } from 'postcss';
-
 export default {
+  request: {
+    defaultFail: 'service failure'
+  },
+  http: {
+    fail: 'There is a network glitch. Please try again later!'
+  },
   pagination: {
     more: 'No more',
     total: 'Total {{total}} items',

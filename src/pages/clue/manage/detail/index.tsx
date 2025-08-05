@@ -1,4 +1,3 @@
-import baseStyles from '@/styles/base-rn';
 import { Icon, WingBlank } from '@ant-design/react-native';
 import { Image, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad, useRouter } from '@tarojs/taro';
@@ -73,7 +72,12 @@ const Page: React.FC = () => {
       Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryDetail({ id: detailId });
       setDetail(res?.data?.extra ?? null);
-    } catch (error) {
+    } catch (error: any) {
+      if (error?.errorCode === 'CRM_LEAD_INFO_NOT_FOUND') {
+        setTimeout(() => {
+          Taro.navigateBack();
+        }, 1500);
+      }
       console.info(error);
     } finally {
       Taro.hideLoading();
