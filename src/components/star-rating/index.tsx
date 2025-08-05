@@ -28,7 +28,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         return (
           <View
             key={index}
-            className={styles['component__start']}
+            className={`${styles['component__start']}`}
             onClick={() => {
               if (!disabled) {
                 const number: number = index + 1;

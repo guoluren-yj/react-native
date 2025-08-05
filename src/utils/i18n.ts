@@ -6,6 +6,8 @@ import { initReactI18next } from 'react-i18next';
 import enUS from '@/locales/en-US.ts';
 import idID from '@/locales/id-ID.ts';
 import zhCN from '@/locales/zh-CN.ts';
+import { store } from '@/store';
+import { setLanguage } from '@/store/reducer/locale';
 import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
 import { getSystemLanguage } from '@/utils/system';
 
@@ -41,7 +43,7 @@ const languageDetector = {
   async: true,
   detect: async (callback: any) => {
     const res = await getCurrentLangAsync();
-    console.log(res, 'languageDetectorlanguageDetector');
+    store.dispatch(setLanguage(res));
     const newLang = res || LangEnum.zh_CN;
     setCurrentLang(newLang as LangEnum);
     callback(newLang);

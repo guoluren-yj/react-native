@@ -48,7 +48,8 @@ const Page: React.FC = () => {
   });
   const [formValue, setFormValue] = useState<any>({
     isCreateLastFollow: false,
-    taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
+    taskFollowUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }],
+    principalUserId: [{ dataKey: user?.userInfo.userId, dataValue: user?.userInfo.userName }]
   });
   const pageRouter = useRouter<PageProps>();
   const { leadsId, clientId, enableUpdateName } = pageRouter.params;

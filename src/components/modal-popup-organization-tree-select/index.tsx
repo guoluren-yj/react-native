@@ -181,7 +181,7 @@ const ModalPopup = (props: Props) => {
               scrollWithAnimation
               style={{
                 backgroundColor: '#fff',
-                minHeight: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(300)
+                height: Taro.getSystemInfoSync().windowHeight - pxTransformNumber(300)
               }}
             >
               <View

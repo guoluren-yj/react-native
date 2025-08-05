@@ -65,11 +65,13 @@ export default (props: { search?: Boolean; row?: any }) => {
               </Text>
               <Text className='text-content'>{formatToMinute(row?.lastFollowTime) || '-'}</Text>
             </View>
-            <View className='text-content'>{getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}</View>
+            <View className='text-content' style={{ color: row?.status == 1 ? mergeTheme.brand_primary : '' }}>
+              {getTextByDict(PKS_CLIENT_STATUS, `${row?.status}`)}
+            </View>
           </View>
 
           <View className='flex flex-row justify-between mb-10'>
-            <View className='flex flex-row justify-between'>
+            <View className='flex flex-row justify-between items-center'>
               <Text className='text-content' style={{ maxWidth: pxTransformNumber(200) }}>
                 {t('client.list.starRating')}：
               </Text>
