@@ -322,13 +322,20 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
                     },
                     error: {
                       textAlign: 'right'
+                    },
+                    asterisk: {
+                      maxWidth: pxTransformNumber(300),
+                      minHeight: pxTransformNumber(66),
+                      lineHeight: pxTransformNumber(66)
                     }
                   }}
                   label={schemaRow.title}
                   labelStyle={{
                     marginRight: pxTransformNumber(20),
                     color: schemaRow['x-component-props']?.disabled ? mergeTheme.colorGray6 : mergeTheme.colorGray10,
-                    maxWidth: pxTransformNumber(300)
+                    maxWidth: pxTransformNumber(300),
+                    minHeight: pxTransformNumber(66),
+                    lineHeight: pxTransformNumber(66)
                   }}
                   name={schemaRow.name}
                   key={schemaRow.name}

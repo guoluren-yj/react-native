@@ -7,6 +7,7 @@ import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import usePropsValue from '@/utils/hooks/use-props-value';
+import { pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import AreaPicker from '@/components/area-picker';
@@ -155,7 +156,11 @@ const Component: React.FC<ComponentProps> = (props) => {
       {value?.length === 0 ? (
         <View
           onClick={handleSelect}
-          className={`${styles['component__placeholder']} text-placeholder ${textAlign === 'right' ? styles['component__placeholder--right'] : ''}`}
+          className={`${styles['component__placeholder']} ${textAlign === 'right' ? styles['component__placeholder--right'] : ''}`}
+          style={{
+            color: '#ccc',
+            fontSize: pxTransformNumber(30)
+          }}
         >
           {placeholder || t('common:schema.select.placeholder')}
         </View>
