@@ -19,7 +19,7 @@ export default {
       }
     },
     list: {
-      add: '线索',
+      add: '线索管理',
       title: '线索',
       filter: '筛选',
       listItem: {

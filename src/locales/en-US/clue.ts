@@ -19,7 +19,7 @@ export default {
       }
     },
     list: {
-      add: 'Clue',
+      add: 'Clue management',
       title: 'Clue',
       filter: 'Filter',
       listItem: {
