@@ -76,7 +76,7 @@ export default {
       des: 'Aplikasi ini menghormati dan melindungi hak privasi pribadi semua pengguna. Untuk memberikan layanan yang lebih akurat dan personal kepada Anda, aplikasi ini akan menggunakan dan mengungkapkan informasi pribadi Anda sesuai dengan ketentuan Kebijakan Privasi. Anda dapat membaca',
       and: 'dan',
       message: {
-        agreee: 'Setuju',
+        agree: 'Setuju',
         disAgree: 'Tidak Setuju'
       }
     }

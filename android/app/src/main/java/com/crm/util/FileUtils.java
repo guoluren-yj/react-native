@@ -71,35 +71,40 @@ public class FileUtils {
   }
 
   /**
-   * 获取app更新目录
-   * @return
+   * 获取应用更新目录（用于存储 APK 文件）
+   * @param subDir 子目录名（如 "v2.0"），可为空
+   * @param context Context 对象
+   * @return 目标目录 File 对象
    */
-  public static File getUpDataAppDir(String filePath,Context context){
-    return getDir("UpDataApp"+filePath,context);
+  public static File getUpDataAppDir(String subDir, Context context) {
+    // 避免拼接 "UpDataAppnull" 的情况
+    String dirName = "UpDataApp" + (subDir == null ? "" : subDir);
+    return getDir(dirName, context);
   }
-
-  private static File getDir(String name, Context context){
-    StringBuilder path = new StringBuilder();
+  private static File getDir(String name, Context context) {
+    File targetDir;
     if (isSDAvailable()) {
-      path.append(Environment.getExternalStorageDirectory().getAbsolutePath());
-      path.append(File.separator);
-      path.append("Android");
-      path.append(File.separator);
-      path.append("data");
-      path.append(File.separator);
-      path.append(context.getPackageName());
-      path.append(File.separator);//
-      path.append(name);
+      // 正确：使用应用专属外部存储目录
+      File externalDir = context.getExternalFilesDir(null);
+      if (externalDir == null) {
+        // 回退到内部存储
+        targetDir = new File(context.getFilesDir(), name);
+      } else {
+        targetDir = new File(externalDir, name);
+      }
     } else {
-      File filesDir = context.getCacheDir();
-      path.append(filesDir.getAbsolutePath());
+      // 存储不可用时使用内部存储
+      targetDir = new File(context.getFilesDir(), name);
     }
-    String c = path.toString();
-    File file = new File(c);
-    if (!file.exists() || !file.isDirectory()) {
-      file.getParentFile().mkdirs();// 创建文件夹
+
+    // 确保目录存在
+    if (!targetDir.exists()) {
+      boolean created = targetDir.mkdirs();
+      if (!created) {
+        Log.e("FileUtils", "目录创建失败: " + targetDir.getAbsolutePath());
+      }
     }
-    return file;
+    return targetDir;
   }
 
   /**
@@ -108,11 +113,30 @@ public class FileUtils {
    * @return
    */
   public static boolean isSDAvailable() {
-    if (Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED)) {
-      return true;
-    } else {
-      return false;
+    String state = Environment.getExternalStorageState();
+    return Environment.MEDIA_MOUNTED.equals(state) ||
+      Environment.MEDIA_MOUNTED_READ_ONLY.equals(state);
+  }
+
+  /**
+   * 递归删除目录
+   * @param directory 要删除的目录
+   * @return 是否删除成功
+   */
+  public static boolean deleteDirectory(File directory) {
+    if (directory.isDirectory()) {
+      File[] files = directory.listFiles();
+      if (files != null) {
+        for (File file : files) {
+          if (file.isDirectory()) {
+            deleteDirectory(file);
+          } else {
+            file.delete();
+          }
+        }
+      }
     }
+    return directory.delete();
   }
 
   /**
@@ -120,6 +144,7 @@ public class FileUtils {
    * @param filePath
    */
   public static   void installAPK(String filePath,Context context) {
+    Log.e("安装应用filePath",filePath);
     // 核心是下面几句代码
     try {
       if (context == null || TextUtils.isEmpty(filePath)) {
