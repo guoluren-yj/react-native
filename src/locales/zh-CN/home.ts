@@ -24,7 +24,7 @@ export default {
     },
     list: {
       filter: '筛选',
-      calendarTask: '日历任务',
+      calendarTask: '任务日历',
       week: {
         day: '日',
         one: '一',

@@ -24,7 +24,7 @@ export default {
     },
     list: {
       filter: 'Filter',
-      calendarTask: 'Calendar Tasks',
+      calendarTask: 'Tasks Calendar',
       week: {
         day: 'Sun',
         one: 'Mon',

@@ -24,7 +24,7 @@ export default {
     },
     list: {
       filter: 'Saring',
-      calendarTask: 'Tugas Kalender',
+      calendarTask: 'Kalender Tugas',
       week: {
         day: 'Ming',
         one: 'Sen',

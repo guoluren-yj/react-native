@@ -10,7 +10,7 @@ type Tprops = {
   onCancel: () => void;
 };
 const UpdateApp = (props: Tprops) => {
-  const { t } = useTranslation(['components', 'common']);
+  const { t } = useTranslation(['user', 'common']);
   const { visible, versionInfo, onCancel } = props;
   const [footerBts, setFooterBts] = useState<any>([]);
   const onConfirm = () => {
