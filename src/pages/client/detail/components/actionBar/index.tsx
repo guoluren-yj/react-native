@@ -542,7 +542,7 @@ const Page: React.FC<PageProps> = (props) => {
               <View style={{ borderRadius: pxTransformNumber(16) }}>
                 <Icon name='edit' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
-              <Text className='text-content' style={stylesSt.textDefault}>
+              <Text className='text-content text-center' style={stylesSt.textDefault}>
                 {t('client.clientDetail.actionBar.writeNewFollow')}
               </Text>
             </View>
@@ -562,7 +562,7 @@ const Page: React.FC<PageProps> = (props) => {
               <View style={{ borderRadius: pxTransformNumber(16) }}>
                 <Icon name='plus' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
-              <Text className='text-content' style={stylesSt.textDefault}>
+              <Text className='text-content text-center' style={stylesSt.textDefault}>
                 {t('client.clientDetail.actionBar.newTask')}
               </Text>
             </View>
@@ -582,7 +582,7 @@ const Page: React.FC<PageProps> = (props) => {
               <View style={{ borderRadius: pxTransformNumber(16) }}>
                 <Icon name='reload' color={mergeTheme.colorGray10} size={iconSize} />
               </View>
-              <Text className='text-content' style={stylesSt.textDefault}>
+              <Text className='text-content text-center' style={stylesSt.textDefault}>
                 {t('client.clientDetail.actionBar.changeStage')}
               </Text>
             </View>
@@ -598,7 +598,7 @@ const Page: React.FC<PageProps> = (props) => {
             <View style={{ borderRadius: pxTransformNumber(16) }}>
               <Icon name='ellipsis' color={mergeTheme.colorGray10} size={iconSize} />
             </View>
-            <Text className='text-content' style={stylesSt.textDefault}>
+            <Text className='text-content text-center' style={stylesSt.textDefault}>
               {t('client.clientDetail.actionBar.moreOperation')}
             </Text>
           </View>

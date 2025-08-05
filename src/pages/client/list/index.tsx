@@ -11,7 +11,7 @@ import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
-import { getPermission, pxTransformNumber } from '@/utils/tools';
+import { clearObjFale, getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { tenantLeadsList } from '@/services/client';
@@ -91,7 +91,7 @@ const Page: React.FC = () => {
   const loadClientList = async (params: any) => {
     try {
       Taro.showLoading({ title: t('common:message.loading'), mask: true });
-      const res = await tenantLeadsList({ ...params });
+      const res = await tenantLeadsList(clearObjFale(params));
       // return {
       //   total: res?.data?.totalCount ?? 0,
       //   totalPages: res?.data?.totalPages ?? 0,

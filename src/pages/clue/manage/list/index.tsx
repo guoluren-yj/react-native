@@ -1,7 +1,7 @@
 import { Icon } from '@ant-design/react-native';
 import { Text, View } from '@tarojs/components';
-import Taro, { useDidHide, useDidShow, useLoad } from '@tarojs/taro';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -10,7 +10,7 @@ import { APP_CODE } from '@/constants/application';
 import { RootState } from '@/store';
 import { mergeTheme } from '@/theme';
 import useSearchTable from '@/utils/hooks/search-table';
-import { getPermission, pxTransformNumber } from '@/utils/tools';
+import { clearObjFale, getPermission, pxTransformNumber } from '@/utils/tools';
 import { getData, resetData, setData } from '@/utils/transform';
 
 import { tenantLeadsList } from '@/services/clue';
@@ -97,7 +97,7 @@ const Page: React.FC = () => {
   const loadClueList = async (params: any) => {
     try {
       Taro.showLoading({ title: t('common:message.loading'), mask: true });
-      const res = await tenantLeadsList({ ...params });
+      const res = await tenantLeadsList(clearObjFale(params));
       return {
         total: res?.data?.totalCount ?? 0,
         totalPages: res?.data?.totalPages ?? 0,

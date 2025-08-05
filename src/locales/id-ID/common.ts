@@ -3,16 +3,18 @@ import { Input } from 'postcss';
 export default {
   pagination: {
     more: 'Tidak ada lagi',
-    total: 'Total {{total}} item',
-    noData: 'Tidak ada data'
+    total: 'Total {{total}} data', // 修正为更自然的印尼语表达，并添加了变量占位符的规范形式
+    noData: 'Belum ada data'
   },
   message: {
-    loading: 'Memuat...',
-    checkDuplicate: 'Memeriksa duplikat...',
+    delLoading: 'Sedang menghapus...',
+    delSuccess: 'Berhasil dihapus',
+    loading: 'Sedang memuat...',
+    checkDuplicate: 'Sedang memeriksa duplikat...',
     saveSuccess: 'Berhasil disimpan',
     actionSuccess: 'Operasi berhasil',
     editSuccess: 'Berhasil diubah',
-    actionLoading: 'Sedang beroperasi...',
+    actionLoading: 'Sedang melakukan operasi...',
     exitConfirmation: 'Konfirmasi keluar',
     startDateCannotExceedEndDate: 'Tanggal mulai tidak boleh melebihi tanggal akhir',
     pleaseSelectAtLeastOneData: 'Silakan pilih setidaknya satu data!',
@@ -20,7 +22,7 @@ export default {
     deleteConfirmationSubTitle: 'Yakin ingin menghapus?'
   },
   modalContent: {
-    exitEdit: 'Data belum disimpan, apakah Anda ingin membatalkan penyuntingan?'
+    exitEdit: 'Data belum disimpan. Apakah Anda ingin membatalkan pengeditan?'
   },
   schema: {
     select: {
@@ -31,7 +33,7 @@ export default {
     }
   },
   navigatorTopText: {
-    seletePerson: 'Pilih orang',
+    seletePerson: 'Pilih personil',
     selectCustomer: 'Pilih pelanggan'
   },
   button: {
@@ -41,7 +43,9 @@ export default {
     reset: 'Atur ulang',
     title: 'Pemberitahuan',
     goSetting: 'Pergi ke pengaturan',
-    thinkAgain: 'Pikirkan lagi'
+    thinkAgain: 'Pikirkan lagi',
+    collapse: 'Tutup',
+    expand: 'Perluas'
   },
   constants: {
     'PKS_EBICYCLE_FAULT_ENABLE.0': 'Tidak dapat disewa',
@@ -50,7 +54,7 @@ export default {
     'PKS_CLUE_CLIENT.1': 'Petunjuk',
     'PKS_CLUE_CLIENT.2': 'Pelanggan',
 
-    'PKS_CLIENT_STATUS.0': 'Belum diaktifkan',
-    'PKS_CLIENT_STATUS.1': 'Sudah diaktifkan'
+    'PKS_CLIENT_STATUS.0': 'Belum dimulai',
+    'PKS_CLIENT_STATUS.1': 'Sudah dimulai'
   }
 };
