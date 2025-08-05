@@ -522,7 +522,16 @@ const Page: React.FC = () => {
       const req = leadsId != null ? convertCustomer : clientId != null ? editTenantCustomer : saveOrUpdate;
       Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await req(params);
+      if (clientId) {
+        Taro.showToast({
+          title: t('common:message.actionSuccess'),
+          icon: 'none',
+          duration: 2000,
+          mask: true
+        });
+      }
       if (res.data?.createCustomer && !res?.data?.shareLeads) {
+        Taro.hideToast();
         Taro.showToast({
           title:
             leadsId != null
@@ -534,6 +543,7 @@ const Page: React.FC = () => {
         });
       }
       if (!res.data?.createCustomer && res?.data?.shareLeads) {
+        Taro.hideToast();
         Taro.showToast({
           title: t('client.clientDetail.customerNotInServiceRange'),
           icon: 'none',
@@ -542,6 +552,7 @@ const Page: React.FC = () => {
         });
       }
       if (res.data?.createCustomer && res?.data?.shareLeads) {
+        Taro.hideToast();
         Taro.showToast({
           title:
             leadsId != null
@@ -552,21 +563,12 @@ const Page: React.FC = () => {
           mask: true
         });
       }
-
-      if (clientId) {
-        Taro.showToast({
-          title: t('common:message.actionSuccess'),
-          icon: 'none',
-          duration: 1500,
-          mask: true
-        });
-      }
       setTimeout(() => {
         Taro.hideLoading();
         Taro.navigateBack({
           delta: 1
         });
-      }, 1500);
+      }, 2000);
     } catch (error) {
       console.info(error);
     }
