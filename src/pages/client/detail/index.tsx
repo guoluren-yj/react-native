@@ -11,6 +11,7 @@ import { PKS_CLIENT_STATUS } from '@/constants/dictionaries';
 import type { RootState } from '@/store';
 import { mergeTheme } from '@/theme/index';
 import { iconSize } from '@/utils/const';
+import { formatToDate } from '@/utils/date-util';
 import { getSplitStr, getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryTenantCustomerBase } from '@/services/client';
@@ -159,7 +160,7 @@ const Page: React.FC<PageProps> = () => {
               {t('client.clientDetail.customerBelong')}
             </Text>
             <Text className={`${styles['page__info-card-content']} text-card-content`} style={cardTextStyle}>
-              {detail?.principalIdValue || '-'}
+              {detail?.principalIdValue || '-'} {detail?.releaseDate && `(${formatToDate(detail?.releaseDate) || '-'})`}
             </Text>
           </View>
           <View className={`${styles['page__info-card-row']} flex flex-row`}>

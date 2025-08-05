@@ -29,6 +29,7 @@ declare namespace API {
       identityNames: string;
       principalIdValue: string;
       collaboratePersons: string;
+      releaseDate: string;
     }>;
 
     type QueryDetailReq = Partial<{
