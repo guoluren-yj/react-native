@@ -21,7 +21,7 @@ export default {
       }
     },
     list: {
-      add: 'Petunjuk',
+      add: 'Petunjuk management',
       title: 'Petunjuk',
       filter: 'Saring',
       listItem: {

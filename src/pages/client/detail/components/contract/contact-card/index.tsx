@@ -35,7 +35,7 @@ export default (props: { fillFeild?: string[]; schemaValue?: any }) => {
           <View className='flex flex-row items-center'>
             <Text className='font-bold fs-32 text-title'>
               <Text className='text-content'>{t('client.clientDetail.contract.signing')}：</Text>
-              <Text className='text-content'>{getSplitStr(schemaValue['contracting_party_id_value'], 12) || '-'}</Text>
+              <Text className='text-content'>{getSplitStr(schemaValue['contracting_party_id_value'], 10) || '-'}</Text>
             </Text>
           </View>
           <View className='flex flex-row items-center'>
