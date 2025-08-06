@@ -16,13 +16,16 @@ export const MAIN_MIME = 'application/json';
 /** 接口环境前缀 */
 const API_PREFIX = isDev() ? 'pre' : '';
 
+/** Http协议 */
+const HTTP = isDev() ? 'http' : 'https';
+
 /** 自定义服务域名 */
 export const CustomHost = {
-  MossSmarthr: `http://${API_PREFIX}smarthr.viphrm.com`,
-  Recruit: `http://${API_PREFIX}recruit.viphrm.com`,
-  Moss: `http://${API_PREFIX}moss.viphrm.com`,
-  MossGroup: `http://${API_PREFIX}companygroup.viphrm.com`,
-  MossRecruit: `http://${API_PREFIX}moss-recruit.viphrm.com`
+  MossSmarthr: `${HTTP}://${API_PREFIX}smarthr.viphrm.com`,
+  Recruit: `${HTTP}://${API_PREFIX}recruit.viphrm.com`,
+  Moss: `${HTTP}://${API_PREFIX}moss.viphrm.com`,
+  MossGroup: `${HTTP}://${API_PREFIX}companygroup.viphrm.com`,
+  MossRecruit: `${HTTP}://${API_PREFIX}moss-recruit.viphrm.com`
 };
 
 /** 自定义服务路径 */
