@@ -3,6 +3,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Platform } from 'react-native';
 import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
+import { useSelector } from 'react-redux';
+
+import { APP_CODE } from '@/constants/application';
+import { RootState } from '@/store';
+import { getPermission } from '@/utils/tools';
 
 import AlertModal from '@/components/alert';
 import ModalPopup from '@/components/modal-popup-select';
@@ -26,6 +31,8 @@ type TProps = {
   onCancel: () => void;
 };
 export default (props: TProps) => {
+  const btnList = useSelector((state: RootState) => state.user.functionCodeList);
+  const callPrivacy = getPermission(btnList, `${APP_CODE}100049`);
   const { t } = useTranslation(['components', 'common']);
   const { baseInfo, onCancel, visible } = props;
   const { phone } = baseInfo;
@@ -35,10 +42,22 @@ export default (props: TProps) => {
   const [isShowPivacyPhone, setShowPivacyPhone] = useState<boolean>(false); // 是否30天内
   const [isShowCity, setShowCity] = useState<boolean>(false); // 选择城市
   const [type, setType] = useState<number>(0); // 0 生成虚拟号 1拨打虚拟号
+  const [currentMenus, setCurrentMenus] = useState<any[]>([]); // menus
 
   useEffect(() => {
     currentPhone.current = phone;
   }, [phone]);
+
+  useEffect(() => {
+    let menus = [];
+    let directCall = { dataKey: '1', dataValue: t('components:callPhone.directCall') };
+    if (callPrivacy) {
+      menus = [{ dataKey: '0', dataValue: t('components:callPhone.privacyPhoneCall') }, directCall];
+    } else {
+      menus = [directCall];
+    }
+    setCurrentMenus(menus);
+  }, [callPrivacy]);
 
   const checkPermiss = async () => {
     const res1 = await check(PERMISSIONS.ANDROID.CALL_PHONE);
@@ -96,10 +115,7 @@ export default (props: TProps) => {
       {visible && (
         <ModalPopup
           headerText={t('components:callPhone.title')}
-          list={[
-            { dataKey: '0', dataValue: t('components:callPhone.privacyPhoneCall') },
-            { dataKey: '1', dataValue: t('components:callPhone.directCall') }
-          ]}
+          list={currentMenus}
           onConfirm={(res: any) => {
             showActionSheet(res[0].dataKey);
           }}

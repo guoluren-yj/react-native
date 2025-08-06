@@ -262,6 +262,7 @@ const Page: React.FC = () => {
       const res = await saveOrUpdate(params);
 
       if (res?.data?.records?.length) {
+        Taro.hideLoading();
         setDuplicateVisible(res.data.records);
         return;
       }

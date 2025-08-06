@@ -1,7 +1,10 @@
+import { TARO_APP_ENV } from '@/constants/application';
+
 /** 客户端环境 */
 const CLIENT_ENV = process.env.TARO_ENV;
 /** App环境 */
-const APP_ENV = process.env.TARO_APP_ENV;
+// const APP_ENV = process.env.TARO_APP_ENV;
+const APP_ENV = TARO_APP_ENV;
 
 /** 是否是H5 */
 export const isH5 = () => {

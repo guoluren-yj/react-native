@@ -135,7 +135,7 @@ const Page: React.FC = () => {
 
   /** 是否筛选 */
   const isFilter = useMemo(() => {
-    const newArr = Object.values(clientFilterParams).filter((item) => item != undefined);
+    const newArr = Object.values(clientFilterParams).filter((item) => item != undefined && item !== '');
     const newFilter = Object.keys(newArr).length > 2;
     return newFilter;
   }, [clientFilterParams]);
