@@ -393,7 +393,7 @@ const getSchemaValueByApiValue = (
                 }
               : null;
           })
-          .filter((v: any) => v);
+          ?.filter((v: any) => v);
       }
     } else if (configMap[newFieldName]?.['x-component-props']?.metaType === 'star') {
       // 等级 星星

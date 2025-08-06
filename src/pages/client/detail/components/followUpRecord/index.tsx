@@ -67,7 +67,13 @@ export default (props: Props) => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode, isDetail: 1, blockCode: 1208000 });
+      const res = await queryTenantFieldsByBlock({
+        moduleCode,
+        isDetail: 1,
+        blockCode: 1208000,
+        isEnableBlock: 1,
+        isEnable: 1
+      });
       const blockToSchemaArr = blockToSchema(res.data.records, 'listItem') || [];
 
       // 处理需要展示的区块

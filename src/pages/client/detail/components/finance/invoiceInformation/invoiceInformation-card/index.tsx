@@ -31,7 +31,7 @@ export default (props: { schemaValue?: any }) => {
             </Text>
           </View>
           <View className='flex flex-row items-center'>
-            <Text className='text-content'>
+            <Text className='text-content' style={{ maxWidth: pxTransformNumber(200) }}>
               {getTextByDict(fullDict['crm.customer.invoiceType'], `${schemaValue['bill_type']}`) || '-'}
             </Text>
           </View>
