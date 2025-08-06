@@ -1,4 +1,6 @@
-import { CustomHost, CustomService, SERVICE_DOMAIN } from './constants';
+import { SERVICE_DOMAIN } from '@/constants/application';
+
+import { CustomHost, CustomService } from './constants';
 import { FetchOpts } from './type';
 
 /** 组合完整服务地址(host + 服务名) */

@@ -7,9 +7,6 @@ export enum HttpMethods {
   Post = 'POST'
 }
 
-/** API域名 */
-export const SERVICE_DOMAIN = process.env.TARO_APP_API;
-
 /** 主要mime类型 */
 export const MAIN_MIME = 'application/json';
 
