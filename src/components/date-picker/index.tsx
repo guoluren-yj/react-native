@@ -44,6 +44,7 @@ const Component: React.FC<ComponentProps> = (props) => {
         minDate={minDate}
         maxDate={maxDate}
         format={format}
+        value={value}
         onChange={(newValue: any) => {
           setValue(newValue);
           onChange?.(newValue);

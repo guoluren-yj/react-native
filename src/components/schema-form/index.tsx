@@ -182,24 +182,26 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
       const precision =
         schemaRow['x-component-props']?.precision || COMPONENT_TO_PRECISION[schemaRow['x-component']] || 'day';
 
+      const format = FORMAT_MAP[precision];
+
+      const minDate = schemaRow['x-component-props']?.minDate
+        ? getDateTiem(schemaRow['x-component-props']?.minDate)
+        : QUICK_TO_TIME[schemaRow['x-component-props']?.minDateQuick];
+
+      const maxDate = schemaRow['x-component-props']?.maxDate
+        ? getDateTiem(schemaRow['x-component-props']?.maxDate)
+        : QUICK_TO_TIME[schemaRow['x-component-props']?.maxDateQuick];
+
       formComponent = (
         <DatePicker
           {...{ ...schemaRow['x-component-props'] }}
           uiProps={schemaRow['ui-component-props']}
-          precision={precision}
-          minDate={
-            schemaRow['x-component-props']?.minDate
-              ? getDateTiem(schemaRow['x-component-props']?.minDate)
-              : QUICK_TO_TIME[schemaRow['x-component-props']?.minDateQuick]
-          }
-          maxDate={
-            schemaRow['x-component-props']?.maxDate
-              ? getDateTiem(schemaRow['x-component-props']?.maxDate)
-              : QUICK_TO_TIME[schemaRow['x-component-props']?.maxDateQuick]
-          }
-          format={FORMAT_MAP[precision]}
-          textAlign='right'
           placeholder={t('common:schema.select.placeholder')}
+          precision={precision}
+          minDate={minDate || undefined}
+          maxDate={maxDate || undefined}
+          format={format}
+          textAlign='right'
         />
       );
     }
@@ -219,7 +221,6 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
       };
       formComponent = (
         <Input.TextArea
-          className='line-bottom'
           placeholder={t('common:schema.input.placeholder')}
           styles={{
             input: {
