@@ -192,6 +192,7 @@ export default {
       stage: 'Customer Stage',
       stageSelect: 'Please select customer stage',
       starRating: 'Customer Rating',
+      starRatingSelect: 'Please select customer Rating',
       visitPhoto: 'Visit Photo',
       visitPhotoPlaceholder: 'Please upload visit photo',
       addFollowSuccess: 'New follow-up created successfully'

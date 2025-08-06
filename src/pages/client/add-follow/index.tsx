@@ -160,11 +160,16 @@ const Page: React.FC<PageProps> = () => {
               title: t('client.addFollow.starRating'),
               type: 'Array<string | number>',
               'x-decorator': 'FormItem',
-              'x-decorator-props': { required: false },
+              'x-decorator-props': { required: true },
               isSystem: 1,
               'x-component': 'Select.Star',
               'x-component-props': {},
-              'x-validator': [],
+              'x-validator': [
+                {
+                  required: true,
+                  message: t('client.addFollow.starRatingSelect')
+                }
+              ],
               'x-index': 2
             }
           ],

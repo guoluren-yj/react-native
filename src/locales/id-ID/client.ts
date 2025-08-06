@@ -189,6 +189,7 @@ export default {
       stage: 'Tahap Pelanggan',
       stageSelect: 'Pilih tahap pelanggan',
       starRating: 'Rating Pelanggan',
+      starRatingSelect: 'Pilih Rating Pelanggan',
       visitPhoto: 'Foto Kunjungan',
       visitPhotoPlaceholder: 'Unggah foto kunjungan',
       addFollowSuccess: 'Tindak lanjut baru berhasil dibuat'

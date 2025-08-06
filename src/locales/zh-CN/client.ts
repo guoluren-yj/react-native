@@ -188,6 +188,7 @@ export default {
       stage: '客户阶段',
       stageSelect: '请选择客户阶段',
       starRating: '客户星级',
+      starRatingSelect: '请选择客户星级',
       visitPhoto: '拜访照片',
       visitPhotoPlaceholder: '请上传拜访照片',
       addFollowSuccess: '新建跟进成功'
