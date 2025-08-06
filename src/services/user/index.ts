@@ -22,7 +22,6 @@ export const getUserAppAuth = () => {
 /** 用户-获取crm功能权限 */
 export const getUserFunctionList = () => {
   return get(`/user/function/list/${APP_ID}`, null, {
-    customHost: 'MossRecruit',
     customService: 'PermissionServer'
   });
 };
