@@ -99,6 +99,10 @@ export default {
     filterSizeType: '有文件大小超过10M，或者大小类型不支持，未上传',
     processing: '处理中，请稍后...',
     selectPhoto: '请选择',
-    uploadFile: '上传文件'
+    uploadFile: '上传文件',
+    needFileAccessPermissionAlert: '需要文件访问权限才能上传文件',
+    goSettingPreFileUpload: '请前往设置开启文件访问权限',
+    downloadSuccess: '下载完成请在手机下载文件查看',
+    importSuccess: '导入成功'
   }
 };

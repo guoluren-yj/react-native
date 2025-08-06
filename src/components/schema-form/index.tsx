@@ -226,8 +226,8 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
               paddingLeft: 0
             }
           }}
-          rows={5}
           {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
+          rows={5}
         />
       );
     }
