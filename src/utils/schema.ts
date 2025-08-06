@@ -96,7 +96,7 @@ const formatComponentProps = (
   if ([20, 25].includes(item.fieldType) && data['x-component-props']?.metaType === 'url') {
     data['x-component-props'].selectMode = 'jump';
     data['x-component-props'].selectConfig = {
-      title: '选择',
+      title: i18next.t('common:schema.select.placeholder'),
       url: data['x-component-props'].metaValue,
       pageUrl: '/pages/common/select-personnel/index',
       name: data.name
