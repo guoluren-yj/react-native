@@ -139,7 +139,13 @@ const Component = () => {
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
-      const res = await queryTenantFieldsByBlock({ moduleCode: 1200000, isDetail: 1, blockCode: 1207000 });
+      const res = await queryTenantFieldsByBlock({
+        moduleCode: 1200000,
+        isDetail: 1,
+        blockCode: 1207000,
+        isEnableBlock: 1,
+        isEnable: 1
+      });
       const newSchema: API.Common.SchemaConfig[] = mergeSchema(
         blockToSchema(res.data.records, 'listItem'),
         mergeSchemaConfig

@@ -189,7 +189,10 @@ const Page: React.FC = () => {
         extJson: contract?.extJson,
         contractingPartyId: contract?.contractingPartyId?.personId,
         contractingPartyIdValue: contract?.contractingPartyId?.personName,
-        productIds: (contract?.productIds && contract?.productIds?.split(','))?.filter((item: string) => item) || null,
+        productIds:
+          contract?.productIds && contract?.productIds?.split(',')
+            ? (contract?.productIds && contract?.productIds?.split(','))?.filter((item: string) => item)
+            : null,
         startDate: formatToDate(contract?.startDate, 'YYYY-MM-DD'),
         endDate: formatToDate(contract?.endDate, 'YYYY-MM-DD')
       };
