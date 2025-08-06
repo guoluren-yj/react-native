@@ -172,7 +172,7 @@ const Page: React.FC = () => {
   });
 
   useEffect(() => {
-    if (detailId && schema && fullDict) {
+    if (detailId && schema?.length && fullDict) {
       Taro.setNavigationBarTitle({
         title: t('manage.edit.title')
       });

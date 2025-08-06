@@ -57,7 +57,7 @@ const Page: React.FC = () => {
   });
 
   useEffect(() => {
-    if (contactId && schema && fullDict) {
+    if (contactId && schema?.length && fullDict) {
       Taro.setNavigationBarTitle({
         title: t('client.contactAdd.editContact')
       });
