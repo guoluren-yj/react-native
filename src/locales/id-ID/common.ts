@@ -26,7 +26,7 @@ export default {
   },
   schema: {
     select: {
-      placeholder: 'Silakan pilih'
+      placeholder: 'Silakan pilih '
     },
     input: {
       placeholder: 'Silakan masukkan'
