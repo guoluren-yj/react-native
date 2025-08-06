@@ -100,7 +100,9 @@ const Page: React.FC = () => {
       Taro.setNavigationBarTitle({
         title: t('client.clientDetail.invoice.editInvoice')
       });
-      loadDetail(schema);
+      if (schema?.length > 0) {
+        loadDetail(schema);
+      }
     }
   }, [schema, invoiceId, fullDict]);
 

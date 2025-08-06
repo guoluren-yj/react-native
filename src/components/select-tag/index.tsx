@@ -175,7 +175,7 @@ const Component: React.FC<ComponentProps> = (props) => {
                 return (
                   <View
                     className={`${styles['component__value-item']} ${disabled || uiProps.disabled ? styles['component__value-item--disabled'] : ''} ${index === value.length - 1 ? styles['component__value-item--last'] : ''}`}
-                    key={`${item[fieldName.valueName]}${new Date()?.getTime()}`}
+                    key={item[fieldName.valueName]}
                   >
                     <Text className='text-btn leading-32'>
                       {selectMode !== 'areaPicker' ? item[fieldName.keyName] : parseArea(item)}{' '}
