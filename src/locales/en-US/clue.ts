@@ -19,8 +19,8 @@ export default {
       }
     },
     list: {
-      add: 'Clue management',
-      title: 'Clue',
+      add: 'Clue',
+      title: 'Clue Management',
       filter: 'Filter',
       listItem: {
         lastFollowTime: 'Final Follow-up Time',

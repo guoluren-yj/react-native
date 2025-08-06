@@ -355,6 +355,10 @@ const Page: React.FC<PageProps> = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
+      Taro.showLoading({
+        title: t('common:message.saveLoading'),
+        mask: true
+      });
       const FIXED_FIELD: any[] = [];
 
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
@@ -394,8 +398,7 @@ const Page: React.FC<PageProps> = () => {
       Taro.showToast({
         title: t('client.addFollow.addFollowSuccess'),
         icon: 'none',
-        mask: true,
-        duration: 1500
+        mask: true
       });
 
       if (from === 'changeTaskStatus') {
@@ -407,6 +410,7 @@ const Page: React.FC<PageProps> = () => {
         });
       }, 1500);
     } catch (error) {
+      Taro.hideLoading();
       console.info(error);
     }
   };
