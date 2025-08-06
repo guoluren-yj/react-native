@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
+import { isDev } from '@/utils/is';
 import { blockToSchema, extJsonToObject, formatValueToSchema, mergeSchema } from '@/utils/schema';
 import { pxTransformNumber } from '@/utils/tools';
 
@@ -52,7 +53,7 @@ const Component = () => {
               dataValue: 'name',
               params: {
                 orgCid: '288572',
-                orgId: '114'
+                orgId: isDev() ? '114' : '1'
               }
             }
           }
@@ -115,14 +116,6 @@ const Component = () => {
           '1201000': { companyName: result?.companyName }
         },
         fullDict
-      );
-
-      console.log(
-        'newValue',
-        {
-          ...newValue,
-          '1207000,contracting_party_id': newValue['1207000,contracting_party_id_value']
-        }['1207000,attachments'].length
       );
 
       setBaseInfo({

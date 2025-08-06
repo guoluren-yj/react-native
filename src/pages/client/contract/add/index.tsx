@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
 import { formatToDate, isStartTimeLimitEndTime } from '@/utils/date-util';
+import { isDev } from '@/utils/is';
 import { blockToSchema, extJsonToObject, formatSchemaToValue, formatValueToSchema, mergeSchema } from '@/utils/schema';
 
 import { addCustomerContract, editCustomerContract, queryCustomerContractDetail } from '@/services/client';
@@ -65,7 +66,7 @@ const Page: React.FC = () => {
               hideRole: true,
               params: {
                 orgCid: '288572',
-                orgId: '114'
+                orgId: isDev() ? '114' : '1'
               }
             }
           }

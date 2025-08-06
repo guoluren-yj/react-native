@@ -166,14 +166,14 @@ const Component: React.FC<Props> = (props) => {
       {schema.map?.((schemaItem: any, idx: number) => {
         return (
           <View
-            key={idx}
+            key={schemaItem?.name}
             style={{
               paddingBottom: pxTransformNumber(40),
               minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
             }}
           >
             <CardTitle text={schemaItem.title} noPt />
-            <SchemaView schema={[...(schemaItem?.properties || [])]} schemaValue={baseInfo} />
+            <SchemaView key={schemaItem?.name} schema={[...(schemaItem?.properties || [])]} schemaValue={baseInfo} />
           </View>
         );
       })}

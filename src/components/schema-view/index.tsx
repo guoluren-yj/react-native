@@ -111,7 +111,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       formComponent = <Attachments data={schemaValue[schemaRow.name]} />;
     }
     return (
-      <View className={`${styles['component__list-item']} bg-white`} key={schemaRow.name}>
+      <View className={`${styles['component__list-item']} bg-white`} key={`${schemaRow.name}${new Date().getTime()}`}>
         <View
           className={`flex flex-row justify-between ${noBorder || isLast ? '' : 'line-bottom'} items-center ${styles['component__list-item-content']}`}
         >
