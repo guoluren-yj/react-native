@@ -18,6 +18,7 @@ export default {
     saveSuccess: 'Saved successfully',
     actionSuccess: 'Operation successful',
     editSuccess: 'Modification successful',
+    saveLoading: 'Saving...',
     actionLoading: 'Processing...',
     exitConfirmation: 'Exit Confirmation',
     startDateCannotExceedEndDate: 'Start date cannot exceed end date',

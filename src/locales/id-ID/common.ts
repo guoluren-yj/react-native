@@ -14,6 +14,7 @@ export default {
     saveSuccess: 'Berhasil disimpan',
     actionSuccess: 'Operasi berhasil',
     editSuccess: 'Berhasil diubah',
+    saveLoading: 'Simpan automatis...',
     actionLoading: 'Sedang melakukan operasi...',
     exitConfirmation: 'Konfirmasi keluar',
     startDateCannotExceedEndDate: 'Tanggal mulai tidak boleh melebihi tanggal akhir',

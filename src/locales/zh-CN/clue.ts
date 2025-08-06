@@ -19,8 +19,8 @@ export default {
       }
     },
     list: {
-      add: '线索管理',
-      title: '线索',
+      add: '线索',
+      title: '线索管理',
       filter: '筛选',
       listItem: {
         lastFollowTime: '最后跟进时间',

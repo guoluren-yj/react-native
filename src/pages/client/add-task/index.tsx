@@ -197,6 +197,10 @@ const Page: React.FC<PageProps> = () => {
       return;
     }
     try {
+      Taro.showLoading({
+        title: t('common:message.saveLoading'),
+        mask: true
+      });
       const FIXED_FIELD: any = ['taskFollowUserId', 'notifyUserList'];
 
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
@@ -219,8 +223,7 @@ const Page: React.FC<PageProps> = () => {
       Taro.showToast({
         title: t('client.addTask.addTaskSuccess'),
         icon: 'none',
-        mask: true,
-        duration: 1500
+        mask: true
       });
 
       setTimeout(() => {
@@ -229,6 +232,7 @@ const Page: React.FC<PageProps> = () => {
         });
       }, 1500);
     } catch (error) {
+      Taro.hideLoading();
       console.info(error);
     }
   };
@@ -283,30 +287,30 @@ const Page: React.FC<PageProps> = () => {
   const handleEditSubmit = async (result: any) => {
     try {
       Taro.showLoading({
-        title: t('common:message.actionLoading')
+        title: t('common:message.saveLoading'),
+        mask: true
       });
 
       const FIXED_FIELD: any[] = [];
       const extJson = formatSchemaToValue(schema, result, FIXED_FIELD);
 
-      const res: any = await editTask({
+      await editTask({
         taskId: defaultValue['1209000,id'],
         taskStatus: defaultValue['1209000,task_status'],
         followContent: result['1209000,task_content'],
         followTime: result['1209000,follow_time'],
         extJson: extJson?.addCustomerTaskVo?.extJson || '[]'
       });
-      if (res.result === 0) {
-        setTimeout(() => {
-          Taro.showToast({
-            title: t('common:message.editSuccess'),
-            mask: true
-          });
-        }, 500);
-        Taro.navigateBack();
-      }
+      Taro.showToast({
+        title: t('common:message.editSuccess'),
+        mask: true
+      });
+      setTimeout(() => {
+        Taro.navigateBack({
+          delta: 1
+        });
+      }, 1500);
     } catch (error) {
-    } finally {
       Taro.hideLoading();
     }
   };

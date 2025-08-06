@@ -18,6 +18,7 @@ export default {
     saveSuccess: '保存成功',
     actionSuccess: '操作成功',
     editSuccess: '修改成功',
+    saveLoading: '保存中...',
     actionLoading: '操作中...',
     exitConfirmation: '退出确认',
     startDateCannotExceedEndDate: '开始日期不能超过结束日期',
