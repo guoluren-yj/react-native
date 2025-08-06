@@ -223,11 +223,12 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
           placeholder={t('common:schema.input.placeholder')}
           styles={{
             input: {
-              paddingLeft: 0
+              paddingLeft: 0,
+              minHeight: pxTransformNumber(200)
             }
           }}
-          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
           rows={5}
+          {...{ ...schemaRow['x-component-props'], ...schemaRow['ui-component-props'] }}
         />
       );
     }

@@ -27,8 +27,9 @@
   &__item {
     align-items: center;
     width: 25%;
-    padding: 44px;
+    padding: 44px 10px;
     position: relative;
+    max-height: 200px;
 
     &-disabled {
       position: absolute;
