@@ -143,6 +143,15 @@ const Page: React.FC = () => {
     getSchemaConfig();
   });
 
+  useEffect(() => {
+    if (detailId && schema.length > 0) {
+      Taro.setNavigationBarTitle({
+        title: t('task.editTask')
+      });
+      loadDetail(schema);
+    }
+  }, [schema, detailId]);
+
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     try {
@@ -162,46 +171,6 @@ const Page: React.FC = () => {
       console.info(error);
     }
   };
-
-  /** 提交 */
-  const handleSubmit = async (result: any) => {
-    if (detailId) {
-      handleEditSubmit(result);
-      return;
-    }
-    try {
-      const formatValues = formatSchemaToValue(schema, result, FIXED_FIELD);
-      const bizId = formatValues.followTaskInfo?.bizId?.[0]?.dataKey ?? clientId;
-      const params: any = {
-        bizId: bizId,
-        followTaskInfo: {
-          isCreateLastFollow: 1,
-          ...formatValues.followTaskInfo
-        }
-      };
-      delete params.followTaskInfo.bizId;
-      await addTask(params);
-      Taro.showToast({
-        title: t('common:message.saveSuccess'),
-        icon: 'none',
-        duration: 1500
-      });
-      setTimeout(() => {
-        Taro.navigateBack();
-      }, 1500);
-    } catch (error) {
-      console.info(error);
-    }
-  };
-
-  useEffect(() => {
-    if (detailId && schema.length > 0) {
-      Taro.setNavigationBarTitle({
-        title: t('task.editTask')
-      });
-      loadDetail(schema);
-    }
-  }, [schema, detailId]);
 
   /** 加载详情 */
   const loadDetail = async (schemaConfig: API.Common.SchemaConfig[]) => {
@@ -233,27 +202,64 @@ const Page: React.FC = () => {
     }
   };
 
+  /** 提交 */
+  const handleSubmit = async (result: any) => {
+    try {
+      if (detailId) {
+        handleEditSubmit(result);
+        return;
+      }
+      Taro.showLoading({
+        title: t('common:message.saveLoading'),
+        mask: true
+      });
+      const formatValues = formatSchemaToValue(schema, result, FIXED_FIELD);
+      const bizId = formatValues.followTaskInfo?.bizId?.[0]?.dataKey ?? clientId;
+      const params: any = {
+        bizId: bizId,
+        followTaskInfo: {
+          isCreateLastFollow: 1,
+          ...formatValues.followTaskInfo
+        }
+      };
+      delete params.followTaskInfo.bizId;
+      await addTask(params);
+      Taro.showToast({
+        title: t('common:message.saveSuccess'),
+        icon: 'none',
+        mask: true
+      });
+      setTimeout(() => {
+        Taro.navigateBack();
+      }, 1500);
+    } catch (error) {
+      Taro.hideLoading();
+      console.info(error);
+    }
+  };
+
+  /** 编辑 */
   const handleEditSubmit = async (result: any) => {
     try {
       Taro.showLoading({
-        title: t('common:message.actionLoading')
+        title: t('common:message.saveLoading'),
+        mask: true
       });
-      const res: any = await editTask({
+      await editTask({
         taskId: defaultValue['1104000,id'],
         taskStatus: defaultValue['1104000,task_status'],
         followContent: result['1104000,task_content'],
         followTime: result['1104000,follow_time']
       });
-      if (res.result === 0) {
-        setTimeout(() => {
-          Taro.showToast({
-            title: t('common:message.saveSuccess')
-          });
-        }, 500);
+      Taro.showToast({
+        title: t('common:message.saveSuccess'),
+        icon: 'none',
+        mask: true
+      });
+      setTimeout(() => {
         Taro.navigateBack();
-      }
+      }, 1500);
     } catch (error) {
-    } finally {
       Taro.hideLoading();
     }
   };

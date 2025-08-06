@@ -42,7 +42,7 @@ const EditPhone = () => {
           ...values
         },
         {
-          customHost: 'Recruit',
+          customHost: 'Moss',
           customService: 'MossRecruit'
         }
       );
@@ -75,7 +75,7 @@ const EditPhone = () => {
         return;
       }
       const res = await fetchApi('GET', `/auth/commonCode?userName=${userName}&case=8&type=1`, null, {
-        customHost: 'Recruit',
+        customHost: 'Moss',
         customService: 'MossRecruit'
       });
       if (res.result === 0) {

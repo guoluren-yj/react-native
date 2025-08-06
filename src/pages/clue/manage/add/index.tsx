@@ -251,6 +251,10 @@ const Page: React.FC = () => {
   /** 提交 */
   const handleSubmit = async (result: any) => {
     try {
+      Taro.showLoading({
+        title: t('common:message.saveLoading'),
+        mask: true
+      });
       const params = formatSchemaToValue(schema, result, FIXED_FIELD);
       if (detailId && params?.leadsInfo) {
         params.leadsInfo.id = detailId;
@@ -265,13 +269,15 @@ const Page: React.FC = () => {
       Taro.showToast({
         title: t('common:message.saveSuccess'),
         icon: 'none',
-        duration: 1500
+        duration: 1500,
+        mask: true
       });
       setData('clueNeedRefresh', {});
       setTimeout(() => {
         Taro.navigateBack();
       }, 1500);
     } catch (error) {
+      Taro.hideLoading();
       console.info(error);
     }
   };
