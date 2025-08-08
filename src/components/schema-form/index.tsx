@@ -4,7 +4,7 @@ import Taro, { useLoad } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, ScrollView } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, ScrollView } from 'react-native';
 
 import { mergeTheme } from '@/theme';
 import { DATE_FORMAT, DATE_TIME_FORMAT, DATE_TIME_MINUTE_FORMAT, getDateTiem } from '@/utils/date-util';
@@ -102,6 +102,7 @@ const Component = forwardRef((props: ComponentProps, refs: any) => {
   /** 提交 */
   const handleSubmit = async () => {
     try {
+      Keyboard.dismiss();
       const res = await form.validateFields();
       if (res) {
         onChange?.(res);

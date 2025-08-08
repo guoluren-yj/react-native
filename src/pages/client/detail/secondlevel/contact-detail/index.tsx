@@ -179,8 +179,8 @@ const Page: React.FC<PageProps> = () => {
                   </Text>
                   <Text className={`${styles['page__info-card-content']} text-card-content`}>
                     {Array.isArray(detail?.[item.name])
-                      ? detail?.[item.name]?.map((val: any) => val?.dataValue)?.join(',')
-                      : detail?.[item.name]}
+                      ? detail?.[item.name]?.map((val: any) => val?.dataValue)?.join(',') || '-'
+                      : detail?.[item.name] || '-'}
                   </Text>
                 </View>
               );

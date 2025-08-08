@@ -20,12 +20,13 @@ type ComponentProps = {
   noBorder?: Boolean;
   schemaValue?: any;
   noShadow?: Boolean;
+  itemMinHeight?: number;
 };
 
 const Component: React.FC<ComponentProps> = (props) => {
   const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
-  const { noShadow, schema, tenantFullDict, noBorder = false, schemaValue = {} } = props;
+  const { noShadow, schema, tenantFullDict, noBorder = false, schemaValue = {}, itemMinHeight } = props;
 
   /** 字典 */
   const mergeFullDict = useMemo(() => {
@@ -114,6 +115,9 @@ const Component: React.FC<ComponentProps> = (props) => {
       <View className={`${styles['component__list-item']} bg-white`} key={`${schemaRow.name}${new Date().getTime()}`}>
         <View
           className={`flex flex-row justify-between ${noBorder || isLast ? '' : 'line-bottom'} items-center ${styles['component__list-item-content']}`}
+          style={{
+            minHeight: pxTransformNumber(itemMinHeight || 88)
+          }}
         >
           <Text className='text-tip' style={{ maxWidth: pxTransformNumber(300) }}>
             {schemaRow.title || ''}
@@ -134,7 +138,7 @@ const Component: React.FC<ComponentProps> = (props) => {
       {...baseStyles.linearGradientShadowProps}
       style={{
         padding: noShadow ? 0 : pxTransformNumber(baseStyles.linearGradientShadowProps.padding),
-        minHeight: pxTransformNumber(schema.length * 90)
+        minHeight: pxTransformNumber(schema.length * ((itemMinHeight || 88) + 2))
       }}
       className='rounded-12'
     >

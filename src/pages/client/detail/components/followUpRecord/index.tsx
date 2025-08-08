@@ -1,8 +1,10 @@
+import baseStyles from '@/styles/base-rn';
 import { Steps } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import LinearGradientStyle from 'react-native-linear-gradient';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -150,50 +152,58 @@ export default (props: Props) => {
             key={index}
             size='small'
             title={
-              <View className='flex flex-col' style={{ width: pxTransformNumber(640) }}>
-                <FollowCard
-                  fillFeild={customSchemaFeild[0].fillFeild}
-                  schemaValue={{
-                    follow_name: item.createName,
-                    follow_content: item.followContent,
-                    follow_time: item.followTime,
-                    contactsName: item.contactsName,
-                    follow_type: item.followType,
-                    recordUrl: item?.recordUrl,
-                    attachments: item?.attachments,
-                    duration: item?.duration
+              <LinearGradientStyle
+                {...baseStyles.linearGradientShadowProps}
+                style={{ padding: pxTransformNumber(baseStyles.linearGradientShadowProps.padding) }}
+                className='rounded-12'
+              >
+                <View
+                  className='flex flex-col'
+                  style={{
+                    width: pxTransformNumber(640),
+                    paddingBottom: pxTransformNumber(12),
+                    backgroundColor: '#fff'
                   }}
-                />
-                <View className={`${styles['component__list-item']}`}>
-                  {schema.map?.((schemaItem: any, idx: number) => {
-                    const values = item?.extJson
-                      ? formatValueToSchema(
-                          schema,
-                          {
-                            '1208000': { ...extJsonToObject(item?.extJson) }
-                          },
-                          fullDict
-                        )
-                      : {};
-                    return (
-                      <View
-                        key={idx}
-                        style={{
-                          paddingBottom: pxTransformNumber(40),
-                          minHeight: pxTransformNumber(schemaItem?.properties.length * 100)
-                        }}
-                      >
-                        <SchemaView
-                          schema={[...(schemaItem?.properties || [])]}
-                          schemaValue={values}
-                          noBorder
-                          noShadow
-                        />
-                      </View>
-                    );
-                  })}
+                >
+                  <FollowCard
+                    fillFeild={customSchemaFeild[0].fillFeild}
+                    schemaValue={{
+                      follow_name: item.createName,
+                      follow_content: item.followContent,
+                      follow_time: item.followTime,
+                      contactsName: item.contactsName,
+                      follow_type: item.followType,
+                      recordUrl: item?.recordUrl,
+                      attachments: item?.attachments,
+                      duration: item?.duration
+                    }}
+                  />
+                  <View className={`${styles['component__list-item']}`}>
+                    {schema.map?.((schemaItem: any, idx: number) => {
+                      const values = item?.extJson
+                        ? formatValueToSchema(
+                            schema,
+                            {
+                              '1208000': { ...extJsonToObject(item?.extJson) }
+                            },
+                            fullDict
+                          )
+                        : {};
+                      return (
+                        <View key={idx}>
+                          <SchemaView
+                            schema={[...(schemaItem?.properties || [])]}
+                            schemaValue={values}
+                            noBorder
+                            noShadow
+                            itemMinHeight={56}
+                          />
+                        </View>
+                      );
+                    })}
+                  </View>
                 </View>
-              </View>
+              </LinearGradientStyle>
             }
             renderIcon={() => {
               return null;
