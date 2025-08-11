@@ -9,29 +9,29 @@
 // /** App环境 */
 // export const TARO_APP_ENV = process.env.TARO_APP_ENV;
 
-// /**测试环境 */
-// /**文件上传域名 */
-// export const SERVICE_UPLOAD_DOMAIN = 'https://preuploadv2.viphrm.com';
-// /**H5域名 */
-// export const SERVICE_H5_DOMAIN = 'https://precrm.viphrm.com/platform/hr-login';
-// /**WSS域名 */
-// export const SERVICE_WSS_DOMAIN = 'wss://testlogin.viphrm.com';
-// /** API域名 */
-// export const SERVICE_DOMAIN = 'https://precrm.viphrm.com';
-// /** App环境 */
-// export const TARO_APP_ENV = 'staging';
+/**测试环境 */
+/**文件上传域名 */
+export const SERVICE_UPLOAD_DOMAIN = 'https://preuploadv2.viphrm.com';
+/**H5域名 */
+export const SERVICE_H5_DOMAIN = 'https://precrm.viphrm.com/platform/hr-login';
+/**WSS域名 */
+export const SERVICE_WSS_DOMAIN = 'wss://testlogin.viphrm.com';
+/** API域名 */
+export const SERVICE_DOMAIN = 'https://precrm.viphrm.com';
+/** App环境 */
+export const TARO_APP_ENV = 'staging';
 
 /**生产环境 */
 /**文件上传域名 */
-export const SERVICE_UPLOAD_DOMAIN = 'https://uploadv2.viphrm.com';
-/**H5域名 */
-export const SERVICE_H5_DOMAIN = 'https://crm.viphrm.com/platform/hr-login';
-/**WSS域名 */
-export const SERVICE_WSS_DOMAIN = 'wss://moss.viphrm.com';
-/** API域名 */
-export const SERVICE_DOMAIN = 'https://crm.viphrm.com';
-/** App环境 */
-export const TARO_APP_ENV = 'production';
+// export const SERVICE_UPLOAD_DOMAIN = 'https://uploadv2.viphrm.com';
+// /**H5域名 */
+// export const SERVICE_H5_DOMAIN = 'https://crm.viphrm.com/platform/hr-login';
+// /**WSS域名 */
+// export const SERVICE_WSS_DOMAIN = 'wss://moss.viphrm.com';
+// /** API域名 */
+// export const SERVICE_DOMAIN = 'https://crm.viphrm.com';
+// /** App环境 */
+// export const TARO_APP_ENV = 'production';
 
 /** crm 应用权限id */
 export const APP_ID = '20250701';
