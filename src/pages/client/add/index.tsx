@@ -168,7 +168,7 @@ const Page: React.FC = () => {
         }
       ];
       const filterEmptyBlockSchema = [
-        ...filterEmptyBlock(blockToSchema(res.data.records, 'form')).map((schemaItem) => {
+        ...filterEmptyBlock(blockToSchema(res.data.records, 'form'))?.map((schemaItem) => {
           const obj = customSchemaFeild.find((feild: any) => feild.blockCode === schemaItem.name);
           return {
             ...schemaItem,
@@ -714,7 +714,7 @@ const Page: React.FC = () => {
           ]}
         >
           <ScrollView style={{ maxHeight: pxTransformNumber(600) }}>
-            {[...duplicateVisible].map((item: any) => {
+            {[...duplicateVisible]?.map((item: any) => {
               return (
                 <View className='mt-10 line-bottom ps-16' key={item.companyName}>
                   <Text className='text-hint mb-10'>
