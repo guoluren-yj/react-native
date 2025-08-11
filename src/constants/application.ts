@@ -9,15 +9,15 @@
 // /** App环境 */
 // export const TARO_APP_ENV = process.env.TARO_APP_ENV;
 
-// /**测试环境 */
-// /**文件上传域名 */
-export const SERVICE_UPLOAD_DOMAIN = 'http://preuploadv2.viphrm.com';
+/**测试环境 */
+/**文件上传域名 */
+export const SERVICE_UPLOAD_DOMAIN = 'https://preuploadv2.viphrm.com';
 /**H5域名 */
-export const SERVICE_H5_DOMAIN = 'http://precrm.viphrm.com/platform/hr-login';
+export const SERVICE_H5_DOMAIN = 'https://precrm.viphrm.com/platform/hr-login';
 /**WSS域名 */
 export const SERVICE_WSS_DOMAIN = 'wss://testlogin.viphrm.com';
 /** API域名 */
-export const SERVICE_DOMAIN = 'http://precrm.viphrm.com';
+export const SERVICE_DOMAIN = 'https://precrm.viphrm.com';
 /** App环境 */
 export const TARO_APP_ENV = 'staging';
 

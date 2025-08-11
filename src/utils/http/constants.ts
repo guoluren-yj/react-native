@@ -1,3 +1,4 @@
+import { SERVICE_DOMAIN } from '@/constants/application';
 import i18n from '@/utils/i18n';
 import { isDev } from '@/utils/is';
 
@@ -11,18 +12,26 @@ export enum HttpMethods {
 export const MAIN_MIME = 'application/json';
 
 /** 接口环境前缀 */
-const API_PREFIX = isDev() ? 'pre' : '';
+// const API_PREFIX = isDev() ? 'pre' : '';
 
-/** Http协议 */
-const HTTP = isDev() ? 'http' : 'https';
+// /** Http协议 */
+// const HTTP = isDev() ? 'http' : 'https';
 
 /** 自定义服务域名 */
+// export const CustomHost = {
+//   MossSmarthr: `${HTTP}://${API_PREFIX}smarthr.viphrm.com`,
+//   Recruit: `${HTTP}://${API_PREFIX}recruit.viphrm.com`,
+//   Moss: `${HTTP}://${API_PREFIX}moss.viphrm.com`,
+//   MossGroup: `${HTTP}://${API_PREFIX}companygroup.viphrm.com`,
+//   MossRecruit: `${HTTP}://${API_PREFIX}moss-recruit.viphrm.com`
+// };
+
 export const CustomHost = {
-  MossSmarthr: `${HTTP}://${API_PREFIX}smarthr.viphrm.com`,
-  Recruit: `${HTTP}://${API_PREFIX}recruit.viphrm.com`,
-  Moss: `${HTTP}://${API_PREFIX}moss.viphrm.com`,
-  MossGroup: `${HTTP}://${API_PREFIX}companygroup.viphrm.com`,
-  MossRecruit: `${HTTP}://${API_PREFIX}moss-recruit.viphrm.com`
+  MossSmarthr: SERVICE_DOMAIN,
+  Recruit: SERVICE_DOMAIN,
+  Moss: SERVICE_DOMAIN,
+  MossGroup: SERVICE_DOMAIN,
+  MossRecruit: SERVICE_DOMAIN
 };
 
 /** 自定义服务路径 */
