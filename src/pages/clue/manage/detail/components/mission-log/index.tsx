@@ -71,6 +71,9 @@ const Component: React.FC<ComponentProps> = (props) => {
       return Promise.reject();
     } finally {
       Taro.hideLoading();
+      if (!isFirstOver.current) {
+        isFirstOver.current = true;
+      }
     }
   };
 

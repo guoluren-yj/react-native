@@ -1,14 +1,13 @@
 import { Steps, WingBlank } from '@ant-design/react-native';
 import { View } from '@tarojs/components';
 import Taro, { useDidShow, useLoad } from '@tarojs/taro';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
-import { formatToMinute } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
-import { blockToSchema, flatSchema } from '@/utils/schema';
+import { blockToSchema, flatSchema, formatValueToSchema, mergeSchema } from '@/utils/schema';
 import { getTextByDict, pxTransformNumber } from '@/utils/tools';
 
 import { queryFollowUpRecord } from '@/services/clue';
@@ -26,25 +25,29 @@ type ComponentProps = {
   detailId?: string;
 };
 
+/** 编辑区块 */
+const EDIT_BLOCK = '1103000';
+
 const Component = (props: ComponentProps) => {
   const { t } = useTranslation(['clue', 'common']);
+  const fullDict = useSelector((state: RootState) => state.dict.fullDict);
 
   const { detailId } = props;
 
   const [schema, setSchema] = useState<API.Common.SchemaConfig[]>([]);
   const isFirstOver = useRef(false);
 
+  const mergeSchemaConfig: any = [];
+
   useEffect(() => {
     if (detailId != null) {
       getSchemaConfig();
-      recordReload();
     }
   }, [detailId]);
 
   useDidShow(() => {
     if (isFirstOver.current) {
       getSchemaConfig();
-      recordReload();
     }
   });
 
@@ -53,23 +56,20 @@ const Component = (props: ComponentProps) => {
     try {
       const res = await queryTenantFieldsByBlock({
         moduleCode: 1100000,
-        blockCode: 1103000,
+        blockCode: EDIT_BLOCK,
         isDetail: 1,
         isEnableBlock: 1,
         isEnable: 1
       });
-      const filterFeild = [
-        '1103000,follow_type',
-        '1103000,follow_up',
-        '1103000,follow_time',
-        '1103000,follow_content',
-        '1103000,contacts_id'
-      ];
-      const newSchema = flatSchema(blockToSchema(res.data.records, 'listItem')).filter(
-        (item) => !filterFeild.includes(item.name as string)
-      );
+
+      const newSchema: API.Common.SchemaConfig[] =
+        mergeSchema(blockToSchema(res.data.records, 'listItem'), mergeSchemaConfig) ?? [];
+
       setSchema(newSchema);
-    } catch (error) {}
+      recordReload();
+    } catch (error) {
+      console.info(error);
+    }
   };
 
   /** 加载跟进记录列表 */
@@ -78,13 +78,12 @@ const Component = (props: ComponentProps) => {
       Taro.showLoading({ title: t('common:message.loading'), mask: true });
       const res = await queryFollowUpRecord({ bizId: detailId, bizType: 1, pageSize: 300 });
       const formatRecords = res?.data?.records?.map((item) => {
-        const parseExtJson = item.extJson ? JSON.parse(item.extJson) : [];
-        const extValue: any = {};
-        const formatExtJson = parseExtJson?.forEach((sub: any) => {
-          extValue[sub.fieldCode] = sub.value;
-        });
-        return { ...item, parseExtJsonValue: formatExtJson };
+        const values: any = {};
+        values[EDIT_BLOCK] = item ?? {};
+        const newValue = formatValueToSchema(schema, values, fullDict);
+        return newValue;
       });
+
       return {
         total: res?.data?.totalCount ?? 0,
         totalPages: res?.data?.totalPages ?? 0,
@@ -100,6 +99,10 @@ const Component = (props: ComponentProps) => {
       Taro.hideLoading();
     }
   };
+
+  const schemaViewFeild = useMemo(() => {
+    return schema?.[0]?.properties?.filter((item) => !item.isSystem) ?? [];
+  }, [schema]);
 
   /** 表格 */
   const {
@@ -127,18 +130,18 @@ const Component = (props: ComponentProps) => {
               <View className='flex flex-col' style={{ width: pxTransformNumber(640) }}>
                 <FollowCard
                   schemaValue={{
-                    follow_type: item.followType,
-                    follow_name: item.createName ?? '-',
-                    follow_content: item.followContent ?? '-',
-                    follow_time: item.followTime,
-                    contactsName: item.name ?? '-',
-                    recordUrl: item.recordUrl,
-                    duration: item.duration,
-                    attachments: item?.attachments ?? []
+                    follow_type: item[`${EDIT_BLOCK},follow_type`],
+                    follow_name: item[`${EDIT_BLOCK},create_name`] ?? '-',
+                    follow_content: item[`${EDIT_BLOCK},follow_content`] ?? '-',
+                    follow_time: item[`${EDIT_BLOCK},follow_time`],
+                    contactsName: item[`${EDIT_BLOCK},name`] ?? '-',
+                    recordUrl: item[`${EDIT_BLOCK},record_url`] || '',
+                    duration: item[`${EDIT_BLOCK},duration`],
+                    attachments: item[`${EDIT_BLOCK},attachments`] ?? []
                   }}
                 />
                 <View className={`${styles['component__list-item']}`}>
-                  <SchemaView schema={schema} schemaValue={item.parseExtJsonValue} />
+                  <SchemaView schema={schemaViewFeild} schemaValue={item} />
                 </View>
               </View>
             }
