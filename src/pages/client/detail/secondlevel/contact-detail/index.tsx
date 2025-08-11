@@ -92,6 +92,7 @@ const Page: React.FC<PageProps> = () => {
         },
         fullDict
       );
+      console.info(newValue);
       setDetail({ ...(res.data || {}), ...newValue });
     } catch (error) {
       console.info(error);

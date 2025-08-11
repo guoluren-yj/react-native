@@ -2,6 +2,7 @@ import { View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -114,19 +115,22 @@ const Component = () => {
 
   return (
     <View className={`${styles['page']} page-container`}>
-      {schema.map?.((schemaItem: any, idx: number) => {
-        return (
-          <View key={idx}>
-            <View
-              style={{
-                minHeight: pxTransformNumber(schemaItem?.properties.length * 83.5)
-              }}
-            >
-              <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
+      <ScrollView>
+        {schema.map?.((schemaItem: any, idx: number) => {
+          return (
+            <View key={idx}>
+              <View
+                style={{
+                  minHeight: pxTransformNumber(schemaItem?.properties.length * 83.5)
+                }}
+              >
+                <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
+                <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
+              </View>
             </View>
-          </View>
-        );
-      })}
+          );
+        })}
+      </ScrollView>
       {/* 操作栏 */}
       <ActionBar detail={baseInfo} invoiceId={invoiceId} tenantCustomerId={tenantCustomerId} />
     </View>

@@ -1,3 +1,4 @@
+import { formatToDate, formatToMinute } from '@/utils/date-util';
 import i18next from '@/utils/i18n';
 import { camelToSnake, getExtFromPathParam, getTextByDict, snakeToCamel } from '@/utils/tools';
 import { validatorEmail, validatorMoney, validatorPhone, validatorStringMinMax } from '@/utils/validate';
@@ -427,6 +428,16 @@ const getSchemaValueByApiValue = (
             ]
           : [];
       }
+    }
+  }
+
+  // 日期组件
+  if (configMap[newFieldName]?.['x-component']?.includes('DatePicker')) {
+    if (configMap[newFieldName]?.['x-component'] === 'DatePicker') {
+      newFieldValue = formatToDate(fieldValue);
+    }
+    if (configMap[newFieldName]?.['x-component'] === 'DatePicker.Time') {
+      newFieldValue = formatToMinute(fieldValue);
     }
   }
 

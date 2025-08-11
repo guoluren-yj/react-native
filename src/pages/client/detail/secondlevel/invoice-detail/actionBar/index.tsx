@@ -74,7 +74,7 @@ export default (props: Props) => {
         position: 'absolute',
         left: 0,
         right: 0,
-        bottom: 0,
+        bottom: pxTransformNumber(80),
         backgroundColor: '#fff',
         zIndex: 999,
         paddingBottom: insets.bottom < pxTransformNumber(60) ? pxTransformNumber(60) : insets.bottom
