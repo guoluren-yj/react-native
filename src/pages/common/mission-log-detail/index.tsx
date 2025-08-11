@@ -1,6 +1,6 @@
 import { View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter } from '@tarojs/taro';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -89,6 +89,10 @@ const Component = () => {
     getDetail();
   });
 
+  useEffect(() => {
+    getDetail();
+  }, [schema]);
+
   /** 加载页面配置 */
   const getSchemaConfig = async () => {
     Taro.setNavigationBarTitle({ title: t('missionLogDetail.taskDetail') });
@@ -124,7 +128,6 @@ const Component = () => {
         })
       ];
       setSchema(newSchema);
-      getDetail();
     } catch (error) {
     } finally {
       Taro.hideLoading();
@@ -140,7 +143,7 @@ const Component = () => {
         ? formatValueToSchema(
             schema,
             {
-              '1209000': { ...extJsonToObject(taskRes.data?.extra?.extJson) }
+              [PageConfig[bizType].blockCode]: { ...extJsonToObject(taskRes.data?.extra?.extJson) }
             },
             fullDict
           )

@@ -363,7 +363,8 @@ const getSchemaValueByApiValue = (
   fieldValue: any,
   newFieldName: any,
   values: any,
-  blockCodeItem: any
+  blockCodeItem: any,
+  isTimeZone?: boolean
 ) => {
   let newFieldValue = fieldValue;
 
@@ -432,7 +433,7 @@ const getSchemaValueByApiValue = (
   }
 
   // 日期组件
-  if (configMap[newFieldName]?.['x-component']?.includes('DatePicker')) {
+  if (configMap[newFieldName]?.['x-component']?.includes('DatePicker') && isTimeZone) {
     if (configMap[newFieldName]?.['x-component'] === 'DatePicker') {
       newFieldValue = formatToDate(fieldValue);
     }
@@ -445,7 +446,12 @@ const getSchemaValueByApiValue = (
 };
 
 /** 格式化接口值为Schema格式化值 */
-export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: any, fullDict: any) => {
+export const formatValueToSchema = (
+  schema: API.Common.SchemaConfig[],
+  values: any,
+  fullDict: any,
+  isTimeZone?: boolean
+) => {
   const configMap = getFieldSchemaMap(schema);
   let newValue: any = {};
   Object.keys(values)?.forEach((blockCodeItem) => {
@@ -461,7 +467,8 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
             extJsonItem.fieldValue,
             newFieldName,
             values,
-            blockCodeItem
+            blockCodeItem,
+            isTimeZone
           );
         });
         return;
@@ -477,7 +484,8 @@ export const formatValueToSchema = (schema: API.Common.SchemaConfig[], values: a
         fieldValue,
         newFieldName,
         values,
-        blockCodeItem
+        blockCodeItem,
+        isTimeZone
       );
     });
   });

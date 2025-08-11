@@ -90,9 +90,9 @@ const Page: React.FC<PageProps> = () => {
         {
           '1203000': { ...res.data, ...extJsonToObject(res.data?.extJson) }
         },
-        fullDict
+        fullDict,
+        true
       );
-      console.info(newValue);
       setDetail({ ...(res.data || {}), ...newValue });
     } catch (error) {
       console.info(error);
