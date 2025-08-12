@@ -191,7 +191,7 @@ const Page: React.FC<PageProps> = (props) => {
     }
 
     if (type === 'getClient') {
-      const days = user?.businessParameters?.customerReceiveResp?.restrictResp?.days || null;
+      const days = user?.businessParameters?.publicResp?.ruleList?.[0]?.unfollowedDays || null;
       Taro.showModal({
         title: t('client.clientDetail.actionBar.confirmReceive'),
         content: days ? t('client.clientDetail.actionBar.confirmReceiveContent', { days }) : '',
