@@ -125,7 +125,6 @@ const Component = () => {
                 }}
               >
                 <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
-                <SchemaView schema={schemaItem?.properties} schemaValue={baseInfo} />
               </View>
             </View>
           );
