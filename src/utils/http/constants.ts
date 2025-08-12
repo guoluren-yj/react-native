@@ -37,7 +37,7 @@ export const CustomHost = {
 /** 自定义服务路径 */
 export const CustomService = {
   Crm: '/crm/server',
-  MossSmarthr: '/api',
+  MossSmarthr: '/smarthr/api',
   MossRecruit: '/home-server',
   PermissionServer: '/permissionServer',
   MossUserCenter: '/mossUserCenter',
