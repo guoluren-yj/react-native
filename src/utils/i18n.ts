@@ -5,6 +5,7 @@ import { initReactI18next } from 'react-i18next';
 
 import enUS from '@/locales/en-US.ts';
 import idID from '@/locales/id-ID.ts';
+import jaJP from '@/locales/ja-JP.ts';
 import zhCN from '@/locales/zh-CN.ts';
 import { store } from '@/store';
 import { setLanguage } from '@/store/reducer/locale';
@@ -15,6 +16,7 @@ export enum LangEnum {
   'en_US' = 'en-US',
   'zh_CN' = 'zh-CN',
   'id_ID' = 'id-ID',
+  'ja_JP' = 'ja-JP',
   LOCALE = 'locale'
 }
 
@@ -62,7 +64,8 @@ export const initI18N = () => {
       resources: {
         [LangEnum.en_US]: enUS,
         [LangEnum.zh_CN]: zhCN,
-        [LangEnum.id_ID]: idID
+        [LangEnum.id_ID]: idID,
+        [LangEnum.ja_JP]: jaJP
       },
       react: {
         useSuspense: false
