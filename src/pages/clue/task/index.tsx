@@ -245,11 +245,13 @@ const Page: React.FC = () => {
         title: t('common:message.saveLoading'),
         mask: true
       });
+      const formatValues = formatSchemaToValue(schema, result, FIXED_FIELD);
       await editTask({
         taskId: defaultValue['1104000,id'],
         taskStatus: defaultValue['1104000,task_status'],
         followContent: result['1104000,task_content'],
-        followTime: result['1104000,follow_time']
+        followTime: result['1104000,follow_time'],
+        extJson: formatValues?.followTaskInfo?.extJson || '[]'
       });
       Taro.showToast({
         title: t('common:message.saveSuccess'),
