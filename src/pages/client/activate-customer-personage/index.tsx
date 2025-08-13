@@ -211,7 +211,6 @@ const Page = (props: PageProps) => {
                     ]}
                   >
                     <Input
-                      type='number'
                       placeholder={t('client.activateCustomerPersonage.cardNoInputPlaceholder')}
                       textAlign='right'
                     />
