@@ -156,8 +156,8 @@ const useLogin = (props?: LoginProps) => {
             await setCid(newCompanyId);
             await setTenantId(newTenantId);
           } else {
-            // 登录过来的
-            clearLoginCache();
+            await setCid('');
+            await setTenantId('');
           }
           return;
         }

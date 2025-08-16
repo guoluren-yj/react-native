@@ -23,7 +23,7 @@ export const initAuth = async () => {
       getStorage<string>(StorageKeys.TenantId)
     ]);
     APP_FIRST = appFirst ?? '';
-    TOKEN_CODE = token ?? '';
+    TOKEN_CODE = (tenantId && token) ?? ''; // 只有tenantId 有值 才会有token
     CID_CODE = cid ?? '';
     TENANT_ID_CODE = tenantId ?? '';
     if (!(APP_FIRST && TOKEN_CODE && CID_CODE && TENANT_ID_CODE)) {

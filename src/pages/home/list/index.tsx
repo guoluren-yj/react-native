@@ -9,7 +9,7 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { setHomeFilter } from '@/store/reducer/home';
 import { mergeTheme } from '@/theme';
-import { getCid } from '@/utils/auth';
+import { getCid, getTenantId } from '@/utils/auth';
 import { currentDateToUTC, formatToDate } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
@@ -160,7 +160,7 @@ const Home = () => {
       setVisibleAgreement(true);
       return;
     }
-    const tenantIdRes = await getStorage(StorageKeys.TenantId);
+    const tenantIdRes = getTenantId();
     if (!tenantIdRes) {
       showLoginAlert();
       return;
