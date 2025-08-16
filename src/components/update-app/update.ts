@@ -32,6 +32,14 @@ export const loadVersion = async () => {
 };
 
 export const updateAction = async (updateUrl: string, t: any) => {
+  if (!updateUrl) {
+    Taro.showToast({
+      title: t('user.appUpdate.down.err'),
+      icon: 'none'
+    });
+    return;
+  }
+
   if (Platform.OS === 'android') {
     // const hasWritePermission = await requestFileAndWritePermission();
     // if (!hasWritePermission) {
@@ -51,21 +59,29 @@ export const updateAction = async (updateUrl: string, t: any) => {
     // if (!res) {
     //   return;
     // }
-    if (!updateUrl) {
-      Taro.showToast({
-        title: t('user.appUpdate.down.err'),
-        icon: 'none'
-      });
-      return;
-    }
+
     ReactNativeManager.showUpdate({ updateUrl, progressTitle: t('user.appUpdate.down.loading') });
     return;
   }
 
-  Taro.showToast({
-    title: t('user.appUpdate.down.err1'),
-    icon: 'none'
-  });
+  try {
+    const newUpdateUrl = updateUrl;
+    const supported = await Linking.canOpenURL(newUpdateUrl);
+
+    if (supported) {
+      await Linking.openURL(newUpdateUrl);
+    } else {
+      // alert(`无法打开链接: ${url}`);
+      console.log('无法打开链接!');
+    }
+  } catch (error) {
+    console.log('打开链接出错:', error);
+  }
+
+  // Taro.showToast({
+  //   title: t('user.appUpdate.down.err1'),
+  //   icon: 'none'
+  // });
 
   // props.onCancel();
 };
