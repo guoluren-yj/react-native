@@ -32,7 +32,7 @@ type AppProps = {
 
 const App: React.FC<AppProps> = (props) => {
   const { children } = props;
-  const { t } = useTranslation(['login', 'common', 'app']);
+  const { t } = useTranslation(['login', 'app']);
 
   const { initUserInfo, initDictionary, initSoket, initToken } = useLogin();
 
@@ -68,7 +68,7 @@ const App: React.FC<AppProps> = (props) => {
         });
       }
     );
-  }, [lang]);
+  }, [t('app:tabBar.list.home')]);
 
   const { run } = useRequest(
     async () => {

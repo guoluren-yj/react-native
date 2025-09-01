@@ -100,6 +100,7 @@
     "expo-location": "~16.5.5",
     "expo-sensors": "~12.9.1",
     "i18next": "^25.3.2",
+    "i18next-http-backend": "^3.0.2",
     "patch-package": "^8.0.0",
     "react": "18",
     "react-dom": "^18.2.0",
