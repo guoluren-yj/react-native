@@ -1,5 +1,3 @@
-import { Input } from 'postcss';
-
 export default {
   quanxian: {
     content: '暂无权限'

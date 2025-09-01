@@ -7,7 +7,7 @@ export default {
   },
   pagination: {
     more: 'これ以上ありません',
-    total: '全{{total}}件',
+    total: '合計 {{total}} 件',
     noData: 'データなし'
   },
   message: {

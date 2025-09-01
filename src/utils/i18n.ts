@@ -4,13 +4,9 @@ import type { ModuleType } from 'i18next';
 import HttpBackend from 'i18next-http-backend';
 import { initReactI18next } from 'react-i18next';
 
-// import enUS from '@/locales/en-US.ts';
-// import idID from '@/locales/id-ID.ts';
-// import jaJP from '@/locales/ja-JP.ts';
-// import zhCN from '@/locales/zh-CN.ts';
 import { store } from '@/store';
 import { setLanguage } from '@/store/reducer/locale';
-import { StorageKeys, getStorage, setStorage } from '@/utils/storage';
+import { StorageKeys, setStorage } from '@/utils/storage';
 import { getSystemLanguage } from '@/utils/system';
 
 export enum LangEnum {
@@ -60,22 +56,14 @@ export const initI18N = () => {
     .use(languageDetector)
     .use(initReactI18next)
     .init({
+      debug: true,
       fallbackLng: LangEnum.zh_CN, // 切换语言失败时的使用的语言
-      load: 'currentOnly', // 只加载当前语言
-      ns: ['app', 'common', 'client', 'clue', 'home', 'login', 'user', 'information', 'components', 'commonPage'], // 命名空间
-      // debug: __DEV__, // 开发环境开启调试   污染控制台，暂不启用
-      // 资源文件
-      // resources: {
-      //   [LangEnum.en_US]: enUS,
-      //   [LangEnum.zh_CN]: zhCN,
-      //   [LangEnum.id_ID]: idID,
-      //   [LangEnum.ja_JP]: jaJP
-      // },
+      load: 'currentOnly', // 定义要查找的语言代码的策略。例如：假设语言为 en-US ：- 'all' ⇒ ['en-US', 'en', 'dev'] - 'currentOnly' ⇒ 'en-US' - 'languageOnly' ⇒ 'en'
+      ns: ['app', 'common', 'client', 'clue', 'home', 'login', 'user', 'information', 'components', 'commonPage'],
       backend: {
         // CDN 地址模板
-        // https://microseer.oss-cn-hangzhou.aliyuncs.com/plugin/locales/zh/translation.json
-        loadPath: `http://microseer.oss-cn-hangzhou.aliyuncs.com/plugin/locales/{{lng}}/{{ns}}.json?t=${new Date().getTime()}`,
-        cache: false // 禁用缓存
+        // https://microseer.oss-cn-hangzhou.aliyuncs.com/plugin/locales/zh-CN/app.json
+        loadPath: 'https://wz-package.oss-cn-hangzhou.aliyuncs.com/platform/hr/locales/{{lng}}/{{ns}}.json?v=1'
       },
       react: {
         useSuspense: false
