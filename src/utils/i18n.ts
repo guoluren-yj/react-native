@@ -56,7 +56,6 @@ export const initI18N = () => {
     .use(languageDetector)
     .use(initReactI18next)
     .init({
-      debug: true,
       fallbackLng: LangEnum.zh_CN, // 切换语言失败时的使用的语言
       load: 'currentOnly', // 定义要查找的语言代码的策略。例如：假设语言为 en-US ：- 'all' ⇒ ['en-US', 'en', 'dev'] - 'currentOnly' ⇒ 'en-US' - 'languageOnly' ⇒ 'en'
       ns: ['app', 'common', 'client', 'clue', 'home', 'user', 'information', 'components', 'commonPage'],
