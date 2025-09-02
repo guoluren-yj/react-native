@@ -63,7 +63,7 @@ export const initI18N = () => {
       backend: {
         // CDN 地址模板
         // https://microseer.oss-cn-hangzhou.aliyuncs.com/plugin/locales/zh-CN/app.json
-        loadPath: 'https://wz-package.oss-cn-hangzhou.aliyuncs.com/platform/hr/locales/{{lng}}/{{ns}}.json?v=1'
+        loadPath: 'https://wz-package.oss-cn-hangzhou.aliyuncs.com/platform/hr-crm-app/locales/{{lng}}/{{ns}}.json?v=1'
       },
       react: {
         useSuspense: false
