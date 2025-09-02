@@ -32,7 +32,7 @@ type AppProps = {
 
 const App: React.FC<AppProps> = (props) => {
   const { children } = props;
-  const { t, ready } = useTranslation(['login', 'app']);
+  const { t, ready } = useTranslation(['user', 'app']);
 
   const { initUserInfo, initDictionary, initSoket, initToken } = useLogin();
 

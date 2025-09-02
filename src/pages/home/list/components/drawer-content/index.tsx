@@ -7,7 +7,6 @@ import { Modal } from 'react-native';
 import { shallowEqual, useSelector } from 'react-redux';
 
 import { RootState } from '@/store';
-import { mergeTheme } from '@/theme';
 import useLogin from '@/utils/hooks/use-login';
 
 import Alert from '@/components/alert';
@@ -100,7 +99,10 @@ const DrawerContent: React.FC<DrawerModalProps> = (props) => {
     return (
       <View className={`${styles['modal__top']} flex flex-row  items-center`}>
         <View className={styles['modal__top-image-box']}>
-          <Image className={styles['modal__top-image-box-image']} src={user?.tenantInfo?.logoUrl || HomeCompanyIcon} />
+          <Image
+            className={`${styles['modal__top-image-box-image']} border-outline`}
+            src={user?.tenantInfo?.logoUrl || HomeCompanyIcon}
+          />
         </View>
         <View className='flex flex-col flex-1'>
           <Text className={styles['modal__top-title']}>{user?.userInfo?.userName || '-'}</Text>

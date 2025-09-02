@@ -1,37 +1,29 @@
-.page-box {
+.container {
   flex: 1;
+  justify-content: center;
+  align-items: center;
+  background-color: $color-white;
 
-  &__header {
-    padding: 0 28px 0 32px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    height: 88px;
-    background-color: $color-white;
-
-    &-image-box {
-      width: 72px;
-      height: 72px;
-      border-radius: 36px;
-      margin-right: 20px;
-      &-image {
-        width: 72px;
-        height: 72px;
-        border-radius: 36px;
-      }
-    }
-
-    &-title {
-      color: $color-black;
-      font-weight: bold;
-      font-size: 34px;
-    }
+  &__main {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
   }
 }
+
 .page {
   flex: 1;
   background-color: #fbfbfb;
+
+  &__header-image {
+    width: 72px;
+    height: 72px;
+    border-radius: 72px;
+  }
+
   &__tab {
     padding: 22px 32px;
     display: flex;

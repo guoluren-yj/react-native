@@ -1,16 +1,13 @@
-// 新建一个函数组件
-import { Button, Drawer, Icon, Tabs } from '@ant-design/react-native';
-import { Image, ScrollView, Text, View } from '@tarojs/components';
-import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Image, Text, View } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, StyleSheet } from 'react-native';
+import { FlatList } from 'react-native';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { setHomeFilter } from '@/store/reducer/home';
 import { mergeTheme } from '@/theme';
-import { getCid } from '@/utils/auth';
-import { currentDateToUTC, formatToDate } from '@/utils/date-util';
+import { formatToDate } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
@@ -23,9 +20,9 @@ import DrawerContent from '../list/components/drawer-content';
 import Agreement from './components/agreement';
 import DragButton from './components/drag-button';
 import HomeItem from './components/home-item';
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
-import StatusBar from '@/components/status-bar';
 
 import { getHomeFilterReq, getMessageCategory } from './model';
 
@@ -39,7 +36,7 @@ const mapStateToProps = ({ user, home }: any) => ({
 });
 
 const Home = () => {
-  const { t } = useTranslation(['home', 'common', 'login']);
+  const { t } = useTranslation(['home', 'common', 'user']);
   const tabs = [{ title: t('home.list.calendarTask') }];
   const ThemeColor = mergeTheme.brand_primary;
 
@@ -187,16 +184,17 @@ const Home = () => {
 
   const TopView = () => {
     return (
-      <View className={`${styles['page-box__header']} line-bottom`}>
-        <View className={`${styles['page-box__header-image-box']}`} onClick={() => setVisible(true)}>
-          <Image
-            className={`${styles['page-box__header-image-box-image']}`}
-            src={user?.tenantInfo?.logoUrl || HomeCompanyIcon}
-          />
+      <View className='page-header'>
+        <View className='page-header-side'>
+          <TouchableOpacityIcon onPress={() => setVisible(true)}>
+            <Image
+              className={`${styles['page__header-image']} border-outline`}
+              src={user?.tenantInfo?.logoUrl || HomeCompanyIcon}
+            />
+          </TouchableOpacityIcon>
         </View>
-        {/* <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View> */}
-        <View className={styles['page-box__header-title']}>{t('home.title')}</View>
-        <View className={styles['page-box__header-image']} />
+        <View className='page-header-title'>{t('home.title')}</View>
+        <View className='page-header-side'></View>
       </View>
     );
   };
@@ -236,10 +234,10 @@ const Home = () => {
   };
 
   return (
-    <View style={pageStyles.container}>
+    <View className={styles['container']}>
       <DragButton />
-      <View style={{ ...pageStyles.mainContainer, paddingTop: statusBarHeight }}>
-        <View className={styles['page-box']}>
+      <View className={styles['container__main']} style={{ paddingTop: statusBarHeight }}>
+        <View className='flex-1'>
           <TopView />
           <View className={styles['page']}>
             <TabView />
@@ -274,7 +272,7 @@ const Home = () => {
           />
           {loginVisible && (
             <Alert
-              content={t('login:login.noLogin')}
+              content={t('user:login.noLogin')}
               footerButtons={[
                 {
                   text: t('common:button.confirm'),
@@ -292,20 +290,3 @@ const Home = () => {
 };
 
 export default Home;
-
-const pageStyles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'white'
-  },
-  mainContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    bottom: 0,
-    right: 0,
-    zIndex: -1
-  }
-});

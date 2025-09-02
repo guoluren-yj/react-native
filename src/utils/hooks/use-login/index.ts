@@ -19,7 +19,7 @@ import { clearLoginCache, goLogin } from './helper';
 type LoginProps = {};
 
 const useLogin = (props?: LoginProps) => {
-  const { t } = useTranslation(['login', 'common', 'user']);
+  const { t } = useTranslation(['common', 'user']);
   /** 点击校验是否登录 */
   const checkLogin = (isTip = true, loginRedirect = '') => {
     if (getToken()) {
@@ -27,10 +27,10 @@ const useLogin = (props?: LoginProps) => {
     } else {
       if (isTip) {
         Taro.showModal({
-          title: t('login.tip'),
-          content: t('login.needLogin'),
-          confirmText: t('login.confirm'),
-          cancelText: t('login.cancel'),
+          title: t('user:login.tip'),
+          content: t('user:login.needLogin'),
+          confirmText: t('user:login.confirm'),
+          cancelText: t('user:login.cancel'),
           confirmColor: mergeTheme.colorBrand6,
           success: (res) => {
             if (res.confirm) {
