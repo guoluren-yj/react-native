@@ -10,7 +10,6 @@ import { getUrl, putLog } from './helper';
 import { FetchOpts } from './type';
 
 // import interceptors from './interceptors';
-
 // interceptors.forEach((interceptorItem) => Taro.addInterceptor(interceptorItem));
 
 export const fetchApi = <T = any>(
@@ -74,7 +73,7 @@ export const fetchApi = <T = any>(
           });
         }
 
-        // 后端服务异常
+        // 接口服务异常
         if (res?.data?.result !== BusinessCode.Success) {
           const errorMsg = res?.data?.detail || BusinessMessage.DefaultFail;
 
@@ -104,11 +103,11 @@ export const fetchApi = <T = any>(
           });
         }
 
-        // 后端服务成功
+        // 接口服务成功
         resolve(res.data);
       },
       fail: (err) => {
-        // 请求发送失败
+        // http请求发送失败
         setTimeout(() => {
           Taro.showToast({
             icon: 'none',
@@ -116,6 +115,7 @@ export const fetchApi = <T = any>(
             mask: true
           });
         }, 500);
+        // 上报日志
         putLog('error', 'request', `接口地址：${Full_URL}, 错误信息：${err.errMsg || ''}`);
         return reject({
           result: BusinessCode.HttpFail,
