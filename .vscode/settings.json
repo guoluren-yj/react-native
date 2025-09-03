@@ -4,8 +4,7 @@
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "mariusalchimavicius.json-to-ts",
-    "editorconfig.editorconfig",
-    "jasonhzq.vscode-pont"
+    "editorconfig.editorconfig"
   ],
   "postman.settings.dotenv-detection-notification-visibility": false
 }
