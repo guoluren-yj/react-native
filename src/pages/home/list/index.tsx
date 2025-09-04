@@ -3,6 +3,7 @@ import Taro, { useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
+import RNWebView from 'react-native-webview';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { setHomeFilter } from '@/store/reducer/home';
@@ -23,6 +24,7 @@ import HomeItem from './components/home-item';
 import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
+import Tabs from '@/components/tabs';
 
 import { getHomeFilterReq, getMessageCategory } from './model';
 
@@ -37,14 +39,14 @@ const mapStateToProps = ({ user, home }: any) => ({
 
 const Home = () => {
   const { t } = useTranslation(['home', 'common', 'user']);
-  const tabs = [{ title: t('home.list.calendarTask') }];
-  const ThemeColor = mergeTheme.brand_primary;
+  const taskTab = { title: t('home.list.calendarTask'), index: '1' };
+  const [tabs, setTabs] = useState<any>([]);
 
   const { statusBarHeight } = useWindowInfo();
   const { user, homeFilter } = useSelector(mapStateToProps, shallowEqual);
   const [visible, setVisible] = useState<boolean>(false);
   const [visibleAgreement, setVisibleAgreement] = useState<boolean>(false);
-  const [selectedTab, setSelectedTab] = useState<number>(0);
+  const [selectedTab, setSelectedTab] = useState<string | undefined>('1');
   const loginShowRef = useRef<boolean>(false);
   const [loginVisible, setLoginVisible] = useState<boolean>(false);
   const selectDayRef = useRef<string>('');
@@ -68,6 +70,7 @@ const Home = () => {
       return;
     }
     checkLogin();
+    getTabs();
   });
 
   useEffect(() => {
@@ -202,35 +205,39 @@ const Home = () => {
   const TabView = () => {
     return (
       <View className={styles['page__top']}>
-        <View className={styles['page__tab']}>
-          {tabs.map((item, index) => (
-            <View className={styles['page__tab-tab-item']} key={index} onClick={() => setSelectedTab(index)}>
-              <Text
-                className={styles['page__tab-tab-item-title']}
-                style={{ color: selectedTab === index ? ThemeColor : '#000' }}
-              >
-                {item.title}
-              </Text>
-              <View
-                className={`${styles['page__tab-tab-item-line']}`}
-                style={{ backgroundColor: selectedTab === index ? ThemeColor : 'unset' }}
-              />
-            </View>
-          ))}
-        </View>
-        {/* <View
-          className={styles['page__top-add']}
-          onClick={() => {
-            Taro.navigateTo({ url: '/pages/clue/task/index' });
-          }}
-        >
-          <Icon name='plus' color={ThemeColor} />
-          <Text className={styles['page__top-add-title']} style={{ color: ThemeColor }}>
-            任务
-          </Text>
-        </View> */}
+        <Tabs tabs={tabs} selectedTab={selectedTab} setSelectedTab={(index: any) => setSelectedTab(index)} />
       </View>
     );
+  };
+
+  // 处理tab
+  const getTabs = () => {
+    setTimeout(() => {
+      const arr: any[] = [];
+      arr.push(taskTab);
+      const res = {
+        data: [
+          {
+            tabCode: 'test_01',
+            tabName: '统计',
+            functionCode: '',
+            url: `https://dataplatform.viphrm.com:4836/webroot/decision/view/form?viewlet=%25E5%25BC%2580%25E5%258F%2591%25E7%259B%25AE%25E5%25BD%2595%252FCRM%25E6%25B5%258B%25E8%25AF%2595%252FCRM%25E6%2595%25B0%25E6%258D%25AE%25E7%25BB%259F%25E8%25AE%25A1%25E8%25A1%25A8.frm&ref_t=design&ref_c=ad2a2dbb-1924-4582-a6ee-f98ff24c7129`
+          }
+        ]
+      };
+
+      const menus: any[] = res.data || [];
+
+      menus.length > 0 &&
+        menus.forEach((element, index) => {
+          arr.push({
+            title: element.tabName,
+            index: `${index + 2}`,
+            url: element.url
+          });
+        });
+      setTabs(arr);
+    }, 3000);
   };
 
   return (
@@ -241,24 +248,38 @@ const Home = () => {
           <TopView />
           <View className={styles['page']}>
             <TabView />
-            <CalendarView
-              isFilter={isFilter}
-              currentSelectAction={currentSelectDayAction}
-              ref={(ref) => (calenderRef.current = ref)}
-            />
-            <View className={styles['page__line']} />
-            <View className={`${styles['page__list']}`}>
-              <FlatList
-                data={homeData}
-                keyExtractor={(item) => item.id}
-                renderItem={({ item }) => <HomeItem key={item.id} row={item} />}
-                refreshing={refreshing}
-                onEndReached={handleLoad}
-                onRefresh={handleRefresh}
-                ListEmptyComponent={<Empty title={t('home.list.empty.title')} />}
-                showsVerticalScrollIndicator={false}
+            {selectedTab === '1' && (
+              <>
+                <CalendarView
+                  isFilter={isFilter}
+                  currentSelectAction={currentSelectDayAction}
+                  ref={(ref) => (calenderRef.current = ref)}
+                />
+                <View className={styles['page__line']} />
+                <View className={`${styles['page__list']}`}>
+                  <FlatList
+                    data={homeData}
+                    keyExtractor={(item) => item.id}
+                    renderItem={({ item }) => <HomeItem key={item.id} row={item} />}
+                    refreshing={refreshing}
+                    onEndReached={handleLoad}
+                    onRefresh={handleRefresh}
+                    ListEmptyComponent={<Empty title={t('home.list.empty.title')} />}
+                    showsVerticalScrollIndicator={false}
+                  />
+                </View>
+              </>
+            )}
+            {selectedTab != '1' && (
+              <RNWebView
+                source={{
+                  uri: tabs.find((item: any) => item.index === selectedTab)?.url
+                }}
+                originWhitelist={['*']}
+                javaScriptEnabled
+                incognito // 清缓存
               />
-            </View>
+            )}
           </View>
           <DrawerContent visible={visible} onClose={() => setVisible(false)} />
           <Agreement
