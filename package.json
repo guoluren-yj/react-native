@@ -17,7 +17,7 @@
     "build:tt": "taro build --type tt",
     "build:h5": "taro build --type h5",
     "build:rn": "taro build --type rn",
-    "build:rn:staging": "taro build --type rn --reset-cache  --mode staging",
+    "build:rn:staging": "taro build --type rn  --mode staging",
     "build:qq": "taro build --type qq",
     "build:jd": "taro build --type jd",
     "build:quickapp": "taro build --type quickapp",
