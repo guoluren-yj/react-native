@@ -10,6 +10,11 @@ export const queryTaskCalendarByHomePage = (data?: any) => {
   return post<any>(`/tenantTask/queryTaskCalendarByHomePage`, data);
 };
 
+/** 查询首页的tab配置 */
+export const getHomeTabConfig = () => {
+  return get<any>(`/index/tabConfig`);
+};
+
 /** 查询任务详情 */
 export const queryTaskDetail = (id: string, bizType: string) => {
   if (bizType === '1') {

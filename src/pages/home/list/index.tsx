@@ -14,7 +14,7 @@ import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
 import { getData, resetData } from '@/utils/transform';
 
-import { queryTaskRecordByHomePage } from '@/services/home';
+import { getHomeTabConfig, queryTaskRecordByHomePage } from '@/services/home';
 
 import CalendarView from '../list/components/calender';
 import DrawerContent from '../list/components/drawer-content';
@@ -211,33 +211,26 @@ const Home = () => {
   };
 
   // 处理tab
-  const getTabs = () => {
-    setTimeout(() => {
-      const arr: any[] = [];
-      arr.push(taskTab);
-      const res = {
-        data: [
-          {
-            tabCode: 'test_01',
-            tabName: '统计',
-            functionCode: '',
-            url: `https://dataplatform.viphrm.com:4836/webroot/decision/view/form?viewlet=%25E5%25BC%2580%25E5%258F%2591%25E7%259B%25AE%25E5%25BD%2595%252FCRM%25E6%25B5%258B%25E8%25AF%2595%252FCRM%25E6%2595%25B0%25E6%258D%25AE%25E7%25BB%259F%25E8%25AE%25A1%25E8%25A1%25A8.frm&ref_t=design&ref_c=ad2a2dbb-1924-4582-a6ee-f98ff24c7129`
-          }
-        ]
-      };
-
-      const menus: any[] = res.data || [];
-
-      menus.length > 0 &&
-        menus.forEach((element, index) => {
-          arr.push({
-            title: element.tabName,
-            index: `${index + 2}`,
-            url: element.url
+  const getTabs = async () => {
+    const arr: any[] = [];
+    arr.push(taskTab);
+    try {
+      const res = await getHomeTabConfig();
+      if (res.result === 0) {
+        const menus: any[] = res.data?.records || [];
+        menus.length > 0 &&
+          menus.forEach((element, index) => {
+            arr.push({
+              title: element.tabName,
+              index: `${index + 2}`,
+              url: element.url
+            });
           });
-        });
+      }
+    } catch (error) {
+    } finally {
       setTabs(arr);
-    }, 3000);
+    }
   };
 
   return (
