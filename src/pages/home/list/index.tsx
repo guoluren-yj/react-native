@@ -71,7 +71,6 @@ const Home = () => {
       return;
     }
     checkLogin();
-    getTabs();
   });
 
   useEffect(() => {
@@ -84,6 +83,7 @@ const Home = () => {
     }, 500);
     !newFilter && handleRefresh(false);
     getMessageCategory();
+    getTabs();
   }, [homeFilter]);
 
   /** 是否下拉loading */
@@ -169,6 +169,7 @@ const Home = () => {
     handleRefresh(false);
     calenderRef.current?.loadData();
     getMessageCategory();
+    getTabs();
   };
 
   const showLoginAlert = () => {
@@ -217,6 +218,7 @@ const Home = () => {
     arr.push(taskTab);
     try {
       const res = await getHomeTabConfig();
+      console.log('getHomeTabConfig', JSON.stringify(res));
       if (res.result === 0) {
         const menus: any[] = res.data?.records || [];
         menus.length > 0 &&
