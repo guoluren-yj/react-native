@@ -32,7 +32,7 @@ type AppProps = {
 
 const App: React.FC<AppProps> = (props) => {
   const { children } = props;
-  const { t } = useTranslation(['login', 'common', 'app']);
+  const { t, ready } = useTranslation(['user', 'app']);
 
   const { initUserInfo, initDictionary, initSoket, initToken } = useLogin();
 
@@ -40,35 +40,37 @@ const App: React.FC<AppProps> = (props) => {
   const [isInitAuth, setIsInitAuth] = useState(false);
   /** 当前语言 */
   const lang = store.getState()?.locale.language;
-
+  /** app信息 */
   const [app, setApp] = useState({ appVisible: false, versionInfo: {} });
-
   /** 是否登录 */
   const [isLogin, setIsLogin] = useState(false);
 
+  /** 切换公司 */
   const handleChangeCompany = (res: any) => {
     setIsInitAuth(res?.data?.isInitAuth);
   };
 
+  /** 监听切换公司 */
   useEffect(() => {
     Taro.eventCenter.on('ChangeCompanyEvent', handleChangeCompany);
-
     return () => {
       Taro.eventCenter.off('ChangeCompanyEvent', handleChangeCompany);
     };
   }, [isInitAuth, isLogin]);
 
-  // 设置多语言tabBar文字
+  /** 设置多语言tabBar文字 */
   useEffect(() => {
-    ['app:tabBar.list.home', 'app:tabBar.list.clue', 'app:tabBar.list.client', 'app:tabBar.list.setting'].forEach(
-      (item: any, index) => {
-        Taro.setTabBarItem({
-          index: index,
-          text: t(item)
-        });
-      }
-    );
-  }, [lang]);
+    if (ready) {
+      ['app:tabBar.list.home', 'app:tabBar.list.clue', 'app:tabBar.list.client', 'app:tabBar.list.setting'].forEach(
+        (item: any, index) => {
+          Taro.setTabBarItem({
+            index: index,
+            text: t(item)
+          });
+        }
+      );
+    }
+  }, [t('app:tabBar.list.home'), ready]);
 
   const { run } = useRequest(
     async () => {
@@ -160,13 +162,13 @@ const App: React.FC<AppProps> = (props) => {
   return (
     <Provider store={store}>
       {/* 多语言、主题配置 */}
-      {isInitAuth && (
+      {isInitAuth && ready && (
         <AntdProvider locale={lang} theme={mergeTheme}>
           {children}
           {renderLoginAlert()}
         </AntdProvider>
       )}
-      {!isInitAuth && (
+      {!isInitAuth && ready && (
         <AntdProvider>
           <UpdateApp
             visible={app.appVisible}

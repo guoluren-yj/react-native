@@ -1,31 +1,31 @@
-// 新建一个函数组件
-import { Button, Drawer, Icon, Tabs } from '@ant-design/react-native';
-import { Image, ScrollView, Text, View } from '@tarojs/components';
-import Taro, { pxTransform, useDidShow } from '@tarojs/taro';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Image, Text, View } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, StyleSheet } from 'react-native';
+import { FlatList } from 'react-native';
+import RNWebView from 'react-native-webview';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 
 import { setHomeFilter } from '@/store/reducer/home';
 import { mergeTheme } from '@/theme';
-import { getCid, getTenantId } from '@/utils/auth';
-import { currentDateToUTC, formatToDate } from '@/utils/date-util';
+import { getTenantId } from '@/utils/auth';
+import { formatToDate } from '@/utils/date-util';
 import useSearchTable from '@/utils/hooks/search-table';
 import useWindowInfo from '@/utils/hooks/use-window-info';
 import { StorageKeys, getStorage } from '@/utils/storage';
 import { getData, resetData } from '@/utils/transform';
 
-import { queryTaskRecordByHomePage } from '@/services/home';
+import { getHomeTabConfig, queryTaskRecordByHomePage } from '@/services/home';
 
 import CalendarView from '../list/components/calender';
 import DrawerContent from '../list/components/drawer-content';
 import Agreement from './components/agreement';
 import DragButton from './components/drag-button';
 import HomeItem from './components/home-item';
+import TouchableOpacityIcon from '@/components/TouchableOpacityIcon';
 import Alert from '@/components/alert';
 import Empty from '@/components/empty';
-import StatusBar from '@/components/status-bar';
+import Tabs from '@/components/tabs';
 
 import { getHomeFilterReq, getMessageCategory } from './model';
 
@@ -39,15 +39,15 @@ const mapStateToProps = ({ user, home }: any) => ({
 });
 
 const Home = () => {
-  const { t } = useTranslation(['home', 'common', 'login']);
-  const tabs = [{ title: t('home.list.calendarTask') }];
-  const ThemeColor = mergeTheme.brand_primary;
+  const { t } = useTranslation(['home', 'common', 'user']);
+  const taskTab = { title: t('home.list.calendarTask'), index: '1' };
+  const [tabs, setTabs] = useState<any>([]);
 
   const { statusBarHeight } = useWindowInfo();
   const { user, homeFilter } = useSelector(mapStateToProps, shallowEqual);
   const [visible, setVisible] = useState<boolean>(false);
   const [visibleAgreement, setVisibleAgreement] = useState<boolean>(false);
-  const [selectedTab, setSelectedTab] = useState<number>(0);
+  const [selectedTab, setSelectedTab] = useState<string | undefined>('1');
   const loginShowRef = useRef<boolean>(false);
   const [loginVisible, setLoginVisible] = useState<boolean>(false);
   const selectDayRef = useRef<string>('');
@@ -71,6 +71,7 @@ const Home = () => {
       return;
     }
     checkLogin();
+    getTabs();
   });
 
   useEffect(() => {
@@ -187,16 +188,17 @@ const Home = () => {
 
   const TopView = () => {
     return (
-      <View className={`${styles['page-box__header']} line-bottom`}>
-        <View className={`${styles['page-box__header-image-box']}`} onClick={() => setVisible(true)}>
-          <Image
-            className={`${styles['page-box__header-image-box-image']}`}
-            src={user?.tenantInfo?.logoUrl || HomeCompanyIcon}
-          />
+      <View className='page-header'>
+        <View className='page-header-side'>
+          <TouchableOpacityIcon onPress={() => setVisible(true)}>
+            <Image
+              className={`${styles['page__header-image']} border-outline`}
+              src={user?.tenantInfo?.logoUrl || HomeCompanyIcon}
+            />
+          </TouchableOpacityIcon>
         </View>
-        {/* <View className={styles['page-box__header-title']}>{user?.companyInfo?.companyName}</View> */}
-        <View className={styles['page-box__header-title']}>{t('home.title')}</View>
-        <View className={styles['page-box__header-image']} />
+        <View className='page-header-title'>{t('home.title')}</View>
+        <View className='page-header-side'></View>
       </View>
     );
   };
@@ -204,63 +206,74 @@ const Home = () => {
   const TabView = () => {
     return (
       <View className={styles['page__top']}>
-        <View className={styles['page__tab']}>
-          {tabs.map((item, index) => (
-            <View className={styles['page__tab-tab-item']} key={index} onClick={() => setSelectedTab(index)}>
-              <Text
-                className={styles['page__tab-tab-item-title']}
-                style={{ color: selectedTab === index ? ThemeColor : '#000' }}
-              >
-                {item.title}
-              </Text>
-              <View
-                className={`${styles['page__tab-tab-item-line']}`}
-                style={{ backgroundColor: selectedTab === index ? ThemeColor : 'unset' }}
-              />
-            </View>
-          ))}
-        </View>
-        {/* <View
-          className={styles['page__top-add']}
-          onClick={() => {
-            Taro.navigateTo({ url: '/pages/clue/task/index' });
-          }}
-        >
-          <Icon name='plus' color={ThemeColor} />
-          <Text className={styles['page__top-add-title']} style={{ color: ThemeColor }}>
-            任务
-          </Text>
-        </View> */}
+        <Tabs tabs={tabs} selectedTab={selectedTab} setSelectedTab={(index: any) => setSelectedTab(index)} />
       </View>
     );
   };
 
+  // 处理tab
+  const getTabs = async () => {
+    const arr: any[] = [];
+    arr.push(taskTab);
+    try {
+      const res = await getHomeTabConfig();
+      if (res.result === 0) {
+        const menus: any[] = res.data?.records || [];
+        menus.length > 0 &&
+          menus.forEach((element, index) => {
+            arr.push({
+              title: element.tabName,
+              index: `${index + 2}`,
+              url: element.url
+            });
+          });
+      }
+    } catch (error) {
+    } finally {
+      setTabs(arr);
+    }
+  };
+
   return (
-    <View style={pageStyles.container}>
+    <View className={styles['container']}>
       <DragButton />
-      <View style={{ ...pageStyles.mainContainer, paddingTop: statusBarHeight }}>
-        <View className={styles['page-box']}>
+      <View className={styles['container__main']} style={{ paddingTop: statusBarHeight }}>
+        <View className='flex-1'>
           <TopView />
           <View className={styles['page']}>
             <TabView />
-            <CalendarView
-              isFilter={isFilter}
-              currentSelectAction={currentSelectDayAction}
-              ref={(ref) => (calenderRef.current = ref)}
-            />
-            <View className={styles['page__line']} />
-            <View className={`${styles['page__list']}`}>
-              <FlatList
-                data={homeData}
-                keyExtractor={(item) => item.id}
-                renderItem={({ item }) => <HomeItem key={item.id} row={item} />}
-                refreshing={refreshing}
-                onEndReached={handleLoad}
-                onRefresh={handleRefresh}
-                ListEmptyComponent={<Empty title={t('home.list.empty.title')} />}
-                showsVerticalScrollIndicator={false}
+            {selectedTab === '1' && (
+              <>
+                <CalendarView
+                  isFilter={isFilter}
+                  currentSelectAction={currentSelectDayAction}
+                  ref={(ref) => (calenderRef.current = ref)}
+                />
+                <View className={styles['page__line']} />
+                <View className={`${styles['page__list']}`}>
+                  <FlatList
+                    data={homeData}
+                    keyExtractor={(item) => item.id}
+                    renderItem={({ item }) => <HomeItem key={item.id} row={item} />}
+                    refreshing={refreshing}
+                    onEndReached={handleLoad}
+                    onRefresh={handleRefresh}
+                    ListEmptyComponent={<Empty title={t('home.list.empty.title')} />}
+                    showsVerticalScrollIndicator={false}
+                  />
+                </View>
+              </>
+            )}
+            {selectedTab != '1' && (
+              <RNWebView
+                source={{
+                  uri: tabs.find((item: any) => item.index === selectedTab)?.url
+                }}
+                originWhitelist={['*']}
+                javaScriptEnabled
+                incognito // 清缓存
               />
-            </View>
+            )}
           </View>
           <DrawerContent visible={visible} onClose={() => setVisible(false)} />
           <Agreement
@@ -274,7 +287,7 @@ const Home = () => {
           />
           {loginVisible && (
             <Alert
-              content={t('login:login.noLogin')}
+              content={t('user:login.noLogin')}
               footerButtons={[
                 {
                   text: t('common:button.confirm'),
@@ -292,20 +305,3 @@ const Home = () => {
 };
 
 export default Home;
-
-const pageStyles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'white'
-  },
-  mainContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    bottom: 0,
-    right: 0,
-    zIndex: -1
-  }
-});

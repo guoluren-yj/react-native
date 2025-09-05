@@ -216,7 +216,6 @@ git commit --no-verify
 
 ## 注意{#6}
 
-- 接口生成工具使用pont [参考文档](https://github.com/alibaba/pont?tab=readme-ov-file)
 - 开发React Native 注意事项 [参考文档](https://docs.taro.zone/docs/react-native-remind)
 
 ---
