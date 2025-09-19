@@ -114,6 +114,12 @@ const Page = (props: PageProps) => {
     getContactList();
   }, []);
 
+  useEffect(() => {
+    Taro.setNavigationBarTitle({
+      title: t('client:client.activateCustomerPersonage.title')
+    });
+  }, []);
+
   const getContactList = async () => {
     try {
       const res = await queryCustomerContacts({

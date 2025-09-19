@@ -163,7 +163,10 @@ const Page: React.FC = () => {
                   title: t('home.filter.searchUserIds.title'),
                   pageUrl: '/pages/common/select-personnel/index',
                   url: '/tenant/getTenantEmployee',
-                  name: 'searchUserIds'
+                  name: 'searchUserIds',
+                  params: {
+                    onJob: 0
+                  }
                 }
               }
             },

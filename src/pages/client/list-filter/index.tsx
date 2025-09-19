@@ -92,7 +92,10 @@ const Page: React.FC = () => {
                   title: t('common:schema.select.placeholder'),
                   url: '/tenant/getTenantEmployee',
                   pageUrl: '/pages/common/select-personnel/index',
-                  name: 'searchUserIds'
+                  name: 'searchUserIds',
+                  params: {
+                    onJob: 0
+                  }
                 }
               }
             },

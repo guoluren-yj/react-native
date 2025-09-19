@@ -37,4 +37,4 @@ export const TARO_APP_ENV = 'staging';
 export const APP_ID = '20250701';
 export const APP_CODE = '10010';
 /** 当前版本号/修改需要同步ios-info，安卓build.gradle文件 */
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
