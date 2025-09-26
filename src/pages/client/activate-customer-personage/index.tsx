@@ -4,7 +4,7 @@ import Taro, { useDidShow, useRouter } from '@tarojs/taro';
 import { useDebounceFn } from 'ahooks';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView } from 'react-native';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 
 import type { RootState } from '@/store';
@@ -140,8 +140,12 @@ const Page = (props: PageProps) => {
 
   return (
     <View className={`${styles['page']}`}>
-      <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={pxTransformNumber(100)}>
-        <View className={styles['page__scroll']}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={pxTransformNumber(100)}
+        style={{ flex: 1 }}
+      >
+        <View className={styles['page__scroll']} style={{ flex: 1 }}>
           <ScrollView style={{ height: '100%' }}>
             <Form
               form={form}
@@ -267,6 +271,7 @@ const Page = (props: PageProps) => {
                 </>
               )}
             </Form>
+            <View style={{ height: 250 }} />
           </ScrollView>
         </View>
         <View className={styles['page__bottom']}>
