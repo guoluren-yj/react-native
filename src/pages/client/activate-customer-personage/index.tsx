@@ -258,7 +258,7 @@ const Page = (props: PageProps) => {
                     rules={[
                       { required: true, message: t('client.activateCustomerPersonage.businessLicenseCodeFormatError') },
                       {
-                        pattern: /^[0-9A-HJ-NP-Za-hj-np-z]{18}$/,
+                        pattern: /^(([0-9A-Za-z]{15})|([0-9A-Za-z]{18})|([0-9A-Za-z]{20}))$/,
                         message: t('client.activateCustomerPersonage.businessLicenseCodeInputPlaceholder')
                       }
                     ]}
